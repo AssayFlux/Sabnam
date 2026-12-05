@@ -1,94 +1,68 @@
 # SABNAM — Mathematical and Software Traceability
 
-**Document ID:** SABNAM-TRACE-01  
-**Date:** 2026-12-05  
-**Purpose:** Show which documented mathematical statements have software implementations and automated tests.
+**Author:** Md Safarujjaman  
+**Audit date:** 2026-12-05  
+**Branch:** Alpha  
+**Purpose:** Map the mathematical model to implementation, tests and unresolved assumptions.
 
-## 1. Why this document exists
+## 1. Traceability matrix
 
-A mathematical specification and a software implementation are different deliverables. A formula in a research document must not be mistaken for a tested package feature.
+| Mathematical item | Software | Tests | Status |
+|---|---|---|---|
+| Complex scalar flow \(\dot z=i\omega z\) | `complex_flow.py` | `test_complex_flow.py` | Implemented and tested |
+| Inverse scalar flow | `complex_flow.py` | `test_complex_flow.py` | Implemented and tested |
+| Complex 2×2 matrix construction and operations | `algebra.py` | `test_algebra_transport.py` | Implemented and tested |
+| Pauli decomposition/reconstruction | `algebra.py` | `test_algebra_transport.py` | Implemented and tested |
+| Pauli commutator identity | `algebra.py` | `test_algebra_transport.py` | Implemented and tested |
+| SU(2) rotation lift | `transport.py` | `test_algebra_transport.py` | Implemented and tested |
+| Unitary conjugation and inverse | `transport.py` | `test_algebra_transport.py` | Implemented and tested |
+| Standard matrix invariant preservation | `transport.py` + `algebra.py` | `test_algebra_transport.py` | Implemented and tested |
+| Oloid convex-hull support minimum | `geometry.py` | `test_oloid_geometry.py` | Implemented and tested |
+| Signed support-plane gap | `geometry.py` | `test_oloid_geometry.py` | Implemented and tested |
+| Active generating-circle minimizers | `geometry.py` | `test_oloid_geometry.py` | Implemented and tested |
+| Point/segment exposed-face classification | `rolling.py` | `test_rolling_constraints.py` | Implemented and tested |
+| Segment no-slip compatibility iff \(\omega_s\times(x_1-x_0)=0\) | `rolling.py` | `test_rolling_constraints.py` | Derived, proved and tested |
+| Point-contact instantaneous no-slip twist | `rolling.py` | `test_rolling_constraints.py` | Implemented and tested |
+| Instantaneous pose derivative for supplied angular velocity | `geometry.py`, `rolling.py` | `test_oloid_geometry.py`, `test_rolling_constraints.py` | Implemented and tested |
+| Internal matrix transport along a prescribed angular path | `transport.py` | `test_algebra_transport.py` | Implemented; path is externally prescribed |
+| Force-driven rolling dynamics | None | None | Not specified or implemented |
+| Contact transitions with friction/impact | None | None | Not implemented |
+| New geometry-dependent internal-state law | None | None | Open research question |
+| New invariant or theorem beyond standard consequences | None | None | Not established |
+| Cryptographic primitive/security reduction | None | None | Not implemented |
 
-This table connects each reference construction to the repository implementation and test evidence available on the audit date.
+## 2. Mathematical assumptions
 
-## 2. Traceability matrix
+1. The solid is exactly \(B=\operatorname{conv}(C_1\cup C_2)\) for the two unit circles defined in the mathematical foundation.
+2. The support plane is fixed and has a nonzero normal; the normal is normalized before computing the body-frame support direction.
+3. The body is rigid and contact is ideal no-slip.
+4. The spatial twist convention is \(\dot R=\widehat\omega_sR\), \(\dot p=\omega_s\times p+v_s\).
+5. The angular velocity is supplied by the caller. It is not derived from forces or inertia.
+6. The internal matrix state follows standard unitary-conjugation transport along the prescribed orientation path.
 
-| Mathematical item | Specification | Software location | Test evidence | Status |
-|---|---|---|---|---|
-| Complex scalar state \(z\in\mathbb C\) | Preliminary note; Step 1 background | src/sabnam/complex_flow.py | tests/test_complex_flow.py | Implemented |
-| Constant complex rotation \(\dot z=i\omega z\) | Preliminary note; worked examples | complex_rotation | Closed-form test | Implemented |
-| Magnitude preservation \(|z(t)|=|z(0)|\) | Standard consequence of scalar rotation | complex_rotation | Magnitude test | Tested |
-| Inverse scalar rotation | Standard negative-time flow | inverse_complex_rotation | Inverse and negative-time tests | Implemented and tested |
-| Finite angular velocity and time validation | Function contract | complex_rotation | Non-finite parameter test | Tested |
-| Oloid reference body \(B\) | Step 1 | None | None | Documented only |
-| Pose space \(SE(3)\) | Step 1 and Step 3 | None | None | Documented only |
-| Internal matrix algebra \(M_2(\mathbb C)\) | Step 2 | None | None | Documented only |
-| Pauli decomposition and reconstruction | Step 2 | None | None | Documented only |
-| SU(2)-lifted rotation action | Step 2 | None | None | Documented only |
-| Spatial twist \(\dot T=\widehat{\xi}_sT\) | Step 3 | None | None | Documented only |
-| Matrix transport \(\dot X=[\Omega,X]\) | Step 3 | None | None | Documented only |
-| Matrix inverse transport | Step 3 | None | None | Documented only |
-| Matrix trace, determinant and spectrum preservation | Step 2 and Step 3 | None | None | Documented theorem/consequence only |
-| Oloid contact set and no-slip condition | Step 3 | None | None | General condition documented; oloid-specific solver absent |
-| Physical oloid dynamics | Not yet specified completely | None | None | Not implemented |
+## 3. What the tests establish
 
-## 3. Current software boundary
+Automated tests check the listed numerical code paths and standard identities within floating-point tolerances. They do not constitute formal verification, prove every statement in the documentation, validate a physical rolling trajectory, establish mathematical novelty, or demonstrate cryptographic security.
 
-The package exports two public functions: complex_rotation and inverse_complex_rotation. They implement the analytic scalar complex-plane reference flow.
+The support-face and segment compatibility propositions have written mathematical proofs in `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md`. The code tests are consistency checks against those definitions.
 
-No software API currently represents:
-- a body pose or spatial twist;
-- an oloid mesh or contact set;
-- a complex 2×2 matrix state;
-- an SU(2) lift or Pauli basis;
-- a matrix-valued time evolution;
-- a physical rolling trajectory.
+## 4. Physical dynamics still required
 
-The worked matrix example is derived analytically from the documented representation. It is not evidence that a matrix transport implementation has been run.
+A force-driven rolling model requires, at minimum:
+- a mass distribution or inertia tensor in body coordinates;
+- a precise gravity vector and external forces/torques;
+- a contact reaction model and friction assumptions;
+- initial pose and angular/translational velocity;
+- a derivation of the constrained equations of motion;
+- existence/uniqueness conditions and a numerical integration method;
+- validation against published oloid rolling results.
 
-## 4. Minimum tests before adding matrix transport
+These are physical assumptions and measurements, not free mathematical choices. They must not be guessed to make the model appear complete.
 
-When a matrix API is designed, its tests should include:
+## 5. Research novelty gate
 
-1. Pauli-basis decomposition followed by exact or tolerance-based reconstruction.
-2. Unitary condition \(U^\dagger U=I\) and determinant one for constructed lifts.
-3. Independence of conjugation from the lift sign \(U\mapsto-U\).
-4. Rotation-action identity and composition.
-5. Agreement between matrix conjugation and the Pauli-vector rotation formula.
-6. Forward transport followed by inverse transport.
-7. Preservation of trace, determinant, characteristic polynomial, eigenvalues and Frobenius norm within numerical tolerance.
-8. Composition of transports along consecutive path segments.
-9. Closed-orientation-loop return of the conjugated matrix.
-10. Explicit tests for invalid shapes, non-finite inputs and numerical tolerance policy.
+The existing Pauli, SU(2), SE(3), unitary-conjugation and rigid-body no-slip equations are standard. A new contribution requires an explicit definition, derivation from the oloid geometry, equivalence checks against known theories, a proof or counterexample, literature comparison and independent review.
 
-## 5. Minimum tests before an oloid rolling solver
+## 6. Reproducibility record
 
-Before numerical integration:
-- define the oloid body and exact contact geometry;
-- identify whether the instantaneous contact set is a point, curve or segment in each regime;
-- derive the no-slip equations with explicit frame conventions;
-- state initial pose and velocity;
-- define forces, mass distribution and mechanical assumptions if dynamics are to be predicted;
-- reproduce at least one published analytic or numerical result;
-- compare numerical error and constraint drift against that reference.
-
-A solver should not be called an oloid simulator until it implements the shape, contact geometry and a stated motion model.
-
-## 6. Numerical reporting standard
-
-For every future experiment, record:
-- source commit and software version;
-- Python and dependency versions;
-- initial state and parameters with units;
-- integration method and step size;
-- tolerances;
-- forward/inverse reconstruction error;
-- invariant drift;
-- constraint residuals;
-- random seed if randomness is used;
-- whether the result is analytic, numerical or symbolic.
-
-## 7. Interpretation
-
-The current scalar software is a small reference implementation. The mathematical documents define a broader model that is not yet implemented. This is not a defect if the distinction remains visible; it becomes misleading only if documentation implies the package already performs those operations.
-
-The traceability matrix should be updated whenever an equation is implemented, a test is added, or a mathematical assumption changes.
+The Alpha CI workflow runs tests on Python 3.10–3.13. Python 3.12 additionally builds the source/wheel distributions and runs Twine validation. The final run must be identified by exact commit SHA in each release audit; a passing workflow is software evidence, not a mathematical novelty certificate.
