@@ -16,6 +16,7 @@ This checklist is deliberately stricter than a software release checklist. Passi
 - [x] Separate point-contact kinematics from segment-contact kinematics.
 - [x] State the standard (SU(2)) conjugation equation and its endpoint-memory limitation.
 - [x] Define the contact-axis winding number only on closed, nondegenerate planar loops.
+- [x] Derive and test the zero-winding result for the full signed two-contact chart cycle, with its physical-reachability limitation stated.
 - [x] Distinguish the two thin-lamina and homogeneous-solid mass models.
 - [ ] Independently verify every displayed algebraic simplification and sign convention.
 - [ ] Have an independent mathematician check every proof line by line.
