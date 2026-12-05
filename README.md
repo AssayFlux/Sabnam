@@ -153,8 +153,9 @@ python -m twine check dist/*
 ## Scope and limitations
 
 The working `Alpha` branch does **not** include:
-- a force-driven rolling initial-value problem;
-- an angular-velocity law derived from inertia, forces, gravity and contact reactions;
+- a numerically integrated and contact-validated rolling initial-value problem;
+- a closed contact-reaction/friction solver for the full Newton–Euler equations;
+- a validated inertia model for a homogeneous solid convex-hull oloid (the reduced model assumes two uniform thin disks);
 - frictional slip, impacts, elastic deformation or a validated contact-transition integrator;
 - a machine-checked symbolic proof system;
 - a demonstrated new algebra, original physical theorem or independent invariant;
