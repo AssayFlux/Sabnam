@@ -434,7 +434,12 @@ Proved in the theory documents:
 - integer and homotopy invariance of the closed planar contact-axis winding.
 
 Not established:
-- a force-driven physical rolling model;
+- a full 3D force-driven physical rolling model with contact reactions, friction and hybrid transitions;
 - reachability/classification of winding numbers for actual oloid trajectories;
 - a new internal transport law, new algebra or theorem beyond known structures;
 - cryptographic hardness or post-quantum security.
+
+
+## 12. Later mechanics implementation note
+
+The reference matrix transport in this document remains path-driven. Alpha now additionally includes a generic Newton–Euler acceleration evaluator for supplied external wrenches and a one-coordinate gravity-driven Lagrangian model for a two-uniform-thin-lamina oloid idealization. These later modules do not change the matrix transport law and do not constitute a closed 3D contact solver. See `research/SABNAM_NEWTON_EULER_BASELINE.md` and `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md`.
