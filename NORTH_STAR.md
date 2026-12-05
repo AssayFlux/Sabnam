@@ -144,6 +144,6 @@ The central document is [SABNAM Contact-Reduced Geometric–Algebraic Theory](re
 - Proposition 1: segment no-slip reduces the spatial twist to one scalar rate along the contact axis;
 - Proposition 2: the present SU(2)-conjugation state depends only on endpoint orientation and cannot retain detailed contact history;
 - Proposition 3: a closed planar contact-axis loop has an integer winding number invariant under homotopies that avoid degeneracy.
-- Proposition 4: the published Kuleshov one-cycle contact-axis branch has winding zero, since its second coordinate is bounded below by 7R√3/9.
+- Proposition 4: every closed contact-axis path within the published Kuleshov horizontal-plane branch has winding zero, since its second coordinate is bounded below by 7R√3/9.
 
 The winding number is the standard degree of a circle map, applied to the oloid contact axis. It is not claimed as a new topological invariant. The published one-cycle realization is classified as zero; winding for other initial conditions and contact-mode transitions remains open. See [the architecture diagrams](docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md) and [worked examples](research/WORKED_EXAMPLES_AND_PURPOSE.md).
