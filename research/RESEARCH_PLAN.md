@@ -120,7 +120,7 @@ The new reference theory defines the winding number of a closed contact-axis loo
 Tasks:
 1. Parameterize the two-point contact axis in the fixed support plane using the published oloid contact coordinates.
 2. Derive the admissible orientation evolution and contact-angle evolution with one consistent frame convention.
-3. Determine whether the axis angle is monotone, bounded, periodic or able to wind; prove the result or produce counterexamples. The published one-cycle branch has now been shown to have zero winding because its second component stays strictly positive.
+3. Determine whether the axis angle is monotone, bounded, periodic or able to wind; prove the result or produce counterexamples. Every closed path within the published horizontal-plane contact-axis branch has now been shown to have zero winding because its second component stays strictly positive.
 4. Include point/segment mode boundaries and singular parameter values.
 5. Compare the result with the integrability and explicit rolling analysis in Kuleshov et al. (2011).
 6. If only zero or a fixed winding class is reachable, record that as a no-go result rather than force a nontrivial invariant.
