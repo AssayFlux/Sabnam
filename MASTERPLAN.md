@@ -337,8 +337,8 @@ This is a continuation of the **same segment-contact support face** across two s
 |---|---|
 | Published contact geometry | Implemented/reproduced |
 | Reduced models on original branch | Implemented |
-| Signed two-contact endpoint continuation | Implemented; CI validation pending for exact head |
-| Extended 3D pose and no-slip checks | Implemented; CI validation pending for exact head |
+| Signed two-contact endpoint continuation | Implemented; 144-test CI passed on code/test commit fc2fddb |
+| Extended 3D pose and no-slip checks | Implemented; both mass models and 144-test CI passed on code/test commit fc2fddb |
 | Reaction/friction feasibility across extended sheets | Open |
 | Point-contact or other hybrid mode transitions | Open |
 | Full unilateral complementarity and impact solver | Open |
@@ -346,4 +346,4 @@ This is a continuation of the **same segment-contact support face** across two s
 | Physical experiment | Open |
 | Novel theorem and independent review | Open |
 
-The next mechanics task is to derive a reaction-feasibility formulation that remains regular in the signed \(\chi\)-chart, then establish whether the two-contact normal reactions remain nonnegative and the required Coulomb coefficient remains finite/acceptable along extended trajectories. Only after that should we introduce other contact modes or impacts.
+The next mechanics task is to establish whether the pointwise signed-branch reactions remain nonnegative and the required Coulomb coefficient remains within a measured material bound along complete extended trajectories. The present solver checks selected states and wrench closure; it does not yet enforce continuous unilateral contact or integrate impacts/stick-slip. Only after that should we introduce other contact modes or impacts.
