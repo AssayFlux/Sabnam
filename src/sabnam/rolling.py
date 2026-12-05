@@ -1,6 +1,7 @@
 """Exact support-face classification and no-slip constraints for the oloid."""
 from __future__ import annotations
 from dataclasses import dataclass
+from math import atan2, cos, isfinite, pi, sin, sqrt
 from typing import Iterable
 from .geometry import Vec3, _v3, _rotation3, contact_geometry, mat_vec, transpose, norm, cross, dot, no_slip_linear_velocity
 
@@ -20,6 +21,15 @@ class OloidContactFace:
             return None
         return norm(tuple(self.body_generators[1][i] - self.body_generators[0][i]
                           for i in range(3)))
+
+@dataclass(frozen=True)
+class OloidContactParameterization:
+    """Published one-parameter contact-point coordinates for the unit oloid."""
+    theta: float
+    psi: float
+    contact_1: Vec3
+    contact_2: Vec3
+    separation: float
 
 @dataclass(frozen=True)
 class OloidRollingConstraint:
@@ -82,3 +92,28 @@ def oloid_rolling_constraint(angular_velocity: Iterable[float], rotation: Iterab
     op = cross(omega, p)
     pdot = tuple(op[i]+spatial_v[i] for i in range(3))
     return OloidRollingConstraint(face, omega, spatial_v, rdot, pdot, points)
+
+
+def oloid_contact_parameterization(theta: float, radius: float = 1.0) -> OloidContactParameterization:
+    """Reproduce the published two-contact-point parameterization.
+
+    The formula is from Kuleshov, Hubbard, Peterson and Gede (2011),
+    "Motion of the oloid on the horizontal plane", pp. 830-831.
+    Coordinates use their body frame centered at the midpoint of disk centers.
+    This is a literature reproduction, not a new SABNAM equation.
+    """
+    theta, radius = float(theta), float(radius)
+    if not isfinite(theta) or not isfinite(radius) or radius <= 0.0:
+        raise ValueError("theta must be finite and radius must be finite and positive")
+    limit = 2.0*pi/3.0
+    if theta < -limit-1e-12 or theta > limit+1e-12:
+        raise ValueError("theta must lie in [-2pi/3, 2pi/3]")
+    c = cos(theta)
+    denominator = 1.0 + c
+    cos_psi = -c / denominator
+    sin_psi = sqrt(max(0.0, 1.0 + 2.0*c)) / denominator
+    psi = atan2(sin_psi, cos_psi)
+    r1: Vec3 = (radius*sin(theta), -(radius/2.0 + radius*c), 0.0)
+    r2: Vec3 = (0.0, radius/2.0 + radius*cos_psi, -radius*sin_psi)
+    separation = norm(tuple(r2[i]-r1[i] for i in range(3)))
+    return OloidContactParameterization(theta, psi, r1, r2, separation)
