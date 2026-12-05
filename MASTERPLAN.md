@@ -301,3 +301,49 @@ A full manuscript draft is now available at `paper/SABNAM_mathematical_manuscrip
 
 
 The manuscript-specific gate list is maintained in `paper/PUBLICATION_READINESS_CHECKLIST.md`. It distinguishes completed draft-level work from tasks requiring independent mathematical review, source-level novelty comparison, validated hybrid mechanics, and external experimental or benchmark data.
+
+
+## 16. Step 6 — Signed continuation of the two-contact support branch
+
+The endpoint-regularized coordinate is now extended to all real \(\chi\) using the signed support component
+\[
+q_3(\chi)=\sqrt3\cos\chi
+\]
+rather than the nonnegative square root \(\sqrt{1+2\cos\theta}\). With
+\[
+\sin(\theta/2)=\frac{\sqrt3}{2}\sin\chi,
+\]
+the physical parameter \(\theta\) reverses at \(\chi=(2k+1)\pi/2\), while the support normal, both contact endpoints and the contact axis continue continuously onto the other signed sheet.
+
+### Derived and implemented
+- Explicit signed support normal and both contact endpoints for all real \(\chi\).
+- Exact contact-segment length \(\sqrt3R\) and equal support value at both endpoints.
+- Finite angular velocity in the \(\chi\)-coordinate.
+- Positive metric \(g(\chi)=\sqrt{A(\theta)}|\theta_\chi|\) and reduced equations
+  \[
+  \dot\chi=u/g,\qquad \dot u=-V_\theta\theta_\chi/g.
+  \]
+- RK4 reduced trajectory across the former endpoint.
+- Quaternion/COM pose reconstruction through the signed continuation, recording both support gaps and both material no-slip residuals.
+
+### Validation
+The new test module checks the signed support face, segment length, two-sided endpoint continuity, finite metric and RHS, reduced energy and refinement, 3D support gaps, both no-slip residuals, quaternion normalization and pose refinement. The new runnable example covers both thin-lamina and homogeneous-solid models.
+
+### Scientific interpretation
+This is a continuation of the **same segment-contact support face** across two signed sheets. It is not a point-contact transition. The reduced Lagrangian and kinematic reconstruction are now continuous through this chart edge under the stated ideal constraints. This does not establish unilateral reaction feasibility across every extended trajectory and does not provide impact, complementarity or stick-slip laws.
+
+### Updated gate status
+| Gate | Status |
+|---|---|
+| Published contact geometry | Implemented/reproduced |
+| Reduced models on original branch | Implemented |
+| Signed two-contact endpoint continuation | Implemented; CI validation pending for exact head |
+| Extended 3D pose and no-slip checks | Implemented; CI validation pending for exact head |
+| Reaction/friction feasibility across extended sheets | Open |
+| Point-contact or other hybrid mode transitions | Open |
+| Full unilateral complementarity and impact solver | Open |
+| Quantitative independent benchmark | Open |
+| Physical experiment | Open |
+| Novel theorem and independent review | Open |
+
+The next mechanics task is to derive a reaction-feasibility formulation that remains regular in the signed \(\chi\)-chart, then establish whether the two-contact normal reactions remain nonnegative and the required Coulomb coefficient remains finite/acceptable along extended trajectories. Only after that should we introduce other contact modes or impacts.
