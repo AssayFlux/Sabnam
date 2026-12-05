@@ -48,6 +48,25 @@ It remains to rule out an exposed full circle for nonzero \(q\). If \(r_1=0\), t
 
 This also explains why the low-level support routine may report a zero-projection degeneracy for an arbitrary direction, but the degeneracy is inactive for every unit plane normal after minimization over this particular convex hull.
 
+**Corollary 1 (constant contact-segment length).** In the segment-contact case, the distance between the two body-frame support generators is exactly \(\sqrt3\) for unit radius (and \(r\sqrt3\) for radius \(r\)).
+
+**Proof.** Write \(r_1=\sqrt{q_x^2+q_y^2}\) and \(r_2=\sqrt{q_y^2+q_z^2}\). At a tie, \(r_2-r_1=q_y\). The endpoint difference is
+\[
+d=b_2-b_1=\left(\frac{q_x}{r_1},\,
+1+\frac{q_y}{r_1}-\frac{q_y}{r_2},\,
+-\frac{q_z}{r_2}\right).
+\]
+Using \(q_x^2=r_1^2-q_y^2\), \(q_z^2=r_2^2-q_y^2\), and \(r_2-r_1=q_y\), direct expansion gives
+\[
+\|d\|^2
+=3- q_y^2\left(\frac1{r_1}-\frac1{r_2}\right)^2
++\frac{q_y^4}{r_1^2r_2^2}
+=3.
+\]
+Scaling the generating-circle radius by \(r\) scales the segment length by \(r\). \(\square\)
+
+This constant length is already reported in Kuleshov et al. (2011), who give \(AB=R\sqrt3\); it is a reproduced property, not a new SABNAM discovery.
+
 ## 4. Exact no-slip compatibility
 
 Use the spatial-twist convention
