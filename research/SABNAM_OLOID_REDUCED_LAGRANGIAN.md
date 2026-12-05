@@ -434,7 +434,7 @@ The code now includes:
 - \`integrate_oloid_extended_pose\`: quaternion/COM pose reconstruction with both contact gaps and both no-slip residuals recorded;
 - \`examples/extended_contact_branch.py\`: a runnable two-mass-model continuation check.
 
-The new tests verify the support-face equality, constant segment length, two-sided continuity at both chart boundaries, finite metric/RHS, reduced energy conservation, 3D contact gaps, both material no-slip residuals and pose convergence under time-step refinement.
+The new tests verify the support-face equality, constant segment length, two-sided continuity at both chart boundaries, finite metric/RHS, reduced energy conservation, 3D contact gaps, both material no-slip residuals, sampled positive normal reactions, finite friction demand and pose convergence under time-step refinement.
 
 ### Critical scope boundary
 
