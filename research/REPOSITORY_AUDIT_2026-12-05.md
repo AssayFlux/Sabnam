@@ -2,7 +2,7 @@
 
 **Audit date:** 2026-12-05  
 **Audited branch:** main  
-**Repository:** AssayFlux/Binary  
+**Repository:** AssayFlux/Sabnam  
 **Researcher:** Md Safarujjaman  
 **Audit type:** Documentation, mathematical consistency, software scope, reproducibility and research-integrity audit
 
@@ -25,7 +25,7 @@ The README and research plan contained stale statements that Step 2 was the next
 
 | Item | Observed state |
 |---|---|
-| Repository | AssayFlux/Binary |
+| Repository | AssayFlux/Sabnam |
 | Default branch | main |
 | Visibility | Public |
 | Archived | No |
