@@ -3,7 +3,7 @@
 ### Spatial Algebraic Basis for Nonlinear Analysis of Motion
 
 **A mathematical research programme by Md Safarujjaman**  
-**Repository:** AssayFlux / Binary  
+**Repository:** AssayFlux / Sabnam  
 **Research status:** Exploratory research; reference construction documented  
 **Software status:** Pre-alpha; limited reference implementation
 
