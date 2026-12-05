@@ -68,3 +68,11 @@ def test_refinement_study_materializes_one_shot_iterables():
         parameters=P, duration=0.2, steps=2, gravity_world=(x for x in (0, 0, 0)),
     )
     assert result.coarse_to_fine_error >= result.fine_to_reference_error
+
+
+def test_quaternion_sign_equivalence_has_zero_rotation_error():
+    from sabnam.integration import _quaternion_distance, _final_state_error
+    a = RigidBodyState((1, 2, 3), (1, 0, 0, 0), (0, 0, 0), (0, 0, 0))
+    b = RigidBodyState((1, 2, 3), (-1, 0, 0, 0), (0, 0, 0), (0, 0, 0))
+    assert _quaternion_distance(a.orientation, b.orientation) == pytest.approx(0.0)
+    assert _final_state_error(a, b) == pytest.approx(0.0)
