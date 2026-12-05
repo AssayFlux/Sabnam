@@ -125,7 +125,7 @@ Tasks:
 5. Compare the result with the integrability and explicit rolling analysis in Kuleshov et al. (2011).
 6. If only zero or a fixed winding class is reachable, record that as a no-go result rather than force a nontrivial invariant.
 
-**Exit gate:** a theorem or counterexample classifying the winding values reachable by actual oloid trajectories under stated initial conditions and ideal no-slip assumptions.
+**Exit gate:** classify winding values for all relevant physically admissible oloid trajectories, initial conditions and contact-mode transitions. The published one-cycle branch is already classified as zero; do not overgeneralize this result.
 
 ## 9. Theory maturity
 
