@@ -128,7 +128,8 @@ This is the standard degree of a circle map applied to the contact axis, not a n
 | `algebra.py` | Complex 2×2 matrix operations, Pauli conversion, commutator and matrix norms/invariants |
 | `transport.py` | SU(2) rotation lifts, conjugation, inverse and constant-angular-velocity transport |
 | `geometry.py` | Oloid support minimum, contact gap, no-slip residual and instantaneous pose kinematics |
-| `rolling.py` | Contact-face classification, no-slip twist, published contact benchmarks, contact-axis direction and winding diagnostics |\n| `dynamics.py` | Newton–Euler acceleration, contact-wrench aggregation, sticking residuals, thin-lamina inertia and reduced one-coordinate Lagrangian |
+| `rolling.py` | Contact-face classification, no-slip twist, published contact benchmarks, contact-axis direction and winding diagnostics |
+| `dynamics.py` | Newton–Euler acceleration, contact-wrench aggregation, sticking residuals, thin-lamina inertia and reduced one-coordinate Lagrangian |
 
 ## Install and test
 
@@ -176,7 +177,9 @@ Reversibility does not imply computational hardness. SABNAM must not be used to 
 - `research/MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md` — transport derivation and invariant audit.
 - `research/MATHEMATICAL_FOUNDATION_IMPLEMENTATION.md` — implemented equations and numerical scope.
 - `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md` — support-face theorem and no-slip proof.
-- `research/SABNAM_CONTACT_REDUCED_THEORY.md` — consolidated definitions, segment-twist proposition, matrix endpoint theorem and contact-axis winding result.\n- `research/SABNAM_NEWTON_EULER_BASELINE.md` — force/torque balance, inertia-frame conventions and contact-solver limitations.\n- `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md` — derived one-coordinate ideal-rolling model under a two-uniform-thin-lamina mass assumption.
+- `research/SABNAM_CONTACT_REDUCED_THEORY.md` — consolidated definitions, segment-twist proposition, matrix endpoint theorem and contact-axis winding result.
+- `research/SABNAM_NEWTON_EULER_BASELINE.md` — force/torque balance, inertia-frame conventions and contact-solver limitations.
+- `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md` — derived one-coordinate ideal-rolling model under a two-uniform-thin-lamina mass assumption.
 - `docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md` — Mermaid diagrams of the model and dependencies.
 - `research/IMPLEMENTATION_TRACEABILITY.md` — equations-to-code-to-tests map.
 - `research/LITERATURE_AND_NOVELTY_AUDIT.md` — preliminary prior-work comparison.
