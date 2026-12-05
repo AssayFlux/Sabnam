@@ -61,12 +61,13 @@ The homogeneous-solid inertia is prior art. SABNAM credits Huisman and makes no 
 
 The current package contains:
 - reduced one-coordinate Lagrangian acceleration for each declared mass model;
-- fixed-step RK4 integration on the open two-contact branch;
-- quaternion and centre-of-mass pose reconstruction along that branch;
-- instantaneous two-contact reaction reconstruction, with a one-parameter self-stress split and a minimum Coulomb-friction demand diagnostic;
-- a finite coordinate chart at the singular theta endpoints.
+- fixed-step RK4 integration on the original open branch and on an extended signed two-contact chart;
+- quaternion and centre-of-mass pose reconstruction through the signed chart endpoints;
+- recorded two-contact support gaps and no-slip residuals on the extended pose trajectory;
+- instantaneous two-contact reaction reconstruction on the original open branch, with a one-parameter self-stress split and a minimum Coulomb-friction demand diagnostic;
+- a finite positive reduced metric and signed support-normal/contact-point continuation across the square-root chart endpoints.
 
-These are not a general force-driven 3D contact solver. In particular, the code does not yet integrate a complementarity problem with unilateral gaps, contact activation/deactivation, impacts, slip/stick switching, or a distributed segment traction law. The endpoint chart regularizes the coordinate equations but does not determine the physical continuation after a contact-mode boundary.
+These are not a general force-driven 3D contact solver. The extended chart continues the same two-segment support face onto its signed sheet; it does not switch to point contact. The code does not yet integrate a complementarity problem with unilateral gaps, contact activation/deactivation, impacts, slip/stick switching, or a distributed segment traction law. The continuation is now explicit and tested at the kinematic/reduced-Lagrangian level, but force feasibility across the extended path has not yet been established.
 
 ## 6. Current automated validation
 
@@ -103,7 +104,7 @@ The CI result and exact test count must be read from the latest workflow run for
 ### M4 — Close unilateral contact and friction transitions
 **Exit gate:** a mathematically specified hybrid/contact-complementarity model handles positive gap, positive normal force, complementarity, Coulomb friction, impacts and transition reset maps; independent convergence tests pass.
 
-**Status:** not implemented. The current minimum-friction result is an instantaneous feasibility diagnostic only; its scalar self-stress minimization is independently checked against a dense grid, but there is no time-dependent complementarity or impact solver.
+**Status:** partially advanced. The square-root endpoint has been resolved as a signed continuation of the same two-contact segment branch. The extended reduced Lagrangian and reconstructed pose now pass tests for support-face equality, contact gaps, both no-slip residuals, energy and refinement. This is not a point-contact mode switch. The instantaneous minimum-friction diagnostic remains limited to the original open theta chart, and there is still no time-dependent complementarity, impact or stick-slip solver.
 
 ### M5 — Independent numerical/experimental validation
 **Exit gate:** a reproducible independent simulation or measured trajectory with known mass properties, contact/friction parameters and uncertainty; report position, orientation, speed, force and energy errors.
