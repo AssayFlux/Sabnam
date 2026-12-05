@@ -3,7 +3,7 @@
 **Document ID:** SABNAM-MATH-STEP-03  
 **Version:** 1.0  
 **Date:** 2026-12-05  
-**Status:** Formal reference dynamics; derived from established kinematics and matrix representation theory; no novelty claim  
+**Status:** Formal reference dynamics plus contact-reduced propositions; mathematical novelty not established  
 **Depends on:** Step 1 (state space) and Step 2 (matrix algebra and spatial action)
 
 ## 1. Purpose and scientific boundary
@@ -12,7 +12,7 @@ Step 3 supplies a precise time-dependent evolution for the geometric and interna
 
 The result is a complete **reference model** for transporting the Step 2 internal matrix along a prescribed rigid-body path. Its ingredients are standard rigid-body kinematics, the \(SU(2)\)-\(SO(3)\) lift, and unitary conjugation. It is not presented as a newly discovered differential equation or a novel invariant.
 
-The oloid-specific reduced rolling equations are not re-derived here. Existing literature has already studied the oloid's horizontal-plane motion and reports integrable no-slip constraints. The correct next novelty task is to compare against that work, not reproduce it under a new name.
+The oloid-specific contact geometry and segment no-slip reduction are stated in the consolidated contact-reduced theory. Existing literature has already studied the oloid's horizontal-plane motion and reports integrable no-slip constraints. The equations here are a precise reference formulation, not a priority claim.
 
 ## 2. State and pose convention
 
@@ -385,3 +385,52 @@ The complete three-step **reference construction** is
 with rolling admissibility, when required, constrained by (S3-E).
 
 The construction is precise and reversible for a prescribed pose path, but its mathematics is standard. The next research phase must seek and validate a genuinely new oloid-dependent coupling rather than claim that the reference equations themselves are original.
+
+
+## 10. Contact-reduced segment twist
+
+For a nondegenerate contact segment \(S=[x_0,x_1]\) in a fixed plane with unit normal \(n\), set \(d=x_1-x_0\). No-slip at every point of the segment is equivalent to
+\[
+\omega_s=\nu\hat d,\qquad v_s=-\nu\hat d\times x_0.
+\]
+It follows that \(\omega_s\cdot n=0\) and \(v_s\in\operatorname{span}(n)\). This is Proposition 1 of the consolidated contact-reduced theory; the proof subtracts endpoint constraints and uses affine residual dependence along the segment. It is a model-level consequence of standard rigid-body kinematics and the oloid's known two-point contact mode.
+
+In Pauli coordinates \(X=aI+w\cdot\sigma\), the internal flow becomes
+\[
+\dot a=0,\qquad \dot w=\nu\hat d\times w.
+\]
+For a fixed contact axis, \(\hat d\cdot w\) is constant. For a moving axis its derivative is \(\dot{\hat d}\cdot w\), so this is not generally an invariant.
+
+## 11. Endpoint-factorization limitation
+
+Because the internal law is standard unitary conjugation, \(X(T)\) is determined by the endpoint relative rotation. A closed orientation loop returns \(X\) to its initial value. The matrix state therefore does not encode the detailed contact curve, contact translation or contact-axis winding. This no-contact-history proposition is proved in the consolidated theory document.
+
+This result is a limitation as well as a useful theorem: a future path-sensitive internal state must add a mathematically justified variable or use a different transport law. Simply asserting that the existing matrix state remembers rolling history would be incorrect.
+
+## 12. Contact-axis winding descriptor
+
+On an interval of persistent, nondegenerate segment contact, the unit contact axis lies in the support plane. If it closes to a loop, define
+\[
+W=\frac{1}{2\pi}\int_0^T n\cdot(\hat d\times\dot{\hat d})\,dt\in\mathbb Z.
+\]
+This is the standard degree of a map \(S^1\to S^1\), and is invariant under homotopies that keep the axis in-plane and nonzero. A sampled numerical estimator is implemented and tested. The current example is synthetic; physical reachability and its relation to oloid pose loops remain open.
+
+## 13. Updated status
+
+Implemented and tested:
+- point/segment support modes and no-slip compatibility;
+- published contact-angle and ground-plane trajectory reproductions;
+- contact-axis winding estimator;
+- endpoint-only matrix transport and its standard invariants.
+
+Proved in the theory documents:
+- segment-contact twist reduction;
+- angular-velocity tangency and normal linear-twist consequences;
+- endpoint factorization of the matrix transport;
+- integer and homotopy invariance of the closed planar contact-axis winding.
+
+Not established:
+- a force-driven physical rolling model;
+- reachability/classification of winding numbers for actual oloid trajectories;
+- a new internal transport law, new algebra or theorem beyond known structures;
+- cryptographic hardness or post-quantum security.
