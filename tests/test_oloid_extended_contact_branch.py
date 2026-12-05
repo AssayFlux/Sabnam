@@ -114,6 +114,8 @@ def test_extended_pose_endpoint_convergence_under_rk4_refinement():
             gravity=0.5,mass_model="solid"
         )
     coarse, medium, fine = run(80), run(160), run(320)
+    assert min(min(pair) for pair in fine.normal_reactions) > 0.0
+    assert all(math.isfinite(value) for value in fine.minimum_friction_coefficient)
     def distance(a,b):
         pa,pb=a.position_world[-1],b.position_world[-1]
         pos=math.sqrt(sum((pa[i]-pb[i])**2 for i in range(3)))
