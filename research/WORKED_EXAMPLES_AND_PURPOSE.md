@@ -133,7 +133,7 @@ python -m pytest
 
 **Implemented and tested:** reference algebra, transport, contact geometry, instantaneous constraints and sampled winding diagnostic.
 
-**Still open:** winding reachability beyond the published one-cycle branch; force-driven dynamics; contact transitions; a genuinely novel law or theorem; independent review.
+**Still open:** winding reachability beyond the published one-cycle branch; a full 3D contact-reaction/friction dynamics solver; point/segment transitions; validation of the thin-lamina reduced model against published simulation data; a genuinely novel law or theorem; independent review.
 
 ## 10. Intended use and prohibited inference
 
@@ -153,3 +153,8 @@ The package is useful for mathematical education, reproducible kinematic experim
 ## Example: generic Newton–Euler acceleration
 
 Run `python examples/rigid_body_dynamics.py`. It evaluates translational and angular acceleration for a generic rigid body from a supplied external wrench. It is intentionally not called an oloid simulation: the oloid's mass distribution and contact reactions have not yet been closed.
+
+
+## Example: reduced one-coordinate oloid dynamics
+
+Run `python examples/oloid_reduced_dynamics.py`. This integrates the ideal gravity-driven Lagrangian for two uniform thin disks using fixed-step RK4 and reports the maximum energy drift. It is not a full 3D contact-force simulation, and the thin-lamina mass model must not be confused with a homogeneous solid convex hull.
