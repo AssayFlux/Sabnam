@@ -186,7 +186,7 @@ Reversibility does not imply computational hardness. SABNAM must not be used to 
 - `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md` — support-face theorem and no-slip proof.
 - `research/SABNAM_CONTACT_REDUCED_THEORY.md` — consolidated definitions, segment-twist proposition, matrix endpoint theorem and contact-axis winding result.
 - `research/SABNAM_NEWTON_EULER_BASELINE.md` — force/torque balance, inertia-frame conventions and contact-solver limitations.
-- `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md` — reduced models for both mass idealizations, plus the signed two-contact continuation derivation and extended 3D pose checks.
+- `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md` — both mass models, signed two-contact continuation, extended reactions, and full-cycle contact-axis zero-winding derivation.
 - `research/VALIDATION_AND_MILESTONE_GATES.md` — evidence levels, benchmark limits and explicit exit gates for remaining milestones.
 - `research/EXPERIMENTAL_VALIDATION_PROTOCOL.md` — specimen, motion-capture, data schema and held-out validation protocol.
 - `docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md` — Mermaid diagrams of the model and dependencies.
