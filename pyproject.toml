@@ -27,9 +27,9 @@ classifiers = [
 dev = ["pytest>=8", "build>=1.2"]
 
 [project.urls]
-Homepage = "https://github.com/AssayFlux/Binary"
-Repository = "https://github.com/AssayFlux/Binary"
-Issues = "https://github.com/AssayFlux/Binary/issues"
+Homepage = "https://github.com/AssayFlux/Sabnam"
+Repository = "https://github.com/AssayFlux/Sabnam"
+Issues = "https://github.com/AssayFlux/Sabnam/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/sabnam"]
