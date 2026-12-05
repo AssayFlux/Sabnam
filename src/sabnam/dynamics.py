@@ -759,7 +759,7 @@ def oloid_endpoint_regularized_metric(
             inertia=oloid_two_lamina_inertia_tensor(mass,radius)
         jp=inertia[0][0]/(mass*radius*radius)
         jpar=inertia[1][1]/(mass*radius*radius)
-        return mass*radius*sqrt(3.0*(4.0*jp+12.0*jpar+9.0))/4.0
+        return sqrt(mass)*radius*sqrt(3.0*(4.0*jp+12.0*jpar+9.0))/4.0
     theta_prime = 2.0*a*cosine/sqrt(1.0-a*a*sine*sine)
     if mass_model=="solid":
         coefficient=oloid_solid_reduced_mass_coefficient(theta,mass,radius)
@@ -1098,7 +1098,7 @@ def oloid_endpoint_regularized_metric_derivative(
     p,dp=_oloid_extended_metric_polynomial(c,mass_model)
     if p>=0.0:
         raise ArithmeticError("reduced metric polynomial must be negative on the support branch")
-    metric=mass*radius*sqrt(-p)/(8.0*D**1.5)
+    metric=sqrt(mass)*radius*sqrt(-p)/(8.0*D**1.5)
     cprime=-3.0*s*cchi
     return metric*cprime*(0.5*dp/p-0.75/D)
 
