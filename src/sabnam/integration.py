@@ -196,10 +196,16 @@ def compliant_contact_refinement_study(
     """
     if isinstance(steps, bool) or int(steps) != steps or steps < 1:
         raise ValueError("steps must be a positive integer")
+    # Materialize iterables once so all three refinements use identical data.
+    inertia_data = tuple(tuple(float(x) for x in row) for row in inertia_body)
+    point_data = tuple(tuple(float(x) for x in point) for point in body_contact_points)
+    plane_data = tuple((tuple(float(x) for x in normal), float(offset))
+                       for normal, offset in support_planes)
+    gravity_data = tuple(float(x) for x in gravity_world)
     common = dict(
-        mass=mass, inertia_body=inertia_body,
-        body_contact_points=body_contact_points, support_planes=support_planes,
-        parameters=parameters, duration=duration, gravity_world=gravity_world,
+        mass=mass, inertia_body=inertia_data,
+        body_contact_points=point_data, support_planes=plane_data,
+        parameters=parameters, duration=duration, gravity_world=gravity_data,
     )
     from .compliant_contact import integrate_compliant_contacts
     coarse = integrate_compliant_contacts(initial_state, steps=int(steps), **common)
