@@ -1,6 +1,6 @@
 import math
 import pytest
-from sabnam.rolling import classify_oloid_contact_face, oloid_rolling_constraint, oloid_contact_parameterization
+from sabnam.rolling import classify_oloid_contact_face, oloid_rolling_constraint, oloid_contact_parameterization, oloid_contact_trajectories
 from sabnam.geometry import contact_geometry, cross, norm, mat_vec
 
 IDENTITY = ((1.,0.,0.), (0.,1.,0.), (0.,0.,1.))
@@ -85,3 +85,20 @@ def test_published_contact_parameterization_rejects_invalid_domain():
         oloid_contact_parameterization(math.pi)
     with pytest.raises(ValueError):
         oloid_contact_parameterization(0., radius=0.)
+
+
+@pytest.mark.parametrize("theta", [-2.0, -1.2, -0.5, 0.0, 0.5, 1.2, 2.0])
+def test_published_ground_contact_trajectories_keep_contact_points_apart_by_sqrt_three(theta):
+    result = oloid_contact_trajectories(theta)
+    assert result.separation == pytest.approx(math.sqrt(3.), abs=1e-9)
+    assert math.dist(result.point_a, result.point_b) == pytest.approx(math.sqrt(3.), abs=1e-9)
+
+def test_published_ground_contact_trajectories_scale_with_radius():
+    result = oloid_contact_trajectories(0.4, radius=3.0)
+    assert result.separation == pytest.approx(3.0*math.sqrt(3.), abs=1e-9)
+
+def test_published_ground_contact_trajectories_reject_endpoints_and_out_of_range():
+    with pytest.raises(ValueError):
+        oloid_contact_trajectories(2*math.pi/3)
+    with pytest.raises(ValueError):
+        oloid_contact_trajectories(-math.pi)
