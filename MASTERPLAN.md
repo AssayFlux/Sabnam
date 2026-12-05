@@ -337,8 +337,8 @@ This is a continuation of the **same segment-contact support face** across two s
 |---|---|
 | Published contact geometry | Implemented/reproduced |
 | Reduced models on original branch | Implemented |
-| Signed two-contact endpoint continuation | Implemented; latest-head CI passed 153 tests across Python 3.10–3.13 (run 47534691777) |
-| Extended 3D pose, no-slip and sampled reaction diagnostics | Implemented for both mass models; latest-head 153-test CI passed (run 47534691777) |
+| Signed two-contact endpoint continuation | Implemented; latest-head CI passed 163 tests across Python 3.10–3.13 (run 47535608074) |
+| Extended 3D pose, no-slip and sampled reaction diagnostics | Implemented for both mass models; latest-head 163-test CI passed (run 47535608074) |
 | Pointwise reaction/friction diagnostic on extended sheets | Implemented and tested, including negative-normal counterexample |
 | Exact pointwise unilateral speed interval | Implemented for both mass models; affine-in-gravity/quadratic-in-speed tests pass |
 | Global unilateral feasibility/contact persistence across extended sheets | Open |
