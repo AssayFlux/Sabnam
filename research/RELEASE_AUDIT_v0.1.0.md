@@ -70,7 +70,7 @@ A common (v_s) exists for all listed points exactly when
 ]
 for every pair. The code evaluates the instantaneous pose derivative for a supplied angular velocity.
 
-This is not a complete rolling dynamics model. It does not derive angular velocity from forces, mass distribution, gravity, energy, friction or a complete constraint system. Full contact-set parameterization in all degenerate cases remains incomplete.
+This is not a complete 3D rolling dynamics model. Alpha now derives a reduced one-coordinate acceleration for a specified two-uniform-thin-lamina model under gravity, but it does not solve full contact reactions, friction or hybrid contact transitions. The reduced model is not the homogeneous solid convex-hull inertia model. Full contact-set parameterization in all degenerate cases remains incomplete.
 
 ## 3. What has been verified
 
@@ -122,7 +122,7 @@ Version 0.1.0 is a coherent, testable reference-software snapshot when the final
 
 ## 8. Contact-closure supplement
 
-The current Alpha source includes `src/sabnam/rolling.py`, which classifies point and segment support faces and evaluates their exact instantaneous ideal no-slip compatibility. The segment compatibility theorem and constant √3 contact-segment length are proved in `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md` and tested in `tests/test_rolling_constraints.py`. The constant length is known from Kuleshov et al. (2011), not claimed as new. The support analysis also proves that a full generating circle cannot be the active contact face for a nonzero plane-normal direction in this oloid model. This expands the kinematic reference layer; it does not provide force-driven dynamics or establish mathematical novelty. The historical v0.1.0 Git tag was previously found to point to an older commit, so this additional implementation must not be represented as part of that tag until a new release snapshot is prepared.
+The current Alpha source includes `src/sabnam/rolling.py`, which classifies point and segment support faces and evaluates their exact instantaneous ideal no-slip compatibility. The segment compatibility theorem and constant √3 contact-segment length are proved in `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md` and tested in `tests/test_rolling_constraints.py`. The constant length is known from Kuleshov et al. (2011), not claimed as new. The support analysis also proves that a full generating circle cannot be the active contact face for a nonzero plane-normal direction in this oloid model. This expands the kinematic reference layer. Alpha now also has a reduced thin-lamina Lagrangian model and a general Newton–Euler acceleration baseline, but no full 3D contact-force dynamics or mathematical novelty claim is established. The historical v0.1.0 Git tag was previously found to point to an older commit, so this additional implementation must not be represented as part of that tag until a new release snapshot is prepared.
 
 
 ## 9. Published-kinematics reproduction on Alpha
