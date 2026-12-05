@@ -160,6 +160,7 @@ This is a 3D pose reconstruction of the one-coordinate reduced branch. It is not
 | Signed-branch angular acceleration | dynamics.oloid_extended_two_contact_reactions | analytic derivative of \(K\dot\chi\hat d\) and wrench compatibility |
 | Extended two-contact reactions | dynamics.oloid_extended_two_contact_reactions | force and moment closure at interior and endpoint states |
 | Extended Coulomb self-stress minimizer | dynamics.oloid_extended_two_contact_reactions | independent 1001-point grid comparison for both mass models |
+| Full signed contact-axis turning density and zero winding | dynamics.oloid_extended_contact_axis_turning_density | finite-difference derivative check and full-cycle quadrature
 
 The extended coordinate continues the same two-segment support face across the signed sheets. It does not switch to point contact and does not solve unilateral complementarity, impacts, stick-slip or reaction feasibility on the extended path.
 
