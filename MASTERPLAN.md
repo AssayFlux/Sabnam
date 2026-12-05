@@ -340,6 +340,7 @@ This is a continuation of the **same segment-contact support face** across two s
 | Signed two-contact endpoint continuation | Implemented; latest-head CI passed 153 tests across Python 3.10–3.13 (run 47534691777) |
 | Extended 3D pose, no-slip and sampled reaction diagnostics | Implemented for both mass models; latest-head 153-test CI passed (run 47534691777) |
 | Pointwise reaction/friction diagnostic on extended sheets | Implemented and tested, including negative-normal counterexample |
+| Exact pointwise unilateral speed interval | Implemented for both mass models; affine-in-gravity/quadratic-in-speed tests pass |
 | Global unilateral feasibility/contact persistence across extended sheets | Open |
 | Point-contact or other hybrid mode transitions | Open |
 | Full unilateral complementarity and impact solver | Open |
@@ -347,7 +348,7 @@ This is a continuation of the **same segment-contact support face** across two s
 | Physical experiment | Open |
 | Novel theorem and independent review | Open |
 
-The next mechanics task is to establish whether the pointwise signed-branch reactions remain nonnegative and the required Coulomb coefficient remains within a measured material bound along complete extended trajectories. The present solver checks selected states and wrench closure; it does not yet enforce continuous unilateral contact or integrate impacts/stick-slip. Only after that should we introduce other contact modes or impacts.
+The next mechanics task is to track the exact pointwise unilateral speed interval along complete extended trajectories and compare the required Coulomb coefficient with measured material friction. The present solver checks selected states and wrench closure; it does not yet enforce continuous unilateral contact or integrate impacts/stick-slip. Only after that should we introduce other contact modes or impacts.
 
 
 ## 17. Step 7 — Full signed contact-axis turning result
