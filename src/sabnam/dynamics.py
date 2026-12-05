@@ -436,3 +436,125 @@ def integrate_oloid_solid_reduced(
         rates.append(rate)
         energies.append(energy(theta,rate))
     return OloidReducedTrajectory(tuple(times),tuple(angles),tuple(rates),tuple(energies))
+
+
+
+@dataclass(frozen=True)
+class OloidContactReaction:
+    """Two-point reaction split and Coulomb demand for a reduced rolling state."""
+    force_a_body: Vec3
+    force_b_body: Vec3
+    normal_a: float
+    normal_b: float
+    friction_a_body: Vec3
+    friction_b_body: Vec3
+    minimum_friction_coefficient: float
+    wrench_compatibility_residual: float
+    self_stress_parameter: float
+
+
+def oloid_two_contact_reactions(
+    theta: float, theta_rate: float, total_mass: float, radius: float,
+    gravity: float = 9.81, mass_model: str = "solid",
+) -> OloidContactReaction:
+    """Recover ideal two-contact reactions for a reduced one-coordinate state.
+
+    The force split is selected by minimizing the larger Coulomb ratio at the
+    two contacts over the one-dimensional internal self-stress. This is an
+    instantaneous rigid-body feasibility diagnostic, not an impact solver.
+    The caller must still compare minimum_friction_coefficient with the
+    material's measured static-friction coefficient.
+    """
+    from math import cos, sin, sqrt
+    theta, mass, radius = _validate_oloid_reduced_state(theta,total_mass,radius)
+    theta_rate, gravity = float(theta_rate), float(gravity)
+    if not isfinite(theta_rate) or not isfinite(gravity) or gravity < 0.0:
+        raise ValueError("theta_rate must be finite and gravity nonnegative")
+    if mass_model not in ("solid", "thin_lamina"):
+        raise ValueError("mass_model must be 'solid' or 'thin_lamina'")
+    if mass_model == "solid":
+        inertia = oloid_homogeneous_solid_inertia_tensor(mass,radius)
+        theta_acc = oloid_solid_reduced_acceleration(theta,theta_rate,mass,radius,gravity)
+    else:
+        inertia = oloid_two_lamina_inertia_tensor(mass,radius)
+        theta_acc = oloid_reduced_acceleration(theta,theta_rate,mass,radius,gravity)
+
+    c, s = cos(theta), sin(theta)
+    q = sqrt(1.0+2.0*c)
+    d = (
+        -radius*s,
+        radius*(1.0+c+c*c)/(1.0+c),
+        -radius*q/(1.0+c),
+    )
+    d_norm = sqrt(dot(d,d))
+    dhat = tuple(x/d_norm for x in d)
+    dhat_prime = (
+        -c/sqrt(3.0),
+        -s*c*(c+2.0)/(sqrt(3.0)*(1.0+c)**2),
+        -s*c/(sqrt(3.0)*q*(1.0+c)**2),
+    )
+    kappa = sqrt(3.0)/(2.0*q)
+    kappa_prime = sqrt(3.0)*s/(2.0*q**3)
+    omega_per_rate = tuple(kappa*x for x in dhat)
+    omega = tuple(theta_rate*x for x in omega_per_rate)
+    alpha = tuple(
+        (kappa_prime*dhat[i]+kappa*dhat_prime[i])*theta_rate**2
+        + omega_per_rate[i]*theta_acc for i in range(3)
+    )
+    r_a = (radius*s,-radius*(0.5+c),0.0)
+    r_b = (0.0,radius*(0.5-c/(1.0+c)),-radius*q/(1.0+c))
+    r_a_prime = (radius*c,radius*s,0.0)
+    v_com = tuple(-x for x in cross(omega,r_a))
+    a_com = tuple(
+        -cross(alpha,r_a)[i]
+        -cross(omega,tuple(theta_rate*x for x in r_a_prime))[i]
+        +cross(omega,v_com)[i]
+        for i in range(3)
+    )
+    normal = tuple(x/(2.0*cos(theta/2.0)) for x in (-s,c,q))
+    contact_force = tuple(mass*(a_com[i]+gravity*normal[i]) for i in range(3))
+    angular_momentum = mat_vec(inertia,omega)
+    contact_torque = tuple(
+        mat_vec(inertia,alpha)[i]+cross(omega,angular_momentum)[i]
+        for i in range(3)
+    )
+    b = tuple(
+        cross(r_b,contact_force)[i]-contact_torque[i] for i in range(3)
+    )
+    compatibility = dot(d,b)
+    f_a_0 = tuple(-x/dot(d,d) for x in cross(d,b))
+    f_b_0 = tuple(contact_force[i]-f_a_0[i] for i in range(3))
+    normal_a, normal_b = dot(f_a_0,normal), dot(f_b_0,normal)
+    if normal_a <= 0.0 or normal_b <= 0.0:
+        return OloidContactReaction(
+            f_a_0,f_b_0,normal_a,normal_b,
+            tuple(f_a_0[i]-normal_a*normal[i] for i in range(3)),
+            tuple(f_b_0[i]-normal_b*normal[i] for i in range(3)),
+            float("inf"),compatibility,0.0,
+        )
+    tangent_a = tuple(f_a_0[i]-normal_a*normal[i] for i in range(3))
+    tangent_b = tuple(f_b_0[i]-normal_b*normal[i] for i in range(3))
+    parallel_b = dot(tangent_b,dhat)
+    lo, hi = min(0.0,parallel_b), max(0.0,parallel_b)
+    def demand(lam: float) -> float:
+        fa = tuple(tangent_a[i]+lam*dhat[i] for i in range(3))
+        fb = tuple(tangent_b[i]-lam*dhat[i] for i in range(3))
+        return max(sqrt(dot(fa,fa))/normal_a,sqrt(dot(fb,fb))/normal_b)
+    for _ in range(96):
+        left = (2.0*lo+hi)/3.0
+        right = (lo+2.0*hi)/3.0
+        if demand(left) <= demand(right):
+            hi = right
+        else:
+            lo = left
+    lam = 0.5*(lo+hi)
+    force_a = tuple(f_a_0[i]+lam*dhat[i] for i in range(3))
+    force_b = tuple(f_b_0[i]-lam*dhat[i] for i in range(3))
+    friction_a = tuple(force_a[i]-normal_a*normal[i] for i in range(3))
+    friction_b = tuple(force_b[i]-normal_b*normal[i] for i in range(3))
+    mu = max(sqrt(dot(friction_a,friction_a))/normal_a,
+             sqrt(dot(friction_b,friction_b))/normal_b)
+    return OloidContactReaction(
+        force_a,force_b,normal_a,normal_b,friction_a,friction_b,
+        mu,compatibility,lam,
+    )
