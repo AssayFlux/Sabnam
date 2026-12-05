@@ -13,6 +13,14 @@ class OloidContactFace:
     body_generators: tuple[Vec3, ...]
     degenerate: bool
 
+    @property
+    def segment_length(self) -> float | None:
+        """Return the invariant endpoint distance for segment contact."""
+        if self.kind != "segment" or len(self.body_generators) != 2:
+            return None
+        return norm(tuple(self.body_generators[1][i] - self.body_generators[0][i]
+                          for i in range(3)))
+
 @dataclass(frozen=True)
 class OloidRollingConstraint:
     """Instantaneous pose derivative satisfying ideal no-slip contact."""
