@@ -1,6 +1,7 @@
 # SABNAM
 
-**Spatial Algebraic Basis for Nonlinear Analysis of Motion**  
+**Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics**  
+**Research identity:** Spatial geometry, reversible transformations and nonlinear analytical mechanics  
 **Author:** Md Safarujjaman  
 **Repository:** https://github.com/AssayFlux/Sabnam  
 **Package version:** 0.1.0  
@@ -205,7 +206,7 @@ Reversibility does not imply computational hardness. SABNAM must not be used to 
 
 Before Zenodo assigns a DOI:
 
-> Safarujjaman, M. (2026). *SABNAM: Oloid-Inspired Geometric-Algebraic Mathematics Research* (Version 0.1.0) [Computer software]. https://github.com/AssayFlux/Sabnam
+> Safarujjaman, M. (2026). *SABNAM: Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics* (Version 0.1.0) [Computer software]. https://github.com/AssayFlux/Sabnam
 
 The repository includes `CITATION.cff` and `.zenodo.json`. Do not invent a DOI. After the correct source snapshot is archived, add the actual version DOI to the citation metadata.
 
