@@ -29,7 +29,6 @@
 | Published ground-plane contact trajectories \((x_A,y_A),(x_B,y_B)\) | `rolling.py` | `test_rolling_constraints.py` | Reproduced and tested for domain, scale and constant separation |
 | Contact-axis winding number for closed planar loops | `rolling.py` | `test_contact_topology.py` | Implemented and tested; standard circle-map degree |
 | Published oloid contact-axis direction and zero winding | `rolling.py` | `test_contact_topology.py` | Derived from published trajectories; proved/tested on one cycle |
-| Published oloid contact-axis direction and zero-winding result | `rolling.py` | `test_contact_topology.py` | Derived from Kuleshov trajectories; proved and tested for one parameter cycle |
 | Instantaneous pose derivative for supplied angular velocity | `geometry.py`, `rolling.py` | `test_oloid_geometry.py`, `test_rolling_constraints.py` | Implemented and tested |
 | Internal matrix transport along a prescribed angular path | `transport.py` | `test_algebra_transport.py` | Implemented; path is externally prescribed |
 | Force-driven rolling dynamics | None | None | Not specified or implemented |
@@ -37,7 +36,8 @@
 | New geometry-dependent internal-state law | None | None | Open research question |
 | Segment-contact twist reduction | `rolling.py` | `test_rolling_constraints.py` | Proved for the stated rigid-body contact model; novelty not established |
 | Endpoint factorization of orientation-only matrix transport | `transport.py` | `test_algebra_transport.py` | Proved; standard SU(2) conjugation consequence |
-| Contact-axis winding integer and homotopy invariance | `rolling.py` | `test_contact_topology.py` | Proved as standard degree of a circle map; physical reachability open |
+| Contact-axis winding integer and homotopy invariance | `rolling.py` | `test_contact_topology.py` | Proved as standard degree of a circle map |
+| Zero winding on published Kuleshov one-cycle branch | `rolling.py` | `test_contact_topology.py` | Derived, proved and tested for that parameter interval only |
 | New invariant or theorem beyond established structures | None | None | Not established |
 | Cryptographic primitive/security reduction | None | None | Not implemented |
 
