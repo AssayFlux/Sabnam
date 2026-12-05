@@ -322,6 +322,20 @@ Using \(\int_0^{2\pi}(a-b\sin^2\chi)^{-1}d\chi=2\pi/\sqrt{a(a-b)}\) for \(a>b>0\
 
 This is a branch-specific kinematic result, not a new general topological invariant. Geometric phase and nonholonomic reconstruction are established subjects, so the identity must be compared with the connection/holonomy framework of Kelly and Murray [5] and the rigid-body phase analysis of Montgomery [6]. It does not imply that every full signed cycle is physically realizable: the unilateral reaction diagnostic exhibits states with negative normal reaction. The numerical implementation evaluates the turning density and tests it against finite differences and a full-cycle quadrature.
 
+### 7.3 Pointwise unilateral normal-load speed interval
+
+At fixed signed coordinate \(\chi\), the reduced equations imply that each endpoint normal reaction is affine in gravitational acceleration \(G\) and quadratic in arc speed \(u=\dot s\):
+\[
+N_i(\chi,u,G)=G A_i(\chi)+u^2B_i(\chi),\qquad i\in\{A,B\}.
+\]
+The coefficients are obtained directly from the reaction equations:
+\[
+A_i(\chi)=N_i(\chi,0,1),\qquad B_i(\chi)=N_i(\chi,1,0).
+\]
+Thus the unilateral conditions \(N_A,N_B\ge0\) define an interval in \(|u|\), which may be empty or unbounded. The implementation exposes this interval through \`oloid_extended_unilateral_speed_interval\`. Tests verify the coefficient decomposition for both mass models and check that states below and above a computed speed threshold have the expected signs of the normal reactions.
+
+This is a pointwise normal-load feasibility result for the reduced model. It is not a Coulomb friction guarantee, a continuous-time complementarity solver, or a hybrid impact law. A trajectory must remain inside the pointwise interval at every coordinate value to retain both contacts.
+
 ## 8. Computational implementation and validation
 
 The Python package in the accompanying repository separates:
