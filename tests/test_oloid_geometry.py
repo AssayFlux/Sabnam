@@ -66,3 +66,36 @@ def test_oloid_rolling_kinematics_rejects_noncontact_pose():
     from sabnam.geometry import oloid_rolling_kinematics
     with pytest.raises(ValueError):
         oloid_rolling_kinematics((0,0,1), IDENTITY, (0,0,2))
+
+
+
+def test_published_contact_parameterization_has_constant_segment_length():
+    import math
+    from sabnam.rolling import oloid_contact_parameterization
+    for theta in (-2.0,-1.0,-0.2,0.0,0.7,1.8,2.0):
+        value=oloid_contact_parameterization(theta,0.37)
+        assert value.separation == pytest.approx(math.sqrt(3)*0.37,rel=2e-12)
+        delta=tuple(value.contact_2[i]-value.contact_1[i] for i in range(3))
+        assert math.sqrt(sum(x*x for x in delta)) == pytest.approx(value.separation)
+
+
+def test_published_ground_contact_curves_have_their_analytic_unit_speed():
+    import math
+    from sabnam.rolling import oloid_contact_trajectories
+    radius=0.37
+    for theta in (-1.8,-1.1,-0.4,0.2,0.9,1.6):
+        h=2e-6
+        center=oloid_contact_trajectories(theta,radius)
+        before=oloid_contact_trajectories(theta-h,radius)
+        after=oloid_contact_trajectories(theta+h,radius)
+        da=tuple((after.point_a[i]-before.point_a[i])/(2*h) for i in range(2))
+        db=tuple((after.point_b[i]-before.point_b[i])/(2*h) for i in range(2))
+        half=theta/2
+        root=math.sqrt(1+2*math.cos(theta))
+        a1=math.asin(2*math.sin(half)/math.sqrt(3))
+        a2=math.asin(math.sin(half)/(math.sqrt(3)*math.cos(half)))
+        alpha=2*a1-a2
+        gamma=math.atan2(root,math.sin(half))
+        assert da == pytest.approx((radius*math.cos(alpha),radius*math.sin(alpha)),rel=2e-7,abs=2e-8)
+        assert db == pytest.approx((radius*math.cos(alpha+gamma),radius*math.sin(alpha+gamma)),rel=2e-7,abs=2e-8)
+        assert center.separation == pytest.approx(math.sqrt(3)*radius,rel=2e-12)
