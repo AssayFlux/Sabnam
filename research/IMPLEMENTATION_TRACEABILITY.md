@@ -23,7 +23,7 @@
 | Point/segment exposed-face classification | `rolling.py` | `test_rolling_constraints.py` | Implemented and tested |
 | Segment no-slip compatibility iff \(\omega_s\times(x_1-x_0)=0\) | `rolling.py` | `test_rolling_constraints.py` | Derived, proved and tested |
 | Constant segment length \(\sqrt3\) for unit radius | `rolling.py` | `test_rolling_constraints.py` | Derived, proved and tested; known prior result |
-| Point-contact instantaneous no-slip twist | `rolling.py` | `test_rolling_constraints.py` | Implemented and tested |
+| Point-contact instantaneous no-slip twist | `rolling.py` | `test_rolling_constraints.py` | Implemented and tested |\n| Published contact-angle parameterization and constant contact spacing | `rolling.py` | `test_rolling_constraints.py` | Reproduced and tested against Kuleshov et al. (2011) |
 | Instantaneous pose derivative for supplied angular velocity | `geometry.py`, `rolling.py` | `test_oloid_geometry.py`, `test_rolling_constraints.py` | Implemented and tested |
 | Internal matrix transport along a prescribed angular path | `transport.py` | `test_algebra_transport.py` | Implemented; path is externally prescribed |
 | Force-driven rolling dynamics | None | None | Not specified or implemented |
