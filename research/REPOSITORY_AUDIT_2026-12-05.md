@@ -213,7 +213,7 @@ The current Alpha branch additionally contains:
 - analytic oloid support geometry and point/segment contact classification;
 - instantaneous no-slip twist evaluation and published oloid contact trajectory formulas;
 - a formal contact-reduced theory with segment-twist, endpoint-factorization and winding propositions;
-- the published one-cycle zero-winding corollary;
+- the zero-winding corollary for every closed path within the published horizontal-plane contact-axis image;
 - contact-axis winding estimator and direct published-axis function;
 - runnable examples and Mermaid architecture/proof diagrams.
 
