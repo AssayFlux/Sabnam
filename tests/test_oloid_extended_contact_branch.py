@@ -1,0 +1,80 @@
+import math
+import pytest
+
+from sabnam.dynamics import (
+    integrate_oloid_extended_reduced,
+    oloid_endpoint_regularized_metric,
+    oloid_endpoint_regularized_rhs,
+    oloid_extended_angular_velocity_body,
+    oloid_extended_contact_frame,
+)
+
+
+@pytest.mark.parametrize("chi", [-2.2, -math.pi/2, -1.2, 0.0, 1.2, math.pi/2, 2.2])
+def test_signed_contact_frame_is_a_valid_two_point_support_face(chi):
+    frame = oloid_extended_contact_frame(chi, radius=0.7)
+    q = frame.body_support_normal
+    assert sum(x*x for x in q) == pytest.approx(1.0, abs=2e-13)
+    assert math.dist(frame.body_contact_a, frame.body_contact_b) == pytest.approx(
+        math.sqrt(3.0)*0.7, abs=2e-12
+    )
+    a, b = frame.body_contact_a, frame.body_contact_b
+    rho1 = math.hypot(q[0], q[1])
+    rho2 = math.hypot(q[1], q[2])
+    minimum = min(-0.5*q[1]-rho1, 0.5*q[1]-rho2)
+    assert sum(q[i]*a[i] for i in range(3)) == pytest.approx(minimum*0.7, abs=2e-12)
+    assert sum(q[i]*b[i] for i in range(3)) == pytest.approx(minimum*0.7, abs=2e-12)
+
+
+@pytest.mark.parametrize("boundary", [-math.pi/2, math.pi/2])
+def test_signed_contact_frame_and_angular_velocity_are_continuous_at_boundary(boundary):
+    epsilon = 1e-7
+    left = oloid_extended_contact_frame(boundary-epsilon)
+    right = oloid_extended_contact_frame(boundary+epsilon)
+    assert math.dist(left.body_contact_a, right.body_contact_a) < 2e-7
+    assert math.dist(left.body_contact_b, right.body_contact_b) < 2e-7
+    assert math.dist(left.body_support_normal, right.body_support_normal) < 2e-7
+    assert math.dist(left.body_contact_axis, right.body_contact_axis) < 2e-7
+    omega_left = oloid_extended_angular_velocity_body(boundary-epsilon, 0.3)
+    omega_right = oloid_extended_angular_velocity_body(boundary+epsilon, 0.3)
+    assert math.dist(omega_left, omega_right) < 2e-7
+
+
+@pytest.mark.parametrize("mass_model", ["solid", "thin_lamina"])
+def test_extended_metric_and_rhs_are_finite_and_symmetric(mass_model):
+    for chi in (-2.2, -math.pi/2, -1.2, 0.0, 1.2, math.pi/2, 2.2):
+        metric = oloid_endpoint_regularized_metric(chi, 1.0, 0.8, mass_model)
+        chi_rate, speed_rate = oloid_endpoint_regularized_rhs(
+            chi, 0.2, 1.0, 0.8, gravity=0.0, mass_model=mass_model
+        )
+        assert math.isfinite(metric) and metric > 0.0
+        assert math.isfinite(chi_rate)
+        assert speed_rate == pytest.approx(0.0, abs=1e-14)
+        assert metric == pytest.approx(
+            oloid_endpoint_regularized_metric(chi+2*math.pi,1.0,0.8,mass_model),
+            rel=2e-12,
+        )
+
+
+@pytest.mark.parametrize("mass_model", ["solid", "thin_lamina"])
+def test_extended_reduced_integrator_crosses_endpoint_with_energy_conservation(mass_model):
+    trajectory = integrate_oloid_extended_reduced(
+        chi0=math.pi/2-0.1, arc_speed0=0.2, total_mass=1.0, radius=0.8,
+        duration=1.2, steps=600, gravity=0.0, mass_model=mass_model,
+    )
+    assert max(trajectory.chi) > math.pi/2
+    assert max(trajectory.theta) <= 2*math.pi/3 + 2e-14
+    assert min(trajectory.theta) >= -2*math.pi/3 - 2e-14
+    assert max(abs(value-trajectory.energy[0]) for value in trajectory.energy) < 2e-9
+    assert all(math.isfinite(value) for value in trajectory.theta_rate)
+
+
+def test_extended_reduced_energy_error_decreases_under_step_refinement():
+    def run(steps):
+        return integrate_oloid_extended_reduced(
+            math.pi/2-0.1,0.2,1.0,0.8,1.2,steps,gravity=0.0,mass_model="solid"
+        )
+    coarse, fine = run(100), run(200)
+    error_coarse = max(abs(x-coarse.energy[0]) for x in coarse.energy)
+    error_fine = max(abs(x-fine.energy[0]) for x in fine.energy)
+    assert error_fine < error_coarse
