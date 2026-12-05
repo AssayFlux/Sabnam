@@ -284,3 +284,33 @@ The coefficient is positive for both implemented mass models. The divergence bel
 ## 11. Correction note: support-plane normalization
 
 An earlier draft used the constant term of the unnormalized plane equation directly as the height. That omitted the normal norm \(2\cos(\theta/2)\) and therefore gave an incorrect gravitational potential and acceleration law. The current source code and equations use the normalized height \(R(2+\cos\theta)/(4\cos(\theta/2))\). Regression tests check the potential derivative. Any results produced by the earlier potential are superseded and must not be cited.
+
+
+## 12. Instantaneous two-contact reaction and friction feasibility
+
+For a specified reduced state \((\theta,\dot\theta)\), the code reconstructs the body-frame angular velocity and angular acceleration from the contact-axis direction, computes the centre-of-mass acceleration by differentiating the no-slip velocity at contact \(A\), and evaluates the required contact wrench:
+\[
+F_c=M(a_G-g_b),\qquad
+\tau_c=I_b\alpha_b+\omega_b\times(I_b\omega_b).
+\]
+The plane normal in body coordinates is
+\[
+n_b=\frac{(-\sin\theta,\cos\theta,\sqrt{1+2\cos\theta})}
+{2\cos(\theta/2)}.
+\]
+The point-force equations are
+\[
+f_A+f_B=F_c,\qquad r_A\times f_A+r_B\times f_B=\tau_c.
+\]
+For two point contacts, the split contains a one-dimensional self-stress: adding \(\lambda\hat d\) to \(f_A\) and subtracting it from \(f_B\) leaves the resultant wrench unchanged. The implementation minimizes the maximum local Coulomb ratio
+\[
+\mu_{\min}=\min_\lambda\max\left(
+\frac{\|f_A-(f_A\cdot n_b)n_b\|}{f_A\cdot n_b},
+\frac{\|f_B-(f_B\cdot n_b)n_b\|}{f_B\cdot n_b}
+\right)
+\]
+over this scalar self-stress parameter. The minimization is a deterministic bounded one-dimensional search between the two individual tangential-force cancellation points.
+
+The API oloid_two_contact_reactions returns the force split, normal reactions, tangential forces, required minimum static-friction coefficient, wrench-compatibility residual and required net wrench. It supports both the solid and thin-lamina inertia models. The example examples/oloid_contact_reactions.py runs both.
+
+**Interpretation:** mu_min is a model-based instantaneous sticking requirement, not a measured material coefficient. Positive normal reactions and a supplied real-world mu_s >= mu_min are necessary for this two-point Coulomb test. This diagnostic does not yet solve unilateral contact transitions, impacts, finite contact patches, rolling resistance or a full 3D trajectory with changing contact modes.
