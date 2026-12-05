@@ -127,7 +127,7 @@ All calculations use Python floating-point values. They are not symbolic proofs,
 | Oloid support minimum and degeneracy | geometry.py | test_oloid_geometry.py |
 | Signed support gap, contact generators and compatible no-slip twist | geometry.py | test_oloid_geometry.py |
 
-This is a reproducible baseline, not a claim that the open geometric-coupling question has been solved.
+This is a reproducible baseline, not a claim that the open geometric-coupling question has been solved. The current Alpha extension also implements the contact-axis winding diagnostic and proves zero winding for the published one-cycle oloid parameterization; see research/SABNAM_CONTACT_REDUCED_THEORY.md.
 
 
 ## 6. Contact-face-complete kinematic closure (added 2026-12-05)
