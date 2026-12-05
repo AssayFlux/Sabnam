@@ -1,16 +1,16 @@
-"""One-DOF ideal-rolling model for two uniform thin disks.
+"""Integrate the ideal one-coordinate two-thin-disk oloid model."""
+from sabnam.dynamics import integrate_oloid_reduced
 
-This is a stated mass-distribution model, not a homogeneous solid-oloid model.
-"""
-from sabnam.dynamics import (
-    oloid_reduced_acceleration,
-    oloid_reduced_mass_coefficient,
-    oloid_reduced_potential_energy,
-    oloid_two_lamina_inertia_tensor,
+trajectory = integrate_oloid_reduced(
+    theta0=0.2,
+    theta_rate0=0.1,
+    total_mass=1.0,
+    radius=1.0,
+    duration=0.5,
+    steps=400,
 )
-
-mass, radius, theta, theta_rate = 1.0, 1.0, 0.35, 0.2
-print("body inertia:", oloid_two_lamina_inertia_tensor(mass, radius))
-print("generalized inertia:", oloid_reduced_mass_coefficient(theta, mass, radius))
-print("gravitational potential:", oloid_reduced_potential_energy(theta, mass, radius))
-print("theta acceleration:", oloid_reduced_acceleration(theta, theta_rate, mass, radius))
+energy_drift = max(abs(value-trajectory.energy[0]) for value in trajectory.energy)
+print("samples:", len(trajectory.time))
+print("initial theta/rate:", trajectory.theta[0], trajectory.theta_rate[0])
+print("final theta/rate:", trajectory.theta[-1], trajectory.theta_rate[-1])
+print("maximum absolute energy drift:", energy_drift)
