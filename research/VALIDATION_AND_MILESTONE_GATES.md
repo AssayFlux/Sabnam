@@ -140,3 +140,14 @@ Reference: https://doi.org/10.1017/jfm.2026.10.103
 ### Latest software validation record
 
 On 2026-12-05, commit d0e3e3a02ad19429232b4431ec9b374a4fd6a520 passed 109 tests across Python 3.10, 3.11, 3.12 and 3.13. All worked examples passed, and Python 3.12 built source/wheel distributions and passed Twine validation. The subsequent Alpha commits through this document update are documentation-only. The exact current Alpha head must still be checked in its own workflow before a release.
+
+
+## 10. Signed-cycle winding result and novelty boundary
+
+The full signed two-contact chart has a derived world contact-axis turning density
+\[
+\rho(\chi)=2-\frac{4}{4-3\sin^2\chi},
+\]
+whose integral over \([0,2\pi]\) is zero. The resulting contact-axis loop is closed and has winding zero for any smooth no-slip pose lift of this geometric branch. The implementation is checked against finite-difference derivatives and full-cycle quadrature.
+
+This adds E2 evidence for the signed-branch calculation and an analytic branch-specific proposition. It does not establish a new general topological invariant, physical reachability for all initial states, or priority over existing rolling/geometric-phase literature. The unilateral negative-normal counterexample remains an explicit limit on physical interpretation.
