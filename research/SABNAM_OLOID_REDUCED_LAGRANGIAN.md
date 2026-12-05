@@ -160,7 +160,7 @@ The conserved mechanical energy for this ideal autonomous model is
 \[
 E=\frac12A(\theta)\dot\theta^2+V(\theta).
 \]
-The implementation evaluates \(A,A',V,\ddot\theta\); it does not yet integrate trajectories.
+The implementation evaluates A, A-prime, V and theta-double-dot, and integrates the reduced equation with fixed-step classical RK4. The integrator is not symplectic and does not conserve energy exactly; its energy drift is tested to decrease under time-step refinement.
 
 ## 6. Singular endpoints and limitations
 
@@ -185,7 +185,8 @@ Run python examples/oloid_reduced_dynamics.py. It integrates a short trajectory 
 - the closed-form generalized inertia and even symmetry;
 - the analytic derivative against finite differences;
 - the Lagrange equation identity and potential-energy shape;
-- rejection of singular parameter endpoints;\n- reduced RK4 trajectory sampling and decreasing energy error under refinement.
+- rejection of singular parameter endpoints;
+- reduced RK4 trajectory sampling and decreasing energy error under refinement.
 
 A passing test suite checks the implementation of the stated derivation; it does not prove that the physical assumptions describe a real oloid or that the model is experimentally validated.
 
