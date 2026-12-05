@@ -3,7 +3,7 @@
 **Working expansion:** Spatial Algebraic Basis for Nonlinear Analysis of Motion  
 **Project:** AssayFlux/Sabnam  
 **Researcher:** Md Safarujjaman  
-**Status:** Three-step reference construction documented; novelty investigation in progress
+**Status:** Contact-reduced reference theory documented; reachability and novelty investigation in progress
 
 ## 1. Research vision
 
@@ -20,13 +20,13 @@ The oloid is an established geometric object and its rolling motion has prior li
 
 ## 2. Current reference construction
 
-The three formal documents define:
+The reference documents now define:
 
 1. **State:** \(SE(3)\times\mathbb C^m\), with an oloid reference body.
 2. **Algebra/action:** specialize the internal factor to \(M_2(\mathbb C)\), with the standard SU(2)-based rotation action.
-3. **Dynamics:** transport the matrix along a prescribed pose path by unitary conjugation, with explicit inverse and standard spectral invariants.
+3. **Dynamics:** transport the matrix along a prescribed pose path by unitary conjugation, with explicit inverse and standard spectral invariants.\n4. **Contact reduction:** derive the one-dimensional admissible twist in segment-contact mode.\n5. **Path descriptor:** define the winding number of a closed planar contact-axis loop.
 
-The construction is a research baseline assembled from established mathematics. No new algebra, rolling law, invariant theorem or cryptographic hardness result is claimed.
+The construction is a research baseline assembled from established mathematics. The contact-twist reduction and winding descriptor are proved for their stated domains, but their novelty is not established. No new algebra, force-driven rolling law or cryptographic hardness result is claimed.
 
 Read the Step 1, Step 2 and Step 3 mathematical specifications for complete assumptions and derivations. The worked-example guide explains how to interpret the equations.
 
@@ -109,3 +109,22 @@ Do not use “original” to mean merely “written in this repository.”
 A successful research result is a precise, reproducible statement with a proof or defensible characterization and a clear comparison to prior work. A successful software milestone implements documented mathematics and has tests that cover the implemented behaviour.
 
 Neither a large equation nor a passing test suite proves mathematical novelty or cryptographic security.
+
+
+## 8. New immediate work package — contact-axis reachability
+
+The new reference theory defines the winding number of a closed contact-axis loop, but does not establish which values can be realized by a physically admissible oloid roll.
+
+Tasks:
+1. Parameterize the two-point contact axis in the fixed support plane using the published oloid contact coordinates.
+2. Derive the admissible orientation evolution and contact-angle evolution with one consistent frame convention.
+3. Determine whether the axis angle is monotone, bounded, periodic or able to wind; prove the result or produce counterexamples.
+4. Include point/segment mode boundaries and singular parameter values.
+5. Compare the result with the integrability and explicit rolling analysis in Kuleshov et al. (2011).
+6. If only zero or a fixed winding class is reachable, record that as a no-go result rather than force a nontrivial invariant.
+
+**Exit gate:** a theorem or counterexample classifying the winding values reachable by actual oloid trajectories under stated initial conditions and ideal no-slip assumptions.
+
+## 9. Theory maturity
+
+The current model is a closed reference construction for ideal segment-contact kinematics and standard matrix transport, with a separate topological descriptor. It is not a complete force-driven mechanical theory. The next step is not to invent a new generator: it is to derive the physically admissible contact-axis paths and test the candidate descriptor against known rolling mechanics.
