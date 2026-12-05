@@ -30,6 +30,7 @@ jobs:
           python examples/contact_axis_winding.py
           python examples/published_contact_axis.py
           python examples/rigid_body_dynamics.py
+          python examples/oloid_reduced_dynamics.py
       - name: Build distributions
         if: matrix.python-version == '3.12'
         run: python -m build
