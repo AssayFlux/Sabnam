@@ -3,6 +3,7 @@
 The numerical reference modules are not cryptographic implementations.
 """
 from .complex_flow import complex_rotation, inverse_complex_rotation
+from .integration import (AdaptiveStatistics, AdaptiveTrajectory, RefinementResult, integrate_compliant_contacts_adaptive, compliant_contact_refinement_study)
 from .algebra import (
     I2, SIGMA_X, SIGMA_Y, SIGMA_Z, add, commutator, dagger, determinant,
     frobenius_norm, from_pauli, is_unitary, matrix2, multiply, pauli_vector,
@@ -21,6 +22,8 @@ from .geometry import (
 
 __all__ = [
     "complex_rotation", "inverse_complex_rotation",
+    "AdaptiveStatistics", "AdaptiveTrajectory", "RefinementResult",
+    "integrate_compliant_contacts_adaptive", "compliant_contact_refinement_study",
     "ContactWrench", "NewtonEulerAcceleration", "contact_wrench", "newton_euler_acceleration", "sticking_contact_residual",
     "oloid_two_lamina_inertia_tensor", "oloid_reduced_mass_coefficient", "oloid_reduced_mass_derivative", "oloid_reduced_potential_energy", "oloid_reduced_acceleration", "OloidReducedTrajectory", "integrate_oloid_reduced", "oloid_homogeneous_solid_inertia_tensor", "oloid_solid_reduced_mass_coefficient", "oloid_solid_reduced_mass_derivative", "oloid_solid_reduced_acceleration", "integrate_oloid_solid_reduced", "OloidContactReaction", "oloid_two_contact_reactions", "OloidPoseTrajectory", "integrate_oloid_pose", "oloid_endpoint_regularized_metric", "oloid_endpoint_regularized_metric_derivative", "oloid_endpoint_regularized_rhs", "OloidExtendedContactFrame", "oloid_extended_contact_frame", "oloid_extended_angular_velocity_body", "OloidExtendedReducedTrajectory", "integrate_oloid_extended_reduced", "OloidExtendedPoseTrajectory", "integrate_oloid_extended_pose", "oloid_extended_two_contact_reactions", "oloid_extended_contact_axis_turning_density", "OloidUnilateralSpeedInterval", "oloid_extended_unilateral_speed_interval",
     "I2", "SIGMA_X", "SIGMA_Y", "SIGMA_Z", "add", "commutator",
