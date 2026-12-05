@@ -118,7 +118,7 @@ The implementation is useful for checking the basic idea of a reversible continu
 The current package now implements a dependency-free floating-point reference layer for:
 - complex 2×2 matrix operations and Pauli-coordinate conversion;
 - SU(2) rotation lifts and unitary-conjugation transport with an explicit inverse;
-- the oloid convex-hull support minimum, signed plane gap and no-slip residual.
+- the oloid convex-hull support minimum, signed plane gap, active contact generators and compatible no-slip translation velocity.
 
 It still does **not** implement a full oloid rolling dynamics solver, a mechanically closed trajectory model, symbolic/exact arithmetic, or cryptographic functions. See research/MATHEMATICAL_FOUNDATION_IMPLEMENTATION.md for the equations, scope and tests.
 
