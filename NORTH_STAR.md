@@ -22,7 +22,7 @@ Can we define a mathematically precise system that combines:
 
 ## What SABNAM is — today
 
-SABNAM is a research proposal and an evolving set of mathematical investigations. It is not yet an established mathematical theory, a proven new branch of mathematics, or a cryptographic system.
+SABNAM now has a formal contact-reduced geometric–algebraic reference theory: exact contact-face definitions, a segment-contact twist proposition, standard internal matrix transport, an endpoint-factorization limitation, and a contact-axis winding descriptor. These results form a coherent model, but they do not establish a new branch of mathematics or a theorem-level novelty claim. The physical reachability of nonzero winding and a new contact-dependent transport law remain open. SABNAM is not a cryptographic system.
 
 ## What SABNAM is not
 
@@ -136,3 +136,13 @@ The remaining north-star questions are now more sharply defined:
 - Can a resulting statement survive equivalence analysis, proof and independent review?
 
 See `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md`, `research/IMPLEMENTATION_TRACEABILITY.md` and `MASTERPLAN.md`.
+
+
+## Current theory snapshot — 5 December 2026
+
+The central document is [SABNAM Contact-Reduced Geometric–Algebraic Theory](research/SABNAM_CONTACT_REDUCED_THEORY.md). It contains:
+- Proposition 1: segment no-slip reduces the spatial twist to one scalar rate along the contact axis;
+- Proposition 2: the present SU(2)-conjugation state depends only on endpoint orientation and cannot retain detailed contact history;
+- Proposition 3: a closed planar contact-axis loop has an integer winding number invariant under homotopies that avoid degeneracy.
+
+The winding number is the standard degree of a circle map, applied to the oloid contact axis. It is not claimed as a new topological invariant. Its realization by actual oloid rolling is an open question. See [the architecture diagrams](docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md) and [worked examples](research/WORKED_EXAMPLES_AND_PURPOSE.md).
