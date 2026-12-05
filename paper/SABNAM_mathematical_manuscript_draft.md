@@ -545,3 +545,20 @@ The source code, tests, worked examples, equations-to-code traceability and vali
 [5] S. D. Kelly and R. M. Murray, “Geometric phases and robotic locomotion,” *Journal of Robotic Systems* 12(6), 417–431 (1995). https://doi.org/10.1002/rob.4620120607.
 
 [6] R. Montgomery, “How much does the rigid body rotate? A Berry’s phase from the 18th century,” *American Journal of Physics* 59(5), 394–398 (1991). https://doi.org/10.1119/1.16514.
+
+
+---
+
+## Stage 2 research assessment: connection identifiability and validation boundary
+
+The current internal state equation is standard unitary-conjugation transport,
+\[
+\dot X=[\Omega(t),X],\qquad X(t)=U(t)X(0)U(t)^\dagger.
+\]
+It depends on the endpoint lift through conjugation and is insensitive to the central sign of an SU(2) lift. It therefore does not independently encode the detailed contact path.
+
+A path-sensitive candidate can be written using an su(2)-valued connection A on a specified configuration bundle. However, the space of connections on a fixed principal bundle is affine: if A is a connection and a is an ad(P)-valued one-form, then A+a is also a connection. The oloid support geometry and ideal contact constraints do not specify the additional one-form. Consequently, they do not determine a unique connection, curvature or holonomy prediction. This is a standard differential-geometric fact applied as a model-identifiability limitation, not claimed as a new theorem.
+
+The targeted literature audit identifies prior work on oloid rolling, no-slip contact, SU(2)/SO(3), geometric phases and connection-based reconstruction. The current branch-specific zero-winding result is exact within its stated published branch, but its novelty is not established. No new theorem is claimed as independently reviewed or publication-cleared.
+
+No specimen-specific traction law or physical coupling is reported. The repository contains no measured specimen parameters, raw motion-capture data, calibration files or held-out physical runs. The experimental protocol and empty data schemas are maintained in `research/EXPERIMENTAL_VALIDATION_PROTOCOL.md` and `experiments/stage2/`. The present manuscript is therefore a mathematical/computational research draft, not an experimentally validated physical theory.
