@@ -217,6 +217,6 @@ The current Alpha branch additionally contains:
 - contact-axis winding estimator and direct published-axis function;
 - runnable examples and Mermaid architecture/proof diagrams.
 
-The latest CI run after the zero-winding implementation passed 77 tests on Python 3.10–3.13; Python 3.12 also built source/wheel distributions and passed Twine validation. The CI workflow now additionally executes all three worked examples.
+The verified Alpha commit 7e8681938a4348d03e03ef8f672a3eb0e396d639 passed 78 tests on Python 3.10–3.13. All three worked examples also executed successfully on each matrix version. Python 3.12 additionally built source/wheel distributions and passed Twine validation. The workflow is configured to keep running the tests, examples and distribution checks.
 
 Scientific limitations remain: no force-driven rolling solver, no complete classification of all contact-mode transitions or winding reachability, no demonstrated theorem-level novelty, and no cryptographic primitive or hardness claim. The new mathematical work is a formal reference model and derived corollary from published oloid equations, not proof of a new mathematical discipline.
