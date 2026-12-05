@@ -161,3 +161,15 @@ def test_extended_two_contact_reaction_wrench_closes(mass_model,chi):
         assert result.minimum_friction_coefficient >= 0.0
     else:
         assert math.isinf(result.minimum_friction_coefficient)
+
+
+@pytest.mark.parametrize("chi", [0.4, math.pi/2, 1.8])
+@pytest.mark.parametrize("mass_model", ["solid", "thin_lamina"])
+def test_extended_metric_scales_with_square_root_of_total_mass(chi,mass_model):
+    from sabnam.dynamics import oloid_endpoint_regularized_metric_derivative
+    g1=oloid_endpoint_regularized_metric(chi,1.0,0.7,mass_model)
+    g4=oloid_endpoint_regularized_metric(chi,4.0,0.7,mass_model)
+    gp1=oloid_endpoint_regularized_metric_derivative(chi,1.0,0.7,mass_model)
+    gp4=oloid_endpoint_regularized_metric_derivative(chi,4.0,0.7,mass_model)
+    assert g4 == pytest.approx(2.0*g1,rel=2e-13)
+    assert gp4 == pytest.approx(2.0*gp1,rel=2e-13,abs=1e-14)
