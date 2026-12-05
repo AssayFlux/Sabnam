@@ -197,3 +197,32 @@ This is the standard SU(2) adjoint/conjugation transport. Its endpoint dependenc
 ## 5. Current decision
 
 The current SABNAM foundation is a documented mathematical and computational reference model. The eight gates above remain open to the extent specified. The next defensible engineering action is to select one contact constitutive model explicitly and implement it with a complete verification suite; the next defensible experimental action is to characterize the actual specimen. The SU(2) connection and cryptographic problem must follow from those foundations, not be inserted by assumption.
+
+
+## 6. Step 10 — Implemented compliant finite-site contact model
+
+**Implementation:** `src/sabnam/compliant_contact.py`  
+**Tests:** `tests/test_compliant_contact.py`  
+**Example:** `examples/compliant_contact_3d.py`  
+**Mathematical note:** `research/REGULARIZED_CONTACT_MODEL_AND_WELLPOSEDNESS.md`
+
+A 3-D rigid-body ODE with multiple body-fixed contact samples and multiple fixed support planes is now implemented. The selected law uses a unilateral penetration penalty, normal damping activated continuously by penetration, and a regularized Coulomb-like sliding traction. Quaternion orientation, translational motion, body angular velocity, contact forces, contact torques, kinetic energy and penalty energy are integrated/reported.
+
+A global existence-and-uniqueness theorem is proved for this specific regularized finite-site ODE. Its proof uses local Lipschitz continuity, quaternion norm preservation, a linear-growth estimate and Gronwall continuation. A contact-power calculation establishes non-increase of the continuous model's total mechanical-plus-penalty energy in the absence of other applied loads.
+
+**Important scope restriction:** this is not a rigid unilateral complementarity solver. It has no impulsive reset law and no exact set-valued static-friction branch. Its regularized friction is an approximate sliding law. It is not calibrated to the actual oloid specimen. The model-specific theorem does not establish uniqueness for rigid Coulomb multi-impact dynamics.
+
+Updated gate status:
+
+| Gate | Updated status |
+|---|---|
+| General hybrid contact/impact solver | Partial: compliant ODE implemented; rigid impact/event solver remains open |
+| Global existence and uniqueness | Proved for the selected regularized finite-site ODE; rigid set-valued model remains open |
+| Actual specimen traction law | Blocked by specimen characterization and measurements |
+| Unique physically derived SU(2) connection | Open; no physical selection principle supplied |
+| Independent physical validation | Open; no specimen dataset supplied |
+| Novel theorem independently reviewed | Open; the ODE theorem uses standard existence/continuation methods and is not claimed novel |
+| Cryptographic hardness proof | Not defined; no cryptographic primitive |
+| Reviewed archival/publication release | Partial |
+
+The example parameters are illustrative numerical inputs only. They are not measured material constants or a proposed calibration for the manufactured specimen.
