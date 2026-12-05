@@ -1,7 +1,7 @@
 import math
 import pytest
 
-from sabnam import contact_axis_winding_number, oloid_contact_axis_direction
+from sabnam import contact_axis_winding_number, oloid_contact_axis_direction, oloid_contact_trajectories
 
 
 def _circle_samples(turns=1, count=64, reverse=False):
@@ -81,3 +81,14 @@ def test_published_oloid_contact_axis_scales_independently_of_radius():
     a = oloid_contact_axis_direction(0.8, radius=1.0)
     b = oloid_contact_axis_direction(0.8, radius=7.0)
     assert a == pytest.approx(b)
+
+
+@pytest.mark.parametrize("theta", [-2.0, -1.0, -0.2, 0.0, 0.6, 1.7, 2.0])
+def test_contact_axis_direction_matches_published_trajectory_difference(theta):
+    result = oloid_contact_trajectories(theta)
+    dx = result.point_b[0] - result.point_a[0]
+    dy = result.point_b[1] - result.point_a[1]
+    length = math.hypot(dx, dy)
+    assert oloid_contact_axis_direction(theta) == pytest.approx(
+        (dx/length, dy/length, 0.0), abs=1e-10
+    )
