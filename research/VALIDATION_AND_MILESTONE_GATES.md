@@ -185,3 +185,19 @@ The Alpha branch now contains:
 - tests and worked examples for the new numerical components.
 
 The exact scope and equations are recorded in research/STEP_1_MECHANICS_COMPLETION.md. The new rigid impact map is instantaneous and normal-only. It does not close the full hybrid-contact gate: frictional impact, persistent rigid contact, exact static friction, stick/slip transitions, event localization and scalable contact selection remain open. Independent solver benchmarking and actual specimen validation are also open.
+
+
+
+## 13. Stage 1 gate adjudication — 2026-12-05
+
+Stage 1 is adjudicated against the frozen scope in `ROADMAP.md`: a reproducible mathematical/computational reference foundation. It is not adjudicated as completion of a general rigid Coulomb hybrid solver.
+
+The compliant finite-site ODE supplies the continuous-time regularized-contact reference. The finite-contact frictionless Newton LCP supplies an instantaneous impact reference map. Their equations, energy statements, assumptions and non-transferability are documented separately.
+
+New verification adds:
+- randomized single-contact analytic-oracle tests using the effective-mass impulse formula;
+- mass/inertia covariance tests over factors from \(10^{-9}\) to \(10^9\);
+- quaternion-antipode error regression;
+- explicit documentation that adaptive maximum scaled error includes accepted and rejected trial steps.
+
+**Gate status:** internal implementation and documentation scope may be closed when CI passes on the exact commit. External independent solver validation, external proof review and specimen experiment are not satisfied by these tests and remain separate evidence obligations. Persistent rigid Coulomb contact, exact stick/slip and event-driven rigid hybrid simulation are excluded from this Stage 1 baseline and remain future mechanics work; they are not represented as implemented.
