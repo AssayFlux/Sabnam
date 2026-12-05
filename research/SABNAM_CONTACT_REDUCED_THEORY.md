@@ -151,7 +151,7 @@ The contact-axis winding number is
 
 This is the standard degree of a map (S^1\to S^1), applied to the oloid contact axis. It is a candidate path-history descriptor that is not present in the endpoint-only matrix state. The repository's numerical function estimates this integer from ordered samples; antipodal adjacent samples are rejected because the shortest angular increment is ambiguous.
 
-**Important open condition.** The winding descriptor is defined only on a closed interval of persistent, nondegenerate segment contact. Whether a physically admissible oloid rolling trajectory can realize a nonzero winding, and which winding values are reachable under the complete rolling constraints, remains unproved. The synthetic example is a topology/API demonstration, not a simulated physical roll.
+**Important open condition.** The winding descriptor is defined only on a closed interval of persistent, nondegenerate segment contact. The published Kuleshov one-cycle branch is proved below to have zero winding. Whether other initial conditions, mode transitions or rolling branches can realize nonzero winding remains unproved. The synthetic example is a topology/API demonstration, not a simulated physical roll.
 
 ## 8. Candidate extended state
 
