@@ -1,0 +1,53 @@
+import math
+import pytest
+
+from sabnam.dynamics import (
+    oloid_reduced_acceleration, oloid_reduced_mass_coefficient,
+    oloid_reduced_mass_derivative, oloid_reduced_potential_energy,
+    oloid_two_lamina_inertia_tensor,
+)
+
+
+def test_two_lamina_inertia_tensor_about_midpoint():
+    inertia = oloid_two_lamina_inertia_tensor(2.0, 1.0)
+    assert inertia == pytest.approx(((1.25, 0, 0), (0, 0.5, 0), (0, 0, 1.25)))
+
+
+def test_reduced_inertia_closed_form_and_even_symmetry():
+    assert oloid_reduced_mass_coefficient(0.0, 1.0, 1.0) == pytest.approx(29/128)
+    for theta in (0.1, 0.5, 1.0):
+        assert oloid_reduced_mass_coefficient(theta, 2.0, 0.4) == pytest.approx(
+            oloid_reduced_mass_coefficient(-theta, 2.0, 0.4)
+        )
+
+
+def test_reduced_inertia_derivative_matches_central_difference():
+    theta, mass, radius, step = 0.63, 1.7, 0.8, 1e-6
+    numerical = (
+        oloid_reduced_mass_coefficient(theta+step, mass, radius)
+        - oloid_reduced_mass_coefficient(theta-step, mass, radius)
+    ) / (2*step)
+    analytic = oloid_reduced_mass_derivative(theta, mass, radius)
+    assert analytic == pytest.approx(numerical, rel=1e-8, abs=1e-9)
+
+
+def test_reduced_lagrange_acceleration_and_energy_identity():
+    theta, rate, mass, radius, gravity = 0.4, 0.7, 1.2, 0.9, 9.81
+    acceleration = oloid_reduced_acceleration(theta, rate, mass, radius, gravity)
+    a = oloid_reduced_mass_coefficient(theta, mass, radius)
+    ap = oloid_reduced_mass_derivative(theta, mass, radius)
+    vp = -0.5*mass*gravity*radius*math.sin(theta)
+    assert a*acceleration + 0.5*ap*rate*rate + vp == pytest.approx(0.0, abs=1e-12)
+    assert oloid_reduced_acceleration(0.0, 0.0, mass, radius, gravity) == pytest.approx(0.0)
+    assert oloid_reduced_acceleration(0.2, 0.0, mass, radius, gravity) > 0.0
+    assert oloid_reduced_potential_energy(0.0, mass, radius, gravity) > (
+        oloid_reduced_potential_energy(0.5, mass, radius, gravity)
+    )
+
+
+def test_reduced_model_rejects_singular_endpoints():
+    limit = 2*math.pi/3
+    with pytest.raises(ValueError):
+        oloid_reduced_mass_coefficient(limit, 1.0, 1.0)
+    with pytest.raises(ValueError):
+        oloid_reduced_acceleration(-limit, 0.0, 1.0, 1.0)
