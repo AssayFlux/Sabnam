@@ -90,3 +90,16 @@ The Alpha CI workflow runs 78 tests and all three worked examples on Python 3.10
 | \(v+\omega\times(x-c)\) | dynamics.sticking_contact_residual | exact zero-residual test |
 
 This layer evaluates accelerations only after an external wrench is supplied. It does not infer contact forces or solve complementarity/friction.
+
+
+## Reduced oloid Lagrangian (two uniform thin laminae)
+
+| Mathematical object | Implementation | Validation |
+|---|---|---|
+| \(I_b=MR^2\operatorname{diag}(5/8,1/4,5/8)\) | dynamics.oloid_two_lamina_inertia_tensor | parallel-axis result test |
+| \(T=\frac12A(\theta)\dot\theta^2\) | dynamics.oloid_reduced_mass_coefficient | closed-form value and even symmetry |
+| \(A'(\theta)\) | dynamics.oloid_reduced_mass_derivative | central finite-difference comparison |
+| \(V(\theta)=\frac12MgR(2+\cos\theta)\) | dynamics.oloid_reduced_potential_energy | potential shape test |
+| \(A\ddot\theta+\frac12A'\dot\theta^2+V'=0\) | dynamics.oloid_reduced_acceleration | Lagrange residual identity |
+
+The reduced equation is restricted to the open Kuleshov parameter interval and the two-uniform-thin-lamina mass model. It is not the homogeneous solid convex-hull model and has not yet been trajectory-validated.
