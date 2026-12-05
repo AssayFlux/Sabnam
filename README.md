@@ -10,7 +10,7 @@
 **Working branch:** Alpha  
 **Software version:** 0.1.0 (pre-alpha research development)  
 **Document type:** Scientific project paper and software reference  
-**Research status:** Mathematical baseline established; hybrid dynamics, physical coupling, experimental validation, novelty review and cryptographic security remain open.
+**Research status:** Mathematical baseline established; a regularized compliant 3-D multi-contact ODE and its model-specific well-posedness theorem are implemented; rigid impacts, specimen calibration, physical coupling, experimental validation, novelty review and cryptographic security remain open.
 
 ---
 
@@ -155,7 +155,7 @@ The package contains two distinct idealized mass models:
 
 The corresponding reduced one-coordinate Lagrangian equations are kept separate. Their numerical trajectories are integrated using fixed-step classical fourth-order Runge–Kutta. The integrator is not symplectic and does not preserve energy exactly; step refinement is required when assessing numerical error.
 
-The current reaction routines evaluate instantaneous force and moment balance for selected two-contact states and provide normal-load and Coulomb-friction diagnostics. These routines do not constitute a general time-dependent 3D complementarity solver.
+The current reaction routines evaluate instantaneous force and moment balance for selected two-contact states and provide normal-load and Coulomb-friction diagnostics. A separate compliant finite-site 3-D model is now implemented in src/sabnam/compliant_contact.py. It uses penalty/damping normal forces and regularized sliding friction, with a model-specific global existence-and-uniqueness theorem. It does not implement rigid complementarity, exact static friction or impulsive impact resets.
 
 ### 2.5 Internal matrix state and standard SU(2) transport
 
@@ -266,10 +266,10 @@ A passing test suite demonstrates that the tested implementation satisfies its p
 
 ## 5. Limitations and remaining research gates
 
-The following goals remain open:
+The following goals remain open or only partially closed:
 
-1. A fully functioning general hybrid contact/impact solver with unilateral contact activation, stick/slip transitions, simultaneous impact handling and documented event selection.
-2. A global existence-and-uniqueness theorem for one fully specified multi-contact friction model and solution concept.
+1. A general rigid hybrid contact/impact solver with exact unilateral complementarity, set-valued sticking, stick/slip transitions, simultaneous impact handling and documented event selection. The implemented compliant finite-site solver is a distinct model.
+2. Global existence and uniqueness for the implemented regularized compliant ODE is proved in research/REGULARIZED_CONTACT_MODEL_AND_WELLPOSEDNESS.md. A theorem for rigid set-valued multi-contact friction and impacts remains open.
 3. A physically justified distributed traction law for the actual manufactured oloid specimen, supported by specimen and contact measurements.
 4. A uniquely derived physical SU(2) connection, or a proof that the physical data determine only a gauge-equivalence class.
 5. Independent physical validation using calibrated motion/force data and held-out runs.
@@ -279,7 +279,7 @@ The following goals remain open:
 
 These goals are not interchangeable. A compliant regularization can yield a tractable ODE but is not the same model as rigid Coulomb impact. A proof for the regularized model cannot be transferred to a set-valued dry-friction law without a separate argument. A geometric connection is not physically unique merely because it can be written down. Reversibility and complex-valued state variables do not imply one-wayness or post-quantum security.
 
-The complete proof obligations, model distinctions and exit evidence for all eight goals are maintained in [the Eight-Gate Completion Dossier](research/EIGHT_GATE_COMPLETION_DOSSIER.md).
+The compliant model equations, implementation, dissipation identity and global well-posedness proof are maintained in [the Regularized Contact Model and Well-Posedness Note](research/REGULARIZED_CONTACT_MODEL_AND_WELLPOSEDNESS.md). The complete proof obligations, model distinctions and exit evidence for all eight goals are maintained in [the Eight-Gate Completion Dossier](research/EIGHT_GATE_COMPLETION_DOSSIER.md).
 
 ## 6. Research and publication integrity
 
