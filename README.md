@@ -195,6 +195,7 @@ Reversibility does not imply computational hardness. SABNAM must not be used to 
 - `research/RELEASE_AUDIT_v0.1.0.md` — release scope and archival caveats.
 - `docs/ZENODO_RELEASE_CHECKLIST.md` — Zenodo deposit steps.
 - `paper/SABNAM_v0.1.0_software_note.md` — software research note.
+- `paper/SABNAM_mathematical_manuscript_draft.md` — full mathematical/computational manuscript draft; explicitly not yet a novelty-cleared journal submission.
 - `examples/` — runnable segment-twist, synthetic winding, published zero-winding, generic Newton–Euler, thin-lamina oloid, homogeneous-solid oloid and two-contact reaction and reconstructed 3D pose examples.
 - `tests/` — automated tests.
 
