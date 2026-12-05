@@ -1,10 +1,31 @@
 cff-version: 1.2.0
-message: "If you use SABNAM, please cite the repository and the version you used."
+message: "If you use SABNAM, please cite the archived version and its DOI when available."
 title: "SABNAM: Oloid-Inspired Geometric-Algebraic Mathematics Research"
 type: software
 authors:
   - family-names: Safarujjaman
     given-names: Md
-repository-code: "https://github.com/AssayFlux/Sabnam"
-license: MIT
+date-released: "2026-12-05"
 version: 0.1.0
+abstract: >-
+  SABNAM is exploratory research software investigating an oloid-inspired
+  geometric and algebraic reference model. Version 0.1.0 implements complex
+  2x2 matrix operations and Pauli-coordinate conversion, standard SU(2)
+  rotation lifts and unitary-conjugation transport, and analytic support
+  geometry and finite-generator no-slip kinematics for an oloid model.
+  The implementation is a floating-point reference layer, not a complete
+  force-driven rolling simulator or a cryptographic system. The mathematical
+  ingredients are established; no new theorem, cryptographic hardness result,
+  or post-quantum security claim is made.
+keywords:
+  - oloid
+  - geometric mechanics
+  - complex matrices
+  - Pauli matrices
+  - SU(2)
+  - SO(3)
+  - rigid-body kinematics
+  - reversible transformations
+  - mathematical research software
+license: MIT
+repository-code: "https://github.com/AssayFlux/Sabnam"
