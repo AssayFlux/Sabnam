@@ -40,3 +40,15 @@ def test_contact_geometry_rejects_non_rotation_matrix():
     bad = ((2.,0.,0.), (0.,1.,0.), (0.,0.,1.))
     with pytest.raises(ValueError):
         contact_geometry(bad, (0.,0.,1.))
+
+def test_oloid_contact_pose_derives_no_slip_translation():
+    from sabnam.geometry import oloid_no_slip_linear_velocity
+    velocity = oloid_no_slip_linear_velocity(
+        (0,0,2), IDENTITY, (0,0,1)
+    )
+    assert velocity == pytest.approx((1,0,0))
+
+def test_oloid_no_slip_requires_actual_contact():
+    from sabnam.geometry import oloid_no_slip_linear_velocity
+    with pytest.raises(ValueError):
+        oloid_no_slip_linear_velocity((0,0,1), IDENTITY, (0,0,3))
