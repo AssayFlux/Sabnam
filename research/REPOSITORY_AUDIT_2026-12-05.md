@@ -317,3 +317,10 @@ N_i(\chi,u,G)=G A_i(\chi)+u^2B_i(\chi).
 For the example parameters \(M=1\), \(R=0.8\), \(G=0.5\), at \(\chi=\pi/2\), the maximum absolute arc speeds retaining nonnegative endpoint normal reactions are approximately \(0.5277276\) for the solid model and \(0.5033866\) for the thin-lamina model. These are model-specific pointwise limits, not measured physical limits. The extended pose example separately reports sampled normal reactions and minimum Coulomb demands along its low-speed trajectory.
 
 The interval is exact for the stated reduced Newton–Euler model but remains pointwise. Global trajectory feasibility, measured friction, contact persistence between samples, and hybrid transitions remain open.
+
+
+## 16. Latest mechanics milestone CI
+
+Code/test and documentation snapshot \`dbe03ab51ea6e477bff4c20476e4368e04ca81f1\` passed GitHub Actions run 47535777238. The run completed all four Python versions, with **163 tests passing**, every worked example succeeding, and the Python 3.12 source/wheel build plus Twine checks passing. The example prints the pointwise \(\chi=\pi/2\), \(G=0.5\), \(M=1\), \(R=0.8\) normal-feasible speed limits: \(0.5277276\) for the homogeneous solid and \(0.5033866\) for the thin-lamina model.
+
+This validates the implementation and documentation state at that commit. The pointwise interval remains a local unilateral-normal condition, not a continuous hybrid contact solution or measured friction guarantee.
