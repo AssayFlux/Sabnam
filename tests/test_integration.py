@@ -57,3 +57,14 @@ def test_refinement_study_recovers_fourth_order_on_free_fall():
     )
     assert result.coarse_to_fine_error >= result.fine_to_reference_error
     assert result.estimated_order > 3.0
+
+
+def test_refinement_study_materializes_one_shot_iterables():
+    initial = RigidBodyState((0, 0, 10), Q, (0, 0, 0), (0, 0, 1))
+    result = compliant_contact_refinement_study(
+        initial, mass=1, inertia_body=(row for row in I3),
+        body_contact_points=(point for point in [(0, 0, 0)]),
+        support_planes=(plane for plane in [((0, 0, 1), 0)]),
+        parameters=P, duration=0.2, steps=2, gravity_world=(x for x in (0, 0, 0)),
+    )
+    assert result.coarse_to_fine_error >= result.fine_to_reference_error
