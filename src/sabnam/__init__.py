@@ -21,7 +21,8 @@ from .geometry import (
 
 __all__ = [
     "complex_rotation", "inverse_complex_rotation",
-    "ContactWrench", "NewtonEulerAcceleration", "contact_wrench", "newton_euler_acceleration", "sticking_contact_residual",\n    "oloid_two_lamina_inertia_tensor", "oloid_reduced_mass_coefficient", "oloid_reduced_mass_derivative", "oloid_reduced_potential_energy", "oloid_reduced_acceleration",
+    "ContactWrench", "NewtonEulerAcceleration", "contact_wrench", "newton_euler_acceleration", "sticking_contact_residual",
+    "oloid_two_lamina_inertia_tensor", "oloid_reduced_mass_coefficient", "oloid_reduced_mass_derivative", "oloid_reduced_potential_energy", "oloid_reduced_acceleration",
     "I2", "SIGMA_X", "SIGMA_Y", "SIGMA_Z", "add", "commutator",
     "dagger", "determinant", "frobenius_norm", "from_pauli", "is_unitary",
     "matrix2", "multiply", "pauli_vector", "scale", "to_pauli", "trace",
