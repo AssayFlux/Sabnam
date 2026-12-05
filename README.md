@@ -198,7 +198,7 @@ Reversibility does not imply computational hardness. SABNAM must not be used to 
 - `paper/SABNAM_mathematical_manuscript_draft.md` — full mathematical/computational manuscript draft; explicitly not yet a novelty-cleared journal submission.
 - `paper/references.bib` and `paper/README.md` — bibliography records and manuscript preparation guidance.
 - `paper/PUBLICATION_READINESS_CHECKLIST.md` — proof, novelty, mechanics, reproducibility and submission gates.
-- `examples/` — runnable segment-twist, synthetic winding, published zero-winding, generic Newton–Euler, thin-lamina oloid, homogeneous-solid oloid, two-contact reaction, published-kinematics validation, and extended signed-branch 3D pose examples.
+- `examples/` — runnable segment-twist, synthetic winding, published zero-winding, generic Newton–Euler, thin-lamina oloid, homogeneous-solid oloid, two-contact reaction, published-kinematics validation, extended signed-branch 3D pose, and full signed contact-axis winding examples.
 - `tests/` — automated tests.
 
 ## Citation
