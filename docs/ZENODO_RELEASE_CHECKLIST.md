@@ -64,7 +64,7 @@ Before creating a new Zenodo snapshot, include and cross-check:
 - `research/SABNAM_CONTACT_REDUCED_THEORY.md` — consolidated definitions and proofs;
 - `docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md` — model diagrams;
 - `research/WORKED_EXAMPLES_AND_PURPOSE.md` — updated runnable examples and explicit synthetic-data warning;
-- `examples/segment_contact_twist.py` and `examples/contact_axis_winding.py`;
+- `examples/segment_contact_twist.py`, `examples/contact_axis_winding.py` and `examples/published_contact_axis.py`;
 - `tests/test_contact_topology.py` and updated segment-contact tests.
 
 The winding descriptor is standard circle-map degree applied to the contact axis; do not describe it as a novel invariant. Physical reachability, force-driven dynamics and any cryptographic security claim remain open. Do not deposit the old v0.1.0 tag as if it contains these additions.
