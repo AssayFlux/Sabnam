@@ -506,3 +506,25 @@ The full statements, proofs, assumptions, worked connection example, stability e
 ### Reproducibility
 
 No source-code dynamics were changed in this milestone. The repository's existing test suite was run by GitHub Actions on Python 3.10, 3.11, 3.12 and 3.13; each environment collected 163 tests and passed. The Python 3.12 job also built the source distribution and wheel and passed Twine metadata validation. These results validate the existing software baseline, not the mathematical novelty of the conditional connection theory.
+
+
+---
+
+## Entry 008 — Stage 2 connection identifiability and physical evidence audit
+
+**Date:** 2026-12-05  
+**Status:** Theoretical assessment consolidated; physical gate blocked
+
+### Result
+
+The existing SU(2) adjoint transport is endpoint-factorized. A path-sensitive extension requires a connection A, but on a fixed principal bundle the set of connections is affine: A+a is again a connection for every ad(P)-valued one-form a. The oloid geometry and ideal contact constraints currently specify no principle that chooses a particular a. Therefore a unique additional physical connection is not identifiable from the present model.
+
+This is a standard mathematical underdetermination result, not a new theorem claim. The literature audit also does not establish novelty for the current oloid rolling, contact-axis winding or matrix transport results.
+
+### Physical evidence
+
+No specimen properties, friction/contact measurements, raw calibrated trajectories or held-out experiments are available in the repository. A specimen-specific traction law and physical validation cannot be completed without these observations. Empty intake templates are in experiments/stage2/.
+
+### Decision
+
+Stage 2 is not passed. The next decisive input is a traceable specimen/data bundle, followed by independent review. Do not replace missing measurements with synthetic values or claim a physical coupling based on an arbitrary connection.
