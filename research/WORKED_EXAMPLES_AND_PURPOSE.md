@@ -83,12 +83,17 @@ W=\frac1{2\pi}\int n\cdot(\hat d\times\dot{\hat d})\,dt\in\mathbb Z.
 \]
 A counterclockwise unit circle has (W=+1); the reversed loop has (W=-1); a contractible loop has (W=0).
 
-Run:
+Run the synthetic API demonstration:
 ```bash
 python examples/contact_axis_winding.py
 ```
 
-This synthetic example demonstrates the winding API, but the published one-cycle oloid trajectory is now also evaluated directly by `oloid_contact_axis_direction`. Its contact axis has zero winding, proved in Proposition 4 of the contact-reduced theory. The result does not classify arbitrary initial conditions, repeated/mixed contact modes or other rolling surfaces.
+Run the published oloid one-cycle calculation:
+```bash
+python examples/published_contact_axis.py
+```
+
+The published contact axis is evaluated directly by `oloid_contact_axis_direction`. Its winding is zero, proved in Proposition 4 of the contact-reduced theory. The synthetic circle example only demonstrates positive/negative winding values for the estimator; it is not a physical oloid path. The result does not classify arbitrary initial conditions, repeated/mixed contact modes or other rolling surfaces.
 
 The sampled implementation rejects open curves, nonplanar axes, zero vectors and antipodal adjacent samples. Sampling must be sufficiently dense to avoid aliasing.
 
