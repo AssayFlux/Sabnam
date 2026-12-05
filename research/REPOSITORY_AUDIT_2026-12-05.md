@@ -297,3 +297,10 @@ The code/test commit \`6b89b91b56d77a660c5582bf37ae1d07fe0b4bca\` passed 153 tes
 ## 13. Latest code/test validation snapshot
 
 The research/code state is maintained on the sole branch \`Alpha\`. Code/test commit \`9cb12b783b2101dd518f2672c5d69999f9a5f657\` passed GitHub Actions run 47534691777: 153 tests on Python 3.10–3.13, all worked examples, Python 3.12 sdist/wheel build, and Twine validation for both distributions. The current later Alpha commits in the audit/masterplan records are documentation-only; they do not alter the validated source or tests.
+
+
+## 14. Latest integrated manuscript/example validation
+
+The code and documentation snapshot at commit \`e4e8ac562865114694749a0c1c9a604374385e86\` passed CI run 47535240847: 153 tests on Python 3.10–3.13, every worked example including the new full signed contact-axis winding example, Python 3.12 source/wheel builds, and Twine validation for both distributions.
+
+The winding example's 20,000-interval trapezoidal integral returned \(-2.23\\times10^{-16}\) radians, corresponding to winding \(-3.55\\times10^{-17}\), consistent with the exact zero result. The new geometric-phase bibliography and manuscript workspace files are documentation-only; no DOI, release tag or publication claim was created.
