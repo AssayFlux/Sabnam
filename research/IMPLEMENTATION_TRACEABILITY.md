@@ -75,4 +75,4 @@ The existing Pauli, SU(2), SE(3), unitary-conjugation, circle-map degree and rig
 
 ## 6. Reproducibility record
 
-The Alpha CI workflow runs tests on Python 3.10–3.13. Python 3.12 additionally builds the source/wheel distributions and runs Twine validation. The final run must be identified by exact commit SHA in each release audit; a passing workflow is software evidence, not a mathematical novelty certificate.
+The Alpha CI workflow runs 78 tests and all three worked examples on Python 3.10–3.13. Python 3.12 additionally builds source/wheel distributions and runs Twine validation. Verified commit 7e8681938a4348d03e03ef8f672a3eb0e396d639 passed all configured checks. A passing workflow is software evidence, not a mathematical novelty certificate.
