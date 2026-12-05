@@ -15,7 +15,7 @@ It does not represent a completed new mathematical theory, a complete physical o
 
 The repository-root `.zenodo.json` is the Zenodo deposition metadata source. `CITATION.cff` is the software citation metadata. Both identify:
 - Creator: Md Safarujjaman
-- Title: SABNAM: Oloid-Inspired Geometric-Algebraic Mathematics Research
+- Title: SABNAM: Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics
 - Version: 0.1.0
 - Publication date: 2026-12-05
 - Resource type: software
@@ -49,7 +49,7 @@ No DOI is embedded because Zenodo must assign the concept DOI and version DOI af
 
 Before DOI assignment:
 
-> Safarujjaman, M. (2026). *SABNAM: Oloid-Inspired Geometric-Algebraic Mathematics Research* (Version 0.1.0) [Computer software]. https://github.com/AssayFlux/Sabnam
+> Safarujjaman, M. (2026). *SABNAM: Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics* (Version 0.1.0) [Computer software]. https://github.com/AssayFlux/Sabnam
 
 After archival, cite the Zenodo version DOI, not merely the concept DOI, when referring to this exact release.
 
