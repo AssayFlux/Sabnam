@@ -217,12 +217,14 @@ def test_extended_apis_are_exported_from_package_root():
         oloid_extended_contact_frame,
         oloid_extended_two_contact_reactions,
         oloid_endpoint_regularized_metric_derivative,
+        oloid_extended_contact_axis_turning_density,
     )
     assert callable(integrate_oloid_extended_pose)
     assert callable(integrate_oloid_extended_reduced)
     assert callable(oloid_extended_contact_frame)
     assert callable(oloid_extended_two_contact_reactions)
     assert callable(oloid_endpoint_regularized_metric_derivative)
+    assert callable(oloid_extended_contact_axis_turning_density)
 
 
 def test_extended_contact_axis_turning_density_matches_geometric_derivative():
