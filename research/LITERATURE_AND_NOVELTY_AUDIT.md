@@ -364,7 +364,7 @@ The integral over one full signed chart cycle is
 =4\pi-4\int_0^{2\pi}\frac{d\chi}{4-3\sin^2\chi}
 =4\pi-4\pi=0,
 \]
-using the standard integral \(\int_0^{2\pi}(4-3\sin^2\chi)^{-1}d\chi=\pi\). Therefore the world contact-axis direction closes with winding zero for every smooth no-slip pose lift of this geometric branch.
+using the standard integral \(\int_0^{2\pi}(4-3\sin^2\chi)^{-1}d\chi=\pi\). Therefore the world contact-axis direction closes with winding zero for every smooth no-slip pose lift of this geometric branch. Since the body support normal and body contact axis return to their initial values, their world images determine the same rotation at both ends, so the orientation holonomy in \(SO(3)\) is the identity. The sign of a lifted \(SU(2)\) path is a separate fundamental-group question and is not fixed by this \(SO(3)\) statement.
 
 The API \`oloid_extended_contact_axis_turning_density\` is checked against finite-difference derivatives of the contact frame and a full-cycle quadrature. The corresponding code/test commit passed 153 tests across Python 3.10–3.13, all examples, and distribution/Twine validation (CI run 47534383925).
 
