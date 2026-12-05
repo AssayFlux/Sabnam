@@ -1,145 +1,179 @@
 # SABNAM
 
-**Spatial Algebraic Basis for Nonlinear Analysis of Motion**
+### Spatial Algebraic Basis for Nonlinear Analysis of Motion
 
-An exploratory mathematical research programme inspired by the geometry and rolling motion of the oloid.
+**A mathematical research programme by Md Safarujjaman**  
+**Repository:** AssayFlux / Binary  
+**Research status:** Exploratory research; reference construction documented  
+**Software status:** Pre-alpha; limited reference implementation
 
-**Researcher:** Md Safarujjaman  
-**Organization:** AssayFlux  
-**Repository:** https://github.com/AssayFlux/Binary  
-**Status:** Preliminary research / pre-alpha
+---
 
-> Investigating spatial geometry, algebraic and complex-valued states, continuous transformations, reversibility and mathematical invariants.
+## The idea
 
-## Current scientific status
+SABNAM investigates a question at the intersection of geometry, algebra and motion:
 
-SABNAM is a research programme under development. It is **not yet** an established mathematical theory, a validated new branch of mathematics, a cryptographic primitive, or a quantum-resistant security system.
+**Can the changing spatial configuration of a rolling body be connected to an internal mathematical state in a way that produces a precise, useful and provably interesting transformation system?**
 
-The repository's complex rotation example is standard mathematics used as a reference baseline. No claim of a new theorem or cryptographic hardness result is made.
+The oloid is the geometric inspiration. Complex numbers and matrix algebra provide candidate internal descriptions. Continuous transformations provide the language for motion. Reversibility and invariants are properties to investigate, not assumptions to build into a conclusion.
 
-## North star
+The project is intended to develop mathematical understanding first. Possible applications in geometric simulation, mathematical modelling or reversible computation may be considered if justified by results. Cryptography is only a distant conditional possibility and is not a current capability or claim.
 
-Can an oloid-inspired geometric configuration be paired with an internal algebraic state and later connected by precisely defined transformations whose properties can be rigorously characterized?
+## What SABNAM is — and is not
 
-## Mathematical construction
+SABNAM is an original research programme and a named modelling investigation maintained by Md Safarujjaman. The research combines selected mathematical ingredients into a coherent sequence of definitions and questions.
 
-The mathematics is being developed in explicit, reviewable steps:
+That authorship does not mean every ingredient is new. The oloid, rigid-body motion, complex numbers, matrix algebras, Pauli matrices, the SU(2)-SO(3) correspondence and unitary conjugation are established mathematics. The current equations are reference constructions derived from those subjects.
 
-1. **Step 1 — State space:** define the rigid spatial pose and the internal complex-valued state, including their domains and assumptions.
-2. **Step 2 — Algebra and interaction:** decide whether a justified algebraic structure can be defined and specify any geometry–algebra coupling.
-3. **Step 3 — Dynamics and properties:** define transformations and investigate reversibility, invariants, existence, uniqueness and limitations.
+At present, SABNAM is **not**:
+- an established new branch of mathematics;
+- a proven new algebra or theorem;
+- a complete physical simulator of an oloid;
+- a validated encryption algorithm;
+- a quantum-resistant or unbreakable security system.
 
-Each step distinguishes established mathematics from SABNAM modelling choices, hypotheses and proved results.
+The project will claim a mathematical contribution only when a precise result has been compared with prior work and supported by proof or reproducible evidence appropriate to the claim.
 
-### Step 1 result (proposed foundation)
+## The mathematical construction
 
-For a fixed reference body and an internal dimension \(m\geq1\), the candidate state is
+The work is organized into three connected steps.
+
+### Step 1 — Describe the state
+
+A rigid body's pose is represented by a rotation and a translation. The candidate internal state is a complex vector. The combined reference space is
 
 \[
-\mathsf X=(T,z)\in\mathcal M_m,
-\qquad
 \mathcal M_m=SE(3)\times\mathbb C^m.
 \]
 
-Here \(T=(R,p)\) is a rigid-body pose and \(z\) is an internal complex-valued vector. This is a proposed state-space definition assembled from established mathematical structures; it is not claimed to be novel. No coupling, evolution law, invariant or cryptographic property is asserted yet.
+The oloid supplies a concrete reference shape. At this stage, the product space simply records spatial pose and internal data; it does not assume that one affects the other.
 
-See [Step 1 — Mathematical State Space](research/MATHEMATICAL_STEP_1_STATE_SPACE.md) for definitions, conventions, dimension count, assumptions and validation checks.
+### Step 2 — Give the internal state an algebra
 
-## Research architecture
-
-1. **Geometry** — define the oloid, coordinate frames, pose, orientation and rolling constraints.
-2. **Algebra** — define complex-valued and other algebraic state variables and their operations.
-3. **Dynamics** — formulate continuous evolution laws and establish existence and uniqueness conditions.
-4. **Reversibility and invariants** — derive inverse evolution and test candidate conserved quantities.
-5. **Computational research** — implement reproducible simulations, tests and numerical diagnostics.
-6. **Proof and novelty review** — compare with existing literature and prove or refute conjectures.
-7. **Applications** — explore scientific computation first; cryptographic research is conditional on a defensible hard problem.
-
-## Project documents
-
-- [North Star](NORTH_STAR.md) — mission, research question and guiding principles.
-- [Masterplan](MASTERPLAN.md) — work packages, phase gates, milestones and first-month sequence.
-- [Research Notebook](research/RESEARCH_NOTEBOOK.md) — dated record of ideas, derivations, experiments and failures.
-- [Step 1 — Mathematical State Space](research/MATHEMATICAL_STEP_1_STATE_SPACE.md) — complete Step 1 definitions and assumptions.
-- [Research Plan](research/RESEARCH_PLAN.md) — initial technical research stages.
-- [Preliminary Research Note](paper/SABNAM_preliminary_research_note.md) — initial concept manuscript.
-- [Citation metadata](CITATION.cff) — software citation information.
-
-## Python package
-
-The package is currently named `sabnam-math` and imports as `sabnam`.
-
-### Install from source
-
-Requires Python 3.10 or newer.
-
-```bash
-python -m pip install .
-```
-
-### Example
-
-```python
-from sabnam import complex_rotation, inverse_complex_rotation
-
-initial = 3 + 4j
-state = complex_rotation(initial, angular_velocity=2.0, time=0.25)
-recovered = inverse_complex_rotation(state, angular_velocity=2.0, time=0.25)
-
-print(state)
-print(recovered)  # approximately (3+4j)
-```
-
-This is the standard flow for `dz/dt = i * omega * z`. It preserves complex magnitude and is inverted by applying negative time. It is not an original SABNAM equation.
-
-## Research integrity
-
-- Distinguish established mathematics, definitions, hypotheses, conjectures, numerical observations and proved results.
-- Cite prior work and compare candidate constructions with existing mathematics.
-- Preserve failed experiments and counterexamples.
-- Computation supports discovery; it does not replace proof.
-- Reversibility does not imply cryptographic hardness.
-- Do not use experimental code to protect sensitive information.
-- Do not claim quantum resistance or unbreakability without a rigorous security model and independent cryptanalysis.
-
-## Roadmap
-
-See [MASTERPLAN.md](MASTERPLAN.md). Step 1 now supplies a candidate state-space definition. The next mathematical task is Step 2: determine and justify the internal algebraic structure and any geometry–algebra interaction, after the relevant literature comparison.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
-## Step 2 — Internal algebra and spatial action
-
-The internal factor is specialized to the standard complex matrix algebra
+For the first reference model, the internal state is specialized to the ordinary matrix algebra
 
 \[
-\mathcal A=M_2(\mathbb C)\cong\mathbb C^4.
+\mathcal A=M_2(\mathbb C).
 \]
 
-The working state space is
+A matrix in this algebra can be expressed in the Pauli basis as
 
 \[
-\mathcal M_{\mathrm{alg}}=SE(3)\times M_2(\mathbb C),\qquad \dim_{\mathbb R}=14.
+X=aI_2+\sigma(w),\qquad a\in\mathbb C,\quad w\in\mathbb C^3.
 \]
 
-For \(R\in SO(3)\), define the standard rotation action \(\alpha_R(X)=U_RXU_R^\dagger\), where \(U_R\) is either lift under the standard double cover \(SU(2)\to SO(3)\). In Pauli coordinates \(X=aI_2+\sigma(w)\), it acts as \((a,w)\mapsto(a,Rw)\). This is established matrix algebra and representation theory, not a claimed new SABNAM algebra or theorem.
+A spatial rotation acts by unitary conjugation. In Pauli coordinates, this rotates the vector \(w\) in the ordinary three-dimensional sense. This is the standard adjoint representation associated with the double cover from SU(2) to SO(3), used here as a reference model.
 
-See [Step 2 — Internal Algebra and Spatial Action](research/MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md) for definitions, properties, limitations and validation checks.
+### Step 3 — Move the state and examine its properties
 
-
-
-### Step 3 — Dynamics, reversibility and invariant audit
-
-The reference evolution for a prescribed spatial pose path is
+For a prescribed differentiable pose path, define its spatial angular velocity and lift the orientation path to SU(2). The internal matrix then has a co-rotating reference evolution:
 
 \[
-\dot T=\widehat{\xi}_sT,\qquad
-\dot X=-\frac{i}{2}[\omega_s\cdot\sigma,X],
+\dot X=-\frac{i}{2}[\omega_s\cdot\sigma,X].
 \]
 
-where \(\xi_s=(\omega_s,v_s)\) is the spatial twist. In Pauli coordinates, \(\dot a=0\) and \(\dot w=\omega_s\times w\). The internal transport is unitary conjugation and has an explicit inverse. Trace, determinant, spectrum and Frobenius norm are preserved.
+The equation is equivalent to unitary conjugation along the prescribed path. It therefore has an explicit inverse and preserves standard spectral quantities such as trace, determinant and eigenvalues.
 
-For rolling on a fixed plane, admissible poses must satisfy the contact and no-slip conditions documented in Step 3. Existing literature already studies oloid rolling and its integrable no-slip constraints. These formulas are standard reference mathematics, **not original SABNAM discoveries**.
+These facts follow from established matrix dynamics. They are not claimed as newly discovered SABNAM laws.
 
-See [Step 3 — Dynamics, Reversibility and Invariant Audit](research/MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md). The three-step reference construction is documented; a genuinely new oloid-dependent coupling has not yet been discovered or validated.
+For an actual rolling body, the pose path must also satisfy contact and no-slip constraints. The oloid-specific equations must be reproduced from the existing mechanics literature before any new coupling is proposed.
+
+## A small example: what the transformation does
+
+Imagine a prescribed rotation about the vertical axis with angular speed 2 radians per second. After one quarter of a second, the body has rotated through half a radian.
+
+Start with the internal matrix equal to the first Pauli matrix. Under the reference transport, it becomes a combination of the first and second Pauli matrices, with coefficients equal to the cosine and sine of half a radian.
+
+The internal matrix has rotated with the body. Applying the inverse rotation recovers the starting matrix. Its eigenvalues and matrix norm remain unchanged.
+
+This example explains the current model: it transports internal matrix data consistently with a known orientation path. It does not calculate the oloid's path, discover a new conserved quantity, or conceal information in a difficult-to-invert transformation.
+
+A worked numerical example and a contact-geometry example are documented in the research walkthrough.
+
+## What the software currently does
+
+The Python package provides a small analytic reference implementation for the complex-plane equation
+
+\[
+\frac{dz}{dt}=i\omega z.
+\]
+
+It can:
+- evolve a complex number through a constant angular velocity;
+- apply the inverse evolution;
+- support negative time as backward evolution.
+
+The implementation is useful for checking the basic idea of a reversible continuous transformation and for providing a simple reference against which future numerical methods can be tested.
+
+The current package does **not** yet implement:
+- oloid geometry or contact detection;
+- rigid-body integration on SE(3);
+- the M2(C) matrix action;
+- the Step 3 matrix transport equation;
+- a physical rolling solver;
+- cryptographic functions.
+
+The mathematical specifications are ahead of the software implementation. This distinction is intentional and is tracked in the repository audit.
+
+## How the research is evaluated
+
+Every result is classified as one of the following:
+
+- **Established mathematics:** a known definition, theorem or construction from prior work.
+- **SABNAM modelling choice:** a deliberate choice of state, coordinates or assumptions for this investigation.
+- **Derived result:** a statement proved from the stated definitions and assumptions.
+- **Conjecture:** a precise claim that still needs proof or refutation.
+- **Numerical observation:** a result seen in computation, not yet a proof.
+- **Original contribution:** a result shown to be distinct from relevant prior work and supported by appropriate mathematical evidence.
+
+A complicated equation is not evidence of novelty. Reversibility is not evidence of computational hardness. Numerical agreement is not a substitute for proof.
+
+## Research direction
+
+The next phase is a literature-led investigation of oloid contact geometry and geometric mechanics. It will first reproduce known rolling results, then ask whether the actual contact geometry justifies an internal-state coupling that is not merely ordinary rotation or a standard matrix flow.
+
+A candidate contribution must have:
+1. a precise definition and explicit assumptions;
+2. a comparison with related geometry, mechanics, representation theory and matrix dynamics;
+3. a statement of what would falsify it;
+4. a proof or reproducible characterization;
+5. independent review before strong novelty claims.
+
+## Repository guide
+
+| Document | Purpose |
+|---|---|
+| MASTERPLAN.md | Overall research stages, milestones and current direction |
+| NORTH_STAR.md | Mission, core question and research principles |
+| research/MATHEMATICAL_STEP_1_STATE_SPACE.md | State-space definition and oloid reference geometry |
+| research/MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md | Matrix algebra and spatial rotation action |
+| research/MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md | Time-dependent transport, inverse and invariant audit |
+| research/WORKED_EXAMPLES_AND_PURPOSE.md | Worked examples and explanation of what the model does |
+| research/LITERATURE_AND_NOVELTY_AUDIT.md | External literature comparison and novelty boundaries |
+| research/REPOSITORY_AUDIT_2026-12-05.md | Repository inspection, implementation status and audit findings |
+| research/RESEARCH_NOTEBOOK.md | Chronological research record |
+| research/RESEARCH_PLAN.md | Research methodology and next-phase plan |
+| paper/SABNAM_preliminary_research_note.md | Preliminary concept and mathematical summary |
+| src/sabnam/ | Python reference implementation |
+| tests/ | Automated tests |
+| pyproject.toml | Package metadata and development configuration |
+| CITATION.cff | Citation metadata |
+| LICENSE | MIT software license |
+
+File names above are repository paths, not external references.
+
+## Software and verification status
+
+The package is pre-alpha and currently contains the complex-rotation baseline only. The automated test suite covers the closed-form result, magnitude preservation, inverse recovery, negative-time evolution and rejection of non-finite angular velocity or time.
+
+The repository's GitHub Actions test workflow completed successfully for the audited main-branch commit on 5 December 2026. That workflow checks the configured Python versions and builds a distribution on its designated matrix entry. A passing workflow validates the tested software paths; it does not validate the entire mathematical research programme.
+
+## Authorship, acknowledgement and licence
+
+SABNAM is the research programme of **Md Safarujjaman**. The repository is maintained under the AssayFlux project namespace. Established mathematical results and prior publications are acknowledged in the relevant research documents.
+
+The software is distributed under the MIT License. The license does not turn established mathematical facts or cited third-party research into original SABNAM discoveries.
+
+---
+
+**The guiding principle:** define carefully, compare honestly, calculate reproducibly, and claim originality only when it has been demonstrated.
