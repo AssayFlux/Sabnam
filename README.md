@@ -24,7 +24,8 @@ The working `Alpha` branch currently contains:
 - a general Newton–Euler acceleration layer driven by supplied external wrenches;
 - one-coordinate Lagrangian models for both a two-uniform-thin-lamina assembly and a uniform-density solid convex-hull oloid, with analytic reduced inertia and fixed-step RK4 integration;
 - an instantaneous two-contact reaction solver that minimizes the required Coulomb friction coefficient over the internal contact-force self-stress;
-- a quaternion-based 3D pose integrator that reconstructs COM translation and orientation from the reduced rolling twist, recording energy and contact-friction diagnostics;\n- a finite endpoint-regularized coordinate chart for the reduced equations, without assuming a post-endpoint contact transition.
+- a quaternion-based 3D pose integrator that reconstructs COM translation and orientation from the reduced rolling twist, recording energy and contact-friction diagnostics;
+- a finite endpoint-regularized coordinate chart for the reduced equations, without assuming a post-endpoint contact transition.
 
 The components are established mathematics assembled into a reproducible research baseline. No new algebra, novel physical law, cryptographic hardness result or post-quantum security claim is made.
 
@@ -163,7 +164,7 @@ The working `Alpha` branch does **not** include:
 - a demonstrated new algebra, original physical theorem or independent invariant;
 - a cryptographic primitive, finite hardness assumption, security reduction, constant-time implementation or post-quantum security claim.
 
-The matrix path is driven by a prescribed admissible angular-velocity path. The reduced one-coordinate equations derive theta acceleration for both the thin-lamina and homogeneous-solid mass models. The current 3D pose integrator reconstructs that specified branch and the reaction routine computes instantaneous two-point forces; the repository does not yet solve hybrid contact-mode changes, impacts or a general 3D contact-complementarity problem. The synthetic winding example is not a simulated physical roll; the published one-cycle branch is separately proved to have zero winding.
+The matrix path is driven by a prescribed admissible angular-velocity path. The reduced one-coordinate equations derive theta acceleration for both the thin-lamina and homogeneous-solid mass models. The current 3D pose integrator reconstructs that specified branch and the reaction routine computes instantaneous two-point forces; the repository does not yet solve hybrid contact-mode changes, impacts or a general 3D contact-complementarity problem. The synthetic winding example is not a simulated physical roll; the published one-cycle branch is separately proved to have zero winding. `examples/published_kinematics_validation.py` runs the published-geometry and reconstructed two-contact residual checks.
 
 ## Research status
 
@@ -185,6 +186,7 @@ Reversibility does not imply computational hardness. SABNAM must not be used to 
 - `research/SABNAM_CONTACT_REDUCED_THEORY.md` — consolidated definitions, segment-twist proposition, matrix endpoint theorem and contact-axis winding result.
 - `research/SABNAM_NEWTON_EULER_BASELINE.md` — force/torque balance, inertia-frame conventions and contact-solver limitations.
 - `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md` — reduced one-coordinate models for thin laminae and the homogeneous solid convex hull, with explicit prior-art attribution.
+- `research/VALIDATION_AND_MILESTONE_GATES.md` — evidence levels, published benchmark limits, and explicit exit gates for every remaining milestone.
 - `docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md` — Mermaid diagrams of the model and dependencies.
 - `research/IMPLEMENTATION_TRACEABILITY.md` — equations-to-code-to-tests map.
 - `research/LITERATURE_AND_NOVELTY_AUDIT.md` — preliminary prior-work comparison.
