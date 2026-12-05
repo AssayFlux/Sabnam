@@ -293,3 +293,22 @@ Reference: Huisman, S. G. (2026), arXiv:2603.15145, https://arxiv.org/abs/2603.1
 ### What the ENOC 2011 speed plot actually establishes
 
 The conference paper's Figure 3 states that the normalized generalized-speed waveform changes with initial speed: at lower initial speeds it initially decreases, while at higher initial speeds it initially rises; the authors also describe a change from two large speed minima to four smaller minima over the displayed cycle. The paper labels the plotted parameters \(R=0.1\) and \(G=9.8\), but the accessible text does not specify enough initial phase/state and exact mass-inertia details to reproduce the curves unambiguously. Therefore SABNAM records this as a qualitative prior-art benchmark, not a numerical validation target with recoverable exact data. A proper overlay requires the missing initial conditions or source simulation code, or digitization with clearly stated uncertainty and an independently justified initial-state mapping.
+
+
+## 15. ENOC 2011 dynamic waveform: evidence boundary
+
+The ENOC 2011 conference paper “Motion of the Oloid-toy” includes Figure 3 and a qualitative observation that normalized generalized-speed waveforms change with initial speed: the low-speed case begins by decreasing, the high-speed case begins by rising, and the waveform shape changes from two large minima to four smaller minima. This is a real prior-art observation and should be included in comparisons.
+
+However, the public PDF does not supply a machine-readable trajectory series, full initial-condition table, or a fully specified inertia/mass parameter file. The companion journal article provides the contact kinematics and ground contact curves, but not a complete numerical data set for the Figure 3 dynamics. SABNAM's current integrator also remains confined to a single open contact branch and has no derived continuation law at its boundary. A pointwise quantitative reproduction claim is therefore not supported.
+
+The correct next task is to recover or request the simulation's exact mass properties, initial conditions and contact continuation; if unavailable, digitize Figure 3 with explicit pixel uncertainty and report only a qualitative comparison. Do not infer hidden source parameters.
+
+Sources:
+- Kuleshov et al. (2011), ENOC “Motion of the Oloid-toy,” Figure 3: https://istina.fnkcrr.ru/download/9649068/1uYAqh%3AwJXo4KRDp1SghqmJAA6senpAi1HbTWGC91raWUhBqMo/
+- Kuleshov et al. (2011), *Russian Journal of Nonlinear Dynamics* 7(4), 825–835: https://doi.org/10.20537/nd1104006.
+
+## 16. Contemporary fluid-settling work is not a dry-rolling benchmark
+
+Flapper et al., “Settling dynamics of an oloid,” *Journal of Fluid Mechanics*, published online 30 November 2026, studies fluid-coupled settling using a numerical fluid/solid framework. It is useful for future fluid–body coupling research but does not validate the dry rigid-body no-slip plane-rolling model in this repository. Keep these physical problems separate.
+
+Reference: https://doi.org/10.1017/jfm.2026.10.103.
