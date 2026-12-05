@@ -189,6 +189,7 @@ Reversibility does not imply computational hardness. SABNAM must not be used to 
 - `research/SABNAM_NEWTON_EULER_BASELINE.md` — force/torque balance, inertia-frame conventions and contact-solver limitations.
 - `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md` — both mass models, signed two-contact continuation, extended reactions, and full-cycle contact-axis zero-winding derivation.
 - `research/VALIDATION_AND_MILESTONE_GATES.md` — evidence levels, benchmark limits and explicit exit gates for remaining milestones.
+- `research/HYBRID_CONTACT_AND_COUPLING_COMPLETION.md` — distributed contact traction, unilateral complementarity, maximum-dissipation friction, conditional impact-energy result, and the connection underdetermination theorem.
 - `research/EXPERIMENTAL_VALIDATION_PROTOCOL.md` — specimen, motion-capture, data schema and held-out validation protocol.
 - `docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md` — Mermaid diagrams of the model and dependencies.
 - `research/IMPLEMENTATION_TRACEABILITY.md` — equations-to-code-to-tests map.
@@ -220,3 +221,15 @@ MIT License. SABNAM is authored by **Md Safarujjaman** and maintained in the Ass
 The coordinated M1–M5 analysis is documented in [SABNAM M1–M5 Mathematical Resolution](research/SABNAM_M1_M5_MATHEMATICAL_RESOLUTION.md). It classifies established mathematics, proves the endpoint-factorization limitation of the current transport, derives a conditional connection/curvature framework for path-dependent transport, and establishes conditional existence, uniqueness, stability and invariant results.
 
 **Important:** the connection framework is not yet a physical oloid coupling. The current assumptions do not select a unique connection, so no arbitrary contact term has been added to the implementation. The mathematical resolution is complete for the stated reference model; physical derivation, full hybrid contact dynamics and independent validation remain open.
+
+
+### Hybrid-contact and coupling status
+
+The hybrid model and conditional energy propositions are specified in
+\`research/HYBRID_CONTACT_AND_COUPLING_COMPLETION.md\`. The note proves that
+persistent maximum-dissipation Coulomb contact cannot add mechanical energy,
+and gives the single frictionless Newton-impact energy identity. It also
+establishes that the present geometry/contact data do not select a unique
+SU(2) connection. The general hybrid solver, multi-contact well-posedness,
+and a physically derived connection remain open; this is not a completed
+force-driven oloid theory.
