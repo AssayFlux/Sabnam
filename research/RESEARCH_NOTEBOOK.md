@@ -386,3 +386,47 @@ Let D=B-A be the ground-plane contact segment. Subtracting the published coordin
 
 ### Open falsifiable question
 Classify the winding numbers reachable by other actual ideal no-slip oloid trajectories, including different initial conditions and point/segment transitions. If only a trivial class is reachable, document the no-go theorem. Compare with Kuleshov et al. (2011), who already analyze oloid rolling and report integrable no-slip constraints.
+
+
+## Entry 005 — Signed contact-sheet continuation and unilateral feasibility (2026-12-05)
+
+### Question
+
+Does the finite endpoint coordinate merely hide a singularity, or can the same exposed two-contact support segment be continued through the former square-root boundary with a smooth signed geometry?
+
+### Derivation
+
+Use
+\[
+\sin(\theta/2)=\frac{\sqrt3}{2}\sin\chi,\qquad q_3=\sqrt3\cos\chi.
+\]
+The signed support normal and second contact point depend on \(q_3\), not \(|q_3|\). Direct substitution gives equal support values for both contact endpoints and the invariant segment length \(\sqrt3R\) for all real \(\chi\). The physical parameter \(\theta\) reverses at \(\chi=(2k+1)\pi/2\), while the signed contact geometry is continuous.
+
+The body angular velocity becomes
+\[
+\omega_b=\frac{\sqrt3}{2\sqrt{1-\frac34\sin^2\chi}}\dot\chi\,\hat d,
+\]
+which is finite at the former endpoint. The positive metric is
+\[
+g(\chi)=\sqrt{A(\theta)}|\theta_\chi|
+=\frac{\sqrt M R\sqrt{-P(c)}}{8D^{3/2}},
+\quad c=1-\frac32\sin^2\chi,\quad D=1-\frac34\sin^2\chi.
+\]
+The \(\sqrt M\) scaling was explicitly checked against the underlying kinetic energy \(A\propto MR^2\). An earlier draft of the endpoint limit used \(M R\); that was corrected to \(\sqrt M R\) and regression-tested at multiple masses.
+
+### Computational result
+
+The Alpha implementation now reconstructs reduced dynamics and 3D pose through the signed sheets, records both contact gaps/no-slip residuals, and evaluates pointwise two-contact normal reactions and Coulomb demand. The code uses an analytic derivative of \(g\) and a body-frame angular-acceleration expression.
+
+The CI run for code/test commit \`53543fb22bbed54f4af3e2c01e6263754936b7ee\` passed 151 tests across Python 3.10–3.13, all worked examples, and source/wheel build plus Twine validation. The low-speed gravity-driven example retained positive sampled normal loads in both mass models. A zero-gravity, nonzero-speed test trajectory produced a negative normal reaction at one contact.
+
+### Scientific interpretation
+
+The signed extension is a continuation of the same segment-contact support face, not a point-contact mode switch. The negative-normal example is important: a kinematically admissible no-slip curve is not automatically a physically admissible unilateral-contact motion. The pointwise reaction solver reports this loss of feasibility rather than clipping tensile normal forces.
+
+### Remaining questions
+
+1. Determine the boundary in initial-state space separating trajectories with positive normal loads from those that lose unilateral contact.
+2. Quantify friction demand along full signed trajectories and compare it with measured static friction.
+3. Derive a complementarity/impact law only if the body actually leaves or re-establishes contact; do not impose a reset map without deriving the active geometry and impulse constraints.
+4. Keep the novelty claim open: this signed chart is a model-specific reparameterization and continuation, not yet a theorem independent of established geometric mechanics.
