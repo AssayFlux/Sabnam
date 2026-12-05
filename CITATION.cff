@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use SABNAM, please cite the repository and the version you used."
+title: "SABNAM: Oloid-Inspired Geometric-Algebraic Mathematics Research"
+type: software
+authors:
+  - family-names: Safarujjaman
+    given-names: Md
+repository-code: "https://github.com/AssayFlux/Binary"
+license: MIT
+version: 0.1.0
