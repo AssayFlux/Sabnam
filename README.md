@@ -186,8 +186,7 @@ Reversibility does not imply computational hardness. SABNAM must not be used to 
 - `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md` — support-face theorem and no-slip proof.
 - `research/SABNAM_CONTACT_REDUCED_THEORY.md` — consolidated definitions, segment-twist proposition, matrix endpoint theorem and contact-axis winding result.
 - `research/SABNAM_NEWTON_EULER_BASELINE.md` — force/torque balance, inertia-frame conventions and contact-solver limitations.
-- `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md` — reduced one-coordinate models for thin laminae and the homogeneous solid convex hull, with explicit prior-art attribution.
-- `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md` Section 14 — signed two-contact continuation, extended reduced dynamics and 3D pose checks.
+- `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md` — reduced models for both mass idealizations, plus the signed two-contact continuation derivation and extended 3D pose checks.
 - `research/VALIDATION_AND_MILESTONE_GATES.md` — evidence levels, benchmark limits and explicit exit gates for remaining milestones.
 - `research/EXPERIMENTAL_VALIDATION_PROTOCOL.md` — specimen, motion-capture, data schema and held-out validation protocol.
 - `docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md` — Mermaid diagrams of the model and dependencies.
@@ -198,7 +197,7 @@ Reversibility does not imply computational hardness. SABNAM must not be used to 
 - `paper/SABNAM_v0.1.0_software_note.md` — software research note.
 - `paper/SABNAM_mathematical_manuscript_draft.md` — full mathematical/computational manuscript draft; explicitly not yet a novelty-cleared journal submission.
 - `paper/PUBLICATION_READINESS_CHECKLIST.md` — proof, novelty, mechanics, reproducibility and submission gates.
-- `examples/` — runnable segment-twist, synthetic winding, published zero-winding, generic Newton–Euler, thin-lamina oloid, homogeneous-solid oloid and two-contact reaction and reconstructed 3D pose examples.
+- `examples/` — runnable segment-twist, synthetic winding, published zero-winding, generic Newton–Euler, thin-lamina oloid, homogeneous-solid oloid, two-contact reaction, published-kinematics validation, and extended signed-branch 3D pose examples.
 - `tests/` — automated tests.
 
 ## Citation
