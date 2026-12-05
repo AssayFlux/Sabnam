@@ -12,6 +12,10 @@
 **Document type:** Scientific project paper and software reference  
 **Research status:** Mathematical baseline established; a regularized compliant 3-D multi-contact ODE, adaptive integration/refinement diagnostics, and a scoped frictionless simultaneous-impact resolver are implemented; frictional rigid contact, specimen calibration, physical coupling, experimental validation, novelty review and cryptographic security remain open.
 
+**Canonical execution plan:** [Three-Stage Research and Development Roadmap](ROADMAP.md)  
+**Active stage:** Stage 1 — Mathematical and Computational Foundation.
+
+
 ---
 
 ## Abstract
@@ -324,3 +328,8 @@ SABNAM provides a structured reference model connecting oloid support geometry, 
 **Project namespace:** AssayFlux  
 **License:** MIT  
 **Research contact:** See the repository issue tracker.
+
+
+## Three-stage roadmap
+
+The three-stage roadmap is the canonical execution plan for SABNAM: **Stage 1 — Mathematical and Computational Foundation; Stage 2 — Original Theory and Physical Validation; Stage 3 — Security Research and Release (conditional)**. Each stage has explicit work packages and evidence-based exit criteria. Stage 1 is active; later stages must not be described as complete before their gates are met. See [ROADMAP.md](ROADMAP.md).
