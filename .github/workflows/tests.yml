@@ -33,6 +33,7 @@ jobs:
           python examples/oloid_reduced_dynamics.py
           python examples/oloid_solid_dynamics.py
           python examples/oloid_contact_reactions.py
+          python examples/oloid_3d_pose.py
       - name: Build distributions
         if: matrix.python-version == '3.12'
         run: python -m build
