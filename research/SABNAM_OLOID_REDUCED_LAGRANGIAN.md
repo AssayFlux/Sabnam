@@ -102,7 +102,25 @@ A(\theta)=M\kappa(\theta)^2
 \widehat d^T\frac{I_b}{M}\widehat d
 \right).
 \]
-Substitution and simplification yield
+Writing \(c=\cos\theta\), the contact-axis vector is
+\[
+d=r_B-r_A=R\begin{pmatrix}
+-\sin\theta\\
+\dfrac{1+c+c^2}{1+c}\\
+-\dfrac{\sqrt{1+2c}}{1+c}
+\end{pmatrix},
+\qquad \widehat d=d/(\sqrt3R).
+\]
+Direct expansion gives the two contributions
+\[
+\|\widehat d\times r_A\|^2
+=-\frac{R^2(c^4-2c^3-8c^2-12c-6)}{12(1+c)^2},
+\]
+\[
+\widehat d^T\frac{I_b}{M}\widehat d
+=-\frac{R^2(c^4+2c^3-2c^2-8c-4)}{8(1+c)^2}.
+\]
+Their sum, multiplied by \(\kappa^2=3/[4(1+2c)]\), simplifies to
 \[
 \boxed{
 A(\theta)=
