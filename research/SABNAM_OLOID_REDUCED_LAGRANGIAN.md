@@ -145,40 +145,45 @@ The derivative is tested against a central finite difference.
 
 ## 5. Gravitational potential and reduced equation
 
-In the Kuleshov body frame, the fixed support plane has unit normal \(n(\theta)\) and equation
+The support plane in the Kuleshov body frame is
 \[
-n(\theta)\cdot x+\frac R2(2+\cos\theta)=0.
+-\sin\theta\,X+\cos\theta\,Y+\sqrt{1+2\cos\theta}\,Z
++\frac R2(2+\cos\theta)=0.
 \]
-Since \(G\) is the origin and the plane normal is unit, the centre-of-mass height is
+Its unnormalized normal is
 \[
-h_G(\theta)=\frac R2(2+\cos\theta).
+N(\theta)=(-\sin\theta,\cos\theta,\sqrt{1+2\cos\theta}),
+\quad \|N(\theta)\|=2\cos(\theta/2)
+\]
+on the open interval. The centre-of-mass height is the plane offset divided by this norm:
+\[
+h_G(\theta)=\frac{R(2+\cos\theta)}{4\cos(\theta/2)}.
 \]
 Thus
 \[
-V(\theta)=\frac12MgR(2+\cos\theta),\qquad
-V'(\theta)=-\frac12MgR\sin\theta.
+V(\theta)=\frac{MgR(2+\cos\theta)}{4\cos(\theta/2)},\qquad
+V'(\theta)=-\frac{MgR\cos\theta\sin(\theta/2)}{4(1+\cos\theta)}.
 \]
-For the Lagrangian \(L=T-V\), the one-coordinate Euler–Lagrange equation is
+For \(L=T-V\), the one-coordinate Euler–Lagrange equation is
 \[
 \boxed{
-A(\theta)\ddot\theta+
-\frac12A'(\theta)\dot\theta^2
--\frac12MgR\sin\theta=0.
+A(\theta)\ddot\theta+\frac12A'(\theta)\dot\theta^2
+-\frac{MgR\cos\theta\sin(\theta/2)}{4(1+\cos\theta)}=0.
 }
 \]
 Equivalently,
 \[
 \boxed{
 \ddot\theta=
-\frac{\frac12MgR\sin\theta-\frac12A'(\theta)\dot\theta^2}
-{A(\theta)}.
+\frac{\frac{MgR\cos\theta\sin(\theta/2)}{4(1+\cos\theta)}
+-\frac12A'(\theta)\dot\theta^2}{A(\theta)}.
 }
 \]
-The conserved mechanical energy for this ideal autonomous model is
+The conserved mechanical energy is
 \[
 E=\frac12A(\theta)\dot\theta^2+V(\theta).
 \]
-The implementation evaluates A, A-prime, V and theta-double-dot, and integrates the reduced equation with fixed-step classical RK4. The integrator is not symplectic and does not conserve energy exactly; its energy drift is tested to decrease under time-step refinement.
+The potential has stationary points at \(\theta=0\) and \(\theta=\pm\pi/2\) in this branch; the centre \(\theta=0\) is a local maximum and \(\pm\pi/2\) are minima.
 
 ## 6. Singular endpoints and limitations
 
@@ -274,3 +279,8 @@ A(\theta)\sim MR^2\frac{3(4j_p+12j_\parallel+9)}
 \quad\text{as }\theta\to\pm2\pi/3.
 \]
 The coefficient is positive for both implemented mass models. The divergence belongs to the chosen generalized coordinate: finite energy implies the generalized rate tends to zero at the boundary while the physical spin magnitude \(\kappa|\dot\theta|\) may remain bounded. This asymptotic is now covered by a numerical regression test. It does not determine what contact mode follows the boundary.
+
+
+## 11. Correction note: support-plane normalization
+
+An earlier draft used the constant term of the unnormalized plane equation directly as the height. That omitted the normal norm \(2\cos(\theta/2)\) and therefore gave an incorrect gravitational potential and acceleration law. The current source code and equations use the normalized height \(R(2+\cos\theta)/(4\cos(\theta/2))\). Regression tests check the potential derivative. Any results produced by the earlier potential are superseded and must not be cited.
