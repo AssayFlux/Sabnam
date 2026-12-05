@@ -336,3 +336,49 @@ The repository now explains the three-step reference model and its limits more c
 ### 7. Next research action
 
 Reproduce the published oloid contact geometry and no-slip kinematics, with consistent frame conventions and numerical checks. Only then formulate a candidate contact-dependent internal transport law and compare it with known mechanics, connection/holonomy theory and matrix flows.
+
+
+---
+
+## Entry 004 — Contact-reduced theory and path topology
+
+**Date:** 2026-12-05  
+**Researcher:** Md Safarujjaman  
+**Status:** Proved model-level propositions; physical reachability and novelty open
+
+### Question
+What does the exact segment-contact constraint imply for the spatial twist, and can the present internal matrix state record contact history?
+
+### Segment-contact reduction
+Let (x_0,x_1) be the endpoints of a nonzero contact segment in a plane with unit normal (n), and let (d=x_1-x_0). The no-slip equations at both endpoints are
+
+    v + omega x x0 = 0
+    v + omega x x1 = 0
+
+Subtracting yields
+
+    omega x d = 0
+
+so (omega=nu*d_hat), and (v=-nu*d_hat x x0). Since (x_0,d) lie in the support plane, (omega) is tangent to that plane and (v) is parallel to its normal. The residual is affine along the segment, so endpoint satisfaction is sufficient for the whole segment.
+
+This is a direct consequence of rigid-body kinematics and the known two-point contact mode; no novelty claim is made.
+
+### Internal-state limitation
+The matrix state obeys the standard SU(2) conjugation law. It is determined by the endpoint orientation. If the orientation closes, the matrix returns to its initial value. Thus this state does not store contact-path history.
+
+### Candidate path descriptor
+For a closed nondegenerate contact-axis loop in the support plane, define
+
+    W = (1 / 2pi) integral n dot (d_hat x d_hat_dot) dt.
+
+This is the degree/winding number of a circle map, an established topological invariant applied to the contact axis. The sampled estimator is implemented in rolling.py and tested. The example is synthetic and is not evidence that the physical oloid can realize nonzero winding.
+
+### Evidence added
+- research/SABNAM_CONTACT_REDUCED_THEORY.md
+- docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md
+- examples/segment_contact_twist.py
+- examples/contact_axis_winding.py
+- tests/test_contact_topology.py
+
+### Open falsifiable question
+Classify the winding numbers reachable by actual ideal no-slip oloid rolling, including the contact-angle domain and point/segment transitions. If only a trivial class is reachable, document the no-go theorem. Compare with Kuleshov et al. (2011), who already analyze oloid rolling and report integrable no-slip constraints.
