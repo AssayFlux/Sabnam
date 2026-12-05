@@ -103,3 +103,5 @@ This layer evaluates accelerations only after an external wrench is supplied. It
 | \(A\ddot\theta+\frac12A'\dot\theta^2+V'=0\) | dynamics.oloid_reduced_acceleration | Lagrange residual identity |
 
 The reduced equation is restricted to the open Kuleshov parameter interval and the two-uniform-thin-lamina mass model. It is not the homogeneous solid convex-hull model and has not yet been trajectory-validated.
+
+| Fixed-step RK4 integration and energy drift | dynamics.integrate_oloid_reduced | trajectory sample count and decreasing maximum energy error under step refinement |
