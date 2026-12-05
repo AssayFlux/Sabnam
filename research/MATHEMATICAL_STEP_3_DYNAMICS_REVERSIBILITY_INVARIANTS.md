@@ -266,7 +266,8 @@ and
 =2\operatorname{Re}\operatorname{tr}(Y^\dagger F(t,Y)).
 \]
 
-Therefore these quantities are not generally conserved when \(F\ne0\). A conservation claim requires an explicit condition on \(F\) and a proof.
+Therefore these quantities are not generally conserved when \(F
+e0\). A conservation claim requires an explicit condition on \(F\) and a proof.
 
 ## 9. Oloid rolling admissibility
 
@@ -391,13 +392,16 @@ The construction is precise and reversible for a prescribed pose path, but its m
 
 For a nondegenerate contact segment \(S=[x_0,x_1]\) in a fixed plane with unit normal \(n\), set \(d=x_1-x_0\). No-slip at every point of the segment is equivalent to
 \[
-\omega_s=\nu\hat d,\qquad v_s=-\nu\hat d\times x_0.
+\omega_s=
+u\hat d,\qquad v_s=-
+u\hat d\times x_0.
 \]
 It follows that \(\omega_s\cdot n=0\) and \(v_s\in\operatorname{span}(n)\). This is Proposition 1 of the consolidated contact-reduced theory; the proof subtracts endpoint constraints and uses affine residual dependence along the segment. It is a model-level consequence of standard rigid-body kinematics and the oloid's known two-point contact mode.
 
 In Pauli coordinates \(X=aI+w\cdot\sigma\), the internal flow becomes
 \[
-\dot a=0,\qquad \dot w=\nu\hat d\times w.
+\dot a=0,\qquad \dot w=
+u\hat d\times w.
 \]
 For a fixed contact axis, \(\hat d\cdot w\) is constant. For a moving axis its derivative is \(\dot{\hat d}\cdot w\), so this is not generally an invariant.
 
@@ -413,7 +417,7 @@ On an interval of persistent, nondegenerate segment contact, the unit contact ax
 \[
 W=\frac{1}{2\pi}\int_0^T n\cdot(\hat d\times\dot{\hat d})\,dt\in\mathbb Z.
 \]
-This is the standard degree of a map \(S^1\to S^1\), and is invariant under homotopies that keep the axis in-plane and nonzero. A sampled numerical estimator is implemented and tested. The current example is synthetic; physical reachability and its relation to oloid pose loops remain open.
+This is the standard degree of a map \(S^1\to S^1\), and is invariant under homotopies that keep the axis in-plane and nonzero. A sampled numerical estimator is implemented and tested. The synthetic example demonstrates the estimator. The published one-cycle oloid branch has zero winding by Proposition 4 in the consolidated theory; reachability for other initial conditions and mode transitions remains open.
 
 ## 13. Updated status
 
