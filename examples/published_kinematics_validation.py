@@ -4,7 +4,7 @@ This is a numerical reproduction of Kuleshov et al. (2011) geometry plus
 constraint checks for SABNAM's reduced 3D pose reconstruction. It is not an
 experimental validation or a full hybrid contact simulation.
 """
-from math import hypot, sqrt
+from math import hypot, sqrt, sin, cos
 from sabnam.rolling import oloid_contact_parameterization, oloid_contact_trajectories
 from sabnam.dynamics import integrate_oloid_pose, _quat_rotate
 from sabnam.geometry import cross
@@ -31,8 +31,8 @@ for mass_model in ("solid","thin_lamina"):
         p=trajectory.position_world[index]
         omega=trajectory.angular_velocity_body[index]
         contacts=(
-            (radius*__import__("math").sin(theta),
-             -radius*(0.5+__import__("math").cos(theta)),0.0),
+            (radius*sin(theta),
+             -radius*(0.5+cos(theta)),0.0),
             (0.0,radius*(0.5-__import__("math").cos(theta)/(1+__import__("math").cos(theta))),
              -radius*sqrt(1+2*__import__("math").cos(theta))/(1+__import__("math").cos(theta))),
         )
