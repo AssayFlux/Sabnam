@@ -1,6 +1,6 @@
 import math
 import pytest
-from sabnam.rolling import classify_oloid_contact_face, oloid_rolling_constraint
+from sabnam.rolling import classify_oloid_contact_face, oloid_rolling_constraint, oloid_contact_parameterization
 from sabnam.geometry import contact_geometry, cross, norm, mat_vec
 
 IDENTITY = ((1.,0.,0.), (0.,1.,0.), (0.,0.,1.))
@@ -68,3 +68,20 @@ def test_nonzero_plane_support_direction_never_exposes_whole_circle():
 def test_classifier_rejects_noncontact_pose():
     with pytest.raises(ValueError, match="not in contact"):
         classify_oloid_contact_face(IDENTITY, (0.,0.,2.))
+
+
+@pytest.mark.parametrize("theta", [-2*math.pi/3, -1.1, -0.4, 0.0, 0.7, 1.2, 2*math.pi/3])
+def test_published_contact_parameterization_has_constant_separation(theta):
+    result = oloid_contact_parameterization(theta)
+    assert result.separation == pytest.approx(math.sqrt(3.), abs=1e-10)
+    assert -1e-12 <= result.psi <= 2*math.pi/3 + 1e-12
+
+def test_published_contact_parameterization_scales_with_radius():
+    result = oloid_contact_parameterization(0.3, radius=2.5)
+    assert result.separation == pytest.approx(2.5*math.sqrt(3.))
+
+def test_published_contact_parameterization_rejects_invalid_domain():
+    with pytest.raises(ValueError):
+        oloid_contact_parameterization(math.pi)
+    with pytest.raises(ValueError):
+        oloid_contact_parameterization(0., radius=0.)
