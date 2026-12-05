@@ -28,6 +28,17 @@ def test_segment_contact_face_is_two_generators():
     assert len(face.body_generators) == 2
     assert face.segment_length == pytest.approx(math.sqrt(3.))
 
+def test_segment_length_is_sqrt_three_for_nonzero_qy_tie():
+    # R_x(pi/6)^T e_z = (0, 1/2, sqrt(3)/2), so r2-r1=q_y
+    # with q_y != 0; this checks more than the symmetric q_y=0 case.
+    angle = math.pi/6
+    c, s = math.cos(angle), math.sin(angle)
+    rotation = ((1.,0.,0.), (0.,c,-s), (0.,s,c))
+    p = _contact_translation(rotation)
+    face = classify_oloid_contact_face(rotation, p)
+    assert face.kind == "segment"
+    assert face.segment_length == pytest.approx(math.sqrt(3.))
+
 def test_segment_contact_requires_rate_parallel_to_segment():
     rotation = _ry(-math.pi/4)
     p = _contact_translation(rotation)
