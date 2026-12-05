@@ -3,8 +3,8 @@
 **Full name:** Spatial Algebraic Basis for Nonlinear Analysis of Motion  
 **Project:** AssayFlux/Sabnam  
 **Researcher:** Md Safarujjaman  
-**Version:** 1.5 — audited three-step reference construction  
-**Status:** Exploratory mathematical research programme
+**Version:** 1.6 — contact-complete kinematic reference model  
+**Status:** Exploratory mathematical research programme; point/segment ideal-contact kinematics implemented
 
 ## 1. Mission
 
@@ -213,3 +213,30 @@ The public-facing and research documentation has been expanded to make the curre
 The README is intentionally a plain project overview without embedded hyperlinks or code examples. It explains the research question, current three-step reference construction, software scope and non-claims.
 
 These audit records are preliminary. The next scientific milestone remains reproduction of published oloid contact geometry and no-slip kinematics, followed by a precise novelty question.
+
+
+## 12. Step 4 — Contact-complete kinematic closure (Alpha branch, 2026-12-05)
+
+The working Alpha branch now includes an analytic exposed-face classification for the defined oloid convex hull and a necessary-and-sufficient no-slip condition for segment contact.
+
+For a nonzero support direction, the active exposed face is a point or segment. A full generating circle cannot be the active minimum for this body: when one circle's projected direction vanishes, the other circle has a strictly lower support value. For a segment with endpoints x0 and x1, no-slip across the entire segment is equivalent to
+\[
+\omega_s\times(x_1-x_0)=0,
+\qquad v_s=-\omega_s\times x_0.
+\]
+The point-contact case fixes v_s from its single contact point. The resulting instantaneous pose derivative can drive the standard SU(2) matrix transport along a caller-prescribed admissible angular-velocity path.
+
+**Status:** Implemented, mathematically derived and tested as an ideal rigid-body kinematic constraint. The segment compatibility proposition is proved in `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md`. This is not a force-driven dynamics law and is not claimed as novel mathematics.
+
+**New software:** `src/sabnam/rolling.py`.  
+**Tests:** `tests/test_rolling_constraints.py`.
+
+### Remaining scientific gates
+
+1. Reproduce Kuleshov et al. (2011) and Dirnböck–Stachel (1997) rolling/contact results equation by equation, with matching conventions and a benchmark.
+2. Decide and document a physically justified mass/inertia, force, gravity and contact-reaction model before deriving force-driven dynamics.
+3. Derive and validate a constrained dynamics solver only after the mechanical assumptions are fixed.
+4. Investigate whether a nontrivial internal-state coupling follows from the exact contact path beyond standard co-rotation.
+5. Prove a genuinely new result or document a counterexample; obtain independent review.
+
+The new kinematic closure advances the baseline, but does not satisfy the novelty, physical-dynamics or cryptographic milestones.
