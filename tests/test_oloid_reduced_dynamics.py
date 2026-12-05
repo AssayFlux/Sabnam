@@ -177,3 +177,34 @@ def test_two_contact_reaction_wrench_closes_for_solid_and_lamina_models():
         assert torque == pytest.approx(result.required_torque_body,abs=1e-9)
 
 
+
+
+
+def test_3d_pose_integrator_preserves_support_plane_and_no_slip():
+    from sabnam.dynamics import integrate_oloid_pose, _quat_rotate
+    from sabnam.dynamics import _oloid_support_normal
+    trajectory = integrate_oloid_pose(
+        theta0=0.2,theta_rate0=0.1,total_mass=1.0,radius=1.0,
+        duration=0.1,steps=20,mass_model="solid",
+    )
+    assert len(trajectory.time)==21
+    for i,theta in enumerate(trajectory.theta):
+        q=trajectory.orientation_body_to_world[i]
+        p=trajectory.position_world[i]
+        n=_oloid_support_normal(theta)
+        mapped=_quat_rotate(q,n)
+        assert mapped == pytest.approx((0.0,0.0,1.0),abs=2e-10)
+        r_a=(math.sin(theta),-(0.5+math.cos(theta)),0.0)
+        r_b=(0.0,0.5-math.cos(theta)/(1+math.cos(theta)),
+             -math.sqrt(1+2*math.cos(theta))/(1+math.cos(theta)))
+        world_a=_quat_rotate(q,r_a)
+        world_b=_quat_rotate(q,r_b)
+        assert p[2]+world_a[2] == pytest.approx(0.0,abs=2e-9)
+        assert p[2]+world_b[2] == pytest.approx(0.0,abs=2e-9)
+        spin=trajectory.angular_velocity_body[i]
+        body_contact_velocity=tuple(
+            trajectory.com_velocity_world[i][j]
+            +_quat_rotate(q,cross(spin,r_a))[j] for j in range(3)
+        )
+        assert body_contact_velocity == pytest.approx((0.0,0.0,0.0),abs=2e-9)
+    assert max(abs(e-trajectory.energy[0]) for e in trajectory.energy)<1e-8
