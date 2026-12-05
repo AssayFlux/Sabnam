@@ -171,3 +171,8 @@ The orientation action is specified. Step 3 may investigate time-dependent pose 
 2. Standard linear algebra references for matrix algebras, unitary similarity, trace, determinant and matrix norms.
 3. Standard references on Pauli matrices and the double cover \(SU(2)\to SO(3)\).
 4. H. Dirnböck and H. Stachel, “The Development of the Oloid,” *Journal for Geometry and Graphics* (1997), for the reference oloid geometry.
+
+
+## 10. Step 3 hand-off
+
+Step 3 defines the time-dependent lift \(U(t)\), co-moving state \(Y=U^\dagger XU\), transport identity \(\dot X-[\dot U U^\dagger,X]=U\dot YU^\dagger\), and baseline choice \(\dot Y=0\). The resulting commutator equation, its inverse and standard invariants are documented in [Step 3 — Dynamics, Reversibility and Invariant Audit](MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md). These are standard consequences of the Step 2 representation, not novel claims.
