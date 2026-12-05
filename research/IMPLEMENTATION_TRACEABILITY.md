@@ -76,3 +76,16 @@ The existing Pauli, SU(2), SE(3), unitary-conjugation, circle-map degree and rig
 ## 6. Reproducibility record
 
 The Alpha CI workflow runs 78 tests and all three worked examples on Python 3.10–3.13. Python 3.12 additionally builds source/wheel distributions and runs Twine validation. Verified commit 7e8681938a4348d03e03ef8f672a3eb0e396d639 passed all configured checks. A passing workflow is software evidence, not a mathematical novelty certificate.
+
+
+## Newton–Euler mechanics baseline (2026-12-05)
+
+| Mathematical object | Implementation | Tests / scope |
+|---|---|---|
+| (I_w=RI_bR^T) | `dynamics.newton_euler_acceleration` | identity-frame and general validation |
+| (m a=F_a+mg) | `dynamics.newton_euler_acceleration` | translational force and gravity test |
+| (dot\omega=I_w^{-1}(\tau-\omega\times I_w\omega)) | `dynamics.newton_euler_acceleration` | spherical and asymmetric inertia tests |
+| (sum f_j,sum(x_j-c)\times f_j) | `dynamics.contact_wrench` | force and moment aggregation test |
+| (v+\omega\times(x-c)) | `dynamics.sticking_contact_residual` | exact zero-residual test |
+
+This layer evaluates accelerations only after an external wrench is supplied. It does not infer contact forces or solve complementarity/friction.
