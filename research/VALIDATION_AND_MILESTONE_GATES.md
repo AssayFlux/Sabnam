@@ -76,6 +76,7 @@ The Alpha CI suite is intended to verify:
 - energy-drift reduction under RK4 refinement;
 - wrench force and moment closure for the instantaneous two-point reaction split;
 - positive normal reactions in tested states;
+- independent 1001-point grid check of the instantaneous scalar self-stress friction minimizer for both mass models;
 - support-plane gap and both contact-point no-slip residuals in the reconstructed pose;
 - finite endpoint-chart metric and right-hand side;
 - Python 3.10–3.13 compatibility, examples, and package build/distribution metadata.
@@ -92,7 +93,7 @@ The CI result and exact test count must be read from the latest workflow run for
 ### M2 — Verify reconstructed 3D no-slip pose
 **Exit gate:** both contacts remain on the plane and have zero material velocity over the trajectory; quaternion norm remains one; errors decrease under time-step refinement.
 
-**Status:** new two-contact residual tests added. A dedicated step-refinement study for pose/constraint error is still required.
+**Status:** both-contact no-slip/gap checks, quaternion normalization and endpoint pose refinement tests are implemented. This is internal numerical verification on the open branch, not physical validation.
 
 ### M3 — Reconcile the reduced Lagrangian with the ENOC dynamics
 **Exit gate:** exact mass/inertia and initial-condition assumptions are recovered, or uncertainty is explicitly bounded; a complete-cycle model is compared to Figure 3 and the waveform transition is assessed.
@@ -102,7 +103,7 @@ The CI result and exact test count must be read from the latest workflow run for
 ### M4 — Close unilateral contact and friction transitions
 **Exit gate:** a mathematically specified hybrid/contact-complementarity model handles positive gap, positive normal force, complementarity, Coulomb friction, impacts and transition reset maps; independent convergence tests pass.
 
-**Status:** not implemented. The current minimum-friction result is an instantaneous feasibility diagnostic only.
+**Status:** not implemented. The current minimum-friction result is an instantaneous feasibility diagnostic only; its scalar self-stress minimization is independently checked against a dense grid, but there is no time-dependent complementarity or impact solver.
 
 ### M5 — Independent numerical/experimental validation
 **Exit gate:** a reproducible independent simulation or measured trajectory with known mass properties, contact/friction parameters and uncertainty; report position, orientation, speed, force and energy errors.
