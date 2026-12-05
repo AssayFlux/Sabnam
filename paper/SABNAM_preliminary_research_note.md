@@ -186,3 +186,16 @@ Thus the prescribed-path transport is reversible and preserves the standard inva
 For a fixed supporting plane with unit normal \(n\), define the contact set by \(n\cdot(Rb+p)=0\), require non-penetration \(n\cdot(Rb+p)\geq0\) for all \(b\in B\), and impose zero instantaneous velocity of each material contact point for ideal no-slip rolling. The detailed condition and its limitations are in the [Step 3 specification](../research/MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md). Existing research by Kuleshov, Hubbard, Peterson and Gede (2011) already treats the oloid's horizontal-plane motion and integrable no-slip constraints.
 
 This completes the three-step **reference construction**, not a claim of a new mathematical theory. An original oloid-dependent coupling, theorem or invariant remains to be discovered and independently validated.
+
+
+## 11. Alpha follow-up: contact-reduced reference theory
+
+The current Alpha branch now contains a consolidated contact-reduced model in `research/SABNAM_CONTACT_REDUCED_THEORY.md`. In segment-contact mode, no-slip at both endpoints gives
+[
+\omega_s=\nu\hat d,qquad v_s=-\nu\hat d\times x_0.
+]
+It follows that angular velocity is tangent to the support plane and the spatial linear twist component is normal to it. The proof is a direct consequence of the two endpoint no-slip equations.
+
+The existing matrix state still follows standard SU(2) conjugation and therefore cannot retain detailed contact history. A separate winding number is defined for closed planar contact-axis loops. Applying the published Kuleshov contact trajectories, the one-cycle axis remains in an open semicircle: the second component is bounded below by (7R\sqrt3/9). Hence its winding number is zero. This is a derived corollary of published trajectory equations, not a new trajectory law or a new topological invariant.
+
+The package includes a numerical contact-axis direction function, a winding estimator, automated tests, worked examples and Mermaid diagrams. Physical reachability beyond the published one-cycle branch, force-driven dynamics, and a genuinely novel internal-state law remain open. No cryptographic or post-quantum claim is made.
