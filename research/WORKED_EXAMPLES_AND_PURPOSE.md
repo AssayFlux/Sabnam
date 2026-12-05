@@ -128,7 +128,7 @@ python -m pytest
 
 **Implemented and tested:** reference algebra, transport, contact geometry, instantaneous constraints and sampled winding diagnostic.
 
-**Still open:** reachability of nonzero winding by a physical oloid; force-driven dynamics; contact transitions; a genuinely novel law or theorem; independent review.
+**Still open:** winding reachability beyond the published one-cycle branch; force-driven dynamics; contact transitions; a genuinely novel law or theorem; independent review.
 
 ## 10. Intended use and prohibited inference
 
