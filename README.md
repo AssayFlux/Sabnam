@@ -128,7 +128,7 @@ This is the standard degree of a circle map applied to the contact axis, not a n
 | `algebra.py` | Complex 2×2 matrix operations, Pauli conversion, commutator and matrix norms/invariants |
 | `transport.py` | SU(2) rotation lifts, conjugation, inverse and constant-angular-velocity transport |
 | `geometry.py` | Oloid support minimum, contact gap, no-slip residual and instantaneous pose kinematics |
-| `rolling.py` | Contact-face classification, no-slip twist, published benchmarks and contact-axis winding diagnostic |
+| `rolling.py` | Contact-face classification, no-slip twist, published contact benchmarks, contact-axis direction and winding diagnostics |
 
 ## Install and test
 
@@ -183,7 +183,7 @@ Reversibility does not imply computational hardness. SABNAM must not be used to 
 - `research/RELEASE_AUDIT_v0.1.0.md` — release scope and archival caveats.
 - `docs/ZENODO_RELEASE_CHECKLIST.md` — Zenodo deposit steps.
 - `paper/SABNAM_v0.1.0_software_note.md` — software research note.
-- `examples/` — runnable instantaneous-twist and contact-axis winding examples.
+- `examples/` — runnable segment-twist, synthetic winding and published zero-winding examples.
 - `tests/` — automated tests.
 
 ## Citation
