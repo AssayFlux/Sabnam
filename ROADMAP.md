@@ -274,17 +274,18 @@ If no defensible hardness basis emerges, the correct outcome is to publish the n
 
 ## 5. Current status snapshot — 2026-12-05
 
-**Active:** Stage 1.
+**Completed:** Stage 1 — internal software/documentation baseline, subject to the exact-commit CI result. **Next active stage:** Stage 2 — Original Theory and Physical Validation. External solver review and physical validation remain explicit evidence obligations.
 
 **Known implemented foundation:** compliant finite-site contact ODE, adaptive RK4 step-doubling/refinement diagnostics, and finite-contact frictionless simultaneous-impact reference solver, alongside the earlier oloid geometry, reduced dynamics and matrix transport components.
 
-**Immediate Stage 1 priorities:**
-1. Audit and test scale invariance and dimensional consistency.
-2. Add independent impact-solver oracle cases and randomized/property tests.
-3. Review geometry/contact tolerances and degeneracies.
-4. Clarify adaptive-integrator error-statistic semantics and update stale descriptions.
-5. Specify the persistent-contact/frictional hybrid model before implementation.
-6. Synchronize all scientific documents and record exact CI evidence.
+**Stage 1 internal close-out deliverables:**
+1. Randomized one-contact analytic effective-mass oracle tests.
+2. Mass/inertia covariance tests over factors from 10^-9 to 10^9.
+3. Quaternion-antipode regression and corrected adaptive-integrator documentation.
+4. Explicit separation of compliant persistent contact and instantaneous frictionless impact.
+5. Updated completion, validation, traceability and numerical-remediation records.
+
+**Outstanding evidence (not claimed complete):** external independent multi-contact solver comparison, near-singular active-set conditioning review, stiff-ODE reference comparison, independent proof review and specimen experiment.
 
 **Not yet established:** complete rigid frictional hybrid solver; specimen-calibrated traction; unique physical SU(2) connection; independent physical validation; independently reviewed novelty; cryptographic construction or hardness proof.
 
@@ -299,3 +300,12 @@ If no defensible hardness basis emerges, the correct outcome is to publish the n
 | 2026-12-05 | Consolidate the programme into three gated stages: foundation; original theory/physical validation; conditional security research. |
 | 2026-12-05 | Keep mechanics and cryptographic claims separate. No hardness or quantum-resistance claim follows from the current geometry or matrix transport. |
 | 2026-12-05 | Maintain `Alpha` as the controlled working branch. |
+
+
+## 7. Stage 1 close-out decision — 2026-12-05
+
+The Stage 1 internal reference-foundation gate is closed. The close-out includes randomized single-contact impact comparisons against an independently derived effective-mass formula, mass/inertia covariance tests over nine orders of magnitude, quaternion antipode invariance regression, clarified adaptive error-statistic semantics, and synchronized scientific documentation.
+
+The scope decision is explicit: the regularized compliant ODE is the persistent-contact continuous-time reference; the frictionless Newton-restitution LCP is an instantaneous rigid-impact reference. A general rigid Coulomb hybrid solver, exact static friction, full stick/slip event handling and specimen-specific traction are not claimed as implemented.
+
+The exact-commit CI result is the final software gate. External multi-contact solver comparison and independent proof review remain quality-assurance obligations; physical characterization and held-out experiment are Stage 2. Stage 2 may proceed, but none of those open obligations may be represented as completed.
