@@ -148,3 +148,8 @@ The package is useful for mathematical education, reproducible kinematic experim
 5. `research/SABNAM_CONTACT_REDUCED_THEORY.md`
 6. `docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md`
 7. `research/LITERATURE_AND_NOVELTY_AUDIT.md`
+
+
+## Example: generic Newton–Euler acceleration
+
+Run `python examples/rigid_body_dynamics.py`. It evaluates translational and angular acceleration for a generic rigid body from a supplied external wrench. It is intentionally not called an oloid simulation: the oloid's mass distribution and contact reactions have not yet been closed.
