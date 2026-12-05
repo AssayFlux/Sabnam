@@ -158,3 +158,9 @@ Milestones are gates, not calendar promises. Documentation alone does not comple
 ## 9. Definition of success
 
 SABNAM succeeds scientifically by producing precise definitions, correct proofs, reproducible results and a transparent account of what is new and what is established. It does not succeed merely by producing complicated equations, large codebases, or security claims.
+## Step 2 status — documented baseline
+
+The internal factor is now specialized to \(\mathcal A=M_2(\mathbb C)\cong\mathbb C^4\), giving the working state space \(SE(3)\times M_2(\mathbb C)\) of real dimension 14. Spatial orientation acts by \(\alpha_R(X)=U_RXU_R^\dagger\), using the standard double cover \(SU(2)\to SO(3)\). Translation acts trivially in this reference model. The algebra and action are established mathematics, not a novelty claim. See [Step 2 specification](research/MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md).
+
+**Remaining validation:** verify conventions, check the group-action identities and implementation, and compare with representation theory and geometric mechanics. Step 3 dynamics have not started.
+
