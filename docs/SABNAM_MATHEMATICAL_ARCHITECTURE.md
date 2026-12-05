@@ -123,7 +123,7 @@ flowchart TD
     G --> J["Euler–Lagrange equation"]
     I --> J
     J --> K["theta_ddot"]
-    K --> L["Numerical integration not yet implemented"]
+    K --> L["Fixed-step RK4; energy drift decreases under refinement"]
 ```
 
 This reduced model uses two uniform zero-thickness laminae, not a homogeneous solid convex hull. The singular parameter endpoints are excluded. See the derivation note for all assumptions.
