@@ -273,7 +273,7 @@ The compliant ODE now has an RK4 step-doubling adaptive integrator with componen
 
 A finite-contact rigid impact resolver implements the frictionless Newton restitution complementarity problem using the Delassus matrix and exhaustive active-set enumeration. It is limited to 16 simultaneous contacts and uses a deterministic lexicographic tie-break for redundant active sets. It is not a frictional impact law or a persistent-contact time integrator.
 
-The exact model equations, energy identity, implementation boundary and tests are recorded in the [Step 1 completion note](research/STEP_1_MECHANICS_COMPLETION.md). Hand-derived reference cases are listed in [Step 1 analytical benchmarks](benchmarks/STEP_1_ANALYTICAL_BENCHMARKS.md).
+The exact model equations, energy identity, implementation boundary and tests are recorded in the [Step 1 completion note](research/STEP_1_MECHANICS_COMPLETION.md). Hand-derived reference cases are listed in [Step 1 analytical benchmarks](benchmarks/STEP_1_ANALYTICAL_BENCHMARKS.md). Numerical audit corrections and remaining independent verification obligations are tracked in [the Numerical Reliability Remediation Record](research/NUMERICAL_RELIABILITY_REMEDIATION.md).
 
 ## 4.2 Security research boundary
 
