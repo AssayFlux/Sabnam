@@ -105,3 +105,15 @@ This layer evaluates accelerations only after an external wrench is supplied. It
 The reduced equation is restricted to the open Kuleshov parameter interval and the two-uniform-thin-lamina mass model. It is not the homogeneous solid convex-hull model and has not yet been validated against a physical experiment or the original authors' numerical data.
 
 | Fixed-step RK4 integration and energy drift | dynamics.integrate_oloid_reduced | trajectory sample count and decreasing maximum energy error under step refinement |
+
+
+## Homogeneous solid convex-hull model
+
+| Mathematical object | Implementation | Validation |
+|---|---|---|
+| Exact \(I_\parallel,I_\perp\) from elliptic integrals | dynamics.oloid_homogeneous_solid_inertia_tensor | published Huisman (2026) values |
+| \(K(3/4),E(3/4)\) | dynamics._oloid_complete_elliptic_ke | principal-moment regression values |
+| Solid-body \(A(\theta)\) and \(A'(\theta)\) | dynamics.oloid_solid_reduced_mass_coefficient / derivative | finite-difference derivative test |
+| Solid-body reduced acceleration and RK4 | dynamics.oloid_solid_reduced_acceleration / integrate_oloid_solid_reduced | energy-drift refinement test |
+
+The exact inertia is prior art, not a SABNAM result. The reduced equation remains conditional on the published one-coordinate ideal two-contact branch.
