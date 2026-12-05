@@ -127,3 +127,21 @@ flowchart TD
 ```
 
 This reduced model uses two uniform zero-thickness laminae, not a homogeneous solid convex hull. The singular parameter endpoints are excluded. See the derivation note for all assumptions.
+
+
+## 10. Two distinct oloid mass models
+
+```mermaid
+flowchart TD
+    A["Published oloid two-contact kinematics"] --> C["Generalized kinetic energy"]
+    B["Thin lamina assembly inertia"] --> C
+    D["Huisman 2026 exact solid convex-hull inertia"] --> C
+    C --> E["A(theta), A-prime(theta)"]
+    F["Published COM height and gravity"] --> G["Euler-Lagrange equation"]
+    E --> G
+    G --> H["Reduced theta acceleration"]
+    H --> I["RK4 trajectory and energy diagnostic"]
+    J["Independent contact-force feasibility"] -. "not yet closed" .-> H
+```
+
+The two inertia models are separate idealizations and must never be conflated. The homogeneous-solid tensor is attributed to Huisman (2026); SABNAM's implementation is a reproduction and coordinate mapping of that published result.
