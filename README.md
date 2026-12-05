@@ -10,7 +10,7 @@
 **Working branch:** Alpha  
 **Software version:** 0.1.0 (pre-alpha research development)  
 **Document type:** Scientific project paper and software reference  
-**Research status:** Mathematical baseline established; a regularized compliant 3-D multi-contact ODE and its model-specific well-posedness theorem are implemented; rigid impacts, specimen calibration, physical coupling, experimental validation, novelty review and cryptographic security remain open.
+**Research status:** Mathematical baseline established; a regularized compliant 3-D multi-contact ODE, adaptive integration/refinement diagnostics, and a scoped frictionless simultaneous-impact resolver are implemented; frictional rigid contact, specimen calibration, physical coupling, experimental validation, novelty review and cryptographic security remain open.
 
 ---
 
@@ -243,7 +243,7 @@ The Python package is in src/sabnam. Its principal modules are:
 | transport.py | SU(2) lifts, conjugation and inverse transport |
 | geometry.py | Oloid support geometry, gaps and rigid-body kinematics |
 | rolling.py | Contact-face classification, no-slip constraints and contact-axis diagnostics |
-| dynamics.py | Newton–Euler baseline, reduced Lagrangian dynamics, pose reconstruction and instantaneous reaction diagnostics |
+| dynamics.py | Newton–Euler baseline, reduced Lagrangian dynamics, pose reconstruction and instantaneous reaction diagnostics |\n| compliant_contact.py | Regularized finite-site compliant 3-D contact ODE |\n| integration.py | Adaptive RK4 step-doubling and N/2N/4N refinement diagnostics |\n| rigid_impact.py | Finite-contact frictionless Newton-restitution simultaneous impact LCP |
 
 Examples are in examples/ and automated tests are in tests/. The project targets Python 3.10–3.13.
 
@@ -268,7 +268,7 @@ A passing test suite demonstrates that the tested implementation satisfies its p
 
 The following goals remain open or only partially closed:
 
-1. A general rigid hybrid contact/impact solver with exact unilateral complementarity, set-valued sticking, stick/slip transitions, simultaneous impact handling and documented event selection. The implemented compliant finite-site solver is a distinct model.
+1. A complete rigid hybrid contact/impact solver remains open. A finite-contact frictionless simultaneous normal-impact resolver is implemented for up to 16 contacts; frictional impulses, exact set-valued sticking, persistent rigid contact, event localization and general stick/slip transitions remain open. The compliant finite-site solver is a distinct continuous-time model.
 2. Global existence and uniqueness for the implemented regularized compliant ODE is proved in research/REGULARIZED_CONTACT_MODEL_AND_WELLPOSEDNESS.md. A theorem for rigid set-valued multi-contact friction and impacts remains open.
 3. A physically justified distributed traction law for the actual manufactured oloid specimen, supported by specimen and contact measurements.
 4. A uniquely derived physical SU(2) connection, or a proof that the physical data determine only a gauge-equivalence class.
@@ -279,9 +279,9 @@ The following goals remain open or only partially closed:
 
 These goals are not interchangeable. A compliant regularization can yield a tractable ODE but is not the same model as rigid Coulomb impact. A proof for the regularized model cannot be transferred to a set-valued dry-friction law without a separate argument. A geometric connection is not physically unique merely because it can be written down. Reversibility and complex-valued state variables do not imply one-wayness or post-quantum security.
 
-The compliant model equations, implementation, dissipation identity and global well-posedness proof are maintained in [the Regularized Contact Model and Well-Posedness Note](research/REGULARIZED_CONTACT_MODEL_AND_WELLPOSEDNESS.md). The complete proof obligations, model distinctions and exit evidence for all eight goals are maintained in [the Eight-Gate Completion Dossier](research/EIGHT_GATE_COMPLETION_DOSSIER.md).
+The compliant model equations, implementation, dissipation identity and global well-posedness proof are maintained in [the Regularized Contact Model and Well-Posedness Note](research/REGULARIZED_CONTACT_MODEL_AND_WELLPOSEDNESS.md). The adaptive integrator, refinement diagnostic, finite frictionless impact LCP and their exact scope are documented in [the Step 1 Mechanics Completion Record](research/STEP_1_MECHANICS_COMPLETION.md). The complete proof obligations, model distinctions and exit evidence for all eight goals are maintained in [the Eight-Gate Completion Dossier](research/EIGHT_GATE_COMPLETION_DOSSIER.md).
 
-## 6. Research and publication integrity
+### 4.1 Step 1 numerical engine extensions\n\nThe compliant ODE now has an RK4 step-doubling adaptive integrator with componentwise absolute/relative error control. A separate N/2N/4N fixed-step refinement diagnostic reports observed final-state differences; it is a diagnostic rather than a convergence proof.\n\nA finite-contact rigid impact resolver implements the frictionless Newton restitution complementarity problem using the Delassus matrix and exhaustive active-set enumeration. It is limited to 16 simultaneous contacts and uses a deterministic lexicographic tie-break for redundant active sets. It is not a frictional impact law or a persistent-contact time integrator.\n\nThe exact model equations, energy identity, implementation boundary and tests are recorded in the Step 1 completion note.\n\n## 6. Research and publication integrity
 
 SABNAM uses an evidence hierarchy that distinguishes analytic reproduction, numerical consistency, independent benchmarking and physical experiment. Published oloid geometry and rolling relations are attributed to the relevant literature [1,2]. The homogeneous-solid inertia result is attributed to Huisman [3]. Standard Lie-group and geometric-mechanics structures are not claimed as original discoveries [4,5].
 
