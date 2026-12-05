@@ -305,3 +305,31 @@ def test_3d_pose_quaternion_and_trajectory_errors_converge_under_refinement():
     assert endpoint_error(medium,fine)<endpoint_error(coarse,medium)
     for sample in fine.orientation_body_to_world:
         assert sum(x*x for x in sample)==pytest.approx(1.0,abs=2e-14)
+
+
+
+@pytest.mark.parametrize("mass_model",["solid","thin_lamina"])
+def test_contact_self_stress_friction_minimum_beats_independent_grid(mass_model):
+    from sabnam.dynamics import oloid_two_contact_reactions
+    from sabnam.geometry import dot
+    theta,rate,mass,radius=0.47,0.38,1.1,0.3
+    result=oloid_two_contact_reactions(theta,rate,mass,radius,mass_model=mass_model)
+    assert result.normal_a>0 and result.normal_b>0
+    d=(-math.sin(theta),(1+math.cos(theta)+math.cos(theta)**2)/(1+math.cos(theta)),
+       -math.sqrt(1+2*math.cos(theta))/(1+math.cos(theta)))
+    length=math.sqrt(dot(d,d))
+    axis=tuple(x/length for x in d)
+    lam=result.self_stress_parameter
+    fa0=tuple(result.friction_a_body[i]-lam*axis[i] for i in range(3))
+    fb0=tuple(result.friction_b_body[i]+lam*axis[i] for i in range(3))
+    parallel_b=dot(fb0,axis)
+    low,high=min(0.0,parallel_b),max(0.0,parallel_b)
+    grid=[]
+    for index in range(1001):
+        candidate=low+(high-low)*index/1000
+        fa=tuple(fa0[i]+candidate*axis[i] for i in range(3))
+        fb=tuple(fb0[i]-candidate*axis[i] for i in range(3))
+        norm_a=math.sqrt(dot(fa,fa))/result.normal_a
+        norm_b=math.sqrt(dot(fb,fb))/result.normal_b
+        grid.append(max(norm_a,norm_b))
+    assert result.minimum_friction_coefficient <= min(grid)+2e-8
