@@ -5,6 +5,6 @@ type: software
 authors:
   - family-names: Safarujjaman
     given-names: Md
-repository-code: "https://github.com/AssayFlux/Binary"
+repository-code: "https://github.com/AssayFlux/Sabnam"
 license: MIT
 version: 0.1.0
