@@ -549,6 +549,6 @@ The standard trigonometric integral
 \int_0^{2\pi}\frac{d\chi}{a-b\sin^2\chi}
 =\frac{2\pi}{\sqrt{a(a-b)}}\qquad(a>b>0)
 \]
-with \(a=4,b=3\) equals \(\pi\). Hence \(\Delta\varphi=4\pi-4\pi=0\). The direction therefore returns to its initial value and its degree is \(W=\Delta\varphi/(2\pi)=0\). \(\square\)
+with \(a=4,b=3\) equals \(\pi\). Hence \(\Delta\varphi=4\pi-4\pi=0\). The direction therefore returns to its initial value and its degree is \(W=\Delta\varphi/(2\pi)=0\). Since both \(n_b(2\pi)=n_b(0)\) and \(\hat d_b(2\pi)=\hat d_b(0)\), and their world images are fixed/closed, the initial and final rotations agree on two independent vectors. Hence \(R(2\pi)=R(0)\) in \(SO(3)\): the signed cycle has trivial orientation holonomy. The corresponding \(SU(2)\) lift may end at either sign of its initial lift; conjugation is insensitive to that sign. \(\square\)
 
 The API \`oloid_extended_contact_axis_turning_density\` evaluates \(\rho\). Tests compare it with a centered finite-difference derivative of the contact frame and numerically integrate it over a full cycle. This proposition concerns the geometric signed branch and its ideal no-slip pose lift. It does not assert that every such cycle is physically realizable under unilateral contact: the negative-normal counterexample above shows that some kinematic trajectories lose contact feasibility. This is a derived branch-specific result, not a claim of a new general topological invariant.
