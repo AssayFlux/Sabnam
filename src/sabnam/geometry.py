@@ -97,11 +97,26 @@ def oloid_support_minimum(direction_body: Iterable[float], *, tol: float = 1e-12
             points.append(c2.point)
     return OloidSupport(minimum, tuple(points), tuple(active), degenerate)
 
+def _rotation3(rotation: Iterable[Iterable[float]], tol: float) -> tuple[Vec3, Vec3, Vec3]:
+    rows = tuple(_v3(row) for row in rotation)
+    if len(rows) != 3:
+        raise ValueError("rotation must be a 3x3 matrix")
+    for i in range(3):
+        for j in range(3):
+            target = 1.0 if i == j else 0.0
+            if abs(dot(rows[i], rows[j])-target) > tol:
+                raise ValueError("rotation matrix must be orthonormal")
+    det = dot(rows[0], cross(rows[1], rows[2]))
+    if abs(det-1.0) > tol:
+        raise ValueError("rotation matrix must have determinant +1")
+    return rows  # type: ignore[return-value]
+
 def contact_geometry(
     rotation: tuple[Vec3, Vec3, Vec3], translation: Iterable[float],
     plane_normal: Iterable[float] = (0.0, 0.0, 1.0), *, tol: float = 1e-9
 ) -> ContactGeometry:
     """Signed support gap for plane n dot x=0; R maps body to world."""
+    rotation = _rotation3(rotation, tol)
     p, n = _v3(translation), _v3(plane_normal)
     nn = norm(n)
     if nn <= tol:
@@ -120,3 +135,27 @@ def no_slip_residual(
     w, v, x = _v3(angular_velocity), _v3(linear_velocity), _v3(world_contact_point)
     wx = cross(w, x)
     return (v[0]+wx[0], v[1]+wx[1], v[2]+wx[2])
+
+
+def no_slip_linear_velocity(
+    angular_velocity: Iterable[float],
+    world_contact_points: Iterable[Iterable[float]],
+    *, tol: float = 1e-9,
+) -> Vec3:
+    """Solve v=-omega×x for a finite contact-point set.
+
+    A single contact point always determines the translational velocity.
+    Multiple simultaneous contacts are compatible only when the same v
+    satisfies every pointwise no-slip equation.
+    """
+    omega = _v3(angular_velocity)
+    points = tuple(_v3(point) for point in world_contact_points)
+    if not points:
+        raise ValueError("at least one contact point is required")
+    first = cross(omega, points[0])
+    velocity = (-first[0], -first[1], -first[2])
+    for point in points[1:]:
+        residual = no_slip_residual(omega, velocity, point)
+        if norm(residual) > tol:
+            raise ValueError("contact set is incompatible with pure no-slip motion")
+    return velocity
