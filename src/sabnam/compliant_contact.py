@@ -86,16 +86,19 @@ class ContactParameters:
     normal_damping: float
     friction_coefficient: float
     slip_regularization_speed: float
+    penetration_regularization_length: float
 
     def __post_init__(self) -> None:
         vals = (self.normal_stiffness, self.normal_damping,
-                self.friction_coefficient, self.slip_regularization_speed)
+                self.friction_coefficient, self.slip_regularization_speed,
+                self.penetration_regularization_length)
         if not all(isfinite(float(x)) for x in vals):
             raise ValueError("contact parameters must be finite")
         if self.normal_stiffness <= 0 or self.normal_damping < 0:
             raise ValueError("stiffness must be positive and damping nonnegative")
-        if self.friction_coefficient < 0 or self.slip_regularization_speed <= 0:
-            raise ValueError("friction must be nonnegative and regularization speed positive")
+        if (self.friction_coefficient < 0 or self.slip_regularization_speed <= 0
+                or self.penetration_regularization_length <= 0):
+            raise ValueError("friction and regularization scales must be nonnegative/positive")
 
 
 @dataclass(frozen=True)
@@ -153,7 +156,7 @@ def _contact_forces(
             vt_norm = sqrt(dot(vt, vt))
             penetration = max(-gap, 0.0)
             # Continuous, locally-Lipschitz Kelvin-Voigt normal law.
-            activation = penetration / (penetration + params.slip_regularization_speed)
+            activation = penetration / (penetration + params.penetration_regularization_length)
             fn = params.normal_stiffness*penetration
             fn += params.normal_damping*activation*max(-vn, 0.0)
             # Smooth Coulomb-like regularization: no set-valued static branch.
