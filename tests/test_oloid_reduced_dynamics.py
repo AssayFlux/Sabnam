@@ -10,7 +10,9 @@ from sabnam.dynamics import (
 
 def test_two_lamina_inertia_tensor_about_midpoint():
     inertia = oloid_two_lamina_inertia_tensor(2.0, 1.0)
-    assert inertia == pytest.approx(((1.25, 0, 0), (0, 0.5, 0), (0, 0, 1.25)))
+    assert inertia[0] == pytest.approx((1.25, 0, 0))
+    assert inertia[1] == pytest.approx((0, 0.5, 0))
+    assert inertia[2] == pytest.approx((0, 0, 1.25))
 
 
 def test_reduced_inertia_closed_form_and_even_symmetry():
