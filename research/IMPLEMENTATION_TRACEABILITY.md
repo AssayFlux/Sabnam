@@ -155,6 +155,11 @@ This is a 3D pose reconstruction of the one-coordinate reduced branch. It is not
 | Finite body angular velocity | dynamics.oloid_extended_angular_velocity_body | two-sided continuity at both endpoints |
 | Reduced continuation through chart edge | dynamics.integrate_oloid_extended_reduced | both mass models, energy and refinement |
 | 3D pose continuation | dynamics.integrate_oloid_extended_pose | both contact gaps, both no-slip residuals, quaternion and pose refinement |
+| Closed-form signed metric derivative \(g_\chi\) | dynamics.oloid_endpoint_regularized_metric_derivative | centered finite-difference comparison for both mass models |
+| Square-root mass scaling of \(g\) and \(g_\chi\) | dynamics.oloid_endpoint_regularized_metric / derivative | mass 1 versus mass 4 scaling regression |
+| Signed-branch angular acceleration | dynamics.oloid_extended_two_contact_reactions | analytic derivative of \(K\dot\chi\hat d\) and wrench compatibility |
+| Extended two-contact reactions | dynamics.oloid_extended_two_contact_reactions | force and moment closure at interior and endpoint states |
+| Extended Coulomb self-stress minimizer | dynamics.oloid_extended_two_contact_reactions | independent 1001-point grid comparison for both mass models |
 
 The extended coordinate continues the same two-segment support face across the signed sheets. It does not switch to point contact and does not solve unilateral complementarity, impacts, stick-slip or reaction feasibility on the extended path.
 
@@ -173,3 +178,6 @@ The pose model remains a reconstruction on one reduced branch. These tests do no
 
 
 The instantaneous two-contact self-stress minimizer is additionally checked against an independent 1001-point grid over its admissible cancellation interval for both mass models (`test_contact_self_stress_friction_minimum_beats_independent_grid`). This validates the scalar minimizer against a numerical oracle on tested states; it does not validate a distributed contact traction or a time-dependent hybrid contact law.
+
+
+The signed-branch reaction diagnostic is instantaneous. It reports negative normal loads as infeasible and does not clip them, but it does not integrate complementarity, impacts or stick-slip. Its current evidence is pointwise wrench closure and scalar self-stress minimization on tested states, not proof of continuous contact persistence.
