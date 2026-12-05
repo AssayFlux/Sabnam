@@ -13,7 +13,7 @@ from .transport import (
     inverse_transport_matrix, su2_from_rotation_vector, transport_matrix,
 )
 from .geometry import (
-    ContactGeometry, OloidSupport, contact_geometry, no_slip_residual,
+    ContactGeometry, OloidSupport, contact_geometry, no_slip_linear_velocity, no_slip_residual,
     oloid_support_minimum,
 )
 
@@ -25,6 +25,6 @@ __all__ = [
     "compose_lifts", "constant_angular_velocity_transport",
     "inverse_transport_matrix", "su2_from_rotation_vector", "transport_matrix",
     "ContactGeometry", "OloidSupport", "contact_geometry", "no_slip_residual",
-    "oloid_support_minimum",
+    "oloid_support_minimum", "no_slip_linear_velocity",
 ]
 __version__ = "0.1.0"
