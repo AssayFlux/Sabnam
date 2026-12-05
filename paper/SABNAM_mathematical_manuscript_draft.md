@@ -461,7 +461,44 @@ internal connection. These remain explicit research gates. No cryptographic
 hardness or post-quantum security follows from the present mechanics.
 
 
-## 11. Conclusion
+## 11. Regularized 3-D multi-contact dynamics and well-posedness
+
+A separate compliant finite-site contact model is now implemented. Let the finite body contact samples be b_j and the fixed support planes be (n_l,d_l). For a scalar-first unit quaternion q and centre position p, define
+
+\[
+g_{j\ell}=n_\ell\cdot(p+R(q)b_j)-d_\ell,\quad
+\delta_{j\ell}=(-g_{j\ell})_+.
+\]
+With contact-point velocity u = v+R(q)(omega×b_j), normal speed u_n=n_l·u and tangential velocity u_t=u-u_n n_l, the constitutive law is
+\[
+a(\delta)=\frac{\delta}{\delta+\ell},\quad
+N=k\delta+c\,a(\delta)(-u_n)_+,
+\]
+\[
+T=-\mu N\frac{u_t}{\sqrt{\|u_t\|^2+v_s^2}},\qquad
+F=Nn_l+T.
+\]
+The rigid-body equations use Newton–Euler dynamics with body-frame inertia and quaternion kinematics. Forces and moments from every supplied sample-plane pair are summed.
+
+### 11.1 Dissipation proposition
+
+For the continuous model, define the penalty potential V = Σ(k/2)δ². The spring power cancels V-dot, the penetration-activated normal damping has nonpositive power, and the regularized tangential law satisfies
+\[
+T\cdot u_t=-\mu N\frac{\|u_t\|^2}{\sqrt{\|u_t\|^2+v_s^2}}\le0.
+\]
+Therefore the total kinetic, gravitational and penalty energy is non-increasing in the absence of other applied loads.
+
+### 11.2 Global well-posedness theorem for the selected compliant law
+
+**Theorem 5.** For finite contact and plane sets, positive mass, symmetric positive-definite body inertia, constant gravity, k > 0, c >= 0, mu >= 0, ell > 0 and v_s > 0, every initial condition with unit quaternion has a unique solution for all nonnegative time.
+
+**Proof.** The positive-part and penetration-activation maps are locally Lipschitz; the regularized tangential map has bounded derivative. Thus the vector field on the unit-quaternion state manifold is locally Lipschitz. Quaternion norm is preserved by q-dot = q⊗(0,omega)/2. Because the finite body contact sites and the rotation group are bounded, the penetration grows at most linearly in centre position, while contact-point speed grows at most linearly in translational and angular speed. The constitutive law therefore bounds total contact force and torque by C(1+||p||+||v||+||omega||). Taking the scalar product of the Euler equation with omega cancels the gyroscopic term, yielding a linear upper bound for the growth of angular speed in terms of the same state norm. The translational equations give the corresponding bound for p and v. Gronwall's inequality then prevents finite-time blow-up. The local solution extends globally, and local uniqueness extends with it. ∎
+
+The full estimate and all hypotheses are recorded in research/REGULARIZED_CONTACT_MODEL_AND_WELLPOSEDNESS.md.
+
+**Scope.** This theorem is for the implemented compliant finite-site ODE only. The regularized friction law has no exact static-friction branch. The model has no rigid complementarity solve or impulsive impact reset. It is not a theorem for set-valued rigid Coulomb contact, simultaneous impacts or a continuum traction measure. The implementation uses fixed-step RK4, so stiff penalty cases require time-step convergence checks.
+
+## 12. Conclusion
 
 For the stated convex-hull oloid model, the minimum support face is a point or a segment, and ideal no-slip over a segment is equivalent to angular velocity being parallel to that segment with translation fixed by one endpoint. Standard \(SU(2)\) conjugation transports a matrix along a prescribed admissible orientation path but does not retain the detailed contact history. The contact-axis winding number is a standard degree-theoretic descriptor defined only for closed nondegenerate planar loops. Reduced one-coordinate Lagrangian models provide reproducible numerical baselines under two explicitly distinct mass assumptions.
 
