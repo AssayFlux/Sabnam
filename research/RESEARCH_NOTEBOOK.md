@@ -378,6 +378,7 @@ This is the degree/winding number of a circle map, an established topological in
 - docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md
 - examples/segment_contact_twist.py
 - examples/contact_axis_winding.py
+- examples/published_contact_axis.py
 - tests/test_contact_topology.py
 
 ### New result derived from the published trajectory
