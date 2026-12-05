@@ -147,3 +147,12 @@ The central document is [SABNAM Contact-Reduced Geometric–Algebraic Theory](re
 - Proposition 4: every closed contact-axis path within the published Kuleshov horizontal-plane branch has winding zero, since its second coordinate is bounded below by 7R√3/9.
 
 The winding number is the standard degree of a circle map, applied to the oloid contact axis. It is not claimed as a new topological invariant. The published horizontal-plane branch is classified as zero for every closed path within its contact-axis image; winding across point-contact transitions or other geometries remains open. See [the architecture diagrams](docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md) and [worked examples](research/WORKED_EXAMPLES_AND_PURPOSE.md).
+
+
+## Validation status update — 5 December 2026
+
+The current Alpha implementation now reproduces the published Kuleshov contact-point geometry and verifies both simultaneous contact-point no-slip constraints in its reconstructed 3D open-branch pose. It also includes reduced Lagrangian models, instantaneous contact-reaction/friction diagnostics, and an endpoint-regularized coordinate chart.
+
+This does not yet constitute a full hybrid force-driven rolling theory. The ENOC 2011 generalized-speed Figure 3 is a qualitative prior-art target, but the source lacks machine-readable trajectories and complete mass/inertia/initial-condition metadata; the current integrator also lacks a derived contact-mode continuation. No quantitative full-cycle match or physical experiment is claimed.
+
+The next work is explicitly evidence-gated in research/VALIDATION_AND_MILESTONE_GATES.md. Physical measurements must follow research/EXPERIMENTAL_VALIDATION_PROTOCOL.md. The north-star question of a genuinely new internal coupling remains open, and cryptographic work remains conditional and unstarted.
