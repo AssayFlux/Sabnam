@@ -107,3 +107,19 @@ This standard unitary transport is reversible for a known pose path and preserve
 See [Step 3 specification](research/MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md).
 
 The three-step reference construction is documented. The north-star scientific challenge remains: find a well-motivated oloid-dependent coupling or property that is genuinely distinct from established mathematics, and prove it.
+
+
+## Current status after the reference construction
+
+As of 5 December 2026, the three-step reference model is documented:
+- Step 1 defines the candidate spatial/internal state space.
+- Step 2 selects the established algebra \(M_2(\mathbb C)\) and its standard SU(2)-based rotation action.
+- Step 3 derives the prescribed-path unitary-conjugation transport and audits its inverse and standard invariants.
+
+The current Python package implements only the scalar complex-rotation baseline. It does not yet implement oloid contact geometry, matrix transport or a physical rolling solver.
+
+A targeted literature audit has identified prior work on oloid geometry and rolling, the SU(2)-SO(3) representation, rigid-body twists and isospectral matrix flows. The reference equations are not claimed as original mathematical discoveries.
+
+**The open north-star question:** can the oloid's actual contact geometry justify an internal-state coupling or theorem that is mathematically meaningful and not reducible to established geometric mechanics, representation theory, connection/holonomy theory or matrix dynamics?
+
+See the literature audit, worked examples and repository audit for the current evidence and limitations.
