@@ -1,7 +1,7 @@
 # SABNAM Masterplan
 
 **Full name:** Spatial Algebraic Basis for Nonlinear Analysis of Motion  
-**Project:** AssayFlux/Binary  
+**Project:** AssayFlux/Sabnam  
 **Researcher:** Md Safarujjaman  
 **Version:** 1.5 — audited three-step reference construction  
 **Status:** Exploratory mathematical research programme
