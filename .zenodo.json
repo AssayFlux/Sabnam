@@ -1,0 +1,32 @@
+{
+  "title": "SABNAM: Oloid-Inspired Geometric-Algebraic Mathematics Research",
+  "upload_type": "software",
+  "publication_date": "2026-12-05",
+  "version": "0.1.0",
+  "creators": [
+    {
+      "name": "Safarujjaman, Md"
+    }
+  ],
+  "description": "SABNAM is exploratory mathematical research software by Md Safarujjaman. Version 0.1.0 provides a floating-point reference implementation for complex 2x2 matrix and Pauli-basis operations, standard SU(2) rotation lifts and unitary-conjugation transport, and analytic support geometry and finite-contact-generator no-slip kinematics for an oloid model. The implementation combines established mathematical constructions as a reproducible research baseline. It is not a complete force-driven rolling simulator, does not claim a new theorem or algebra, and is not a cryptographic or post-quantum security system. The open research question is whether exact oloid contact geometry can justify a genuinely distinct internal-state coupling or mathematical result.",
+  "access_right": "open",
+  "license": "mit",
+  "keywords": [
+    "oloid",
+    "geometric mechanics",
+    "complex matrices",
+    "Pauli matrices",
+    "SU(2)",
+    "SO(3)",
+    "rigid-body kinematics",
+    "reversible transformations",
+    "research software"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/AssayFlux/Sabnam",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
