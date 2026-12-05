@@ -95,7 +95,7 @@ The working Alpha branch contains:
 - `algebra.py`: complex 2×2 matrix operations and Pauli conversion;
 - `transport.py`: SU(2) lifts, conjugation and inverse transport;
 - `geometry.py`: support minimum, signed contact gap and instantaneous pose kinematics;
-- `rolling.py`: point/segment contact-face classification, no-slip compatibility and the published one-parameter contact-point benchmark.
+- `rolling.py`: point/segment contact-face classification, no-slip compatibility, published contact-angle parameterization and ground-plane contact trajectories.
 
 Tests cover scalar flow, matrix identities, Pauli reconstruction, SU(2) unitarity, inverse transport, invariant preservation, support values, contact geometry, point/segment contact modes and segment compatibility/rejection. The final Alpha CI run is recorded in the repository release audit.
 
