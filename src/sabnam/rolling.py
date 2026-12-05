@@ -213,3 +213,31 @@ def contact_axis_winding_number(
     if abs(turns-nearest) > integer_tol:
         raise ValueError("sampled path does not resolve to an integer winding number")
     return int(nearest)
+
+
+def oloid_contact_axis_direction(theta: float, radius: float = 1.0) -> Vec3:
+    """Return the unit ground-plane contact-segment direction from Kuleshov et al.
+
+    The parameter includes the closed endpoints [-2pi/3, 2pi/3]. The
+    direction is computed from the difference between the published ground
+    contact trajectories. Its positive second component on the whole domain
+    gives the zero-winding result proved in the research theory document.
+    """
+    theta, radius = float(theta), float(radius)
+    limit = 2.0*pi/3.0
+    if not isfinite(theta) or not isfinite(radius) or radius <= 0.0:
+        raise ValueError("theta must be finite and radius must be finite and positive")
+    if theta < -limit-1e-12 or theta > limit+1e-12:
+        raise ValueError("theta must lie in [-2pi/3, 2pi/3]")
+    half = theta/2.0
+    c_half, s_half = cos(half), sin(half)
+    c = cos(theta)
+    root = sqrt(max(0.0, 1.0+2.0*c))
+    factor = 2.0*radius*sqrt(3.0)/9.0
+    dx = -2.0*factor*s_half*root*(2.0+c)/(1.0+c)
+    u = s_half*s_half
+    dy = radius*sqrt(3.0)/9.0*(7.0+2.0/(1.0-u)-8.0*u)
+    length = sqrt(dx*dx+dy*dy)
+    if length <= 0.0:
+        raise ArithmeticError("published contact segment unexpectedly has zero length")
+    return (dx/length, dy/length, 0.0)
