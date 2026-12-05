@@ -260,3 +260,14 @@ Writing (u=\sin^2(\theta/2)\in[0,3/4]), the bracket is (f(u)=7+2/(1-u)-8u), whos
 This is a derivation from Kuleshov et al.'s published equations, not a new trajectory law. The paper already provides the trajectory formulas and the constant (AB=R\sqrt3); the current repository adds a compact positivity-bound and degree argument. No priority claim is made. See Kuleshov et al. (2011), pp. 831–834: https://doi.org/10.20537/nd1104006.
 
 The result is limited to that one-cycle parameter branch. It does not classify all possible initial conditions, contact-mode transitions, arbitrary support surfaces or perturbed/slipping trajectories. A broader reachability theorem remains a research target.
+
+
+## 13. Reduced one-coordinate dynamics and prior simulation
+
+Kuleshov, Hubbard, Peterson and Gede's ENOC 2011 paper, “Motion of the Oloid-toy,” reports a one-degree-of-freedom rolling model with conserved energy and a generalized-speed waveform that changes qualitatively with initial speed. This is prior art relevant to any reduced Lagrangian or speed-profile claim. The new SABNAM thin-lamina calculation derives a candidate generalized inertia under an explicitly declared two-uniform-lamina mass distribution, but has not yet been fitted to or compared quantitatively with the published speed plot. It is not claimed to reproduce or improve the authors' dynamics.
+
+The ENOC source states the two-contact angular-velocity alignment and the one-degree-of-freedom rolling setup, and its dynamics section reports the qualitative speed-waveform observation. The journal article separately provides the analytic contact parameterization and support-plane geometry. References:
+- Kuleshov et al., “Motion of the Oloid-toy,” ENOC 2011 proceedings: https://istina.fnkcrr.ru/download/9649068/1uYAqh%3AwJXo4KRDp1SghqmJAA6senpAi1HbTWGC91raWUhBqMo/
+- Kuleshov et al., “Motion of the oloid on the horizontal plane,” *Russian Journal of Nonlinear Dynamics*, 7(4), 825–835 (2011), DOI: https://doi.org/10.20537/nd1104006
+
+**Novelty consequence:** a one-coordinate energy equation for oloid rolling is not itself a novelty claim. The exact mass distribution, derivation, endpoint treatment, comparison against prior simulation, and any independently proved result must be made explicit.
