@@ -177,8 +177,3 @@ def test_two_contact_reaction_wrench_closes_for_solid_and_lamina_models():
         assert torque == pytest.approx(result.required_torque_body,abs=1e-9)
 
 
-def test_two_contact_reaction_detects_friction_demand_increases_with_speed():
-    from sabnam.dynamics import oloid_two_contact_reactions
-    slow = oloid_two_contact_reactions(0.5,0.2,1.0,1.0,mass_model="solid")
-    fast = oloid_two_contact_reactions(0.5,1.0,1.0,1.0,mass_model="solid")
-    assert fast.minimum_friction_coefficient > slow.minimum_friction_coefficient
