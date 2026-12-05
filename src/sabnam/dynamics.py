@@ -933,3 +933,122 @@ def integrate_oloid_extended_reduced(
         tuple(times),tuple(chis),tuple(thetas),tuple(speeds),
         tuple(theta_rates),tuple(energies)
     )
+
+
+@dataclass(frozen=True)
+class OloidExtendedPoseTrajectory:
+    """3D pose and contact residuals across the signed two-contact chart."""
+    time: tuple[float, ...]
+    chi: tuple[float, ...]
+    theta: tuple[float, ...]
+    arc_speed: tuple[float, ...]
+    theta_rate: tuple[float, ...]
+    position_world: tuple[Vec3, ...]
+    orientation_body_to_world: tuple[Quat, ...]
+    com_velocity_world: tuple[Vec3, ...]
+    angular_velocity_body: tuple[Vec3, ...]
+    contact_gaps: tuple[tuple[float,float], ...]
+    contact_velocity_residuals: tuple[tuple[Vec3,Vec3], ...]
+    energy: tuple[float, ...]
+
+
+def integrate_oloid_extended_pose(
+    chi0: float, arc_speed0: float, total_mass: float, radius: float,
+    duration: float, steps: int, gravity: float = 9.81,
+    mass_model: str = "solid",
+) -> OloidExtendedPoseTrajectory:
+    """Reconstruct 3D pose through signed two-contact chart endpoints.
+
+    This integrates the extended one-coordinate Lagrangian and reconstructs
+    the rigid pose from its exact body twist. Both contact points are checked
+    for zero height and zero material velocity at every recorded sample.
+    The model assumes the same ideal two-point sticking branch on both signed
+    sheets. It does not solve complementarity, impacts, frictional mode
+    changes, or transitions to point contact.
+    """
+    from math import asin, cos, isfinite, sin, sqrt
+    chi, speed = float(chi0), float(arc_speed0)
+    mass, radius = float(total_mass), float(radius)
+    duration, gravity = float(duration), float(gravity)
+    if not all(isfinite(x) for x in (chi,speed,mass,radius,duration,gravity)):
+        raise ValueError("all initial states and physical parameters must be finite")
+    if mass <= 0.0 or radius <= 0.0 or duration <= 0.0 or gravity < 0.0:
+        raise ValueError("mass, radius and duration must be positive; gravity nonnegative")
+    if isinstance(steps,bool) or not isinstance(steps,int) or steps <= 0:
+        raise ValueError("steps must be a positive integer")
+    if mass_model not in ("solid","thin_lamina"):
+        raise ValueError("mass_model must be 'solid' or 'thin_lamina'")
+
+    frame0=oloid_extended_contact_frame(chi,radius)
+    n=frame0.body_support_normal
+    orientation0=_quat_normalize((1.0+n[2],n[1],-n[0],0.0))
+    initial_height=radius*(2.0+cos(frame0.theta))/(4.0*cos(frame0.theta/2.0))
+    # State: chi, ds/dt, body-to-world quaternion (wxyz), COM position.
+    state=(chi,speed,*orientation0,0.0,0.0,initial_height)
+    dt=duration/steps
+    times=[]; chis=[]; thetas=[]; speeds=[]; theta_rates=[]
+    positions=[]; orientations=[]; velocities=[]; angular_velocities=[]
+    gaps=[]; residuals=[]; energies=[]
+
+    def kinematics(y: tuple[float,...]):
+        qchi,u=y[0],y[1]
+        metric=oloid_endpoint_regularized_metric(qchi,mass,radius,mass_model)
+        chi_rate=u/metric
+        frame=oloid_extended_contact_frame(qchi,radius)
+        theta_rate=frame.theta_chi*chi_rate
+        omega=oloid_extended_angular_velocity_body(qchi,chi_rate)
+        v_body=tuple(-x for x in cross(omega,frame.body_contact_a))
+        return frame,chi_rate,theta_rate,omega,v_body
+
+    def derivative(y: tuple[float,...]) -> tuple[float,...]:
+        frame,chi_rate,_,omega,v_body=kinematics(y)
+        quat=_quat_normalize(y[2:6])
+        qdot=tuple(0.5*x for x in _quat_multiply(quat,(0.0,*omega)))
+        v_world=_quat_rotate(quat,v_body)
+        _,speed_rate=oloid_endpoint_regularized_rhs(
+            y[0],y[1],mass,radius,gravity,mass_model
+        )
+        return (chi_rate,speed_rate,*qdot,*v_world)
+
+    def advance(y: tuple[float,...],k: tuple[float,...],factor: float):
+        return tuple(y[i]+factor*k[i] for i in range(len(y)))
+
+    def record(t: float,y: tuple[float,...]) -> None:
+        frame,_,theta_rate,omega,v_body=kinematics(y)
+        quat=_quat_normalize(y[2:6])
+        position=tuple(y[6:9])
+        v_world=_quat_rotate(quat,v_body)
+        world_a=_quat_rotate(quat,frame.body_contact_a)
+        world_b=_quat_rotate(quat,frame.body_contact_b)
+        gap_a=position[2]+world_a[2]
+        gap_b=position[2]+world_b[2]
+        spin_a=_quat_rotate(quat,cross(omega,frame.body_contact_a))
+        spin_b=_quat_rotate(quat,cross(omega,frame.body_contact_b))
+        residual_a=tuple(v_world[i]+spin_a[i] for i in range(3))
+        residual_b=tuple(v_world[i]+spin_b[i] for i in range(3))
+        theta=frame.theta
+        potential=mass*gravity*radius*(2.0+cos(theta))/(4.0*cos(theta/2.0))
+        energy=0.5*y[1]*y[1]+potential
+        times.append(t); chis.append(y[0]); thetas.append(theta)
+        speeds.append(y[1]); theta_rates.append(theta_rate)
+        positions.append(position); orientations.append(quat)
+        velocities.append(v_world); angular_velocities.append(omega)
+        gaps.append((gap_a,gap_b))
+        residuals.append((residual_a,residual_b)); energies.append(energy)
+
+    record(0.0,state)
+    for index in range(steps):
+        k1=derivative(state)
+        k2=derivative(advance(state,k1,dt/2.0))
+        k3=derivative(advance(state,k2,dt/2.0))
+        k4=derivative(advance(state,k3,dt))
+        state=tuple(state[i]+dt*(k1[i]+2*k2[i]+2*k3[i]+k4[i])/6.0
+                    for i in range(len(state)))
+        state=(*state[:2],*_quat_normalize(state[2:6]),*state[6:9])
+        record((index+1)*dt,state)
+
+    return OloidExtendedPoseTrajectory(
+        tuple(times),tuple(chis),tuple(thetas),tuple(speeds),tuple(theta_rates),
+        tuple(positions),tuple(orientations),tuple(velocities),
+        tuple(angular_velocities),tuple(gaps),tuple(residuals),tuple(energies)
+    )
