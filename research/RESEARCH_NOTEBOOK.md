@@ -48,6 +48,91 @@ Complete the annotated literature review and formalize the oloid geometry before
 
 ---
 
+## Entry 001 — Step 1: Candidate state-space definition
+
+**Date:** 2026-12-05  
+**Researcher:** Md Safarujjaman  
+**Status:** Proposed definition; not independently validated; no novelty claim
+
+### 1. Question
+What is the minimum precise mathematical object that can hold both the spatial pose of the reference body and an internal complex-valued state, without prematurely assuming how they interact?
+
+### 2. Reference geometry
+Use body coordinates \((x,y,z)\in\mathbb R^3\) and the unit-radius generating circles
+
+    C1: x^2 + (y + 1/2)^2 = 1, z = 0
+    C2: x = 0, (y - 1/2)^2 + z^2 = 1.
+
+The reference solid is
+
+    B = conv(C1 union C2).
+
+The circle planes are perpendicular, and the centres are one unit apart. This is the established oloid construction used as a reference, not a new result. Primary-source verification of the coordinate convention remains an open validation task.
+
+### 3. Spatial pose
+Represent a rigid pose by T=(R,p), with
+
+    R in SO(3),  p in R^3,
+    SO(3) = {R: R^T R = I, det(R)=1}.
+
+A body point b maps to world coordinates by
+
+    x_world = R b + p.
+
+The pose space is SE(3), with standard composition
+
+    (R1,p1)(R2,p2) = (R1 R2, p1 + R1 p2)
+
+and inverse
+
+    (R,p)^(-1) = (R^T, -R^T p).
+
+These are standard rigid-motion definitions.
+
+### 4. Internal state
+For a fixed integer m>=1, choose z in C^m. At this stage C^m is only a complex vector space. No new product, norm, multiplication or physical interpretation is assigned.
+
+Its real dimension is 2m.
+
+### 5. Proposed state-space definition P1.1
+Define
+
+    M_m = SE(3) x C^m,
+    X = (T,z) in M_m.
+
+The real dimension is
+
+    dim_R(M_m) = 6 + 2m.
+
+For m=1, the candidate configuration/internal-state space has real dimension 8.
+
+This is a proposed modelling definition assembled from standard mathematical ingredients. The product space itself is not claimed to be novel.
+
+### 6. What this definition does not say
+- It does not define dynamics or a transformation.
+- It does not establish a geometry–algebra coupling.
+- It does not establish reversibility or an invariant.
+- It does not impose rolling or no-slip constraints.
+- It does not represent a full second-order mechanical phase state if velocities or momenta are required.
+- It does not establish cryptographic hardness or quantum resistance.
+
+### 7. Validation and counterexample checklist
+- Verify the oloid coordinate construction against primary literature.
+- Compare the product state with established configuration spaces, product manifolds and state-space models.
+- Check coordinate-frame consistency.
+- Determine whether C^m is justified or whether a different internal space is needed.
+- If rolling is introduced, formulate the contact and velocity constraints separately.
+- If second-order mechanics is introduced, extend the state appropriately, for example to a tangent or phase space.
+
+### 8. Conclusion
+Step 1 supplies a candidate domain for later research:
+
+    M_m = SE(3) x C^m.
+
+This is a formal starting definition, not a discovery claim. Step 2 must decide whether an additional algebraic structure or a meaningful coupling can be justified.
+
+---
+
 ## Entry template
 
 Copy this template for every new research session.
