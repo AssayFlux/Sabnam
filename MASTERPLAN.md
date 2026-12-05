@@ -347,3 +347,24 @@ This is a continuation of the **same segment-contact support face** across two s
 | Novel theorem and independent review | Open |
 
 The next mechanics task is to establish whether the pointwise signed-branch reactions remain nonnegative and the required Coulomb coefficient remains within a measured material bound along complete extended trajectories. The present solver checks selected states and wrench closure; it does not yet enforce continuous unilateral contact or integrate impacts/stick-slip. Only after that should we introduce other contact modes or impacts.
+
+
+## 17. Step 7 — Full signed contact-axis turning result
+
+The signed contact frame admits an exact ground-plane angular turning density
+\[
+\rho(\chi)=
+n_b\cdot(\hat d_b\times\hat d_{b,\chi})
+=\frac{2(3\sin^2\chi-2)}{3\sin^2\chi-4}
+=2-\frac{4}{4-3\sin^2\chi}.
+\]
+For any no-slip pose lift, the world contact axis has the same turning density because the body angular velocity is parallel to the contact axis. Over a full \(2\pi\) signed chart cycle,
+\[
+\int_0^{2\pi}\rho(\chi)\,d\chi
+=4\pi-4\pi=0,
+\]
+so the world contact-axis loop is closed and has winding zero.
+
+**Status:** derived proposition with analytic proof; implementation in oloid_extended_contact_axis_turning_density; tests compare against finite differences and full-cycle quadrature.
+
+**Interpretation:** this is a branch-specific kinematic result, not a new general topological invariant. It does not establish physical reachability for all initial states; the signed-branch reaction solver includes a negative-normal counterexample. Compare this result with the earlier zero-winding proof for the published Kuleshov one-cycle branch and with the literature on rolling constraints and geometric phase before any novelty claim.
