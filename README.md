@@ -22,7 +22,8 @@ The working `Alpha` branch currently contains:
 - an endpoint-factorization result showing what the matrix state cannot remember;
 - a sampled contact-axis winding-number diagnostic for closed planar loops;
 - a general Newton–Euler acceleration layer driven by supplied external wrenches;
-- one-coordinate Lagrangian models for both a two-uniform-thin-lamina assembly and a uniform-density solid convex-hull oloid, with analytic reduced inertia and fixed-step RK4 integration.
+- one-coordinate Lagrangian models for both a two-uniform-thin-lamina assembly and a uniform-density solid convex-hull oloid, with analytic reduced inertia and fixed-step RK4 integration;
+- an instantaneous two-contact reaction solver that minimizes the required Coulomb friction coefficient over the internal contact-force self-stress.
 
 The components are established mathematics assembled into a reproducible research baseline. No new algebra, novel physical law, cryptographic hardness result or post-quantum security claim is made.
 
@@ -131,7 +132,7 @@ This is the standard degree of a circle map applied to the contact axis, not a n
 | `transport.py` | SU(2) rotation lifts, conjugation, inverse and constant-angular-velocity transport |
 | `geometry.py` | Oloid support minimum, contact gap, no-slip residual and instantaneous pose kinematics |
 | `rolling.py` | Contact-face classification, no-slip twist, published contact benchmarks, contact-axis direction and winding diagnostics |
-| `dynamics.py` | Newton–Euler baseline, contact-wrench aggregation, thin-lamina and homogeneous-solid inertia, reduced Lagrangians and RK4 integrators |
+| `dynamics.py` | Newton–Euler baseline, two mass models, reduced Lagrangians, RK4 integrators and two-contact reaction/friction feasibility |
 
 ## Install and test
 
@@ -155,7 +156,7 @@ python -m twine check dist/*
 The working `Alpha` branch does **not** include:
 - a numerically integrated and contact-validated rolling initial-value problem;
 - a closed contact-reaction/friction solver for the full Newton–Euler equations;
-- a closed three-dimensional contact-reaction/friction solver or validated contact-force distribution;
+- a hybrid unilateral contact/impact solver or full 3D trajectory validation;
 - frictional slip, impacts, elastic deformation or a validated contact-transition integrator;
 - a machine-checked symbolic proof system;
 - a demonstrated new algebra, original physical theorem or independent invariant;
@@ -189,7 +190,7 @@ Reversibility does not imply computational hardness. SABNAM must not be used to 
 - `research/RELEASE_AUDIT_v0.1.0.md` — release scope and archival caveats.
 - `docs/ZENODO_RELEASE_CHECKLIST.md` — Zenodo deposit steps.
 - `paper/SABNAM_v0.1.0_software_note.md` — software research note.
-- `examples/` — runnable segment-twist, synthetic winding, published zero-winding, generic Newton–Euler, thin-lamina oloid and homogeneous-solid oloid examples.
+- `examples/` — runnable segment-twist, synthetic winding, published zero-winding, generic Newton–Euler, thin-lamina oloid, homogeneous-solid oloid and two-contact reaction examples.
 - `tests/` — automated tests.
 
 ## Citation
