@@ -160,3 +160,56 @@ def oloid_contact_trajectories(theta: float, radius: float = 1.0) -> OloidContac
            - factor*log(c_half))
     separation = ((x_b-x_a)**2 + (y_b-y_a)**2)**0.5
     return OloidContactTrajectories(theta, alpha, (x_a,y_a), (x_b,y_b), separation)
+
+
+def contact_axis_winding_number(
+    axis_samples: Iterable[Iterable[float]],
+    plane_normal: Iterable[float] = (0.0, 0.0, 1.0),
+    *,
+    tol: float = 1e-7,
+    integer_tol: float = 1e-5,
+) -> int:
+    """Return the winding number of a sampled closed planar contact-axis loop.
+
+    The samples are ordered world-frame axis vectors, such as normalized
+    endpoints differences of a segment contact face. The curve must remain
+    in the plane orthogonal to plane_normal, be closed, and be sampled finely
+    enough that no adjacent angular increment is ambiguous (approximately pi).
+
+    This is the integer degree of a map S^1 -> S^1. It is a path descriptor,
+    not a new topological invariant and not evidence of physical reachability.
+    """
+    if not isfinite(tol) or tol <= 0.0 or not isfinite(integer_tol) or integer_tol <= 0.0:
+        raise ValueError("tolerances must be finite and positive")
+    n_raw = _v3(plane_normal)
+    n_norm = norm(n_raw)
+    if n_norm <= tol:
+        raise ValueError("plane normal must be nonzero")
+    n = tuple(v/n_norm for v in n_raw)
+    raw = tuple(_v3(v) for v in axis_samples)
+    if len(raw) < 4:
+        raise ValueError("at least three distinct samples plus closure are required")
+    unit = []
+    for v in raw:
+        length = norm(v)
+        if length <= tol:
+            raise ValueError("contact-axis samples must be nonzero")
+        u = tuple(x/length for x in v)
+        if abs(dot(n, u)) > tol:
+            raise ValueError("every contact axis must lie in the support plane")
+        unit.append(u)
+    if norm(tuple(unit[-1][i]-unit[0][i] for i in range(3))) > tol:
+        raise ValueError("contact-axis path must be closed")
+    total_angle = 0.0
+    for a, b in zip(unit[:-1], unit[1:]):
+        cosine = max(-1.0, min(1.0, dot(a, b)))
+        sine = dot(n, cross(a, b))
+        increment = atan2(sine, cosine)
+        if abs(abs(increment)-pi) <= tol:
+            raise ValueError("adjacent samples are antipodal; increase sampling density")
+        total_angle += increment
+    turns = total_angle/(2.0*pi)
+    nearest = round(turns)
+    if abs(turns-nearest) > integer_tol:
+        raise ValueError("sampled path does not resolve to an integer winding number")
+    return int(nearest)
