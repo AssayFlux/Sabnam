@@ -151,3 +151,26 @@ The full signed two-contact chart has a derived world contact-axis turning densi
 whose integral over \([0,2\pi]\) is zero. The resulting contact-axis loop is closed and has winding zero for any smooth no-slip pose lift of this geometric branch. The implementation is checked against finite-difference derivatives and full-cycle quadrature.
 
 This adds E2 evidence for the signed-branch calculation and an analytic branch-specific proposition. It does not establish a new general topological invariant, physical reachability for all initial states, or priority over existing rolling/geometric-phase literature. The unilateral negative-normal counterexample remains an explicit limit on physical interpretation.
+
+
+## 11. Hybrid-contact and connection-selection result — 2026-12-05
+
+The formal model and conditional propositions are now specified in
+\`research/HYBRID_CONTACT_AND_COUPLING_COMPLETION.md\`.
+
+New mathematical results:
+- A distributed normal/tangential contact-traction measure is defined for point or segment contact; its resultant force and moment are integrated over the exposed face.
+- Under persistent contact and the maximum-dissipation Coulomb law, the contact power is non-positive. This is a conditional energy proposition, not an existence theorem for the contact reaction.
+- For a single frictionless impact with Newton restitution \(e\\in[0,1]\), the normal impact kinetic-energy change is \(-\\tfrac12m_{\\rm eff}(1-e^2)(v_n^-)^2\\leq0\).
+- The set of connections on a fixed principal SU(2) bundle is affine. Geometry and contact constraints without a connection-selection principle do not determine a unique connection. This is an underdetermination theorem, not a proof that all possible additional couplings are impossible.
+
+Updated status:
+- **Hybrid model specification:** formulated.
+- **Persistent-contact friction power inequality:** proved under stated assumptions.
+- **Single frictionless Newton-impact energy identity:** proved under stated assumptions.
+- **General multi-contact existence/uniqueness, impact selection, non-Zeno behaviour, and numerical solver:** open.
+- **Unique physically derived SU(2) connection:** open; current geometric data are insufficient to select one.
+- **Independent benchmark and experiment:** open.
+- **Cryptographic hardness/security:** not started.
+
+The document is a mathematical specification and theorem note. No implementation, physical experiment, or cryptographic primitive is implied by its existence.
