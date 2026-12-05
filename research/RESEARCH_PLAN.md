@@ -24,7 +24,9 @@ The reference documents now define:
 
 1. **State:** \(SE(3)\times\mathbb C^m\), with an oloid reference body.
 2. **Algebra/action:** specialize the internal factor to \(M_2(\mathbb C)\), with the standard SU(2)-based rotation action.
-3. **Dynamics:** transport the matrix along a prescribed pose path by unitary conjugation, with explicit inverse and standard spectral invariants.\n4. **Contact reduction:** derive the one-dimensional admissible twist in segment-contact mode.\n5. **Path descriptor:** define the winding number of a closed planar contact-axis loop.
+3. **Dynamics:** transport the matrix along a prescribed pose path by unitary conjugation, with explicit inverse and standard spectral invariants.
+4. **Contact reduction:** derive the one-dimensional admissible twist in segment-contact mode.
+5. **Path descriptor:** define the winding number of a closed planar contact-axis loop.
 
 The construction is a research baseline assembled from established mathematics. The contact-twist reduction and winding descriptor are proved for their stated domains, but their novelty is not established. No new algebra, force-driven rolling law or cryptographic hardness result is claimed.
 
