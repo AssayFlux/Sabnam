@@ -106,3 +106,24 @@ flowchart TD
 ```
 
 The implemented Newton–Euler module evaluates the acceleration stage when the external wrench is already known. The contact solver and pose integrator shown here are future components, not current capabilities.
+
+
+## 9. Reduced one-coordinate mechanics
+
+```mermaid
+flowchart TD
+    A["Two uniform thin disks"] --> B["Parallel-axis inertia I_b"]
+    C["Published two-contact no-slip kinematics"] --> D["Angular speed per theta_dot"]
+    C --> E["COM velocity from no-slip at A"]
+    B --> F["Rigid-body kinetic energy"]
+    D --> F
+    E --> F
+    F --> G["Generalized inertia A(theta)"]
+    H["COM height h(theta)"] --> I["Potential V(theta)"]
+    G --> J["Euler–Lagrange equation"]
+    I --> J
+    J --> K["theta_ddot"]
+    K --> L["Numerical integration not yet implemented"]
+```
+
+This reduced model uses two uniform zero-thickness laminae, not a homogeneous solid convex hull. The singular parameter endpoints are excluded. See the derivation note for all assumptions.
