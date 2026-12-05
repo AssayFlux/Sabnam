@@ -45,7 +45,8 @@ def _inverse_spd(a: Mat3, tol: float = 1e-12) -> Mat3:
     c21 = a02*a10 - a00*a12
     c22 = a00*a11 - a01*a10
     det = a00*c00 + a01*c01 + a02*c02
-    if a00 <= tol or c00 <= tol or det <= tol:
+    minor2 = a00*a11 - a01*a10
+    if a00 <= tol or minor2 <= tol or det <= tol:
         raise ValueError("inertia tensor must be positive definite")
     return tuple(tuple(x/det for x in row) for row in (
         (c00, c10, c20), (c01, c11, c21), (c02, c12, c22)
