@@ -207,6 +207,7 @@ The public-facing and research documentation has been expanded to make the curre
 - research/WORKED_EXAMPLES_AND_PURPOSE.md — worked scalar, matrix-transport and contact-kinematics examples; intended uses and implementation limits.
 - research/LITERATURE_AND_NOVELTY_AUDIT.md — targeted public literature review and comparison with established oloid geometry, representation theory, rigid-body kinematics and isospectral flows.
 - research/REPOSITORY_AUDIT_2026-12-05.md — repository metadata, software scope, test coverage, CI observation, mathematical consistency and release-readiness findings.
+- research/IMPLEMENTATION_TRACEABILITY.md — maps documented equations to the current package API and automated tests, and lists the tests required for future implementations.
 - research/RESEARCH_NOTEBOOK.md, Entry 004 — dated record of the audit and resulting research decisions.
 
 The README is intentionally a plain project overview without embedded hyperlinks or code examples. It explains the research question, current three-step reference construction, software scope and non-claims.
