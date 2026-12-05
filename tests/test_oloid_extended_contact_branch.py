@@ -81,7 +81,7 @@ def test_extended_reduced_energy_error_decreases_under_step_refinement():
 
 
 @pytest.mark.parametrize("mass_model", ["solid", "thin_lamina"])
-def test_extended_pose_integrator_crosses_endpoint_with_both_contacts_sticking(mass_model):
+def test_extended_pose_integrator_records_loss_of_unilateral_feasibility(mass_model):
     from sabnam.dynamics import integrate_oloid_extended_pose
     trajectory = integrate_oloid_extended_pose(
         chi0=math.pi/2-0.1, arc_speed0=0.2, total_mass=1.0, radius=0.8,
@@ -97,9 +97,11 @@ def test_extended_pose_integrator_crosses_endpoint_with_both_contacts_sticking(m
     assert max(abs(value-trajectory.energy[0]) for value in trajectory.energy) < 2e-9
     assert len(trajectory.normal_reactions) == len(trajectory.time)
     assert len(trajectory.minimum_friction_coefficient) == len(trajectory.time)
-    assert min(min(pair) for pair in trajectory.normal_reactions) > 0.0
-    assert all(math.isfinite(value) and value >= 0.0
-               for value in trajectory.minimum_friction_coefficient)
+    # The kinematic no-slip branch is integrable, but this zero-gravity,
+    # nonzero-speed state requires a tensile normal reaction at one contact.
+    # The diagnostic must expose that loss of unilateral feasibility.
+    assert min(min(pair) for pair in trajectory.normal_reactions) < 0.0
+    assert any(math.isinf(value) for value in trajectory.minimum_friction_coefficient)
     for quat in trajectory.orientation_body_to_world:
         assert sum(value*value for value in quat) == pytest.approx(1.0, abs=2e-14)
 
