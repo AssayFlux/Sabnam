@@ -53,3 +53,16 @@ def test_reduced_model_rejects_singular_endpoints():
         oloid_reduced_mass_coefficient(limit, 1.0, 1.0)
     with pytest.raises(ValueError):
         oloid_reduced_acceleration(-limit, 0.0, 1.0, 1.0)
+
+
+
+def test_rk4_trajectory_energy_error_decreases_under_refinement():
+    from sabnam.dynamics import integrate_oloid_reduced
+    coarse = integrate_oloid_reduced(0.2, 0.1, 1.0, 1.0, 0.5, 20)
+    fine = integrate_oloid_reduced(0.2, 0.1, 1.0, 1.0, 0.5, 40)
+    coarse_error = max(abs(value-coarse.energy[0]) for value in coarse.energy)
+    fine_error = max(abs(value-fine.energy[0]) for value in fine.energy)
+    assert len(coarse.time) == 21
+    assert len(fine.theta) == 41
+    assert fine_error < coarse_error
+    assert coarse.theta[-1] > coarse.theta[0]
