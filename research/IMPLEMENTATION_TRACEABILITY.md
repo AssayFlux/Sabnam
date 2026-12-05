@@ -47,7 +47,7 @@
 2. The support plane is fixed and has a nonzero normal; the normal is normalized before computing the body-frame support direction.
 3. The body is rigid and contact is ideal no-slip.
 4. The spatial twist convention is \(\dot R=\widehat\omega_sR\), \(\dot p=\omega_s\times p+v_s\).
-5. The angular velocity is supplied by the caller. It is not derived from forces or inertia.
+5. In the general instantaneous rolling-kinematics API, angular velocity is supplied by the caller. The separate reduced Lagrangian derives theta acceleration only for the stated thin-lamina, two-contact, gravity-only model.
 6. The internal matrix state follows standard unitary-conjugation transport along the prescribed orientation path.
 
 ## 3. What the tests establish
@@ -56,9 +56,9 @@ Automated tests check the listed numerical code paths and standard identities wi
 
 The support-face and segment compatibility propositions have written mathematical proofs in `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md` and `research/SABNAM_CONTACT_REDUCED_THEORY.md`. The contact-axis winding proof and endpoint-factorization result are in the latter document. The code tests are numerical consistency checks, not formal verification.
 
-## 4. Physical dynamics still required
+## 4. Full 3D physical dynamics still required
 
-A force-driven rolling model requires, at minimum:
+Beyond the reduced one-coordinate thin-lamina equation, a full 3D force-driven rolling model requires, at minimum:
 - a mass distribution or inertia tensor in body coordinates;
 - a precise gravity vector and external forces/torques;
 - a contact reaction model and friction assumptions;
@@ -75,7 +75,7 @@ The existing Pauli, SU(2), SE(3), unitary-conjugation, circle-map degree and rig
 
 ## 6. Reproducibility record
 
-The Alpha CI workflow is configured to run the complete test suite and all worked examples on Python 3.10–3.13. Python 3.12 additionally builds source/wheel distributions and runs Twine validation. Record the exact passing test count and commit only after the latest workflow completes. A passing workflow is software evidence, not a mathematical novelty certificate.
+The Alpha CI workflow verified commit ab00b56a0b4c619963d7ced3d61f37108f6973a1 with 92 passing tests and all worked examples on Python 3.10–3.13. Python 3.12 additionally built source/wheel distributions and passed Twine validation. A passing workflow is software evidence, not a mathematical novelty certificate.
 
 
 
