@@ -83,7 +83,7 @@ For a differentiable pose path \(T(t)\), define the spatial twist
 
 \[
 \widehat{\xi}_s=\dot T T^{-1}
-=\begin{pmatrix}\widehat{\omega_s}&v_s\\0&0\end{pmatrix},
+=\begin{pmatrix}\widehat{\omega_s}&v_s\0&0\end{pmatrix},
 \qquad \dot T=\widehat{\xi}_sT.
 \]
 
@@ -388,8 +388,8 @@ the mathematical manuscript.
   zero and the tangential traction follows maximum dissipation, contact power
   is non-positive.
 - **Proposition:** a single frictionless Newton impact with restitution
-  \(e\\in[0,1]\) loses or preserves normal impact kinetic energy according to
-  \(-\\tfrac12m_{\\rm eff}(1-e^2)(v_n^-)^2\\).
+  \(e\in[0,1]\) loses or preserves normal impact kinetic energy according to
+  \(-\tfrac12m_{\rm eff}(1-e^2)(v_n^-)^2\).
 - **Theorem:** geometry and contact constraints alone do not select a unique
   SU(2) connection on a fixed bundle; the space of connections is affine and
   an additional selection principle is necessary.
