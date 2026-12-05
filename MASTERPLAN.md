@@ -228,7 +228,7 @@ The point-contact case fixes v_s from its single contact point. The resulting in
 
 **Status:** Implemented, mathematically derived and tested as an ideal rigid-body kinematic constraint. The segment compatibility proposition is proved in `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md`. This is not a force-driven dynamics law and is not claimed as novel mathematics.
 
-**New software:** `src/sabnam/rolling.py`.  
+**New software:** `src/sabnam/rolling.py` (support-face constraints, contact parameterization and published contact trajectories).  
 **Tests:** `tests/test_rolling_constraints.py`.
 
 ### Remaining scientific gates
