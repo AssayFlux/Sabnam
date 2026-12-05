@@ -19,7 +19,31 @@ The repository's complex rotation example is standard mathematics used as a refe
 
 ## North star
 
-Can an oloid-inspired geometric state space be coupled to algebraic and complex-valued variables through continuous transformations for which well-posedness, reversibility and nontrivial invariants can be rigorously characterized?
+Can an oloid-inspired geometric configuration be paired with an internal algebraic state and later connected by precisely defined transformations whose properties can be rigorously characterized?
+
+## Mathematical construction
+
+The mathematics is being developed in explicit, reviewable steps:
+
+1. **Step 1 — State space:** define the rigid spatial pose and the internal complex-valued state, including their domains and assumptions.
+2. **Step 2 — Algebra and interaction:** decide whether a justified algebraic structure can be defined and specify any geometry–algebra coupling.
+3. **Step 3 — Dynamics and properties:** define transformations and investigate reversibility, invariants, existence, uniqueness and limitations.
+
+Each step distinguishes established mathematics from SABNAM modelling choices, hypotheses and proved results.
+
+### Step 1 result (proposed foundation)
+
+For a fixed reference body and an internal dimension \(m\geq1\), the candidate state is
+
+\[
+\mathsf X=(T,z)\in\mathcal M_m,
+\qquad
+\mathcal M_m=SE(3)\times\mathbb C^m.
+\]
+
+Here \(T=(R,p)\) is a rigid-body pose and \(z\) is an internal complex-valued vector. This is a proposed state-space definition assembled from established mathematical structures; it is not claimed to be novel. No coupling, evolution law, invariant or cryptographic property is asserted yet.
+
+See [Step 1 — Mathematical State Space](research/MATHEMATICAL_STEP_1_STATE_SPACE.md) for definitions, conventions, dimension count, assumptions and validation checks.
 
 ## Research architecture
 
@@ -36,6 +60,7 @@ Can an oloid-inspired geometric state space be coupled to algebraic and complex-
 - [North Star](NORTH_STAR.md) — mission, research question and guiding principles.
 - [Masterplan](MASTERPLAN.md) — work packages, phase gates, milestones and first-month sequence.
 - [Research Notebook](research/RESEARCH_NOTEBOOK.md) — dated record of ideas, derivations, experiments and failures.
+- [Step 1 — Mathematical State Space](research/MATHEMATICAL_STEP_1_STATE_SPACE.md) — complete Step 1 definitions and assumptions.
 - [Research Plan](research/RESEARCH_PLAN.md) — initial technical research stages.
 - [Preliminary Research Note](paper/SABNAM_preliminary_research_note.md) — initial concept manuscript.
 - [Citation metadata](CITATION.cff) — software citation information.
@@ -67,13 +92,6 @@ print(recovered)  # approximately (3+4j)
 
 This is the standard flow for `dz/dt = i * omega * z`. It preserves complex magnitude and is inverted by applying negative time. It is not an original SABNAM equation.
 
-### Run tests
-
-```bash
-python -m pip install -e ".[dev]"
-python -m pytest
-```
-
 ## Research integrity
 
 - Distinguish established mathematics, definitions, hypotheses, conjectures, numerical observations and proved results.
@@ -86,7 +104,7 @@ python -m pytest
 
 ## Roadmap
 
-See [MASTERPLAN.md](MASTERPLAN.md). The immediate priority is an annotated literature review followed by a precise oloid geometric and kinematic model.
+See [MASTERPLAN.md](MASTERPLAN.md). Step 1 now supplies a candidate state-space definition. The next mathematical task is Step 2: determine and justify the internal algebraic structure and any geometry–algebra interaction, after the relevant literature comparison.
 
 ## License
 
