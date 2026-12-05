@@ -24,7 +24,7 @@ The working `Alpha` branch currently contains:
 - a general Newton–Euler acceleration layer driven by supplied external wrenches;
 - one-coordinate Lagrangian models for both a two-uniform-thin-lamina assembly and a uniform-density solid convex-hull oloid, with analytic reduced inertia and fixed-step RK4 integration;
 - an instantaneous two-contact reaction solver that minimizes the required Coulomb friction coefficient over the internal contact-force self-stress;
-- a quaternion-based 3D pose integrator that reconstructs COM translation and orientation from the reduced rolling twist, recording energy and contact-friction diagnostics.
+- a quaternion-based 3D pose integrator that reconstructs COM translation and orientation from the reduced rolling twist, recording energy and contact-friction diagnostics;\n- a finite endpoint-regularized coordinate chart for the reduced equations, without assuming a post-endpoint contact transition.
 
 The components are established mathematics assembled into a reproducible research baseline. No new algebra, novel physical law, cryptographic hardness result or post-quantum security claim is made.
 
