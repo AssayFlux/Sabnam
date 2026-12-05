@@ -204,3 +204,65 @@ The matrix algebra, Pauli basis, SU(2)-SO(3) double cover and conjugation action
 
 ### Conclusion
 The working internal algebra is \(M_2(\mathbb C)\), and the combined state space is \(SE(3)\times M_2(\mathbb C)\), of real dimension 14. Dynamics and any SABNAM-specific mathematical contribution remain for Step 3 and later novelty review.
+
+
+---
+
+## Entry 003 — Step 3: Time-dependent transport, reversibility and invariant audit
+
+**Date:** 2026-12-05  
+**Status:** Derived reference model using established mathematics; no novelty claim
+
+### 1. Question
+
+How can the Step 2 orientation action be extended along a time-dependent pose path, and what can be proved about reversibility and preserved quantities?
+
+### 2. Pose evolution
+
+For \(T(t)\in SE(3)\), define the spatial twist by
+
+    Tdot T^{-1} = [ omega_hat  v ; 0  0 ] = xi_hat_s.
+
+Thus \(Tdot=xi_hat_s T\), with \(\dot R=\widehat\omega_sR\) and \(\dot p=\omega_s\times p+v_s\). This is the spatial-twist convention.
+
+### 3. Lift and internal transport
+
+Lift \(R(t)\) to \(U(t)\in SU(2)\), choosing the Pauli convention
+
+    Udot = Omega U,
+    Omega = Udot U† = -(i/2) omega_s · sigma.
+
+Define the co-moving matrix \(Y=U† X U\). Differentiating \(X=UYU†\) gives
+
+    Xdot = [Omega, X] + U Ydot U†.
+
+For the reference choice \(Ydot=0\),
+
+    Xdot = [Omega, X] = -(i/2)[omega_s · sigma, X].
+
+In Pauli coordinates \(X=aI+sigma(w)\), this is
+
+    adot = 0,    wdot = omega_s × w.
+
+### 4. Reversibility
+
+For \(Q(t1,t0)=U(t1)U(t0)†\),
+
+    X(t1) = Q X(t0) Q†,
+    X(t0) = Q† X(t1) Q.
+
+Thus the internal transport is bijective for a prescribed pose path. This is the standard inverse of unitary conjugation, not a new reversibility theorem for oloid motion.
+
+### 5. Invariant audit
+
+The baseline transport preserves trace, determinant, eigenvalues, characteristic polynomial, singular values and Frobenius norm. These follow from unitary similarity and are not new SABNAM invariants. A nonzero co-moving evolution would require a separate proof of any conservation claim.
+
+### 6. Rolling constraint boundary
+
+For a fixed plane with unit normal \(n\), non-penetration requires \(n·(Rb+p)\geq0\) for all body points and contact requires a nonempty set \(C_t\) where equality holds. A material contact point has velocity \(\omega_s×(Rb+p)+v_s\). Ideal no-slip requires this velocity to vanish for each point in the contact set. The oloid's actual contact set and reduced equations must be checked against Kuleshov et al. (2011), who already studied its horizontal-plane motion and integrable no-slip constraints.
+
+### 7. Scientific conclusion
+
+The three-step reference construction is now specified. Its dynamics and invariants are standard mathematics. No original SABNAM theorem, new invariant, or cryptographic hardness result has been established. The next research phase is to reproduce known oloid rolling kinematics and investigate whether a rigorously motivated contact-dependent coupling yields a genuinely new result.
+
+See [Step 3 specification](MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md) for the full derivation, proof, assumptions, limitations, verification plan and references.
