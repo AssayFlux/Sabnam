@@ -23,7 +23,7 @@ The working `Alpha` branch currently contains:
 - a sampled contact-axis winding-number diagnostic for closed planar loops;
 - a general Newton–Euler acceleration layer driven by supplied external wrenches;
 - one-coordinate Lagrangian models for both a two-uniform-thin-lamina assembly and a uniform-density solid convex-hull oloid, with analytic reduced inertia and fixed-step RK4 integration;
-- instantaneous two-contact reaction solvers on both the original theta branch and the extended signed chi branch, minimizing required Coulomb friction over the internal contact-force self-stress;
+- instantaneous two-contact reaction solvers on both branches, exact pointwise unilateral normal-load speed intervals, and minimum Coulomb-friction diagnostics over the internal contact-force self-stress;
 - a quaternion-based 3D pose integrator that reconstructs COM translation and orientation from the reduced rolling twist, recording energy and contact-friction diagnostics;
 - an extended signed contact chart that continues the same two-segment support face across both square-root endpoints, with reduced RK4 and quaternion/COM pose reconstruction plus recorded two-contact gap and no-slip residuals;
 - automated regression checks for the published contact curves and both-contact no-slip pose reconstruction.
@@ -135,7 +135,7 @@ This is the standard degree of a circle map applied to the contact axis, not a n
 | `transport.py` | SU(2) rotation lifts, conjugation, inverse and constant-angular-velocity transport |
 | `geometry.py` | Oloid support minimum, contact gap, no-slip residual and instantaneous pose kinematics |
 | `rolling.py` | Contact-face classification, no-slip twist, published contact benchmarks, contact-axis direction and winding diagnostics |
-| `dynamics.py` | Newton–Euler baseline, two mass models, reduced Lagrangians, signed endpoint continuation, extended 3D pose reconstruction, and instantaneous reaction/friction diagnostics on both branches |
+| `dynamics.py` | Newton–Euler baseline, two mass models, signed endpoint continuation, extended 3D pose reconstruction, analytic reaction/friction diagnostics, and unilateral speed intervals |
 
 ## Install and test
 
