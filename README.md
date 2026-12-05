@@ -13,7 +13,7 @@
 **Research status:** Mathematical baseline established; a regularized compliant 3-D multi-contact ODE, adaptive integration/refinement diagnostics, and a scoped frictionless simultaneous-impact resolver are implemented; frictional rigid contact, specimen calibration, physical coupling, experimental validation, novelty review and cryptographic security remain open.
 
 **Canonical execution plan:** [Three-Stage Research and Development Roadmap](ROADMAP.md)  
-**Active stage:** Stage 1 — Mathematical and Computational Foundation.
+**Active stage:** Stage 2 — Original Theory and Physical Validation (blocked pending specimen data and independent review).
 
 
 ---
@@ -338,3 +338,8 @@ The three-stage roadmap is the canonical execution plan for SABNAM: **Stage 1 �
 ## Stage 1 close-out status
 
 The internal Stage 1 reference-foundation scope is closed: the repository now includes adaptive SO(3)-aware error control, randomized single-contact analytic impact-oracle tests, mass/inertia covariance regressions and explicit model boundaries. This is not a claim of a general rigid Coulomb hybrid solver or independent physical validation. See [ROADMAP.md](ROADMAP.md), [the completion record](research/STEP_1_MECHANICS_COMPLETION.md) and [the validation gates](research/VALIDATION_AND_MILESTONE_GATES.md).
+
+
+## Stage 2 research status
+
+The theoretical assessment and evidence gate are recorded in [the Stage 2 dossier](research/STAGE_2_COMPLETION_DOSSIER.md). The current geometry does not identify a unique physical SU(2) connection, and no new theorem has passed independent novelty review. No specimen measurements or held-out physical trajectories are in the repository, so Stage 2 is not complete. Empty data-intake templates are available in [experiments/stage2](experiments/stage2/README.md). Do not interpret templates or CI results as physical evidence.
