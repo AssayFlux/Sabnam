@@ -180,11 +180,11 @@ The kinematic relations used here are reproduced from A. S. Kuleshov, M. Hubbard
 
 ## 8. Reproducibility
 
-Run python examples/oloid_reduced_dynamics.py. Tests cover:
+Run python examples/oloid_reduced_dynamics.py. It integrates a short trajectory and reports the maximum energy drift. Tests cover:
 - the parallel-axis inertia tensor;
 - the closed-form generalized inertia and even symmetry;
 - the analytic derivative against finite differences;
 - the Lagrange equation identity and potential-energy shape;
-- rejection of singular parameter endpoints.
+- rejection of singular parameter endpoints;\n- reduced RK4 trajectory sampling and decreasing energy error under refinement.
 
 A passing test suite checks the implementation of the stated derivation; it does not prove that the physical assumptions describe a real oloid or that the model is experimentally validated.
