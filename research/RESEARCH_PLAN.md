@@ -31,13 +31,13 @@ where q is position, R is orientation, z is a complex-valued state, and p is an 
 
 A general continuous evolution is written
 
-    dX/dt = V(X, t).
+    dX/dt = V(X), for an autonomous system.
 
 If the associated initial-value problem has a unique solution on the interval of interest, its flow map may be denoted by Phi_t. The flow property is
 
     Phi_(t+s) = Phi_t o Phi_s,
 
-where defined. Reversibility means that Phi_(-t) is the inverse of Phi_t on the same domain:
+where defined. For non-autonomous systems, a two-time evolution map is needed instead. Reversibility means that Phi_(-t) is the inverse of Phi_t on the same domain:
 
     Phi_(-t)(Phi_t(X_0)) = X_0.
 
