@@ -59,7 +59,15 @@ and the no-slip residual is
 r_{\rm ns}=v_s+\omega_s\times x_b.
 \]
 
-The code computes this residual and solves the translation velocity for a finite set of active contact generators. For contact points x_i, a common no-slip translation exists exactly when all vectors -omega_s × x_i agree; equivalently omega_s × (x_i-x_j)=0 for every pair. For a straight support segment, checking both endpoints checks the whole segment because the residual is affine. Degenerate whole-circle contact is explicitly rejected until a full contact-set parameterization is supplied. A physical solver still needs initial conditions, forces, mass distribution, and a complete mechanical model.
+The code computes this residual and solves the spatial linear velocity for a finite set of active contact generators. It also evaluates the instantaneous pose derivative for a caller-supplied angular velocity. With spatial twist convention,
+[
+\dot R=\widehat\omega_sR,\quad \dot p=\omega_s\times p+v_s.
+]
+At a contact generator (b_i), (x_i=Rb_i+p), and no slip gives (v_s=-\omega_s\times x_i). Thus for a single contact,
+[
+\boxed{\dot p=-\omega_s\times Rb_i.}
+]
+For multiple simultaneous contact generators, a common (v_s) exists exactly when all (-\omega_s\times x_i) agree, equivalently (\omega_s\times(x_i-x_j)=0). For contact points x_i, a common no-slip translation exists exactly when all vectors -omega_s × x_i agree; equivalently omega_s × (x_i-x_j)=0 for every pair. For a straight support segment, checking both endpoints checks the whole segment because the residual is affine. Degenerate whole-circle contact is explicitly rejected until a full contact-set parameterization is supplied. A physical solver still needs initial conditions, forces, mass distribution, and a complete mechanical model.
 
 ## 2. Complex matrix algebra
 
