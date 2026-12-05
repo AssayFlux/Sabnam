@@ -134,3 +134,8 @@ The CI result and exact test count must be read from the latest workflow run for
 Flapper et al., “Settling dynamics of an oloid,” *Journal of Fluid Mechanics* (published online 30 November 2026), studies an oloid settling in a fluid with fluid–body coupling and numerical immersed-boundary methods. It is useful contemporary context for fluid-coupled oloid dynamics, but it is not a dry rigid-body oloid rolling-on-a-plane benchmark and must not be used as if it validated this model.
 
 Reference: https://doi.org/10.1017/jfm.2026.10.103
+
+
+### Latest software validation record
+
+On 2026-12-05, commit d0e3e3a02ad19429232b4431ec9b374a4fd6a520 passed 109 tests across Python 3.10, 3.11, 3.12 and 3.13. All worked examples passed, and Python 3.12 built source/wheel distributions and passed Twine validation. The subsequent Alpha commits through this document update are documentation-only. The exact current Alpha head must still be checked in its own workflow before a release.
