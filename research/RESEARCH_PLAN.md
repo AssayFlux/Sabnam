@@ -177,3 +177,22 @@ The coordinated M1–M5 mathematical resolution is now recorded in [SABNAM_M1_M5
 - **M5:** standard invariants are classified; smooth dissipation, hybrid resets and finite-precision reversibility are distinguished.
 
 This closes the mathematical analysis of the current reference model. It does **not** close the research programme's physical-coupling question. The next decisive scientific task is to derive a contact connection from an identified physical internal degree of freedom, a constitutive/variational principle, or a symmetry requirement. Do not insert an arbitrary formula into production code or claim a new physical theory before that derivation and independent review.
+
+
+---
+
+## 14. Three-stage execution plan and current priority
+
+The detailed and authoritative programme is maintained in [ROADMAP.md](../ROADMAP.md). It replaces any ambiguity between earlier work-package lists and the current engineering/validation sequence.
+
+### Stage 1 — Mathematical and Computational Foundation (active)
+Complete the existing reference models through scale-aware numerical tests, independent impact-solver reference cases, randomized/property tests, persistent-contact/friction model specification, hybrid event handling, model-specific proof review, and synchronized documentation. Do not claim the general rigid frictional hybrid engine is complete while these items remain open.
+
+### Stage 2 — Original Theory and Physical Validation
+Characterize the actual specimen, measure the relevant geometry/material/contact parameters, calibrate a physically justified traction law, derive any internal SU(2) connection from an explicit physical/geometric principle, validate predictions against held-out measurements, and obtain independent proof and novelty review.
+
+### Stage 3 — Security Research and Release (conditional)
+Define a finite computational problem and formal security goal, establish a defensible hardness assumption or reduction, analyse classical and quantum attacks, prove construction correctness/security under stated assumptions, and obtain independent cryptanalysis. If no defensible hard problem emerges, document that negative result and do not claim a cryptographic system.
+
+### Current gate decision
+Only Stage 1 is active. The existence-and-uniqueness result for the regularized compliant finite-site ODE is scoped to that ODE; the frictionless impact energy identity is scoped to its specified complementarity law. Neither result closes the general rigid frictional hybrid mechanics problem. Stage 2 and Stage 3 remain future gated programmes.
