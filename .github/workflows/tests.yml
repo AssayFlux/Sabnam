@@ -38,6 +38,8 @@ jobs:
           python examples/extended_contact_branch.py
           python examples/extended_contact_axis_winding.py
           python examples/compliant_contact_3d.py
+          python examples/adaptive_compliant_contact.py
+          python examples/rigid_simultaneous_impact.py
       - name: Build distributions
         if: matrix.python-version == '3.12'
         run: python -m build
