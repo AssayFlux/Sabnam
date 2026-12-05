@@ -1,7 +1,7 @@
 # SABNAM Research Plan
 
 **Working expansion:** Spatial Algebraic Basis for Nonlinear Analysis of Motion  
-**Project:** AssayFlux/Binary  
+**Project:** AssayFlux/Sabnam  
 **Researcher:** Md Safarujjaman  
 **Status:** Three-step reference construction documented; novelty investigation in progress
 
