@@ -152,3 +152,23 @@ def test_corrected_support_height_and_potential_derivative():
         analytic = -mass*gravity*radius*math.cos(theta)*math.sin(theta/2)/(4*(1+math.cos(theta)))
         assert numeric == pytest.approx(analytic, rel=2e-8, abs=1e-9)
     assert oloid_reduced_acceleration(math.pi/2,0.0,mass,radius,gravity) == pytest.approx(0.0,abs=1e-12)
+
+
+
+def test_two_contact_reaction_wrench_closes_for_solid_and_lamina_models():
+    from sabnam.dynamics import oloid_two_contact_reactions
+    for model in ("solid","thin_lamina"):
+        result = oloid_two_contact_reactions(0.2,0.1,1.0,1.0,mass_model=model)
+        assert abs(result.wrench_compatibility_residual) < 1e-9
+        assert result.normal_a > 0.0
+        assert result.normal_b > 0.0
+        assert result.minimum_friction_coefficient >= 0.0
+        assert all(math.isfinite(x) for x in result.force_a_body)
+        assert all(math.isfinite(x) for x in result.force_b_body)
+
+
+def test_two_contact_reaction_detects_friction_demand_increases_with_speed():
+    from sabnam.dynamics import oloid_two_contact_reactions
+    slow = oloid_two_contact_reactions(0.5,0.2,1.0,1.0,mass_model="solid")
+    fast = oloid_two_contact_reactions(0.5,1.0,1.0,1.0,mass_model="solid")
+    assert fast.minimum_friction_coefficient > slow.minimum_friction_coefficient
