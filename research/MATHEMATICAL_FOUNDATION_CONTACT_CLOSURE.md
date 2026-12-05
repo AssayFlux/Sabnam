@@ -163,3 +163,38 @@ r_B=R(0,\tfrac12+\cos\psi,-\sin\psi).
 \]
 The implementation reproduces this parameterization as `oloid_contact_parameterization` and tests its domain, scaling, and constant separation \(\|r_B-r_A\|=R\sqrt3\). Kuleshov et al. also state that the angular velocity is collinear with the line joining the two contact points (their two-point contact discussion, p. 829). Therefore the fixed separation and parallel-angular-velocity constraint are known oloid kinematics, reproduced here as validation targets rather than novelty claims.
 
+
+## 10. Published ground-plane contact trajectories
+
+For \(-2\pi/3<\theta<2\pi/3\), Kuleshov et al. (2011, pp. 832–834) derive the fixed-plane contact-point trajectories. Define
+\[
+A(\theta)=\arcsin\left(\frac{2}{\sqrt3}\sin\frac\theta2\right)
++\arcsin\left(\frac{\sin(\theta/2)}{\sqrt3\cos(\theta/2)}\right).
+\]
+Then the published expressions are
+\[
+x_A=\frac{2R\sqrt3}{9}\left[
+A(\theta)+2\sin\frac\theta2\sqrt{1+2\cos\theta}
+\right],
+\]
+\[
+y_A=\frac{8R\sqrt3}{9}\sin^2\frac\theta2
+-\frac{2R\sqrt3}{9}\ln\left(\cos\frac\theta2\right),
+\]
+\[
+x_B=\frac{2R\sqrt3}{9}\left[
+A(\theta)-\frac{2\sin(\theta/2)}{1+\cos\theta}
+\sqrt{1+2\cos\theta}
+\right],
+\]
+\[
+y_B=\frac{7R\sqrt3}{9}
++\frac{2R\sqrt3}{9\cos^2(\theta/2)}
+-\frac{2R\sqrt3}{9}\ln\left(\cos\frac\theta2\right).
+\]
+The API `oloid_contact_trajectories` reproduces these expressions in the paper's ground-plane coordinate convention. Tests check the domain, radius scaling and the published invariant
+\[
+\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}=R\sqrt3.
+\]
+These equations are a reproduction of prior work, not a SABNAM discovery. They provide a concrete analytic benchmark for future numerical rolling integration.
+
