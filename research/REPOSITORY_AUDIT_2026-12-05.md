@@ -231,3 +231,25 @@ Additional tests now check the published contact-trace identities, constant \(\s
 The pose integrator is not a general hybrid Newton–Euler solver. The two-contact force routine is an instantaneous self-stress/friction diagnostic. No contact-mode transition, unilateral complementarity/impact solver, full-cycle reconstruction, independent published dynamic-data match, or experimental validation is established. The ENOC Figure 3 qualitative speed-waveform observation is now explicitly recorded as a future comparison target, with missing parameter/data limitations documented in research/VALIDATION_AND_MILESTONE_GATES.md.
 
 All earlier claims in this file about the package containing only five tests or only a scalar complex-flow implementation are historical and must not be used as the current Alpha status.
+
+
+## 10. Signed two-contact endpoint continuation update (2026-12-05)
+
+The former endpoint was revisited using the signed chart coordinate
+\[
+\sin(\theta/2)=\frac{\sqrt3}{2}\sin\chi,\qquad q_3=\sqrt3\cos\chi.
+\]
+The sign change is essential: retaining the nonnegative square root would create a false cusp in the body support normal and second contact point. With the signed term, the same two-point exposed support segment continues across the chart edge; its length remains \(\sqrt3R\), both endpoints have equal support value, and the body angular velocity has a finite \(\chi\)-coordinate expression.
+
+The Alpha branch now implements:
+- \`oloid_extended_contact_frame\`;
+- \`oloid_extended_angular_velocity_body\`;
+- extended \`oloid_endpoint_regularized_metric\` and \`oloid_endpoint_regularized_rhs\`;
+- \`integrate_oloid_extended_reduced\`;
+- \`integrate_oloid_extended_pose\`, including recorded support gaps and both material no-slip residuals;
+- \`tests/test_oloid_extended_contact_branch.py\`;
+- \`examples/extended_contact_branch.py\`, included in CI.
+
+The exact CI run for code/test commit \`198d8e3139c9760234bcd102e1322dcc17fd973f\` passed 126 tests on Python 3.10, 3.11, 3.12 and 3.13; all worked examples passed; Python 3.12 built both distributions and passed Twine validation. The extended pose example reported maximum support-gap residuals below \(2.4\times10^{-15}\) and maximum no-slip residuals below \(1.2\times10^{-16}\) for the two tested mass models.
+
+**Interpretation boundary:** this is a same-segment signed-sheet continuation, not a point-contact transition or hybrid contact solver. The instantaneous reaction/friction diagnostic is still restricted to the original open theta branch. Reaction feasibility on the extended sheets, unilateral complementarity, impact, stick-slip, independent benchmark agreement, physical experiment and mathematical novelty remain open. Documentation-only commits after the tested code/test commit do not alter the validated code, but the latest repository head still requires its own CI run before release.
