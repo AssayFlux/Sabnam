@@ -55,3 +55,19 @@ These are targeted regression cases, not exhaustive conditioning or randomized p
 ## Evidence boundary
 
 A passing CI run confirms only the tested code paths for the exact commit. It does not establish a general solver theorem, numerical stability for all scales, physical validity, mathematical novelty or cryptographic security. The rigid impact model remains frictionless and instantaneous. The compliant model remains a separate regularized ODE.
+
+
+
+## Additional Alpha verification — 2026-12-05
+
+The adaptive integrator documentation now matches its implementation: translation and velocity use componentwise absolute/relative scaling, orientation uses the sign-invariant SO(3) geodesic angle, and `maximum_scaled_error` records the maximum trial error over accepted and rejected attempts.
+
+Additional regression tests compare randomized one-contact impacts against the independently derived effective-mass formula
+
+\[
+\lambda=-\frac{(1+e)u^-}{m^{-1}+(r\times n)^T I_W^{-1}(r\times n)}
+\]
+
+for approaching contacts. A mass/inertia covariance family tests factors from \(10^{-9}\) through \(10^9\). These are analytic-oracle regression tests, not a separately maintained general-purpose LCP implementation and not evidence for arbitrary redundant multi-contact conditioning.
+
+Remaining numerical evidence gaps: external independent multi-contact solver comparison, near-singular active-set conditioning, stiff-ODE reference comparisons and independent review.
