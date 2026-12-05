@@ -160,8 +160,9 @@ def resolve_frictionless_simultaneous_impact(
                     impulses[i] = max(0.0, value)
             post = tuple(pre[i] + sum(W[i][j]*impulses[j] for j in range(count))
                          for i in range(count))
-            if all(x >= -tol for x in post) and all(
-                impulses[i] <= tol or abs(post[i]) <= 10*tol
+            lcp_residual = tuple(post[i] + e*pre[i] for i in range(count))
+            if all(x >= -tol for x in lcp_residual) and all(
+                impulses[i] <= tol or abs(lcp_residual[i]) <= 10*tol
                 for i in range(count)
             ):
                 chosen = tuple(impulses)
