@@ -152,3 +152,16 @@ This is a 3D pose reconstruction of the one-coordinate reduced branch. It is not
 | \(\dot\chi=u/g,\ \dot u=-V_\chi/g\) | dynamics.oloid_endpoint_regularized_rhs | finite endpoint RHS |
 
 The regularized chart is a finite local coordinate description only. Post-endpoint contact-mode continuation remains unimplemented.
+
+
+## Published kinematics and reconstructed pose validation update
+
+| Claim / equation | Source or implementation | Automated evidence |
+|---|---|---|
+| Published contact segment length \(AB=\sqrt3R\) | Kuleshov et al. (2011), rolling.oloid_contact_parameterization | test_published_contact_parameterization_has_constant_segment_length |
+| Ground-plane A/B contact trajectories | Kuleshov et al. (2011), rolling.oloid_contact_trajectories | test_published_ground_contact_curves_match_their_analytic_relations |
+| Two simultaneous point-contact no-slip constraints | dynamics.integrate_oloid_pose | test_3d_pose_integrator_preserves_support_plane_and_no_slip; test_3d_pose_has_both_contact_points_fixed_and_energy_converges |
+| Quaternion normalization and 3D integration refinement | dynamics.integrate_oloid_pose | test_3d_pose_quaternion_and_trajectory_errors_converge_under_refinement |
+| Reproducible command-line diagnostics | examples/published_kinematics_validation.py | executed in Alpha CI |
+
+The pose model remains a reconstruction on one reduced branch. These tests do not validate the post-boundary contact transition, a full complementarity solver, or a real specimen. The independent benchmark and experiment gates are documented in research/VALIDATION_AND_MILESTONE_GATES.md.
