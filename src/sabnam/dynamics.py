@@ -725,3 +725,71 @@ def integrate_oloid_pose(
         tuple(orientations),tuple(velocities),tuple(angular_velocities),
         tuple(energies),tuple(normals),tuple(mus),
     )
+
+
+
+def oloid_endpoint_regularized_metric(
+    chi: float, total_mass: float, radius: float, mass_model: str = "solid",
+) -> float:
+    """Finite metric factor ds/dchi for the endpoint-regularized chart.
+
+    The chart is sin(theta/2)=(sqrt(3)/2) sin(chi), with
+    chi in [-pi/2,pi/2]. The arc-length-like coordinate satisfies
+    ds/dtheta=sqrt(A(theta)); hence ds/dchi remains finite at both
+    theta endpoints even though A(theta) diverges in the theta chart.
+    """
+    from math import asin, cos, isfinite, pi, sin, sqrt
+    mass, radius = float(total_mass), float(radius)
+    chi = float(chi)
+    if not isfinite(mass) or not isfinite(radius) or not isfinite(chi):
+        raise ValueError("chi, mass and radius must be finite")
+    if mass <= 0.0 or radius <= 0.0:
+        raise ValueError("mass and radius must be positive")
+    if not -pi/2.0 <= chi <= pi/2.0:
+        raise ValueError("regularized coordinate must lie in [-pi/2, pi/2]")
+    if mass_model not in ("solid","thin_lamina"):
+        raise ValueError("mass_model must be 'solid' or 'thin_lamina'")
+    a = sqrt(3.0)/2.0
+    sine, cosine = sin(chi), cos(chi)
+    theta = 2.0*asin(a*sine)
+    if abs(cosine) <= 1e-12:
+        if mass_model=="solid":
+            inertia=oloid_homogeneous_solid_inertia_tensor(mass,radius)
+        else:
+            inertia=oloid_two_lamina_inertia_tensor(mass,radius)
+        jp=inertia[0][0]/(mass*radius*radius)
+        jpar=inertia[1][1]/(mass*radius*radius)
+        return mass*radius*sqrt(3.0*(4.0*jp+12.0*jpar+9.0))/4.0
+    theta_prime = 2.0*a*cosine/sqrt(1.0-a*a*sine*sine)
+    if mass_model=="solid":
+        coefficient=oloid_solid_reduced_mass_coefficient(theta,mass,radius)
+    else:
+        coefficient=oloid_reduced_mass_coefficient(theta,mass,radius)
+    return sqrt(coefficient)*theta_prime
+
+
+def oloid_endpoint_regularized_rhs(
+    chi: float, arc_speed: float, total_mass: float, radius: float,
+    gravity: float = 9.81, mass_model: str = "solid",
+) -> tuple[float,float]:
+    """Return (chi_dot, arc_speed_dot) in the finite endpoint chart.
+
+    arc_speed is ds/dt for ds/dtheta=sqrt(A(theta)). This first-order form
+    avoids differentiating the singular generalized inertia. It is regular
+    at chi=+/-pi/2, but does not prescribe a post-endpoint contact mode.
+    """
+    from math import asin, cos, isfinite, pi, sin, sqrt
+    chi, arc_speed = float(chi), float(arc_speed)
+    mass, radius, gravity = float(total_mass), float(radius), float(gravity)
+    if not all(isfinite(x) for x in (chi,arc_speed,mass,radius,gravity)):
+        raise ValueError("all regularized state and physical parameters must be finite")
+    if mass<=0.0 or radius<=0.0 or gravity<0.0:
+        raise ValueError("mass and radius must be positive and gravity nonnegative")
+    if not -pi/2.0 <= chi <= pi/2.0:
+        raise ValueError("regularized coordinate must lie in [-pi/2, pi/2]")
+    a=sqrt(3.0)/2.0
+    theta=2.0*asin(a*sin(chi))
+    theta_prime=2.0*a*cos(chi)/sqrt(1.0-a*a*sin(chi)**2)
+    metric=oloid_endpoint_regularized_metric(chi,mass,radius,mass_model)
+    potential_prime=-mass*gravity*radius*cos(theta)*sin(theta/2.0)/(4.0*(1.0+cos(theta)))
+    return arc_speed/metric, -potential_prime*theta_prime/metric
