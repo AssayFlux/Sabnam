@@ -3,7 +3,7 @@
 **Full name:** Spatial Algebraic Basis for Nonlinear Analysis of Motion  
 **Project:** AssayFlux/Binary  
 **Researcher:** Md Safarujjaman  
-**Version:** 1.4 — three-step reference construction  
+**Version:** 1.5 — audited three-step reference construction  
 **Status:** Exploratory mathematical research programme
 
 ## 1. Mission
