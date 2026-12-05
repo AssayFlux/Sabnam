@@ -20,3 +20,5 @@ print("samples:", len(trajectory.time))
 print("initial theta/rate:", trajectory.theta[0], trajectory.theta_rate[0])
 print("final theta/rate:", trajectory.theta[-1], trajectory.theta_rate[-1])
 print("maximum absolute energy drift:", energy_drift)
+
+print("maximum absolute energy drift per unit initial energy:", energy_drift/abs(trajectory.energy[0]))
