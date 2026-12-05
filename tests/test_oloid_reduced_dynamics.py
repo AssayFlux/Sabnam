@@ -284,3 +284,23 @@ def test_3d_pose_has_both_contact_points_fixed_and_energy_converges(mass_model):
     assert max(abs(e-trajectory.energy[0]) for e in trajectory.energy)<2e-8
     assert min(min(pair) for pair in trajectory.normal_reactions)>0.0
     assert max(trajectory.minimum_friction_coefficient)<float("inf")
+
+
+
+def test_3d_pose_quaternion_and_trajectory_errors_converge_under_refinement():
+    from sabnam.dynamics import integrate_oloid_pose
+    def run(steps):
+        return integrate_oloid_pose(0.25,0.15,1.2,0.2,0.12,steps,mass_model="solid")
+    coarse,medium,fine=run(20),run(40),run(80)
+    def endpoint_error(a,b):
+        pa,pb=a.position_world[-1],b.position_world[-1]
+        position=math.sqrt(sum((pa[i]-pb[i])**2 for i in range(3)))
+        qa,qb=a.orientation_body_to_world[-1],b.orientation_body_to_world[-1]
+        # Quaternion signs represent the same orientation.
+        direct=math.sqrt(sum((qa[i]-qb[i])**2 for i in range(4)))
+        flipped=math.sqrt(sum((qa[i]+qb[i])**2 for i in range(4)))
+        orientation=min(direct,flipped)
+        return math.hypot(position,orientation)
+    assert endpoint_error(medium,fine)<endpoint_error(coarse,medium)
+    for sample in fine.orientation_body_to_world:
+        assert sum(x*x for x in sample)==pytest.approx(1.0,abs=2e-14)
