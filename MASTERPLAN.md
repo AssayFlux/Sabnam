@@ -443,3 +443,17 @@ The next mechanics implementation must begin only after the contact law,
 impact selection rule, state variables and solution concept are fixed. The
 actual specimen's construction and measured parameters must be recorded
 before calling any traction law specimen-specific.
+
+
+## 20. Step 10 — Compliant 3-D multi-contact ODE and well-posedness
+
+Added the finite-site compliant model, tests, demonstration and proof note:
+
+- `src/sabnam/compliant_contact.py`
+- `tests/test_compliant_contact.py`
+- `examples/compliant_contact_3d.py`
+- `research/REGULARIZED_CONTACT_MODEL_AND_WELLPOSEDNESS.md`
+
+The selected constitutive law is explicit: normal penalty plus penetration-activated damping and regularized sliding friction. A global existence-and-uniqueness theorem is established for this exact ODE, with a dissipation identity. The proof does not transfer to rigid set-valued Coulomb contact or simultaneous impulsive impacts.
+
+This closes the global well-posedness gate **only for the regularized compliant model**. The general hybrid impact solver remains partial. The specimen traction law, unique physical SU(2) connection, independent experiment, independently reviewed novelty claim and cryptographic hardness proof remain open for the evidence and physical inputs specified in the eight-gate dossier.
