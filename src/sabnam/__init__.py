@@ -1,10 +1,30 @@
-"""SABNAM: experimental tools for geometric-algebraic mathematics.
+"""SABNAM: exploratory geometric-algebraic mathematics.
 
-This package is an exploratory research scaffold, not a cryptographic
-implementation and not a claim of novel mathematical results.
+The numerical reference modules are not cryptographic implementations.
 """
-
 from .complex_flow import complex_rotation, inverse_complex_rotation
+from .algebra import (
+    I2, SIGMA_X, SIGMA_Y, SIGMA_Z, add, commutator, dagger, determinant,
+    frobenius_norm, from_pauli, is_unitary, matrix2, multiply, pauli_vector,
+    scale, to_pauli, trace,
+)
+from .transport import (
+    compose_lifts, constant_angular_velocity_transport,
+    inverse_transport_matrix, su2_from_rotation_vector, transport_matrix,
+)
+from .geometry import (
+    ContactGeometry, OloidSupport, contact_geometry, no_slip_residual,
+    oloid_support_minimum,
+)
 
-__all__ = ["complex_rotation", "inverse_complex_rotation"]
+__all__ = [
+    "complex_rotation", "inverse_complex_rotation",
+    "I2", "SIGMA_X", "SIGMA_Y", "SIGMA_Z", "add", "commutator",
+    "dagger", "determinant", "frobenius_norm", "from_pauli", "is_unitary",
+    "matrix2", "multiply", "pauli_vector", "scale", "to_pauli", "trace",
+    "compose_lifts", "constant_angular_velocity_transport",
+    "inverse_transport_matrix", "su2_from_rotation_vector", "transport_matrix",
+    "ContactGeometry", "OloidSupport", "contact_geometry", "no_slip_residual",
+    "oloid_support_minimum",
+]
 __version__ = "0.1.0"
