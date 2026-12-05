@@ -219,3 +219,47 @@ The next reproducibility task is to digitize the published speed curves (with un
 ### Reference run (implementation check, not experimental validation)
 
 For \(M=1\), \(R=1\), \(g=9.81\), \(\theta_0=0.2\), \(\dot\theta_0=0.1\), duration \(0.5\) s and 400 fixed RK4 steps, the example produced 401 samples and maximum absolute energy drift \(2.2664536913907796\times10^{-11}\) in the implementation's units. This is one reproducible numerical run. It does not establish physical accuracy, and the value depends on the chosen interval, initial condition and step size.
+
+
+## 10. Homogeneous solid convex-hull mass model
+
+A distinct, physically more relevant mass model is now implemented: a uniform-density solid convex hull of the two generating circles. Its exact inertia tensor is already available in the 2026 preprint by S. G. Huisman, *The moment of inertia tensor of an oloid*, arXiv:2603.15145. SABNAM does not claim that inertia result as original.
+
+For unit radius and unit density, Huisman derives
+\[
+V_1=\frac23K(3/4)+\frac43E(3/4),
+\]
+\[
+I_{\parallel,1}=\frac{32}{45}E(3/4)-\frac{2}{45}K(3/4),
+\]
+\[
+I_{\perp,1}=\frac{71}{45}E(3/4)-\frac{19}{90}K(3/4),
+\]
+where \(K(m)\) and \(E(m)\) are complete elliptic integrals with parameter \(m\). The center-line axis is the \(e_2\) axis in the Kuleshov frame. Dividing by the volume to convert from unit density to specified total mass gives
+\[
+I_b=MR^2\operatorname{diag}(j_\perp,j_\parallel,j_\perp),
+\]
+\[
+j_\parallel=0.2507356921766397\ldots,\qquad
+j_\perp=0.4768392304415990\ldots.
+\]
+The implementation evaluates \(K,E\) by the arithmetic-geometric mean, without an external numerical dependency.
+
+For a general diagonal principal tensor in this frame, set \(c=\cos\theta\), \(j_p=I_{11}/(MR^2)=I_{33}/(MR^2)\), and \(j_\parallel=I_{22}/(MR^2)\). The reduced inertia is
+\[
+A(\theta)=MR^2\frac{-P(c)}
+{16(1+c)^2(1+2c)},
+\]
+where
+\[
+\begin{aligned}
+P(c)={}&(4j_p-4j_\parallel+1)c^4
+ +(8j_p-8j_\parallel-2)c^3\\
+&-(12j_\parallel+8)c^2
+ -(16j_p+8j_\parallel+12)c\\
+&-8j_p-4j_\parallel-6.
+\end{aligned}
+\]
+Its derivative is implemented analytically. Substituting the thin-lamina coefficients recovers exactly the expression in Section 4; substituting the homogeneous-solid coefficients gives the solid-convex-hull reduced model. Both use the same published kinematic branch and gravitational potential, but have different generalized inertia and trajectories.
+
+**Prior-art boundary:** the homogeneous solid inertia tensor is not a SABNAM discovery. The reduced one-coordinate Lagrangian is a direct application of classical rigid-body kinetic energy and the published oloid kinematics. No novelty claim is made for either expression. The remaining scientific task is a reproducible quantitative comparison against an independently specified rolling simulation or experiment, including contact feasibility.
