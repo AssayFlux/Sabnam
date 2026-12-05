@@ -163,3 +163,22 @@ flowchart TD
     G --> J["Fixed two-contact branch only"]
     I --> J
 ```
+
+
+## 11. Evidence and release gates
+
+\`\`\`mermaid
+flowchart TD
+    A["Published oloid geometry"] --> B["Analytic contact reproduction"]
+    B --> C["Two-contact 3D pose checks"]
+    C --> D["Reduced-branch dynamics"]
+    D --> E["Hybrid unilateral contact solver"]
+    E --> F["Independent simulation or experiment"]
+    F --> G["Independent mathematical review"]
+    G --> H["Conditional application research"]
+    D -. "current implementation ends here" .-> X["Open boundary: transition law"]
+    E -. "not implemented" .-> Y["Gap / normal force / friction / impact"]
+    F -. "no data yet" .-> Z["No experimental validation claim"]
+\`\`\`
+
+The graph is a research dependency map, not a claim that later stages are already implemented. See research/VALIDATION_AND_MILESTONE_GATES.md for exact exit criteria and research/EXPERIMENTAL_VALIDATION_PROTOCOL.md for the physical-data requirements.
