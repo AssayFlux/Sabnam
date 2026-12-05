@@ -275,6 +275,10 @@ A finite-contact rigid impact resolver implements the frictionless Newton restit
 
 The exact model equations, energy identity, implementation boundary and tests are recorded in the [Step 1 completion note](research/STEP_1_MECHANICS_COMPLETION.md). Hand-derived reference cases are listed in [Step 1 analytical benchmarks](benchmarks/STEP_1_ANALYTICAL_BENCHMARKS.md).
 
+## 4.2 Security research boundary
+
+SABNAM maintains a separate cryptographic research programme. The current mechanics, complex-valued state variables and SU(2) transport are not a cryptographic primitive and carry no post-quantum security claim. Any future proposal must define a finite bit-level problem, formal adversary and security goal, then supply a reduction or explicit hardness assumption, classical/quantum attack analysis, concrete parameters and independent cryptanalysis. Until then, real deployments must use established, reviewed cryptographic standards. See [Security Foundations](research/SECURITY_FOUNDATIONS.md) for the threat model and exit gates.
+
 ## 5. Limitations and remaining research gates
 
 The following goals remain open or only partially closed:
