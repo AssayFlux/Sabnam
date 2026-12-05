@@ -126,7 +126,7 @@ flowchart TD
     K --> L["Fixed-step RK4; energy drift decreases under refinement"]
 ```
 
-This reduced model uses two uniform zero-thickness laminae, not a homogeneous solid convex hull. The singular parameter endpoints are excluded. See the derivation note for all assumptions.
+This reduced model has separate thin-lamina and homogeneous-solid variants. Its signed chi chart now continues the same segment-contact support face through the former square-root endpoints; this does not introduce a point-contact mode or solve complementarity. See Section 14 of the reduced Lagrangian derivation for the signed-sheet equations.
 
 
 ## 10. Two distinct oloid mass models
@@ -182,3 +182,22 @@ flowchart TD
 \`\`\`
 
 The graph is a research dependency map, not a claim that later stages are already implemented. See research/VALIDATION_AND_MILESTONE_GATES.md for exact exit criteria and research/EXPERIMENTAL_VALIDATION_PROTOCOL.md for the physical-data requirements.
+
+
+## 12. Signed two-contact continuation
+
+\`\`\`mermaid
+flowchart TD
+    A["chi chart: sin(theta/2) = sqrt(3)/2 sin(chi)"] --> B["theta reaches +/- 2pi/3"]
+    B --> C["signed support component q3 = sqrt(3) cos(chi)"]
+    C --> D["Contact B z-coordinate changes sign continuously"]
+    D --> E["Same exposed segment AB, length sqrt(3) R"]
+    E --> F["omega parallel to AB; v = -omega x A"]
+    F --> G["Extended reduced Lagrangian"]
+    G --> H["Quaternion and COM pose reconstruction"]
+    H --> I["Two gaps and two no-slip residuals"]
+    I --> J["Kinematic/reduced-dynamics continuation checked"]
+    J --> K["Unilateral reaction/impact/stick-slip solver still open"]
+\`\`\`
+
+The two signed sheets are a continuation of one two-segment support mode. They are not two different contact modes. A point-contact transition, impact reset, and global contact complementarity remain separate open mechanics problems.
