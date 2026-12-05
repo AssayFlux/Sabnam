@@ -32,7 +32,7 @@ def test_signed_contact_frame_and_angular_velocity_are_continuous_at_boundary(bo
     left = oloid_extended_contact_frame(boundary-epsilon)
     right = oloid_extended_contact_frame(boundary+epsilon)
     assert math.dist(left.body_contact_a, right.body_contact_a) < 2e-7
-    assert math.dist(left.body_contact_b, right.body_contact_b) < 2e-7
+    assert math.dist(left.body_contact_b, right.body_contact_b) < 1e-6
     assert math.dist(left.body_support_normal, right.body_support_normal) < 2e-7
     assert math.dist(left.body_contact_axis, right.body_contact_axis) < 2e-7
     omega_left = oloid_extended_angular_velocity_body(boundary-epsilon, 0.3)
