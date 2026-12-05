@@ -1,0 +1,78 @@
+"""Exact support-face classification and no-slip constraints for the oloid."""
+from __future__ import annotations
+from dataclasses import dataclass
+from typing import Iterable
+from .geometry import Vec3, _v3, _rotation3, contact_geometry, mat_vec, transpose, norm, cross, dot, no_slip_linear_velocity
+
+@dataclass(frozen=True)
+class OloidContactFace:
+    """Exposed support face: point, segment, circle, or whole body."""
+    kind: str
+    support_value: float
+    active_circles: tuple[int, ...]
+    body_generators: tuple[Vec3, ...]
+    degenerate: bool
+
+@dataclass(frozen=True)
+class OloidRollingConstraint:
+    """Instantaneous pose derivative satisfying ideal no-slip contact."""
+    contact_face: OloidContactFace
+    angular_velocity: Vec3
+    spatial_linear_velocity: Vec3
+    rotation_derivative: tuple[Vec3, Vec3, Vec3]
+    translation_derivative: Vec3
+    world_contact_generators: tuple[Vec3, ...]
+
+def classify_oloid_contact_face(rotation: Iterable[Iterable[float]], translation: Iterable[float],
+                                plane_normal: Iterable[float] = (0.,0.,1.), *, tol: float = 1e-9) -> OloidContactFace:
+    """Classify the exact support face of the two-circle convex-hull model."""
+    r = _rotation3(rotation, tol)
+    geometry = contact_geometry(r, translation, plane_normal, tol=tol)
+    if not geometry.in_contact:
+        raise ValueError("the oloid pose is not in contact with the plane")
+    n = _v3(plane_normal)
+    nn = norm(n)
+    if nn <= tol:
+        raise ValueError("plane normal must be nonzero")
+    q = mat_vec(transpose(r), tuple(x/nn for x in n))
+    s = geometry.support
+    if norm(q) <= tol:
+        kind = "body"
+    elif s.degenerate:
+        kind = "circle"
+    elif len(s.active_circles) == 2 and len(s.minimizers) == 2:
+        kind = "segment"
+    elif len(s.active_circles) == 1 and len(s.minimizers) == 1:
+        kind = "point"
+    else:
+        raise ArithmeticError("unresolved support-face degeneracy")
+    return OloidContactFace(kind, s.minimum, s.active_circles, s.minimizers, s.degenerate)
+
+def oloid_rolling_constraint(angular_velocity: Iterable[float], rotation: Iterable[Iterable[float]],
+                             translation: Iterable[float], plane_normal: Iterable[float] = (0.,0.,1.),
+                             *, tol: float = 1e-8) -> OloidRollingConstraint:
+    """Return an instantaneous ideal no-slip twist for a supplied angular rate.
+
+    Point contact permits any angular rate. Segment contact requires the rate
+    parallel to the segment. Circle/body contact permits only the zero twist.
+    This is kinematics, not a force-driven dynamics law.
+    """
+    omega = _v3(angular_velocity)
+    r = _rotation3(rotation, tol)
+    p = _v3(translation)
+    face = classify_oloid_contact_face(r, p, plane_normal, tol=tol)
+    points = tuple(tuple(dot(r[i], b) + p[i] for i in range(3))
+                   for b in face.body_generators)
+    if face.kind in ("circle", "body"):
+        if norm(omega) > tol:
+            raise ValueError("no-slip on a two-dimensional contact set requires zero angular velocity")
+        spatial_v: Vec3 = (0.,0.,0.)
+    else:
+        spatial_v = no_slip_linear_velocity(omega, points, tol=tol)
+    wx, wy, wz = omega
+    hat = ((0.,-wz,wy),(wz,0.,-wx),(-wy,wx,0.))
+    rdot = tuple(tuple(sum(hat[i][k]*r[k][j] for k in range(3)) for j in range(3))
+                 for i in range(3))
+    op = cross(omega, p)
+    pdot = tuple(op[i]+spatial_v[i] for i in range(3))
+    return OloidRollingConstraint(face, omega, spatial_v, rdot, pdot, points)
