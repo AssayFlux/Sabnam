@@ -253,9 +253,47 @@ E=\frac12A(\theta)\dot\theta^2+V(\theta)
 \]
 is conserved by the exact autonomous Lagrangian flow. The package evaluates the model-specific \(A\), \(A'\) and \(V'\), then integrates the first-order system with fixed-step classical RK4.
 
-This is a reduced model on a specified contact branch, not a general three-dimensional unilateral contact solver. A finite endpoint-regularized chart is implemented to remove the coordinate blow-up in the \(\theta\)-chart. A regular coordinate chart alone does not determine which physical contact mode follows an endpoint. No transition/reset law is assumed in this paper.
+This is a reduced model on a specified two-segment support branch, not a general three-dimensional unilateral contact solver. The endpoint chart is extended with the signed support component \(q_3=\sqrt3\cos\chi\), so the same exposed segment continues across the former square-root boundary. The physical parameter \(\theta\) reverses direction there while both contact points, the support normal, and the contact axis remain continuous. This is not a point-contact transition and does not determine impact, complementarity, or stick-slip laws.
 
 The reaction routine reconstructs instantaneous two-contact forces and minimizes a scalar Coulomb-friction demand over the internal self-stress split. An independent dense-grid comparison checks that scalar minimizer for the tested states. This is an instantaneous feasibility diagnostic; it is not a time-dependent complementarity, impact, stick-slip or distributed-contact solver.
+
+### 7.1 Signed continuation through the two-contact chart edge
+
+Set
+\[
+\sin\frac{\theta}{2}=\frac{\sqrt3}{2}\sin\chi,\qquad
+D(\chi)=1-\frac34\sin^2\chi.
+\]
+The signed body support normal is
+\[
+n_b(\chi)=\frac{1}{2\sqrt{D(\chi)}}
+(-\sin\theta,\cos\theta,\sqrt3\cos\chi).
+\]
+The two support points are
+\[
+r_A=R(\sin\theta,-(1/2+\cos\theta),0),
+\]
+\[
+r_B=R\left(0,\frac12-\frac{\cos\theta}{1+\cos\theta},
+-\frac{\sqrt3\cos\chi}{1+\cos\theta}\right).
+\]
+Direct substitution gives equal support values and \(\|r_B-r_A\|=\sqrt3R\) for all real \(\chi\). Thus this is a signed continuation of the same two-segment support face, not a point-contact mode switch.
+
+Writing \(\hat d=(r_B-r_A)/(\sqrt3R)\), the finite body angular velocity is
+\[
+\omega_b=\frac{\sqrt3}{2\sqrt{D(\chi)}}\dot\chi\,\hat d,
+\qquad v_b=-\omega_b\times r_A.
+\]
+The positive reduced metric and its equations are
+\[
+g(\chi)=\sqrt{A(\theta(\chi))}\,|\theta_\chi|,
+\qquad
+\dot\chi=\frac{u}{g(\chi)},\qquad
+\dot u=-\frac{V_\theta\theta_\chi}{g(\chi)}.
+\]
+The absolute value is required in the positive metric, while the signed \(\theta_\chi\) is required in the potential force. The implemented \`integrate_oloid_extended_pose\` reconstructs quaternion orientation and centre-of-mass translation and records both contact gaps and both material no-slip residuals. Tests cover both mass idealizations, both chart edges, energy and step refinement.
+
+This closes the reduced-coordinate and kinematic continuation through the square-root endpoint under the declared ideal two-contact model. It does not prove unilateral reaction feasibility across the entire extended path. The instantaneous reaction diagnostic remains on the original open \(\theta\)-branch. No impact, point-contact transition, complementarity or stick-slip solver is claimed.
 
 ## 8. Computational implementation and validation
 
@@ -281,7 +319,7 @@ We distinguish four evidence levels:
 - **E3 — independent benchmark:** quantitative agreement with independent numerical data under matched parameters;
 - **E4 — experiment:** agreement with measured trajectories and independently characterized physical parameters.
 
-The current evidence reaches E1 for selected published contact geometry and E2 for internal numerical checks. E3 and E4 have not been achieved. The ENOC 2011 generalized-speed figure is a qualitative comparison target, but the public source does not provide a machine-readable data set and complete mass/inertia and initial-condition metadata needed for a defensible quantitative reproduction [4].
+The current evidence reaches E1 for selected published contact geometry and E2 for internal numerical checks, including the signed two-contact chart continuation. The extended branch has not been validated against an independent benchmark or experiment. E3 and E4 have not been achieved. The ENOC 2011 generalized-speed figure is a qualitative comparison target, but the public source does not provide a machine-readable data set and complete mass/inertia and initial-condition metadata needed for a defensible quantitative reproduction [4].
 
 ## 9. Limitations and open problems
 
