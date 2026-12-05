@@ -38,7 +38,7 @@ def test_reduced_lagrange_acceleration_and_energy_identity():
     acceleration = oloid_reduced_acceleration(theta, rate, mass, radius, gravity)
     a = oloid_reduced_mass_coefficient(theta, mass, radius)
     ap = oloid_reduced_mass_derivative(theta, mass, radius)
-    vp = -0.5*mass*gravity*radius*math.sin(theta)
+    vp = -mass*gravity*radius*math.cos(theta)*math.sin(theta/2)/(4*(1+math.cos(theta)))
     assert a*acceleration + 0.5*ap*rate*rate + vp == pytest.approx(0.0, abs=1e-12)
     assert oloid_reduced_acceleration(0.0, 0.0, mass, radius, gravity) == pytest.approx(0.0)
     assert oloid_reduced_acceleration(0.2, 0.0, mass, radius, gravity) > 0.0
@@ -132,3 +132,23 @@ def test_solid_reduced_inertia_endpoint_asymptotic_coefficient():
         1+2*math.cos(theta)
     )
     assert observed == pytest.approx(expected, rel=2e-5)
+
+
+
+def test_corrected_support_height_and_potential_derivative():
+    from sabnam.dynamics import oloid_reduced_potential_energy
+    mass, radius, gravity = 1.4, 0.6, 9.81
+    def height(theta):
+        return radius*(2+math.cos(theta))/(4*math.cos(theta/2))
+    for theta in (-0.7, -0.2, 0.2, 0.7, 1.4):
+        assert oloid_reduced_potential_energy(theta,mass,radius,gravity) == pytest.approx(
+            mass*gravity*height(theta)
+        )
+        h = 1e-6
+        numeric = (
+            oloid_reduced_potential_energy(theta+h,mass,radius,gravity)
+            - oloid_reduced_potential_energy(theta-h,mass,radius,gravity)
+        )/(2*h)
+        analytic = -mass*gravity*radius*math.cos(theta)*math.sin(theta/2)/(4*(1+math.cos(theta)))
+        assert numeric == pytest.approx(analytic, rel=2e-8, abs=1e-9)
+    assert oloid_reduced_acceleration(math.pi/2,0.0,mass,radius,gravity) == pytest.approx(0.0,abs=1e-12)
