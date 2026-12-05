@@ -20,7 +20,9 @@ The working `Alpha` branch currently contains:
 - instantaneous pose derivatives for a caller-supplied angular velocity;
 - a proved segment-contact twist reduction;
 - an endpoint-factorization result showing what the matrix state cannot remember;
-- a sampled contact-axis winding-number diagnostic for closed planar loops.
+- a sampled contact-axis winding-number diagnostic for closed planar loops;
+- a general Newton–Euler acceleration layer driven by supplied external wrenches;
+- a one-coordinate Lagrangian model for two uniform thin disks, with an explicit mass tensor and reduced acceleration.
 
 The components are established mathematics assembled into a reproducible research baseline. No new algebra, novel physical law, cryptographic hardness result or post-quantum security claim is made.
 
@@ -100,7 +102,7 @@ No-slip requires (v_s+\omega_s\times x=0). For segment endpoints (x_0,x_1), a co
 \]
 The proof follows by subtracting the endpoint equations and using the affine dependence of the residual along the segment. For point contact, any instantaneous angular velocity is compatible, with translation fixed by the point constraint.
 
-The resulting pose derivative is evaluated for caller-supplied angular velocity. This is a kinematic constraint evaluator, not a force-driven simulator.
+The resulting pose derivative is evaluated for caller-supplied angular velocity. This is a kinematic constraint evaluator, not a full force-driven simulator. The reduced Lagrangian in dynamics.py predicts theta acceleration only under its stated two-thin-lamina and ideal two-contact assumptions.
 
 ### Contact-reduced theory and path descriptor
 
@@ -158,7 +160,7 @@ The working `Alpha` branch does **not** include:
 - a demonstrated new algebra, original physical theorem or independent invariant;
 - a cryptographic primitive, finite hardness assumption, security reduction, constant-time implementation or post-quantum security claim.
 
-The matrix path is driven by a prescribed admissible angular-velocity path. The model does not derive that path from forces or mass properties. The synthetic winding example is not a simulated physical roll; the published one-cycle branch is separately proved to have zero winding.
+The matrix path is driven by a prescribed admissible angular-velocity path. The reduced one-coordinate equation derives theta acceleration from a specified thin-lamina mass model, but the repository does not yet integrate or validate a full three-dimensional contact-force trajectory. The synthetic winding example is not a simulated physical roll; the published one-cycle branch is separately proved to have zero winding.
 
 ## Research status
 
