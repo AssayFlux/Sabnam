@@ -498,7 +498,30 @@ The full estimate and all hypotheses are recorded in research/REGULARIZED_CONTAC
 
 **Scope.** This theorem is for the implemented compliant finite-site ODE only. The regularized friction law has no exact static-friction branch. The model has no rigid complementarity solve or impulsive impact reset. It is not a theorem for set-valued rigid Coulomb contact, simultaneous impacts or a continuum traction measure. The implementation uses fixed-step RK4, so stiff penalty cases require time-step convergence checks.
 
-## 12. Conclusion
+## 12. Numerical integration and rigid frictionless impact extension
+
+The compliant finite-site model is now accompanied by an adaptive RK4 step-doubling integrator. Each trial interval is evaluated once at full step and twice at half step; the scaled difference is divided by 15 and compared with componentwise absolute and relative tolerances. Accepted nodes include contact diagnostics and energy values. This error controller applies to the regularized ODE and does not localize discontinuous impact events.
+
+A separate fixed-step refinement diagnostic compares N, 2N and 4N steps and reports final-state differences and an observed order estimate. Its role is numerical verification on declared smooth cases, not a proof of convergence for all contact trajectories.
+
+For instantaneous rigid frictionless simultaneous impacts, let the generalized spatial velocity be \(\nu=(v,\omega)\), the generalized mass matrix be \(M=\operatorname{diag}(mI_3,I_W)\), and let J collect the contact-normal velocity rows. The Delassus matrix is \(W=JM^{-1}J^T\). For Newton restitution \(e\in[0,1]\), the normal impulse vector satisfies
+\[
+0\le\lambda\perp W\lambda+(1+e)J\nu^-\ge0,
+\qquad
+\nu^+=\nu^-+M^{-1}J^T\lambda.
+\]
+The reference implementation solves this finite LCP by exhaustive active-set enumeration for at most 16 contacts. If the contact Jacobian has full row rank, W is positive definite and the impulse solution is unique. Redundant rows can produce non-unique individual impulses; the code applies a deterministic lexicographic active-set tie-break and does not interpret that tie-break as a physical selection law.
+
+The kinetic-energy change follows directly:
+\[
+K^+-K^-=(J\nu^-)^T\lambda+\frac12\lambda^TW\lambda
+=-\frac{1-e}{2(1+e)}\lambda^TW\lambda\le0.
+\]
+The last inequality follows from positive semidefiniteness of W. This is a result for the finite-contact, frictionless Newton impact model, not for frictional simultaneous impacts.
+
+The compliant ODE and the instantaneous rigid impact map are separate mathematical models. The latter does not include frictional impulses, persistent rigid contact, event detection, exact static friction or stick/slip mode transitions. Those remain open mechanics work. The full equations, tests, implementation details and boundaries are recorded in the Step 1 completion note at research/STEP_1_MECHANICS_COMPLETION.md.
+
+## 13. Conclusion
 
 For the stated convex-hull oloid model, the minimum support face is a point or a segment, and ideal no-slip over a segment is equivalent to angular velocity being parallel to that segment with translation fixed by one endpoint. Standard \(SU(2)\) conjugation transports a matrix along a prescribed admissible orientation path but does not retain the detailed contact history. The contact-axis winding number is a standard degree-theoretic descriptor defined only for closed nondegenerate planar loops. Reduced one-coordinate Lagrangian models provide reproducible numerical baselines under two explicitly distinct mass assumptions.
 
