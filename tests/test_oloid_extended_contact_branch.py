@@ -223,3 +223,33 @@ def test_extended_apis_are_exported_from_package_root():
     assert callable(oloid_extended_contact_frame)
     assert callable(oloid_extended_two_contact_reactions)
     assert callable(oloid_endpoint_regularized_metric_derivative)
+
+
+def test_extended_contact_axis_turning_density_matches_geometric_derivative():
+    from sabnam.dynamics import oloid_extended_contact_axis_turning_density
+    from sabnam.geometry import cross, dot
+    for chi in (-2.1,-1.4,-0.2,0.4,1.3,math.pi/2,2.1):
+        h=1e-6
+        frame=oloid_extended_contact_frame(chi)
+        plus=oloid_extended_contact_frame(chi+h).body_contact_axis
+        minus=oloid_extended_contact_frame(chi-h).body_contact_axis
+        derivative=tuple((plus[i]-minus[i])/(2*h) for i in range(3))
+        numeric=dot(
+            frame.body_support_normal,
+            cross(frame.body_contact_axis,derivative),
+        )
+        analytic=oloid_extended_contact_axis_turning_density(chi)
+        assert analytic == pytest.approx(numeric,rel=2e-7,abs=2e-8)
+
+
+def test_full_signed_contact_axis_cycle_has_zero_net_turning():
+    from sabnam.dynamics import oloid_extended_contact_axis_turning_density
+    steps=20000
+    width=2*math.pi/steps
+    values=[oloid_extended_contact_axis_turning_density(
+        index*width
+    ) for index in range(steps+1)]
+    integral=width*(
+        0.5*values[0]+sum(values[1:-1])+0.5*values[-1]
+    )
+    assert integral == pytest.approx(0.0,abs=2e-8)
