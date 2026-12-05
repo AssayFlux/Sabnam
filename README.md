@@ -109,3 +109,21 @@ See [MASTERPLAN.md](MASTERPLAN.md). Step 1 now supplies a candidate state-space 
 ## License
 
 MIT. See [LICENSE](LICENSE).
+## Step 2 — Internal algebra and spatial action
+
+The internal factor is specialized to the standard complex matrix algebra
+
+\[
+\mathcal A=M_2(\mathbb C)\cong\mathbb C^4.
+\]
+
+The working state space is
+
+\[
+\mathcal M_{\mathrm{alg}}=SE(3)\times M_2(\mathbb C),\qquad \dim_{\mathbb R}=14.
+\]
+
+For \(R\in SO(3)\), define the standard rotation action \(\alpha_R(X)=U_RXU_R^\dagger\), where \(U_R\) is either lift under the standard double cover \(SU(2)\to SO(3)\). In Pauli coordinates \(X=aI_2+\sigma(w)\), it acts as \((a,w)\mapsto(a,Rw)\). This is established matrix algebra and representation theory, not a claimed new SABNAM algebra or theorem.
+
+See [Step 2 — Internal Algebra and Spatial Action](research/MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md) for definitions, properties, limitations and validation checks.
+
