@@ -24,6 +24,7 @@ This checklist is deliberately stricter than a software release checklist. Passi
 - [x] Verify contact-point/support-face continuity and constant segment length across both chart boundaries.
 - [x] Verify extended reduced energy and 3D pose/no-slip residuals for both declared mass models.
 - [x] Derive and test pointwise signed-branch normal-reaction and Coulomb-friction diagnostics, including wrench closure and independent self-stress minimizer checks.
+- [x] Derive exact pointwise unilateral normal-load speed intervals from the affine-gravity/quadratic-speed reaction decomposition.
 - [ ] Establish continuous normal-reaction/friction feasibility over complete extended trajectories and compare against measured material friction.
 - [ ] Derive any distinct point-contact or impact mode transition; do not conflate it with the same-segment signed continuation.
 
