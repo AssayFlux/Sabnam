@@ -202,3 +202,48 @@ The next research phase should reproduce known oloid rolling results, formulate 
 5. Lynch and Park (2017), *Modern Robotics: Mechanics, Planning, and Control*, Cambridge University Press.
 6. Oxford theoretical physics lecture notes, *Groups and Representations*, SU(2) and SO(3) representation discussion.
 7. Literature on Lax equations and isospectral matrix flows, including the survey-style source linked in Section 6.
+
+
+## 12. Contact-reduced propositions and winding descriptor (2026-12-05 update)
+
+The current Alpha theory adds three precise results, with an explicit distinction between derivation for this model and mathematical novelty.
+
+### 12.1 Segment-contact twist reduction
+
+For a straight contact segment (x(s)=x_0+sd) in a plane with normal (n), pointwise no-slip is equivalent to
+[
+omega_s=
+uhat d,qquad v_s=-
+uhat d	imes x_0.
+]
+It follows that (omega_scdot n=0) and (v_sparallel n). The proof is elementary subtraction of endpoint constraints plus affine interpolation along the segment. The oloid literature already describes two-point contact and angular-velocity alignment with the contact line. The present statement is a compact twist-space formulation, not a priority claim.
+
+### 12.2 Endpoint factorization of matrix transport
+
+The existing (SU(2)) conjugation state depends only on the endpoint relative orientation; the lift sign is removed by conjugation. Therefore it cannot encode the detailed contact path. This is a standard representation-theoretic consequence, not a new holonomy result.
+
+### 12.3 Contact-axis winding
+
+For a closed nondegenerate contact-axis curve in a fixed support plane, the unit axis defines a map (S^1	o S^1). The integral
+[
+W=rac{1}{2pi}int ncdot(hat d	imesdot{hat d}),dt
+]
+is its integer degree. The integer and homotopy invariance are standard facts about the degree of circle maps. SABNAM applies this descriptor to the oloid contact axis and implements a sampled estimator. Whether actual ideal no-slip oloid trajectories can realize nonzero winding is not established. The synthetic example does not answer that reachability question.
+
+### 12.4 Related geometric-mechanics literature
+
+Marsden and Koon's work on the geometric structure of nonholonomic mechanics develops the distribution/constraint and reduction viewpoint for rolling systems. This is directly relevant to any future claim that the oloid's admissible twists define a novel distribution, connection or holonomy. See J. E. Marsden and W. S. Koon, “The Geometric Structure of Nonholonomic Mechanics,” *Proceedings of the 36th IEEE Conference on Decision and Control* (1997), pp. 4856–4862: https://www.cds.caltech.edu/~koon/papers/pdf/1997b.pdf.
+
+Kuleshov et al. (2011) explicitly report that the oloid's no-slip constraints are integrable and the horizontal-plane system is essentially holonomic. Any reachability or winding analysis must start by reconciling with their reduction and analytic contact trajectories: https://nd.ics.org.ru/nd1104006/.
+
+### 12.5 Updated novelty assessment
+
+| Addition | Mathematical status | Novelty status |
+|---|---|---|
+| Segment twist reduction | Proved for stated contact model | Direct consequence of known kinematics; not claimed novel |
+| Angular/linear twist plane decomposition | Proved corollary | Not claimed novel |
+| Matrix endpoint factorization | Proved consequence of SU(2) conjugation | Standard |
+| Contact-axis winding number | Standard degree of (S^1	o S^1) | Application to this contact axis; no new topology claimed |
+| Reachable winding classes for physical oloid rolling | Open | Potential research contribution if a new classification is proved |
+
+The next genuine novelty gate is a rigorous reachability theorem or counterexample for contact-axis winding under the complete oloid rolling equations, with exact frame conventions and comparison to Kuleshov et al. (2011). Until that is complete, the project must be described as a formal reference theory built from established mathematics.
