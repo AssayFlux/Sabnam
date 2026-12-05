@@ -201,3 +201,16 @@ New verification adds:
 - explicit documentation that adaptive maximum scaled error includes accepted and rejected trial steps.
 
 **Gate status:** internal implementation and documentation scope may be closed when CI passes on the exact commit. External independent solver validation, external proof review and specimen experiment are not satisfied by these tests and remain separate evidence obligations. Persistent rigid Coulomb contact, exact stick/slip and event-driven rigid hybrid simulation are excluded from this Stage 1 baseline and remain future mechanics work; they are not represented as implemented.
+
+
+## 14. Stage 2 evidence adjudication — 2026-12-05
+
+The Stage 2 research assessment is recorded in `research/STAGE_2_COMPLETION_DOSSIER.md`.
+
+- The current matrix transport is standard unitary-conjugation transport and does not independently encode detailed contact-path history.
+- The affine-space property of connections establishes underdetermination: geometry alone does not select a unique extra SU(2) connection.
+- The targeted novelty audit is preliminary; no genuinely new theorem has passed independent review.
+- No measured specimen, material/contact calibration, raw 3-D trajectory, held-out run or independent review report is present.
+- Empty experiment intake templates are provided under `experiments/stage2/`.
+
+**Stage 2 gate:** not passed. A physical traction law, physical internal coupling and experimental validation cannot be inferred from the existing software or generated in the absence of real measurements. The next evidence must come from a characterized specimen and independently reviewable experiment. No Stage 2 completion or novelty claim is authorized.
