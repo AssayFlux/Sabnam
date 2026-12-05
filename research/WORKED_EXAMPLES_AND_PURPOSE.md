@@ -157,4 +157,19 @@ Run `python examples/rigid_body_dynamics.py`. It evaluates translational and ang
 
 ## Example: reduced one-coordinate oloid dynamics
 
-Run `python examples/oloid_reduced_dynamics.py`. This integrates the ideal gravity-driven Lagrangian for two uniform thin disks using fixed-step RK4 and reports the maximum energy drift. It is not a full 3D contact-force simulation, and the thin-lamina mass model must not be confused with a homogeneous solid convex hull.
+Run python examples/oloid_reduced_dynamics.py. This integrates the ideal gravity-driven Lagrangian for two uniform thin disks using fixed-step RK4 and reports the maximum energy drift. It is a reduced branch model; do not confuse its thin-lamina mass model with the homogeneous solid convex hull.
+
+
+## Example: homogeneous-solid oloid mechanics
+
+Run python examples/oloid_solid_dynamics.py. This uses the published Huisman (2026) inertia tensor for a uniform-density solid convex-hull oloid and integrates the reduced one-coordinate Lagrangian. The tensor is prior art and is attributed in the theory note.
+
+## Example: two-contact reaction and friction demand
+
+Run python examples/oloid_contact_reactions.py. This reconstructs the two point-contact reactions for both mass models and minimizes the maximum Coulomb ratio over the internal self-stress parameter. The returned coefficient is a theoretical sticking requirement, not a measured material property.
+
+## Example: reconstructed 3D pose
+
+Run python examples/oloid_3d_pose.py. This integrates the quaternion orientation and centre-of-mass position along the reduced one-coordinate branch. The test suite checks that both contact points remain on the plane and have zero instantaneous material-point velocity. The trajectory remains conditional on the ideal two-contact branch and does not cross contact-mode transitions.
+
+**Still open:** quantitative reproduction of the ENOC 2011 speed-waveform plot with recoverable initial conditions; regularized endpoint continuation; unilateral contact transitions and impacts; experimental validation; thin-shell mass model; a genuinely novel law or theorem; independent review.
