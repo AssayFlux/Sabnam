@@ -253,3 +253,22 @@ The Alpha branch now implements:
 The exact CI run for code/test commit \`198d8e3139c9760234bcd102e1322dcc17fd973f\` passed 126 tests on Python 3.10, 3.11, 3.12 and 3.13; all worked examples passed; Python 3.12 built both distributions and passed Twine validation. The extended pose example reported maximum support-gap residuals below \(2.4\times10^{-15}\) and maximum no-slip residuals below \(1.2\times10^{-16}\) for the two tested mass models.
 
 **Interpretation boundary:** this is a same-segment signed-sheet continuation, not a point-contact transition or hybrid contact solver. The instantaneous reaction/friction diagnostic is still restricted to the original open theta branch. Reaction feasibility on the extended sheets, unilateral complementarity, impact, stick-slip, independent benchmark agreement, physical experiment and mathematical novelty remain open. Documentation-only commits after the tested code/test commit do not alter the validated code, but the latest repository head still requires its own CI run before release.
+
+
+## 11. Signed-branch reaction feasibility update (2026-12-05)
+
+The extended pose integrator now records, at every output sample, the two reconstructed normal reactions and the minimum local Coulomb-friction demand. The pointwise signed-branch reaction solver uses the analytic derivative of the positive metric and differentiates the finite body angular velocity; it checks the two-point wrench compatibility condition before solving the self-stress split.
+
+The test suite now includes:
+- finite-difference verification of the analytic metric derivative for both mass models;
+- explicit \(\sqrt{M}\) scaling checks, including at the endpoint;
+- force and moment closure at interior and chart-edge states;
+- independent 1001-point grid comparisons for the self-stress friction minimizer;
+- a low-speed gravity-driven trajectory with positive sampled normal reactions for both mass models;
+- a zero-gravity, nonzero-speed counterexample where one reconstructed normal reaction is negative, correctly reporting loss of unilateral feasibility rather than clipping the load.
+
+The exact code/test commit \`53543fb22bbed54f4af3e2c01e6263754936b7ee\` passed **151 tests** on Python 3.10–3.13. All worked examples passed; Python 3.12 built the sdist and wheel and both passed Twine validation. CI run: https://github.com/AssayFlux/Sabnam/actions/runs/47534019580.
+
+For the runnable low-speed extended pose example, maximum support-gap residuals were \(2.34\\times10^{-15}\) or smaller and maximum two-contact no-slip residuals were \(1.20\\times10^{-16}\) or smaller. The minimum sampled normal reactions were \(0.1616445\) (solid) and \(0.1671320\) (thin-lamina); maximum sampled friction demands were \(0.100598\) and \(0.095433\), respectively, for the example's stated parameters.
+
+**Scientific boundary:** these are sampled pointwise diagnostics on two selected trajectories. The negative-normal counterexample proves that kinematic continuation is not universally unilateral-contact feasible. Positive sampled reactions do not prove positivity between samples or for all initial conditions. No time-dependent complementarity, impact, stick-slip or distributed traction solver is implemented. The manuscript remains a draft; mathematical novelty and independent validation remain open.
