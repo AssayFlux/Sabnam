@@ -12,7 +12,7 @@ from .transport import (
     compose_lifts, constant_angular_velocity_transport,
     inverse_transport_matrix, su2_from_rotation_vector, transport_matrix,
 )
-from .rolling import OloidContactFace, OloidRollingConstraint, OloidContactParameterization, classify_oloid_contact_face, oloid_rolling_constraint, oloid_contact_parameterization
+from .rolling import OloidContactFace, OloidRollingConstraint, OloidContactParameterization, OloidContactTrajectories, classify_oloid_contact_face, oloid_rolling_constraint, oloid_contact_parameterization, oloid_contact_trajectories
 from .geometry import (
     ContactGeometry, OloidSupport, RollingKinematics, contact_geometry, no_slip_linear_velocity, no_slip_residual, oloid_no_slip_linear_velocity, oloid_rolling_kinematics, world_contact_generators,
     oloid_support_minimum,
@@ -25,7 +25,7 @@ __all__ = [
     "matrix2", "multiply", "pauli_vector", "scale", "to_pauli", "trace",
     "compose_lifts", "constant_angular_velocity_transport",
     "inverse_transport_matrix", "su2_from_rotation_vector", "transport_matrix",
-    "OloidContactFace", "OloidRollingConstraint", "OloidContactParameterization", "classify_oloid_contact_face", "oloid_rolling_constraint", "oloid_contact_parameterization",
+    "OloidContactFace", "OloidRollingConstraint", "OloidContactParameterization", "classify_oloid_contact_face", "oloid_rolling_constraint", "oloid_contact_parameterization", "OloidContactTrajectories", "oloid_contact_trajectories",
     "ContactGeometry", "OloidSupport", "contact_geometry", "no_slip_residual",
     "oloid_support_minimum", "no_slip_linear_velocity", "oloid_no_slip_linear_velocity", "oloid_rolling_kinematics", "world_contact_generators", "RollingKinematics",
 ]
