@@ -99,7 +99,7 @@ The Python package is imported as `sabnam` and contains:
 | `complex_flow.py` | Closed-form complex rotation and inverse |
 | `algebra.py` | Dependency-free complex 2×2 matrix operations, Pauli conversion, commutator and invariants |
 | `transport.py` | SU(2) rotation lifts, matrix conjugation, inverse transport and constant-angular-velocity transport |
-| `geometry.py` | Oloid support minimum, contact geometry, no-slip residual/compatibility and instantaneous rolling kinematics |
+| `geometry.py` | Oloid support minimum, signed contact gap, no-slip residual and instantaneous pose kinematics |\n| `rolling.py` | Complete support-face classification and point/segment/circle no-slip constraints |
 
 Install from the published Python distribution, if available for your platform:
 
@@ -147,7 +147,7 @@ Reversibility does not imply computational hardness. SABNAM must not be used to 
 - `research/MATHEMATICAL_STEP_1_STATE_SPACE.md` — state-space definition.
 - `research/MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md` — matrix algebra and spatial action.
 - `research/MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md` — transport derivation and invariant audit.
-- `research/MATHEMATICAL_FOUNDATION_IMPLEMENTATION.md` — implemented equations and numerical scope.
+- `research/MATHEMATICAL_FOUNDATION_IMPLEMENTATION.md` — implemented equations and numerical scope.\n- `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md` — support-face classification and proved no-slip compatibility.
 - `research/IMPLEMENTATION_TRACEABILITY.md` — equations-to-code-to-tests map.
 - `research/LITERATURE_AND_NOVELTY_AUDIT.md` — preliminary prior-work comparison.
 - `research/RELEASE_AUDIT_v0.1.0.md` — release scope, reproducibility and Zenodo checklist.
