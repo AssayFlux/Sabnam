@@ -312,3 +312,33 @@ Sources:
 Flapper et al., “Settling dynamics of an oloid,” *Journal of Fluid Mechanics*, published online 30 November 2026, studies fluid-coupled settling using a numerical fluid/solid framework. It is useful for future fluid–body coupling research but does not validate the dry rigid-body no-slip plane-rolling model in this repository. Keep these physical problems separate.
 
 Reference: https://doi.org/10.1017/jfm.2026.10.103.
+
+
+## 17. Geometric phase and nonholonomic-connection prior art (2026-12-05 update)
+
+The full signed contact-axis result is an integral of a planar angular turning density along a constrained rolling lift. It therefore belongs in a comparison with the established theory of geometric phases, connections and nonholonomic locomotion—not only with the degree theory of maps \(S^1\to S^1\).
+
+Two directly relevant sources were added:
+
+1. S. D. Kelly and R. M. Murray, “Geometric phases and robotic locomotion,” *Journal of Robotic Systems* 12(6), 417–431 (1995), DOI: 10.1002/rob.4620120607. The paper formulates constrained locomotion using differential geometry and geometric phase associated with a connection on a principal bundle, and treats cyclic shape changes and net motion. Primary source: https://onlinelibrary.wiley.com/doi/10.1002/rob.4620120607. Caltech technical-report version: https://www.cds.caltech.edu/~murray/preprints/cds94-014.pdf.
+2. R. Montgomery, “How much does the rigid body rotate? A Berry’s phase from the 18th century,” *American Journal of Physics* 59(5), 394–398 (1991), DOI: 10.1119/1.16514. It derives a geometric-plus-dynamic phase formula for the spatial rotation of a free rigid body over a closed body-angular-momentum cycle. Primary source: https://pubs.aip.org/aapt/ajp/article-abstract/59/5/394/1044891/How-much-does-the-rigid-body-rotate-A-Berry-s?redirectedFrom=fulltext. Author-hosted PDF: https://people.ucsc.edu/~rmont/papers/rigid_body.pdf.
+
+### Implication for SABNAM
+
+The derived identity
+\[
+\rho(\chi)=2-\frac{4}{4-3\sin^2\chi},\qquad
+\int_0^{2\pi}\rho(\chi)\,d\chi=0
+\]
+is an exact oloid-branch calculation. The concepts of geometric phase, holonomy and reconstruction from constrained motion are established. Therefore the result should be described as a branch-specific turning/winding calculation until the author demonstrates a distinction from the relevant connection/holonomy theory and from existing oloid rolling reductions. The zero integral alone is not evidence of a new geometric-phase theory.
+
+### Required novelty work
+
+- Express the signed rolling lift as a connection/reconstruction equation on the appropriate configuration bundle.
+- Identify the base loop, fiber variable and holonomy group explicitly.
+- Compare the contact-axis angle with the reconstruction phase used in geometric locomotion literature.
+- Determine whether the zero-turning result is a direct curvature/holonomy consequence or a genuinely additional oloid-specific restriction.
+- Compare with the integrable/essentially holonomic reduction reported by Kuleshov et al. (2011).
+- Obtain independent review before changing the novelty status.
+
+**Assessment:** the new result is mathematically precise for the stated signed branch, but originality remains unestablished and must be tested against this prior art.
