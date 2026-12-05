@@ -80,3 +80,71 @@ def test_impact_solver_is_scale_consistent_for_small_mass():
     assert result.normal_impulses == pytest.approx((3.0e-12,), rel=1e-10)
     assert result.state_after.linear_velocity[2] == pytest.approx(1.0)
     assert result.postimpact_normal_speeds == pytest.approx((1.0,))
+
+
+def test_single_contact_matches_randomized_effective_mass_oracle():
+    import math
+    import random
+
+    rng = random.Random(20261205)
+    restitution = 0.37
+    for _ in range(40):
+        mass = 0.2 + 4.0 * rng.random()
+        diagonal = tuple(0.3 + 2.0 * rng.random() for _ in range(3))
+        inertia = ((diagonal[0], 0.0, 0.0),
+                   (0.0, diagonal[1], 0.0),
+                   (0.0, 0.0, diagonal[2]))
+        point = tuple(2.0 * rng.random() - 1.0 for _ in range(3))
+        raw = tuple(2.0 * rng.random() - 1.0 for _ in range(3))
+        length = math.sqrt(sum(x*x for x in raw))
+        normal = tuple(x/length for x in raw)
+        omega = tuple(2.0 * rng.random() - 1.0 for _ in range(3))
+        angular_velocity_at_contact = (
+            omega[1]*point[2] - omega[2]*point[1],
+            omega[2]*point[0] - omega[0]*point[2],
+            omega[0]*point[1] - omega[1]*point[0],
+        )
+        angular_row = (
+            point[1]*normal[2] - point[2]*normal[1],
+            point[2]*normal[0] - point[0]*normal[2],
+            point[0]*normal[1] - point[1]*normal[0],
+        )
+        # Construct a translational velocity with exactly -0.25 normal speed.
+        velocity = tuple(
+            -0.25*normal[i] - angular_velocity_at_contact[i]
+            for i in range(3)
+        )
+        inverse_effective_mass = 1.0/mass + sum(
+            angular_row[i]**2/diagonal[i] for i in range(3)
+        )
+        expected = (1.0 + restitution)*0.25/inverse_effective_mass
+        state = RigidBodyState((0, 0, 0), Q, velocity, omega)
+        result = resolve_frictionless_simultaneous_impact(
+            state, mass=mass, inertia_body=inertia,
+            contacts=[ImpactContact(point, normal)], restitution=restitution,
+        )
+        assert result.normal_impulses[0] == pytest.approx(expected, rel=2e-10, abs=2e-12)
+        assert result.postimpact_normal_speeds[0] == pytest.approx(0.25*restitution, abs=2e-10)
+        assert result.normal_impulses[0] >= 0.0
+        assert result.kinetic_energy_after <= result.kinetic_energy_before + 1e-9
+
+
+def test_impact_is_covariant_under_mass_inertia_scaling():
+    state = RigidBodyState((0, 0, 0), Q, (0, -1, 0), (0, 0, 0))
+    contacts = [ImpactContact((1, 0, 0), (0, 1, 0))]
+    base = resolve_frictionless_simultaneous_impact(
+        state, mass=1.0, inertia_body=I3, contacts=contacts, restitution=0.2,
+    )
+    for factor in (1e-9, 1e-6, 1.0, 1e6, 1e9):
+        inertia = tuple(tuple(factor*x for x in row) for row in I3)
+        scaled = resolve_frictionless_simultaneous_impact(
+            state, mass=factor, inertia_body=inertia,
+            contacts=contacts, restitution=0.2,
+        )
+        assert tuple(x/factor for x in scaled.normal_impulses) == pytest.approx(
+            base.normal_impulses, rel=2e-9, abs=2e-12,
+        )
+        assert scaled.state_after.linear_velocity == pytest.approx(base.state_after.linear_velocity, abs=2e-9)
+        assert scaled.state_after.angular_velocity_body == pytest.approx(
+            base.state_after.angular_velocity_body, abs=2e-9,
+        )
