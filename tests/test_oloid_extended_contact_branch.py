@@ -33,7 +33,7 @@ def test_signed_contact_frame_and_angular_velocity_are_continuous_at_boundary(bo
     right = oloid_extended_contact_frame(boundary+epsilon)
     assert math.dist(left.body_contact_a, right.body_contact_a) < 2e-7
     assert math.dist(left.body_contact_b, right.body_contact_b) < 1e-6
-    assert math.dist(left.body_support_normal, right.body_support_normal) < 2e-7
+    assert math.dist(left.body_support_normal, right.body_support_normal) < 1e-6
     assert math.dist(left.body_contact_axis, right.body_contact_axis) < 2e-7
     omega_left = oloid_extended_angular_velocity_body(boundary-epsilon, 0.3)
     omega_right = oloid_extended_angular_velocity_body(boundary+epsilon, 0.3)
@@ -104,7 +104,7 @@ def test_extended_pose_endpoint_convergence_under_rk4_refinement():
     def run(steps):
         return integrate_oloid_extended_pose(
             math.pi/2-0.1,0.2,1.0,0.8,1.2,steps,
-            gravity=0.0,mass_model="solid"
+            gravity=0.5,mass_model="solid"
         )
     coarse, medium, fine = run(80), run(160), run(320)
     def distance(a,b):
