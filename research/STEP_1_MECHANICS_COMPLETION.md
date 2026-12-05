@@ -67,6 +67,10 @@ The current code rejects contact sets larger than 16. Singular candidate active 
 
 The new integration module adds RK4 step doubling. On each trial interval it computes one full RK4 step and two half steps. The difference is scaled componentwise using absolute and relative tolerances and divided by 15, the leading error-estimator factor for a fourth-order method. A bounded proportional step controller accepts or rejects the trial and records accepted nodes.
 
+The adaptive error norm now compares orientation with the geodesic SO(3) distance, so antipodal unit quaternions are correctly identified as the same rotation. The refinement final-state metric uses the same sign-invariant orientation distance rather than raw quaternion component subtraction. Euclidean state components retain componentwise absolute/relative scaling.
+
+The impact active-set linear algebra now scales each candidate Delassus matrix before pivoting and uses a machine-precision-relative pivot floor. Feasibility checks distinguish normal-velocity residual tolerance from impulse tolerance; the latter scales with the effective mass and pre-impact speed. Regression tests cover quaternion sign equivalence and a small-mass central impact. These changes improve numerical scaling but do not replace condition-number diagnostics or independent solver comparison.
+
 The solver returns:
 - the accepted-node trajectory and contact diagnostics;
 - accepted and rejected step counts;
