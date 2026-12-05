@@ -128,3 +128,12 @@ All calculations use Python floating-point values. They are not symbolic proofs,
 | Signed support gap, contact generators and compatible no-slip twist | geometry.py | test_oloid_geometry.py |
 
 This is a reproducible baseline, not a claim that the open geometric-coupling question has been solved.
+
+
+## 6. Contact-face-complete kinematic closure (added 2026-12-05)
+
+The additional module `rolling.py` classifies the exposed support face of the specified two-circle convex hull as a point, segment, or full generating circle. For two tied nondegenerate circle minima, the exposed face is exactly the segment between their minimizers. For one strict nondegenerate minimum it is a point. If the active circle's projected support direction vanishes, the entire circle is exposed.
+
+For a segment with world endpoints `x0` and `x1`, a common no-slip spatial translation exists if and only if `omega_s × (x1 - x0) = 0`; then `v_s = -omega_s × x0`. This condition is necessary by subtracting endpoint constraints and sufficient because the no-slip residual is affine along the segment. For a full-circle contact, differences span a plane, so no-slip at every point forces `omega_s = 0` and `v_s = 0`. Point contact permits any instantaneous angular velocity, with the corresponding translation fixed by the point constraint.
+
+These statements close the instantaneous ideal rigid-body kinematic constraints for the model's support-face modes. They do not give an angular-velocity evolution law. `rolling.py` therefore does not claim to be a force-driven dynamics solver. See `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md` for definitions and proofs.
