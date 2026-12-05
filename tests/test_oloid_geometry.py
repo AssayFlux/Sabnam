@@ -1,5 +1,5 @@
 import pytest
-from sabnam.geometry import contact_geometry, no_slip_residual, oloid_support_minimum
+from sabnam.geometry import (contact_geometry, no_slip_linear_velocity, no_slip_residual, oloid_support_minimum)
 
 IDENTITY = ((1.,0.,0.), (0.,1.,0.), (0.,0.,1.))
 
@@ -27,3 +27,16 @@ def test_no_slip_residual():
 
 def test_support_degeneracy_is_reported():
     assert oloid_support_minimum((0.,0.,0.)).degenerate
+
+def test_single_contact_solves_translation_for_no_slip():
+    v = no_slip_linear_velocity((0,0,2), ((1,0,0),))
+    assert v == pytest.approx((0,-2,0))
+
+def test_multiple_contacts_reject_incompatible_twist():
+    with pytest.raises(ValueError):
+        no_slip_linear_velocity((0,0,1), ((1,0,0), (0,1,0)))
+
+def test_contact_geometry_rejects_non_rotation_matrix():
+    bad = ((2.,0.,0.), (0.,1.,0.), (0.,0.,1.))
+    with pytest.raises(ValueError):
+        contact_geometry(bad, (0.,0.,1.))
