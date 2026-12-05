@@ -147,3 +147,12 @@ The current Alpha branch now includes:
 - a sampled winding estimator, automated tests, runnable examples and Mermaid architecture diagrams.
 
 The winding number is the standard degree of a circle map. Its application to the oloid contact axis is a project-specific descriptor, not a new topological invariant. The published Kuleshov horizontal-plane contact-axis branch is now proved to have zero winding for every closed path within its image, by the positivity bound D_y >= 7R√3/9. Reachability across point-contact transitions, other support surfaces and non-ideal rolling remains unproved. The new material is on Alpha and not in the historical v0.1.0 tag. Commit 7e8681938a4348d03e03ef8f672a3eb0e396d639 passed 78 tests on Python 3.10–3.13, all three worked examples, and Python 3.12 distribution build/Twine validation.
+
+
+## 11. Alpha validation update — 5 December 2026
+
+The Alpha source now includes published contact-curve reproduction tests, both-contact support-plane/no-slip checks for the reconstructed 3D pose, pose integration refinement, and an independent dense-grid check of the scalar contact self-stress friction minimizer. A physical-validation protocol and explicit evidence/exit-gate register have also been added.
+
+The latest completed full CI run for the mechanics code, commit d0e3e3a02ad19429232b4431ec9b374a4fd6a520, passed 109 tests on Python 3.10–3.13, ran all worked examples, built distributions on Python 3.12 and passed Twine validation. Later changes are documentation-only; the current Alpha head's own workflow must pass before any release snapshot is considered.
+
+This evidence supports software consistency and published-geometry reproduction. It does not complete the hybrid unilateral contact/impact solver, full-cycle ENOC waveform comparison, independent experimental validation, mathematical novelty review or cryptographic security gates. The historical v0.1.0 tag remains an older source snapshot and must not be represented as containing the current Alpha work.
