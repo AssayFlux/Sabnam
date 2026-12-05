@@ -283,7 +283,7 @@ Audit the public repository for mathematical consistency, documentation accuracy
 
 ### 2. Repository findings
 
-- Package metadata identifies the project as sabnam-math, import package sabnam, version 0.1.0, Python 3.10+ and MIT licensed.
+- Package metadata now identifies the distribution as Sabnam (normalized by PyPI to `sabnam`), with import package `sabnam`, version 0.1.0, Python 3.10+ and MIT license. Earlier repository history used the provisional distribution name `sabnam-math`.
 - The current public API exports the scalar complex-rotation function and its inverse.
 - The observed test module contains five tests for the closed form, magnitude preservation, inverse recovery, negative-time evolution and non-finite parameters.
 - The GitHub Actions workflow is configured for Python 3.10–3.13 and distribution building on Python 3.12.
