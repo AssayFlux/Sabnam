@@ -189,7 +189,6 @@ Reversibility does not imply computational hardness. SABNAM must not be used to 
 - `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md` — reduced one-coordinate models for thin laminae and the homogeneous solid convex hull, with explicit prior-art attribution.
 - `research/VALIDATION_AND_MILESTONE_GATES.md` — evidence levels, benchmark limits and explicit exit gates for remaining milestones.
 - `research/EXPERIMENTAL_VALIDATION_PROTOCOL.md` — specimen, motion-capture, data schema and held-out validation protocol.
-- `research/VALIDATION_AND_MILESTONE_GATES.md` — evidence levels, published benchmark limits, and explicit exit gates for every remaining milestone.
 - `docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md` — Mermaid diagrams of the model and dependencies.
 - `research/IMPLEMENTATION_TRACEABILITY.md` — equations-to-code-to-tests map.
 - `research/LITERATURE_AND_NOVELTY_AUDIT.md` — preliminary prior-work comparison.
