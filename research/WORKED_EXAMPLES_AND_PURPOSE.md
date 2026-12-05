@@ -88,7 +88,7 @@ Run:
 python examples/contact_axis_winding.py
 ```
 
-This example uses a synthetic circle in the support plane to demonstrate the API. It is **not** claimed to be a physically realized oloid rolling path. Whether nonzero winding is reachable under the full oloid constraints is an open theorem/experiment.
+This synthetic example demonstrates the winding API, but the published one-cycle oloid trajectory is now also evaluated directly by `oloid_contact_axis_direction`. Its contact axis has zero winding, proved in Proposition 4 of the contact-reduced theory. The result does not classify arbitrary initial conditions, repeated/mixed contact modes or other rolling surfaces.
 
 The sampled implementation rejects open curves, nonplanar axes, zero vectors and antipodal adjacent samples. Sampling must be sufficiently dense to avoid aliasing.
 
