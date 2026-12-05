@@ -3,109 +3,109 @@
 **Working expansion:** Spatial Algebraic Basis for Nonlinear Analysis of Motion  
 **Project:** AssayFlux/Binary  
 **Researcher:** Md Safarujjaman  
-**Status:** Exploratory proposal; no new theorem or cryptographic security claim has yet been established.
+**Status:** Three-step reference construction documented; novelty investigation in progress
 
 ## 1. Research vision
 
-SABNAM is a proposed research programme investigating mathematical systems inspired by the geometry and rolling motion of the oloid. The intended combination is:
+SABNAM investigates whether an oloid-inspired spatial configuration can be paired with an internal algebraic state and connected by a mathematically justified transformation system.
 
-- spatial geometry and rigid-body configuration;
-- complex-valued and algebraic state representations;
-- continuous-time transformations (flows);
-- reversibility and conservation laws;
-- computational experiments followed by mathematical proofs.
+The research combines:
+- rigid-body geometry and oloid contact geometry;
+- complex-valued and matrix-valued internal states;
+- group actions and continuous transformations;
+- reversibility and candidate invariants;
+- computational experiments, proofs and literature comparison.
 
-The oloid is an inspiration and a concrete geometric model, not evidence that the proposed framework is new.
+The oloid is an established geometric object and its rolling motion has prior literature. It is a reference system, not a claim of discovery.
 
-## 2. Core research question
+## 2. Current reference construction
 
-Can we define a useful family of coupled geometric and algebraic continuous transformations whose evolution is mathematically well-posed, reversible under explicit conditions, and characterized by provable invariants?
+The three formal documents define:
 
-## 3. Initial mathematical model
+1. **State:** \(SE(3)\times\mathbb C^m\), with an oloid reference body.
+2. **Algebra/action:** specialize the internal factor to \(M_2(\mathbb C)\), with the standard SU(2)-based rotation action.
+3. **Dynamics:** transport the matrix along a prescribed pose path by unitary conjugation, with explicit inverse and standard spectral invariants.
 
-Use a state of the form
+The construction is a research baseline assembled from established mathematics. No new algebra, rolling law, invariant theorem or cryptographic hardness result is claimed.
 
-    X(t) = (q(t), R(t), z(t), p(t))
+Read the Step 1, Step 2 and Step 3 mathematical specifications for complete assumptions and derivations. The worked-example guide explains how to interpret the equations.
 
-where q is position, R is orientation, z is a complex-valued state, and p is an optional auxiliary state. The exact state space and constraints remain to be specified.
+## 3. Core unresolved question
 
-A general continuous evolution is written
+Can the exact contact geometry of the oloid justify an internal-state transport or coupling that is mathematically meaningful and not reducible to standard rigid-body kinematics, representation theory, connections, or known matrix flows?
 
-    dX/dt = V(X), for an autonomous system.
+This question is open. A new term must be derived from explicit assumptions rather than chosen for appearance.
 
-If the associated initial-value problem has a unique solution on the interval of interest, its flow map may be denoted by Phi_t. The flow property is
+## 4. Research work packages
 
-    Phi_(t+s) = Phi_t o Phi_s,
+### WP1 — Literature audit
 
-where defined. For non-autonomous systems, a two-time evolution map is needed instead. Reversibility means that Phi_(-t) is the inverse of Phi_t on the same domain:
+Study:
+- analytic oloid geometry and rolling development;
+- oloid horizontal-plane no-slip kinematics;
+- rigid-body motion on SE(3);
+- SU(2), SO(3), Pauli matrices and representation theory;
+- connections, moving frames and holonomy;
+- Lax equations and isospectral matrix flows;
+- geometric mechanics and rolling constraints.
 
-    Phi_(-t)(Phi_t(X_0)) = X_0.
+**Deliverable:** annotated bibliography, equivalence map and a precise statement of what remains unresolved.
 
-These are standard dynamical-systems concepts and are baseline requirements, not claimed discoveries.
+### WP2 — Reproduce published oloid kinematics
 
-## 4. Complex-plane baseline
+Recover the published contact curves and no-slip constraints. State body/world frame conventions, contact-set assumptions and initial conditions. Reproduce at least one analytic or numerical result from the primary literature.
 
-Begin with the standard equation
+**Deliverable:** derivation, reproducible numerical experiment and comparison with the source paper.
 
-    dz/dt = i * omega * z,
+### WP3 — Formulate a justified internal coupling
 
-for constant real angular velocity omega. Its solution is
+Ask whether contact geometry, contact-point motion, or another clearly defined physical/geometric quantity should drive the internal state. Compare any candidate with standard covariant derivatives, connections, representations and matrix flows.
 
-    z(t) = z(0) * exp(i * omega * t).
+**Deliverable:** precise model, derivation from assumptions, special cases, counterexample search and novelty comparison.
 
-It preserves |z| and is inverted by evolving for negative time. This provides a test case for numerical implementations and notation. It is not proposed as a new cryptographic primitive.
+### WP4 — Prove or refute properties
 
-## 5. Research stages
+For each conjecture, define all domains and regularity assumptions. Test whether a claimed invariant is independent of standard spectral and geometric invariants. Record failed claims and counterexamples.
 
-### Stage A — Literature and definitions
-- Study oloid geometry, rigid-body kinematics, differential equations, Lie groups, complex analysis, and reversible dynamical systems.
-- Define the exact oloid configuration space and constraints.
-- Maintain a glossary and distinguish established results from hypotheses.
+**Deliverable:** proof, counterexample or documented equivalence to known mathematics.
 
-### Stage B — Mathematical construction
-- Propose candidate state spaces and transformations.
-- State domain, regularity, uniqueness, and invertibility conditions.
-- Define candidate conserved quantities and prove or refute conservation.
-- Compare every construction with known flows, group actions, Hamiltonian systems, and geometric mechanics.
+### WP5 — Implement and validate
 
-### Stage C — Computational exploration
-- Implement reference equations.
-- Compare numerical trajectories with analytic solutions where available.
-- Measure numerical reversibility error and invariant drift.
-- Use randomized and property-based tests to search for counterexamples.
-- Treat numerical evidence as evidence, not proof.
+Only implement the mathematical model after its definitions are stable. Separate exact formulas from numerical approximations. Test group composition, inverse transport, invariant drift, integration error and reproducibility.
 
-### Stage D — Novelty and proof assessment
-- Search the mathematical literature for equivalent definitions and results.
-- Form precise conjectures.
-- Prove theorems or document counterexamples.
-- Obtain independent review before describing any result as novel.
+**Deliverable:** tested implementation and documented numerical limitations.
 
-### Stage E — Applications
-- Explore simulation and reversible computation first.
-- Only investigate cryptography if a precisely stated computational problem emerges with a credible hardness rationale.
-- Do not infer cryptographic security from complexity of notation, geometric appearance, invertibility, or a large parameter space.
-- Compare against established cryptographic assumptions and known classical and quantum attacks.
+### WP6 — Independent review and publication
 
-## 6. Initial milestones
+Obtain mathematical review and complete a broader literature comparison before presenting any result as original. Prepare a research paper only when a specific contribution can be stated precisely and supported.
 
-1. Complete annotated literature review.
-2. Specify the oloid configuration and rolling constraints.
-3. Define the state space and candidate flow.
-4. Establish well-posedness and reversibility conditions.
-5. Identify and prove at least one nontrivial property, or record why a candidate fails.
-6. Validate numerical experiments and tests.
-7. Prepare a research manuscript with clear novelty boundaries.
-8. Release the Python research package after reproducible tests and metadata review.
+### WP7 — Conditional applications
+
+Potential scientific uses may be explored after a mathematical result exists. Cryptography is a separate, conditional research direction requiring a precisely defined hard problem, threat model, defensible security argument and independent cryptanalysis. Reversibility alone does not imply security.
+
+## 5. Scientific status labels
+
+Every repository claim should be classified as:
+- established result from prior literature;
+- SABNAM modelling choice;
+- derived proposition with proof;
+- conjecture awaiting proof;
+- numerical observation;
+- original contribution supported by comparison and evidence.
+
+Do not use “original” to mean merely “written in this repository.”
+
+## 6. Immediate priorities
+
+1. Verify and expand the oloid bibliography.
+2. Reproduce published oloid contact geometry and no-slip motion.
+3. Decide whether the current state representation is adequate for the actual research question.
+4. Identify a precise unresolved coupling problem.
+5. Prove or refute the first candidate property.
+6. Add matrix and rigid-body code only when the mathematical interfaces are justified.
 
 ## 7. Success criteria
 
-A successful early result is a precise definition plus a correct proof, counterexample, or reproducible characterization. A successful software release is a tested implementation of documented mathematics. Neither by itself establishes cryptographic security.
+A successful research result is a precise, reproducible statement with a proof or defensible characterization and a clear comparison to prior work. A successful software milestone implements documented mathematics and has tests that cover the implemented behaviour.
 
-## 8. Research integrity
-
-- Label conjectures, hypotheses, established facts, and original results separately.
-- Cite prior work and acknowledge independent contributions.
-- Preserve failed experiments and negative results.
-- Do not claim "unbreakable", "quantum-proof", or a quantified attack cost without a defensible model and evidence.
-- Version equations and software together so results can be reproduced.
+Neither a large equation nor a passing test suite proves mathematical novelty or cryptographic security.
