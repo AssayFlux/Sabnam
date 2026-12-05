@@ -212,3 +212,8 @@ This is the current formal starting point, not the finished SABNAM theory. Step 
 4. Standard references on complex vector spaces and smooth product manifolds for the algebraic and dimension statements.
 
 The bibliography is a starting point. Full bibliographic metadata and page-level support should be verified during the literature-audit work package.
+
+
+## 11. Step 2 refinement of the internal factor
+
+Step 2 specializes the general internal vector space to \(\mathcal A=M_2(\mathbb C)\cong\mathbb C^4\). This is a four-dimensional complex vector space equipped with standard matrix addition, scalar multiplication, multiplication and conjugate transpose. The working state space is \(SE(3)\times M_2(\mathbb C)\), of real dimension 14. The orientation action is defined in [Step 2 — Internal Algebra and Spatial Action](MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md). This is a standard matrix-algebra construction and does not make the original Step 1 template a novelty claim.
