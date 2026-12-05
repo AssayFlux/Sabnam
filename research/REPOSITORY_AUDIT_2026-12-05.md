@@ -292,3 +292,8 @@ This proves closure and zero winding for the geometric signed branch. The implem
 The code/test commit \`6b89b91b56d77a660c5582bf37ae1d07fe0b4bca\` passed 153 tests across Python 3.10–3.13, all worked examples, and Python 3.12 source/wheel build plus Twine validation. CI run: https://github.com/AssayFlux/Sabnam/actions/runs/47534383925.
 
 **Interpretation:** this is a branch-specific kinematic corollary, not a claim of a new general topological invariant. It does not imply physical reachability for every initial condition; the negative-normal counterexample remains. A full prior-art comparison with geometric phase and rolling-constraint literature is still required before any novelty statement.
+
+
+## 13. Latest-head validation snapshot
+
+The current research/code state is on the sole branch \`Alpha\`. Exact latest-head commit \`9cb12b783b2101dd518f2672c5d69999f9a5f657\` passed GitHub Actions run 47534691777: 153 tests on Python 3.10–3.13, all worked examples, Python 3.12 sdist/wheel build, and Twine validation for both distributions. Subsequent changes to this audit/masterplan are documentation-only.
