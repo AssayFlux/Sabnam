@@ -143,12 +143,13 @@ For a body-fixed point \(b\), world position is \(x=Rb+p\), and spatial velocity
 - Worked examples and intended-use guide.
 - Literature and novelty audit.
 - This repository audit.
+- Mathematical/software traceability matrix.
 
 ### Remaining documentation work
 
 - Add a glossary with consistent notation and frame conventions.
 - Add a bibliography file with verified full metadata and stable identifiers.
-- Add a mathematical/software traceability table mapping each documented equation to code and tests, marking unimplemented equations explicitly.
+- Keep the mathematical/software traceability table in IMPLEMENTATION_TRACEABILITY.md current as equations are implemented or tests are added.
 - Add a reproducibility protocol for future numerical rolling experiments.
 - Keep a dated changelog of mathematical assumptions and rejected models.
 
