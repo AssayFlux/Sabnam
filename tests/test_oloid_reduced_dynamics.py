@@ -165,6 +165,16 @@ def test_two_contact_reaction_wrench_closes_for_solid_and_lamina_models():
         assert result.minimum_friction_coefficient >= 0.0
         assert all(math.isfinite(x) for x in result.force_a_body)
         assert all(math.isfinite(x) for x in result.force_b_body)
+        for i in range(3):
+            assert result.force_a_body[i]+result.force_b_body[i] == pytest.approx(
+                result.required_force_body[i],abs=1e-10
+            )
+        from sabnam.geometry import cross
+        r_a=(math.sin(0.2),-(0.5+math.cos(0.2)),0.0)
+        r_b=(0.0,0.5-math.cos(0.2)/(1+math.cos(0.2)),
+             -math.sqrt(1+2*math.cos(0.2))/(1+math.cos(0.2)))
+        torque=tuple(cross(r_a,result.force_a_body)[i]+cross(r_b,result.force_b_body)[i] for i in range(3))
+        assert torque == pytest.approx(result.required_torque_body,abs=1e-9)
 
 
 def test_two_contact_reaction_detects_friction_demand_increases_with_speed():
