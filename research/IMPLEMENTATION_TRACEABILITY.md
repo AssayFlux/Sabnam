@@ -143,15 +143,20 @@ This is an instantaneous two-contact feasibility calculation, not a hybrid conta
 This is a 3D pose reconstruction of the one-coordinate reduced branch. It is not an independently solved six-degree-of-freedom contact-complementarity system and does not handle impacts or contact-mode transitions.
 
 
-## Endpoint-regularized chart
+## Signed endpoint continuation
 
 | Mathematical object | Implementation | Validation |
 |---|---|---|
-| \(\sin(\theta/2)=(\sqrt3/2)\sin\chi\) | dynamics.oloid_endpoint_regularized_metric / rhs | interior equivalence |
-| \(g(\chi)=\sqrt{A(\theta)}\,d\theta/d\chi\) | dynamics.oloid_endpoint_regularized_metric | finite analytic endpoint limit |
-| \(\dot\chi=u/g,\ \dot u=-V_\chi/g\) | dynamics.oloid_endpoint_regularized_rhs | finite endpoint RHS |
+| \(\sin(\theta/2)=(\sqrt3/2)\sin\chi\), all real \(\chi\) | dynamics.oloid_extended_contact_frame | contact geometry tests on both signed sheets |
+| Signed support component \(q_3=\sqrt3\cos\chi\) | dynamics.oloid_extended_contact_frame | unit normal and exposed-face equality |
+| Contact segment \(\|r_B-r_A\|=\sqrt3R\) | dynamics.oloid_extended_contact_frame | constant length over both sheets |
+| Positive metric \(g=\sqrt{A}|\theta_\chi|\) | dynamics.oloid_endpoint_regularized_metric | finite endpoint and periodicity tests |
+| \(\dot\chi=u/g,\ \dot u=-V_\theta\theta_\chi/g\) | dynamics.oloid_endpoint_regularized_rhs | finite RHS and reduced energy tests |
+| Finite body angular velocity | dynamics.oloid_extended_angular_velocity_body | two-sided continuity at both endpoints |
+| Reduced continuation through chart edge | dynamics.integrate_oloid_extended_reduced | both mass models, energy and refinement |
+| 3D pose continuation | dynamics.integrate_oloid_extended_pose | both contact gaps, both no-slip residuals, quaternion and pose refinement |
 
-The regularized chart is a finite local coordinate description only. Post-endpoint contact-mode continuation remains unimplemented.
+The extended coordinate continues the same two-segment support face across the signed sheets. It does not switch to point contact and does not solve unilateral complementarity, impacts, stick-slip or reaction feasibility on the extended path.
 
 
 ## Published kinematics and reconstructed pose validation update
