@@ -451,3 +451,16 @@ Over \([0,2\pi]\), the integral is \(4\pi-4\pi=0\), using
 Therefore the full signed contact-axis loop closes with zero winding.
 
 The code exposes the turning density, and tests compare it with finite-difference frame derivatives and numerical full-cycle quadrature. This is a branch-specific kinematic corollary, not a general new invariant. It must be compared with established geometric phase/rolling results before any novelty claim. It also does not imply physical reachability: the previous entry's negative-normal counterexample remains in force.
+
+
+## Entry 007 — Pointwise unilateral speed interval (2026-12-05)
+
+At fixed signed coordinate \(\chi\), the reduced equations separate the endpoint normal loads into a gravitational part and a speed-squared part:
+\[
+N_i(\chi,u,G)=G A_i(\chi)+u^2B_i(\chi),\qquad i=A,B.
+\]
+The coefficients are evaluated from the reaction model at \((u=0,G=1)\) and \((u=1,G=0)\), respectively. The inequalities \(N_A,N_B\ge0\) therefore define an interval in \(|u|\), possibly empty or unbounded.
+
+The package exposes this through the function oloid_extended_unilateral_speed_interval. Tests reconstruct the normal reactions from the coefficients for both mass models and verify a below/above-threshold speed at the endpoint. This is a pointwise unilateral-normal condition only; it does not enforce friction bounds or continuous-time contact persistence.
+
+This provides a practical next-step diagnostic: along a trajectory, compare the actual \(|u(\chi)|\) with the pointwise interval and separately compare the required friction coefficient with measured material friction. If the interval is exited, the two-segment sticking branch cannot continue under unilateral contact and a different contact/free-flight mode must be derived rather than silently continued.
