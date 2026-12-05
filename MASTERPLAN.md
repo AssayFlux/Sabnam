@@ -364,7 +364,7 @@ For any no-slip pose lift, the world contact axis has the same turning density b
 \int_0^{2\pi}\rho(\chi)\,d\chi
 =4\pi-4\pi=0,
 \]
-so the world contact-axis loop is closed and has winding zero.
+so the world contact-axis loop is closed and has winding zero. Because the support normal is fixed and the body contact frame returns, the body orientation also returns in SO(3); the SU(2) lift sign is a separate π_1(SO(3)) question.
 
 **Status:** derived proposition with analytic proof; implementation in oloid_extended_contact_axis_turning_density; tests compare against finite differences and full-cycle quadrature. The code/test commit `6b89b91b56d77a660c5582bf37ae1d07fe0b4bca` passed 153 tests across Python 3.10–3.13, all examples, and distribution/Twine validation (CI run 47534383925).
 
