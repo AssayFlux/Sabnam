@@ -380,5 +380,8 @@ This is the degree/winding number of a circle map, an established topological in
 - examples/contact_axis_winding.py
 - tests/test_contact_topology.py
 
+### New result derived from the published trajectory
+Let D=B-A be the ground-plane contact segment. Subtracting the published coordinates gives D_y=(R*sqrt(3)/9)*(7+2*sec^2(theta/2)-8*sin^2(theta/2)). With u=sin^2(theta/2) in [0,3/4], this scalar factor has minimum 7 at u=1/2. Therefore D_y>=7R*sqrt(3)/9>0. The contact-axis loop over the full published parameter interval stays in an open semicircle and has winding zero. This is a derived consequence of Kuleshov et al.'s published formulas, not a new contact trajectory law.
+
 ### Open falsifiable question
-Classify the winding numbers reachable by actual ideal no-slip oloid rolling, including the contact-angle domain and point/segment transitions. If only a trivial class is reachable, document the no-go theorem. Compare with Kuleshov et al. (2011), who already analyze oloid rolling and report integrable no-slip constraints.
+Classify the winding numbers reachable by other actual ideal no-slip oloid trajectories, including different initial conditions and point/segment transitions. If only a trivial class is reachable, document the no-go theorem. Compare with Kuleshov et al. (2011), who already analyze oloid rolling and report integrable no-slip constraints.
