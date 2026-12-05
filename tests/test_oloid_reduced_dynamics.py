@@ -259,8 +259,9 @@ def test_regularized_metric_matches_sqrt_generalized_inertia_interior():
 def test_3d_pose_has_both_contact_points_fixed_and_energy_converges(mass_model):
     from sabnam.dynamics import integrate_oloid_pose, _quat_rotate, _oloid_support_normal
     from sabnam.geometry import cross
+    radius=0.2
     trajectory=integrate_oloid_pose(
-        0.25,0.15,1.2,0.2,0.12,24,mass_model=mass_model
+        0.25,0.15,1.2,radius,0.12,24,mass_model=mass_model
     )
     max_velocity_residual=0.0
     max_gap_residual=0.0
@@ -269,9 +270,9 @@ def test_3d_pose_has_both_contact_points_fixed_and_energy_converges(mass_model):
         p=trajectory.position_world[i]
         n=_oloid_support_normal(theta)
         assert _quat_rotate(q,n)==pytest.approx((0,0,1),abs=3e-9)
-        ra=(math.sin(theta),-(0.5+math.cos(theta)),0.0)
-        rb=(0.0,0.5-math.cos(theta)/(1+math.cos(theta)),
-            -math.sqrt(1+2*math.cos(theta))/(1+math.cos(theta)))
+        ra=(radius*math.sin(theta),-radius*(0.5+math.cos(theta)),0.0)
+        rb=(0.0,radius*(0.5-math.cos(theta)/(1+math.cos(theta))),
+            -radius*math.sqrt(1+2*math.cos(theta))/(1+math.cos(theta)))
         omega=trajectory.angular_velocity_body[i]
         for contact in (ra,rb):
             world=_quat_rotate(q,contact)
