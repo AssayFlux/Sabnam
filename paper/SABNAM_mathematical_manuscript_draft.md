@@ -376,6 +376,91 @@ The present work does not provide:
 
 A complete contact-dynamics model requires declared mass distribution, inertia, gravity, applied forces and torques, contact reactions, friction law, initial conditions and a mathematically consistent transition model. Experimental validation additionally requires specimen dimensions, mass and inertia characterization, surface and friction measurements, calibrated motion capture, uncertainty estimates and raw trajectories. These data cannot be inferred from the source code.
 
+
+
+## 9. Hybrid contact formulation and connection selection
+
+### 9.1 Unilateral contact and distributed traction
+
+Let \(B\\subset\\mathbb R^3\) be the body-frame convex body and let
+\(T=(R,p)\\in SE(3)\). For a fixed support plane with unit normal \(n\), define
+\[
+g(T)=\\min_{b\\in B}n\\cdot(Rb+p),\\qquad
+C(T)=\\operatorname*{argmin}_{b\\in B}n\\cdot(Rb+p).
+\]
+Non-penetration is \(g(T)\\geq0\). A force-driven model requires a nonnegative
+normal-force measure \(\\Lambda\) and a tangential traction measure \(\\Tau\)
+on \(C(T)\), with \(n\\cdot d\\Tau=0\) and the Coulomb bound
+\[
+\\left|\\frac{d\\Tau}{d\\Lambda}\\right|\\leq\\mu
+\quad \\Lambda\\text{-almost everywhere}
+\]
+when the density exists. The contact resultant is the integral of the traction
+measure; for segment contact, a traction distribution is needed and cannot be
+replaced by two unconstrained endpoint forces without a constitutive
+justification.
+
+For persistent contact, impose zero normal velocity on the support of the
+normal reaction. Under maximum-dissipation Coulomb friction, tangential
+traction minimizes \(t\\cdot u_t\) over \(\\|t\\|\\leq\\mu\). Therefore it is
+opposite nonzero slip and is set-valued at zero slip.
+
+### 9.2 Conditional energy proposition
+
+**Proposition 4.** Suppose persistent contact holds, normal contact velocity
+vanishes wherever contact force acts, and tangential traction follows the
+maximum-dissipation Coulomb law. Then contact power satisfies
+\[
+P_c=\\int_{C(T)}u_t\\cdot d\\Tau\\leq0.
+\]
+
+**Proof.** At nonzero slip the minimizing traction is
+\(t=-\\mu u_t/\\|u_t\\|\), giving \(u_t\\cdot t=-\\mu\\|u_t\\|\\leq0\).
+At zero slip the power is zero for every admissible traction. Integration
+against the nonnegative normal-force measure proves the inequality.
+\(\square\)
+
+This does not prove existence or uniqueness of the contact measure.
+
+### 9.3 Single-contact impact identity
+
+For a single frictionless normal impact with effective mass \(m_{\\rm eff}>0\),
+closing speed \(v_n^-<0\), and Newton restitution \(e\\in[0,1]\),
+\(v_n^+=-ev_n^-\). Hence
+\[
+\\Delta K_n
+=\\frac12m_{\\rm eff}\\left((v_n^+)^2-(v_n^-)^2\\right)
+=-\\frac12m_{\\rm eff}(1-e^2)(v_n^-)^2\\leq0.
+\]
+This identity is restricted to the stated single-contact normal-impact model;
+it is not a general multi-contact frictional impact theorem.
+
+### 9.4 Connection underdetermination
+
+**Theorem 4.** The oloid configuration manifold and contact constraints alone
+do not select a unique SU(2) connection on a fixed principal SU(2) bundle.
+
+**Proof.** The set of connections on a fixed principal bundle is an affine
+space modelled on adjoint-bundle-valued one-forms. If \(A\) is a connection
+and \(\\alpha\\in\\Omega^1(Q;\\operatorname{ad}P)\), then \(A+\\alpha\) is also
+a connection. The base geometry and contact constraints do not select one
+element of this affine space. An additional constitutive, variational,
+symmetry, or calibration principle is required. \(\square\)
+
+This is an underdetermination result, not a no-go theorem against a coupling
+derived from additional structure. Curvature and holonomy are not physical
+predictions until a particular connection is selected by such a principle.
+
+### 9.5 Revised scope
+
+The current theory now has a formal hybrid-contact specification and the two
+conditional energy results above. It does not yet have a general
+complementarity/impact solver, a global existence-and-uniqueness theorem for
+the multi-contact Coulomb system, a non-Zeno result, or a uniquely derived
+internal connection. These remain explicit research gates. No cryptographic
+hardness or post-quantum security follows from the present mechanics.
+
+
 ## 10. Conclusion
 
 For the stated convex-hull oloid model, the minimum support face is a point or a segment, and ideal no-slip over a segment is equivalent to angular velocity being parallel to that segment with translation fixed by one endpoint. Standard \(SU(2)\) conjugation transports a matrix along a prescribed admissible orientation path but does not retain the detailed contact history. The contact-axis winding number is a standard degree-theoretic descriptor defined only for closed nondegenerate planar loops. Reduced one-coordinate Lagrangian models provide reproducible numerical baselines under two explicitly distinct mass assumptions.
