@@ -124,7 +124,7 @@ SABNAM is a reproducible pre-alpha reference-software baseline for an oloid-insp
 
 ## Citation
 
-Safarujjaman, M. (2026). *SABNAM: Oloid-Inspired Geometric-Algebraic Mathematics Research* (Version 0.1.0) [Computer software]. https://github.com/AssayFlux/Sabnam
+Safarujjaman, M. (2026). *SABNAM: Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics* (Version 0.1.0) [Computer software]. https://github.com/AssayFlux/Sabnam
 
 A version-specific Zenodo DOI should be added only after the correct source snapshot is archived and published.
 
