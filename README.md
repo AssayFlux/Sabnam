@@ -155,7 +155,7 @@ python -m twine check dist/*
 ## Scope and limitations
 
 The working `Alpha` branch does **not** include:
-- a numerically integrated and contact-validated rolling initial-value problem;
+- an experimentally validated rolling initial-value problem with measured contact/friction parameters;
 - a closed contact-reaction/friction solver for the full Newton–Euler equations;
 - a hybrid unilateral contact/impact solver, endpoint transition chart or experimental 3D trajectory validation;
 - frictional slip, impacts, elastic deformation or a validated contact-transition integrator;
@@ -163,7 +163,7 @@ The working `Alpha` branch does **not** include:
 - a demonstrated new algebra, original physical theorem or independent invariant;
 - a cryptographic primitive, finite hardness assumption, security reduction, constant-time implementation or post-quantum security claim.
 
-The matrix path is driven by a prescribed admissible angular-velocity path. The reduced one-coordinate equations derive theta acceleration for both the thin-lamina and homogeneous-solid mass models, but the repository does not yet solve hybrid contact-mode changes, impacts or a full unconstrained 3D contact-complementarity problem. The current 3D pose integrator reconstructs the specified one-coordinate branch. The synthetic winding example is not a simulated physical roll; the published one-cycle branch is separately proved to have zero winding.
+The matrix path is driven by a prescribed admissible angular-velocity path. The reduced one-coordinate equations derive theta acceleration for both the thin-lamina and homogeneous-solid mass models. The current 3D pose integrator reconstructs that specified branch and the reaction routine computes instantaneous two-point forces; the repository does not yet solve hybrid contact-mode changes, impacts or a general 3D contact-complementarity problem. The synthetic winding example is not a simulated physical roll; the published one-cycle branch is separately proved to have zero winding.
 
 ## Research status
 
