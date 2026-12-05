@@ -92,3 +92,9 @@ def test_contact_axis_direction_matches_published_trajectory_difference(theta):
     assert oloid_contact_axis_direction(theta) == pytest.approx(
         (dx/length, dy/length, 0.0), abs=1e-10
     )
+
+
+def test_published_contact_axis_second_component_attains_proved_lower_bound():
+    # u = sin^2(theta/2) = 1/2 at theta = pi/2; f(u) has its minimum 7.
+    axis = oloid_contact_axis_direction(math.pi/2)
+    assert axis[1] == pytest.approx(7.0/9.0, abs=1e-12)
