@@ -115,13 +115,12 @@ It can:
 
 The implementation is useful for checking the basic idea of a reversible continuous transformation and for providing a simple reference against which future numerical methods can be tested.
 
-The current package does **not** yet implement:
-- oloid geometry or contact detection;
-- rigid-body integration on SE(3);
-- the M2(C) matrix action;
-- the Step 3 matrix transport equation;
-- a physical rolling solver;
-- cryptographic functions.
+The current package now implements a dependency-free floating-point reference layer for:
+- complex 2×2 matrix operations and Pauli-coordinate conversion;
+- SU(2) rotation lifts and unitary-conjugation transport with an explicit inverse;
+- the oloid convex-hull support minimum, signed plane gap and no-slip residual.
+
+It still does **not** implement a full oloid rolling dynamics solver, a mechanically closed trajectory model, symbolic/exact arithmetic, or cryptographic functions. See research/MATHEMATICAL_FOUNDATION_IMPLEMENTATION.md for the equations, scope and tests.
 
 The mathematical specifications are ahead of the software implementation. This distinction is intentional and is tracked in the repository audit.
 
@@ -165,6 +164,7 @@ A candidate contribution must have:
 | research/RESEARCH_NOTEBOOK.md | Chronological research record |
 | research/RESEARCH_PLAN.md | Research methodology and next-phase plan |
 | research/SECURITY_FOUNDATIONS_AND_MATHEMATICAL_GATES.md | Formal security requirements, corrected reference equations and readiness gates |
+| research/MATHEMATICAL_FOUNDATION_IMPLEMENTATION.md | Equations implemented in the Python reference layer and numerical limitations |
 | paper/SABNAM_preliminary_research_note.md | Preliminary concept and mathematical summary |
 | src/sabnam/ | Python reference implementation |
 | tests/ | Automated tests |
