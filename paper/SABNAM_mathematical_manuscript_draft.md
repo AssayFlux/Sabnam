@@ -293,7 +293,9 @@ g(\chi)=\sqrt{A(\theta(\chi))}\,|\theta_\chi|,
 \]
 The absolute value is required in the positive metric, while the signed \(\theta_\chi\) is required in the potential force. The implemented \`integrate_oloid_extended_pose\` reconstructs quaternion orientation and centre-of-mass translation and records both contact gaps and both material no-slip residuals. Tests cover both mass idealizations, both chart edges, energy and step refinement.
 
-This closes the reduced-coordinate and kinematic continuation through the square-root endpoint under the declared ideal two-contact model. It does not prove unilateral reaction feasibility across the entire extended path. The instantaneous reaction diagnostic remains on the original open \(\theta\)-branch. No impact, point-contact transition, complementarity or stick-slip solver is claimed.
+A regular pointwise reaction diagnostic is also implemented on the signed branch. It uses the analytic metric derivative, differentiates the finite body twist, reconstructs the required contact wrench, and solves the one-dimensional endpoint-force self-stress split. The implementation checks wrench compatibility and reports the two normal reactions and minimum local Coulomb coefficient. Tests compare the metric derivative with finite differences and the scalar friction minimizer with an independent 1001-point grid.
+
+This closes the reduced-coordinate and kinematic continuation through the square-root endpoint under the declared ideal two-contact model and adds pointwise reaction diagnostics at selected signed-chart states. It does not prove unilateral reaction feasibility across every initial condition or the entire extended path. No impact, point-contact transition, complementarity or stick-slip solver is claimed.
 
 ## 8. Computational implementation and validation
 
