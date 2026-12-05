@@ -1249,3 +1249,18 @@ def oloid_extended_two_contact_reactions(
         force_a,force_b,normal_a,normal_b,friction_a,friction_b,
         mu,compatibility,lam,contact_force,contact_torque,
     )
+
+
+def oloid_extended_contact_axis_turning_density(chi: float) -> float:
+    """Return n_b·(d_hat × d_hat_chi) for the signed two-contact chart.
+
+    This is the ground-plane angular turning density of the world contact
+    axis along any no-slip pose lift. It is independent of mass, gravity and
+    time parametrization. Its integral over one full 2pi chi cycle is zero.
+    """
+    from math import isfinite, sin
+    chi=float(chi)
+    if not isfinite(chi):
+        raise ValueError("chi must be finite")
+    sine=sin(chi)
+    return 2.0*(3.0*sine*sine-2.0)/(3.0*sine*sine-4.0)
