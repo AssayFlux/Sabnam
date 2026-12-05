@@ -56,6 +56,14 @@ class ContactGeometry:
     in_contact: bool
     support: OloidSupport
 
+@dataclass(frozen=True)
+class RollingKinematics:
+    angular_velocity: Vec3
+    spatial_linear_velocity: Vec3
+    rotation_derivative: tuple[Vec3, Vec3, Vec3]
+    translation_derivative: Vec3
+    world_contact_generators: tuple[Vec3, ...]
+
 def _circle_minimum(q: Vec3, which: int, tol: float) -> CircleMinimum:
     if which == 1:
         center = (0.0, -0.5, 0.0)
@@ -195,3 +203,40 @@ def oloid_no_slip_linear_velocity(
         raise ValueError("degenerate contact face requires a full contact-set model")
     points = world_contact_generators(rotation, translation, geometry.support)
     return no_slip_linear_velocity(angular_velocity, points, tol=tol)
+
+
+def oloid_rolling_kinematics(
+    angular_velocity: Iterable[float],
+    rotation: tuple[Vec3, Vec3, Vec3],
+    translation: Iterable[float],
+    plane_normal: Iterable[float] = (0.0, 0.0, 1.0),
+    *, tol: float = 1e-8,
+) -> RollingKinematics:
+    """Return instantaneous no-slip pose derivative for a prescribed omega.
+
+    This is a kinematic constraint evaluation, not a dynamical law: the
+    angular velocity is supplied by the caller. Degenerate contact faces are
+    rejected until their complete contact sets are parameterized.
+    """
+    omega = _v3(angular_velocity)
+    r = _rotation3(rotation, tol)
+    p = _v3(translation)
+    geometry = contact_geometry(r, p, plane_normal, tol=tol)
+    if not geometry.in_contact:
+        raise ValueError("the oloid pose is not in contact with the plane")
+    if geometry.support.degenerate or not geometry.support.minimizers:
+        raise ValueError("degenerate contact face requires a full contact-set model")
+    points = world_contact_generators(r, p, geometry.support)
+    spatial_v = no_slip_linear_velocity(omega, points, tol=tol)
+    wx, wy, wz = omega
+    omega_hat = ((0.0, -wz, wy), (wz, 0.0, -wx), (-wy, wx, 0.0))
+    rdot = tuple(
+        tuple(sum(omega_hat[i][k]*r[k][j] for k in range(3))
+              for j in range(3))
+        for i in range(3)
+    )
+    op = cross(omega, p)
+    pdot = tuple(op[i]+spatial_v[i] for i in range(3))
+    return RollingKinematics(
+        omega, spatial_v, rdot, pdot, points
+    )
