@@ -107,7 +107,7 @@ The resulting pose derivative is evaluated for caller-supplied angular velocity.
 | `algebra.py` | Complex 2×2 matrix operations, Pauli conversion, commutator and matrix norms/invariants |
 | `transport.py` | SU(2) rotation lifts, conjugation, inverse and constant-angular-velocity transport |
 | `geometry.py` | Oloid support minimum, contact gap, no-slip residual and instantaneous pose kinematics |
-| `rolling.py` | Point/segment contact-face classification, exact no-slip compatibility, and published one-parameter contact benchmark |
+| `rolling.py` | Point/segment contact-face classification, exact no-slip compatibility, and published contact-point/ground-trajectory benchmarks |
 
 ## Install and test
 
