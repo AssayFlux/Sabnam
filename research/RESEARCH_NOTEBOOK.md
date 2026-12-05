@@ -464,3 +464,45 @@ The coefficients are evaluated from the reaction model at \((u=0,G=1)\) and \((u
 The package exposes this through the function oloid_extended_unilateral_speed_interval. Tests reconstruct the normal reactions from the coefficients for both mass models and verify a below/above-threshold speed at the endpoint. This is a pointwise unilateral-normal condition only; it does not enforce friction bounds or continuous-time contact persistence.
 
 This provides a practical next-step diagnostic: along a trajectory, compare the actual \(|u(\chi)|\) with the pointwise interval and separately compare the required friction coefficient with measured material friction. If the interval is exited, the two-segment sticking branch cannot continue under unilateral contact and a different contact/free-flight mode must be derived rather than silently continued.
+
+
+---
+
+## Entry 005 — M1–M5 mathematical resolution: endpoint no-go and conditional connection
+
+**Date:** 2026-12-05  
+**Branch:** Alpha  
+**Author:** Md Safarujjaman  
+**Status:** Conditional mathematical result completed; physical oloid coupling remains open
+
+### Question
+
+Can the existing matrix transport remember the detailed oloid contact path, and if not, what mathematical structure would be required to represent path-dependent internal transport?
+
+### Findings
+
+1. The baseline equation \(\dot X=[\Omega(t),X]\), with \(\Omega=-(i/2)\omega_s\cdot\sigma\), integrates to unitary conjugation by the SU(2) lift of the endpoint orientation.
+2. A closed SO(3) orientation path lifts to a path ending at either the same SU(2) element or its negative. The adjoint conjugation action is insensitive to this sign, so the current matrix state returns unchanged. The endpoint-only model therefore cannot record detailed contact history.
+3. A general su(2)-valued connection one-form A on a regular admissible configuration space gives the conditional transport \(\dot U=-A_q(\dot q)U\), \(X=UX_0U^\dagger\). Its curvature \(F_A=dA+A\wedge A\) controls local loop holonomy.
+4. An explicit coordinate example \(A=\kappa x(-i\sigma_3/2)dy\) has nonzero curvature and nontrivial rectangular-loop holonomy. This demonstrates mathematical possibility only; it is not a physical oloid coupling.
+5. The current model does not identify an internal physical degree of freedom or a variational, constitutive, symmetry, or measurement principle that selects a unique connection. Therefore no arbitrary A or free coupling constant is inserted into the implementation.
+6. For a specified regular connection, the linear ODE has a unique solution on a finite prescribed path; su(2)-valuedness preserves unitarity and determinant one. Continuous dependence and inverse transport follow from standard ODE estimates.
+7. Unitary adjoint transport preserves the ordinary spectral invariants. Curvature-induced path dependence does not create a new spectral invariant. Winding and holonomy are established topological/geometric constructions.
+
+### Conjectures rejected or left open
+
+- **Rejected for the current model:** endpoint-only SU(2) adjoint transport can encode detailed contact history.
+- **Not established:** the oloid's contact geometry alone uniquely determines a nonlinear internal coupling.
+- **Not established:** a new independent SABNAM invariant exists.
+- **Not established:** nonzero contact-axis winding is physically reachable on the published horizontal-plane branch; the documented branch has zero winding for closed loops.
+- **Not established:** any of the above yields cryptographic hardness or quantum resistance.
+
+### Result and interpretation
+
+The strongest justified result is a no-go statement for path memory in the current endpoint-factorized model plus a conditional connection/curvature framework for future path-sensitive transport. The framework is standard differential geometry. Its use as a SABNAM model becomes physically meaningful only after a derivation of the connection from additional assumptions or evidence.
+
+The full statements, proofs, assumptions, worked connection example, stability estimate, reversibility distinctions, completion table and remaining gates are in research/SABNAM_M1_M5_MATHEMATICAL_RESOLUTION.md.
+
+### Reproducibility
+
+No source-code dynamics were changed in this milestone. The repository's existing test suite was run by GitHub Actions on Python 3.10, 3.11, 3.12 and 3.13; each environment collected 163 tests and passed. The Python 3.12 job also built the source distribution and wheel and passed Twine metadata validation. These results validate the existing software baseline, not the mathematical novelty of the conditional connection theory.
