@@ -217,7 +217,7 @@ These audit records are preliminary. The next scientific milestone remains repro
 
 ## 12. Step 4 — Contact-complete kinematic closure (Alpha branch, 2026-12-05)
 
-The working Alpha branch now includes an analytic exposed-face classification for the defined oloid convex hull and a necessary-and-sufficient no-slip condition for segment contact.
+The working Alpha branch now includes an analytic exposed-face classification for the defined oloid convex hull, a necessary-and-sufficient no-slip condition for segment contact, and reproductions of published contact-point parameterization and ground-plane trajectory formulas.
 
 For a nonzero support direction, the active exposed face is a point or segment. A full generating circle cannot be the active minimum for this body: when one circle's projected direction vanishes, the other circle has a strictly lower support value. For a segment with endpoints x0 and x1, no-slip across the entire segment is equivalent to
 \[
