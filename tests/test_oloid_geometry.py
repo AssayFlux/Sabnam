@@ -1,0 +1,29 @@
+import pytest
+from sabnam.geometry import contact_geometry, no_slip_residual, oloid_support_minimum
+
+IDENTITY = ((1.,0.,0.), (0.,1.,0.), (0.,0.,1.))
+
+def test_support_is_homogeneous_for_positive_scaling():
+    q = (0.3,-0.7,1.2)
+    a, b = oloid_support_minimum(q), oloid_support_minimum(tuple(4*x for x in q))
+    assert b.minimum == pytest.approx(4*a.minimum)
+
+def test_origin_in_body_implies_support_minimum_nonpositive():
+    assert oloid_support_minimum((1.,0.,0.)).minimum <= 1e-12
+
+def test_identity_pose_contact_gap():
+    # The minimum z-coordinate of the standard oloid is -1.
+    result = contact_geometry(IDENTITY, (0.,0.,1.))
+    assert result.gap == pytest.approx(0.)
+    assert result.in_contact
+
+def test_translation_changes_gap_linearly():
+    a = contact_geometry(IDENTITY, (0.,0.,1.))
+    b = contact_geometry(IDENTITY, (0.,0.,2.))
+    assert b.gap-a.gap == pytest.approx(1.)
+
+def test_no_slip_residual():
+    assert no_slip_residual((0,0,2), (0,-2,0), (1,0,0)) == pytest.approx((0,0,0))
+
+def test_support_degeneracy_is_reported():
+    assert oloid_support_minimum((0.,0.,1.)).degenerate
