@@ -17,7 +17,10 @@ The working `Alpha` branch currently contains:
 - analytic support geometry for the convex hull of two generating circles;
 - point/segment support-face classification;
 - exact instantaneous no-slip compatibility for those contact modes;
-- instantaneous pose derivatives for a caller-supplied angular velocity;\n- a proved segment-contact twist reduction;\n- an endpoint-factorization result showing what the matrix state cannot remember;\n- a sampled contact-axis winding-number diagnostic for closed planar loops.
+- instantaneous pose derivatives for a caller-supplied angular velocity;
+- a proved segment-contact twist reduction;
+- an endpoint-factorization result showing what the matrix state cannot remember;
+- a sampled contact-axis winding-number diagnostic for closed planar loops.
 
 The components are established mathematics assembled into a reproducible research baseline. No new algebra, novel physical law, cryptographic hardness result or post-quantum security claim is made.
 
@@ -103,7 +106,9 @@ The resulting pose derivative is evaluated for caller-supplied angular velocity.
 
 For a segment contact with endpoints \(x_0,x_1\) in a fixed support plane with unit normal \(n\), let \(d=x_1-x_0\). Exact no-slip across the full segment is equivalent to
 \[
-\omega_s=\nu\hat d,\qquad v_s=-\nu\hat d\times x_0,
+\omega_s=
+u\hat d,\qquad v_s=-
+u\hat d\times x_0,
 \quad \hat d=d/\|d\|.
 \]
 Thus \(\omega_s\cdot n=0\) and \(v_s\) is parallel to \(n\). The proof and assumptions are in `research/SABNAM_CONTACT_REDUCED_THEORY.md`.
@@ -112,7 +117,7 @@ The standard matrix state \(X\) depends only on the endpoint orientation under u
 \[
 W=\frac1{2\pi}\int n\cdot(\hat d\times\dot{\hat d})\,dt\in\mathbb Z.
 \]
-This is the standard degree of a circle map applied to the contact axis, not a newly discovered topological invariant. Its physical reachability for the oloid remains open. The numerical diagnostic is `contact_axis_winding_number`.
+This is the standard degree of a circle map applied to the contact axis, not a newly discovered topological invariant. The published Kuleshov one-cycle branch has zero winding: its second component is bounded below by 7R√3/9, so it remains in one open semicircle. The API is `oloid_contact_axis_direction`; the numerical diagnostic is `contact_axis_winding_number`. This result does not classify arbitrary initial conditions, mode transitions or other support surfaces.
 
 
 ## Software map
@@ -152,7 +157,7 @@ The working `Alpha` branch does **not** include:
 - a demonstrated new algebra, original physical theorem or independent invariant;
 - a cryptographic primitive, finite hardness assumption, security reduction, constant-time implementation or post-quantum security claim.
 
-The matrix path is driven by a prescribed admissible angular-velocity path. The model does not derive that path from forces or mass properties. The winding example is a synthetic loop, not a simulated physical roll.
+The matrix path is driven by a prescribed admissible angular-velocity path. The model does not derive that path from forces or mass properties. The synthetic winding example is not a simulated physical roll; the published one-cycle branch is separately proved to have zero winding.
 
 ## Research status
 
@@ -170,13 +175,16 @@ Reversibility does not imply computational hardness. SABNAM must not be used to 
 - `research/MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md` — matrix algebra and spatial action.
 - `research/MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md` — transport derivation and invariant audit.
 - `research/MATHEMATICAL_FOUNDATION_IMPLEMENTATION.md` — implemented equations and numerical scope.
-- `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md` — support-face theorem and no-slip proof.\n- `research/SABNAM_CONTACT_REDUCED_THEORY.md` — consolidated definitions, segment-twist proposition, matrix endpoint theorem and contact-axis winding result.\n- `docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md` — Mermaid diagrams of the model and dependencies.
+- `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md` — support-face theorem and no-slip proof.
+- `research/SABNAM_CONTACT_REDUCED_THEORY.md` — consolidated definitions, segment-twist proposition, matrix endpoint theorem and contact-axis winding result.
+- `docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md` — Mermaid diagrams of the model and dependencies.
 - `research/IMPLEMENTATION_TRACEABILITY.md` — equations-to-code-to-tests map.
 - `research/LITERATURE_AND_NOVELTY_AUDIT.md` — preliminary prior-work comparison.
 - `research/RELEASE_AUDIT_v0.1.0.md` — release scope and archival caveats.
 - `docs/ZENODO_RELEASE_CHECKLIST.md` — Zenodo deposit steps.
 - `paper/SABNAM_v0.1.0_software_note.md` — software research note.
-- `examples/` — runnable instantaneous-twist and contact-axis winding examples.\n- `tests/` — automated tests.
+- `examples/` — runnable instantaneous-twist and contact-axis winding examples.
+- `tests/` — automated tests.
 
 ## Citation
 
