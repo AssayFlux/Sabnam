@@ -6,7 +6,7 @@
 **Controlled branch:** `Alpha`  
 **Plan revision:** 1.0  
 **Plan date:** 2026-12-05  
-**Current active stage:** Stage 1 — Mathematical and Computational Foundation  
+**Current active stage:** Stage 2 — Original Theory and Physical Validation (blocked at physical-evidence gate)  
 **Status:** Active plan; completion is evidence-gated
 
 ---
@@ -309,3 +309,12 @@ The Stage 1 internal reference-foundation gate is closed. The close-out includes
 The scope decision is explicit: the regularized compliant ODE is the persistent-contact continuous-time reference; the frictionless Newton-restitution LCP is an instantaneous rigid-impact reference. A general rigid Coulomb hybrid solver, exact static friction, full stick/slip event handling and specimen-specific traction are not claimed as implemented.
 
 The exact-commit CI result is the final software gate. External multi-contact solver comparison and independent proof review remain quality-assurance obligations; physical characterization and held-out experiment are Stage 2. Stage 2 may proceed, but none of those open obligations may be represented as completed.
+
+
+## 8. Stage 2 evidence status — 2026-12-05
+
+The Stage 2 theoretical assessment is consolidated in [research/STAGE_2_COMPLETION_DOSSIER.md](research/STAGE_2_COMPLETION_DOSSIER.md). The present mathematical result is an underdetermination finding: oloid geometry and ideal contact constraints do not select a unique additional SU(2) connection. The existing endpoint-conjugation model is standard and does not independently retain contact-path history. The targeted prior-art audit does not establish a new theorem.
+
+Stage 2 is **not complete**. The repository contains no measured specimen properties, contact/friction data, calibrated 3-D trajectories, raw marker tracks, held-out runs or independent review reports. Empty intake templates are available in `experiments/stage2/`. No synthetic values may be represented as measurements.
+
+**Gate decision:** S2-A has a preliminary targeted audit; S2-B specimen characterization, S2-C traction calibration and S2-F physical validation are blocked on real data; S2-D physical connection is not identified; S2-E novelty clearance is not achieved; S2-G publication as a novel validated theory is not ready. Stage 3 remains conditional.
