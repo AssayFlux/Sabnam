@@ -255,3 +255,55 @@ def test_full_signed_contact_axis_cycle_has_zero_net_turning():
         0.5*values[0]+sum(values[1:-1])+0.5*values[-1]
     )
     assert integral == pytest.approx(0.0,abs=2e-8)
+
+
+@pytest.mark.parametrize("mass_model", ["solid", "thin_lamina"])
+@pytest.mark.parametrize("chi", [0.2,1.35,math.pi/2,1.75])
+def test_unilateral_normal_loads_are_affine_in_gravity_and_speed_squared(mass_model,chi):
+    from sabnam.dynamics import (
+        oloid_extended_two_contact_reactions,
+        oloid_extended_unilateral_speed_interval,
+    )
+    gravity=0.7
+    interval=oloid_extended_unilateral_speed_interval(
+        chi,1.0,0.8,gravity,mass_model
+    )
+    assert len(interval.normal_per_gravity)==2
+    assert len(interval.normal_per_speed_squared)==2
+    for speed in (0.0,0.1,0.25,0.5):
+        result=oloid_extended_two_contact_reactions(
+            chi,speed,1.0,0.8,gravity,mass_model
+        )
+        predicted=tuple(
+            gravity*interval.normal_per_gravity[i]
+            +speed*speed*interval.normal_per_speed_squared[i]
+            for i in range(2)
+        )
+        assert predicted == pytest.approx(
+            (result.normal_a,result.normal_b),rel=3e-8,abs=3e-9
+        )
+
+
+@pytest.mark.parametrize("mass_model", ["solid", "thin_lamina"])
+def test_unilateral_speed_interval_detects_contact_loss_threshold(mass_model):
+    from sabnam.dynamics import (
+        oloid_extended_two_contact_reactions,
+        oloid_extended_unilateral_speed_interval,
+    )
+    interval=oloid_extended_unilateral_speed_interval(
+        math.pi/2,1.0,0.8,gravity=0.5,mass_model=mass_model
+    )
+    assert interval.feasible
+    assert interval.minimum_speed == pytest.approx(0.0,abs=1e-12)
+    assert math.isfinite(interval.maximum_speed)
+    assert interval.maximum_speed > 0.0
+    inside=0.5*interval.maximum_speed
+    outside=1.5*interval.maximum_speed
+    reaction_inside=oloid_extended_two_contact_reactions(
+        math.pi/2,inside,1.0,0.8,gravity=0.5,mass_model=mass_model
+    )
+    reaction_outside=oloid_extended_two_contact_reactions(
+        math.pi/2,outside,1.0,0.8,gravity=0.5,mass_model=mass_model
+    )
+    assert min(reaction_inside.normal_a,reaction_inside.normal_b) >= 0.0
+    assert min(reaction_outside.normal_a,reaction_outside.normal_b) < 0.0
