@@ -37,10 +37,12 @@ def classify_oloid_contact_face(rotation: Iterable[Iterable[float]], translation
     q = mat_vec(transpose(r), tuple(x/nn for x in n))
     s = geometry.support
     if norm(q) <= tol:
-        kind = "body"
-    elif s.degenerate:
-        kind = "circle"
-    elif len(s.active_circles) == 2 and len(s.minimizers) == 2:
+        raise ArithmeticError("unit plane normal produced a zero body-frame support direction")
+    if s.degenerate:
+        # A nonzero support direction cannot expose a whole generating
+        # circle for this oloid; the other circle has a strictly lower value.
+        raise ArithmeticError("impossible full-circle support face for nonzero oloid direction")
+    if len(s.active_circles) == 2 and len(s.minimizers) == 2:
         kind = "segment"
     elif len(s.active_circles) == 1 and len(s.minimizers) == 1:
         kind = "point"
@@ -54,8 +56,9 @@ def oloid_rolling_constraint(angular_velocity: Iterable[float], rotation: Iterab
     """Return an instantaneous ideal no-slip twist for a supplied angular rate.
 
     Point contact permits any angular rate. Segment contact requires the rate
-    parallel to the segment. Circle/body contact permits only the zero twist.
-    This is kinematics, not a force-driven dynamics law.
+    parallel to the segment. For a nonzero plane normal these are the only
+    possible support-face modes for this oloid. This is kinematics, not a
+    force-driven dynamics law.
     """
     omega = _v3(angular_velocity)
     r = _rotation3(rotation, tol)
@@ -63,12 +66,7 @@ def oloid_rolling_constraint(angular_velocity: Iterable[float], rotation: Iterab
     face = classify_oloid_contact_face(r, p, plane_normal, tol=tol)
     points = tuple(tuple(dot(r[i], b) + p[i] for i in range(3))
                    for b in face.body_generators)
-    if face.kind in ("circle", "body"):
-        if norm(omega) > tol:
-            raise ValueError("no-slip on a two-dimensional contact set requires zero angular velocity")
-        spatial_v: Vec3 = (0.,0.,0.)
-    else:
-        spatial_v = no_slip_linear_velocity(omega, points, tol=tol)
+    spatial_v = no_slip_linear_velocity(omega, points, tol=tol)
     wx, wy, wz = omega
     hat = ((0.,-wz,wy),(wz,0.,-wx),(-wy,wx,0.))
     rdot = tuple(tuple(sum(hat[i][k]*r[k][j] for k in range(3)) for j in range(3))
