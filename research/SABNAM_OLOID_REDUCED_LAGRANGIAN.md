@@ -187,7 +187,7 @@ The potential has stationary points at \(\theta=0\) and \(\theta=\pm\pi/2\) in t
 
 ## 6. Singular endpoints and limitations
 
-As \(\theta\to\pm2\pi/3\), \(1+2\cos\theta\to0\), and both \(\kappa\) and \(A\) diverge in the \(\theta\)-chart. This is not by itself a physical infinite-energy or infinite-angular-speed result: for finite conserved energy, \(\dot\theta=O(\sqrt{1+2\cos\theta})\), so the product \(\kappa\dot\theta\) can remain finite. The current integrators reject the endpoints rather than crossing a contact-branch boundary. A regularized coordinate or explicit contact-mode transition law is still required.
+As \(\theta\to\pm2\pi/3\), \(1+2\cos\theta\to0\), and both \(\kappa\) and \(A\) diverge in the \(\theta\)-chart. This is not by itself a physical infinite-energy or infinite-angular-speed result: for finite conserved energy, \(\dot\theta=O(\sqrt{1+2\cos\theta})\), so the product \(\kappa\dot\theta\) can remain finite. The original theta-based integrators reject the endpoints rather than crossing a contact-branch boundary. A finite regularized coordinate chart is now implemented, but no post-endpoint contact-mode transition law is supplied.
 
 The model still does not establish:
 - whether the thin-lamina model matches the mass distribution used in every published simulation;
@@ -314,3 +314,34 @@ over this scalar self-stress parameter. The minimization is a deterministic boun
 The API oloid_two_contact_reactions returns the force split, normal reactions, tangential forces, required minimum static-friction coefficient, wrench-compatibility residual and required net wrench. It supports both the solid and thin-lamina inertia models. The example examples/oloid_contact_reactions.py runs both.
 
 **Interpretation:** mu_min is a model-based instantaneous sticking requirement, not a measured material coefficient. Positive normal reactions and a supplied real-world mu_s >= mu_min are necessary for this two-point Coulomb test. This diagnostic does not yet solve unilateral contact transitions, impacts, finite contact patches, rolling resistance or a full 3D trajectory with changing contact modes.
+
+
+## 13. Finite endpoint chart
+
+Set
+\[
+a=\frac{\sqrt3}{2},\qquad
+\sin\frac{\theta}{2}=a\sin\chi,\qquad
+-\frac\pi2\leq\chi\leq\frac\pi2.
+\]
+The theta endpoints now correspond to finite chart boundaries \(\chi=\pm\pi/2\). Define the arc-length-like coordinate \(s\) by
+\[
+\frac{ds}{d\theta}=\sqrt{A(\theta)},\qquad
+g(\chi)=\frac{ds}{d\chi}
+=\sqrt{A(\theta(\chi))}\frac{d\theta}{d\chi}.
+\]
+Although \(A(\theta)\) diverges, \(g(\chi)\) has the finite endpoint limit
+\[
+g\left(\pm\frac\pi2\right)
+=\frac{MR}{4}\sqrt{3(4j_p+12j_\parallel+9)}.
+\]
+The implementation evaluates this limit directly at the boundary and evaluates the transformed expression in the interior.
+
+With \(u=\dot s=g(\chi)\dot\chi\), the regular first-order equations are
+\[
+\dot\chi=\frac{u}{g(\chi)},\qquad
+\dot u=-\frac{V_\theta(\theta(\chi))\,\theta_\chi}{g(\chi)}.
+\]
+Both right-hand sides remain finite at \(\chi=\pm\pi/2\). The functions oloid_endpoint_regularized_metric and oloid_endpoint_regularized_rhs implement this chart for both mass models, with endpoint-limit and interior-equivalence tests.
+
+This removes the coordinate blow-up from the local equations; it does **not** determine the continuation after the boundary. The body changes its active contact description there, so a new contact-mode chart and matching conditions are still required. The current fixed-branch pose integrator therefore stops before crossing the original theta-domain boundary.
