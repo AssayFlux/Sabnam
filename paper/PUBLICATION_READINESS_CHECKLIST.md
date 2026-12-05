@@ -22,7 +22,8 @@ This checklist is deliberately stricter than a software release checklist. Passi
 - [x] Derive and implement the signed two-sheet continuation of the same segment-contact support face.
 - [x] Verify contact-point/support-face continuity and constant segment length across both chart boundaries.
 - [x] Verify extended reduced energy and 3D pose/no-slip residuals for both declared mass models.
-- [ ] Derive and validate normal-reaction and Coulomb-friction feasibility across the extended signed branch.
+- [x] Derive and test pointwise signed-branch normal-reaction and Coulomb-friction diagnostics, including wrench closure and independent self-stress minimizer checks.
+- [ ] Establish continuous normal-reaction/friction feasibility over complete extended trajectories and compare against measured material friction.
 - [ ] Derive any distinct point-contact or impact mode transition; do not conflate it with the same-segment signed continuation.
 
 ## B. Novelty and prior art
