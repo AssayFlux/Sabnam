@@ -3,7 +3,7 @@
 ## Identity
 
 **SABNAM**  
-**Spatial Algebraic Basis for Nonlinear Analysis of Motion**
+**Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics**
 
 An exploratory mathematical research programme maintained in AssayFlux/Sabnam by Md Safarujjaman.
 
