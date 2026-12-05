@@ -127,6 +127,23 @@ Tasks:
 
 **Exit gate:** classify winding values for all relevant physically admissible oloid trajectories, initial conditions and contact-mode transitions. The published horizontal-plane branch is classified as zero for closed paths within its image; do not overgeneralize this result to other contact modes or geometries.
 
-## 9. Theory maturity
+## 9. Newton–Euler mechanics baseline
 
-The current model is a closed reference construction for ideal segment-contact kinematics and standard matrix transport, with a separate topological descriptor. It is not a complete force-driven mechanical theory. The next step is not to invent a new generator: it is to derive the physically admissible contact-axis paths and test the candidate descriptor against known rolling mechanics.
+A standard rigid-body mechanics layer has been added in `src/sabnam/dynamics.py`. It accepts body-frame inertia and world-frame applied force/torque, rotates inertia into the world frame, and evaluates translational and angular acceleration. Contact-wrench aggregation and a sticking-point velocity residual are also implemented.
+
+This is not yet a closed oloid dynamics model. The contact force distribution, friction feasibility, unilateral gap complementarity, body mass distribution and hybrid contact transitions remain unresolved. The new derivation and exact conventions are documented in `research/SABNAM_NEWTON_EULER_BASELINE.md`.
+
+## 10. Next mechanics work package
+
+1. Choose and state one physical oloid model (homogeneous solid convex hull, thin shell, or two joined disks); do not mix their inertias.
+2. Derive its centre of mass and inertia tensor analytically or by a convergent volume/surface integration.
+3. Formulate the segment-contact traction distribution and determine whether its resultant wrench is unique under the chosen friction law.
+4. Implement unilateral contact and friction feasibility, including contact loss and impact handling.
+5. Integrate the constrained equations and verify energy, momentum and no-slip residuals under refinement.
+6. Compare with Kuleshov et al. and available physical measurements.
+
+**Exit gate:** a reproducible force-driven trajectory with a stated body and contact model, convergence evidence, and independent validation. Until then, the Newton–Euler module is a general mechanics baseline only.
+
+## 11. Theory maturity
+
+The current model is a closed reference construction for ideal segment-contact kinematics and standard matrix transport, with a separate topological descriptor. It is not a complete force-driven mechanical theory. The next step is to complete the physical parameterization and contact solver, then derive the physically admissible contact-axis paths and test the candidate descriptor against known rolling mechanics.
