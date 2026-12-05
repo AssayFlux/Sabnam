@@ -7,7 +7,7 @@
 
 ## Abstract
 
-This note proposes SABNAM (working expansion: *Spatial Algebraic Basis for Nonlinear Analysis of Motion*) as a research programme motivated by spatial geometry and the rolling motion of the oloid. The programme investigates whether a spatial configuration can be paired with an internal algebraic state and whether meaningful transformations can later be defined on the combined state. Step 1 specifies a candidate product state space \(SE(3)\times\mathbb C^m\). This construction uses established rigid-body geometry and complex vector spaces; it is not claimed as a novel mathematical structure. No new algebra, evolution law, theorem, invariant, or cryptographic primitive is claimed. The purpose of this note is to state the research questions and the criteria by which future contributions will be assessed.
+This note proposes SABNAM (working expansion: *Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics*) as a research programme motivated by spatial geometry and the rolling motion of the oloid. The programme investigates whether a spatial configuration can be paired with an internal algebraic state and whether meaningful transformations can later be defined on the combined state. Step 1 specifies a candidate product state space \(SE(3)\times\mathbb C^m\). This construction uses established rigid-body geometry and complex vector spaces; it is not claimed as a novel mathematical structure. No new algebra, evolution law, theorem, invariant, or cryptographic primitive is claimed. The purpose of this note is to state the research questions and the criteria by which future contributions will be assessed.
 
 ## 1. Motivation
 
