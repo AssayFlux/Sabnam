@@ -85,3 +85,25 @@ If yes, it belongs in SABNAM. If not, refine it before presenting it as a result
 
 Choose \(\mathcal A=M_2(\mathbb C)\cong\mathbb C^4\), with working state space \(SE(3)\times M_2(\mathbb C)\). For \(R\in SO(3)\), the standard action is \(\alpha_R(X)=U_RXU_R^\dagger\), where \(U_R\) is either \(SU(2)\) lift. In Pauli coordinates this acts as \((a,w)\mapsto(a,Rw)\). This is established representation theory, not a new SABNAM result. See [Step 2 specification](research/MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md).
 
+
+
+## Step 3 — Reference dynamics and limits
+
+For a prescribed pose path, let \(\widehat{\xi}_s=\dot T T^{-1}\), and let \(U(t)\in SU(2)\) lift \(R(t)\). With \(\Omega=\dot U U^\dagger=-\frac{i}{2}\omega_s\cdot\sigma\), the co-moving state \(Y=U^\dagger XU\) obeys the transport identity
+
+\[
+\dot X-[\Omega,X]=U\dot YU^\dagger.
+\]
+
+The baseline choice \(\dot Y=0\) yields
+
+\[
+\dot T=\widehat{\xi}_sT,\qquad
+\dot X=-\frac{i}{2}[\omega_s\cdot\sigma,X].
+\]
+
+This standard unitary transport is reversible for a known pose path and preserves the standard spectral invariants. It is not a claimed original SABNAM equation. Oloid rolling constraints can restrict the pose path; their specific equations must be compared with existing oloid kinematics literature.
+
+See [Step 3 specification](research/MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md).
+
+The three-step reference construction is documented. The north-star scientific challenge remains: find a well-motivated oloid-dependent coupling or property that is genuinely distinct from established mathematics, and prove it.
