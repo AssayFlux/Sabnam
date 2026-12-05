@@ -79,7 +79,7 @@ def test_published_contact_parameterization_has_constant_segment_length():
         assert math.sqrt(sum(x*x for x in delta)) == pytest.approx(value.separation)
 
 
-def test_published_ground_contact_curves_have_their_analytic_unit_speed():
+def test_published_ground_contact_curves_match_their_analytic_relations():
     import math
     from sabnam.rolling import oloid_contact_trajectories
     radius=0.37
@@ -89,7 +89,6 @@ def test_published_ground_contact_curves_have_their_analytic_unit_speed():
         before=oloid_contact_trajectories(theta-h,radius)
         after=oloid_contact_trajectories(theta+h,radius)
         da=tuple((after.point_a[i]-before.point_a[i])/(2*h) for i in range(2))
-        db=tuple((after.point_b[i]-before.point_b[i])/(2*h) for i in range(2))
         half=theta/2
         root=math.sqrt(1+2*math.cos(theta))
         a1=math.asin(2*math.sin(half)/math.sqrt(3))
@@ -97,7 +96,9 @@ def test_published_ground_contact_curves_have_their_analytic_unit_speed():
         alpha=2*a1-a2
         gamma=math.atan2(root,math.sin(half))
         assert da == pytest.approx((radius*math.cos(alpha),radius*math.sin(alpha)),rel=2e-7,abs=2e-8)
-        tangent_b=(math.cos(alpha+gamma),math.sin(alpha+gamma))
-        assert abs(db[0]*tangent_b[1]-db[1]*tangent_b[0]) < 2e-7
-        assert math.hypot(*db) > 0.0
+        expected_delta=(math.sqrt(3)*radius*math.cos(alpha+gamma),
+                        math.sqrt(3)*radius*math.sin(alpha+gamma))
+        observed_delta=(center.point_b[0]-center.point_a[0],
+                        center.point_b[1]-center.point_a[1])
+        assert observed_delta == pytest.approx(expected_delta,rel=2e-12,abs=2e-12)
         assert center.separation == pytest.approx(math.sqrt(3)*radius,rel=2e-12)
