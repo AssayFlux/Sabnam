@@ -197,6 +197,8 @@ flowchart TD
     G --> H["Quaternion and COM pose reconstruction"]
     H --> I["Two gaps and two no-slip residuals"]
     I --> J["Kinematic/reduced-dynamics continuation checked"]
+    J --> L["Signed contact-axis turning density"]
+    L --> M["Full 2pi chart cycle: winding W = 0"]
     J --> K["Unilateral reaction/impact/stick-slip solver still open"]
 \`\`\`
 
