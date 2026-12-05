@@ -256,7 +256,7 @@ The Alpha branch now consolidates the model in research/SABNAM_CONTACT_REDUCED_T
 ### Implemented
 - contact-axis winding estimator with validation of closure, planarity and ambiguous sampling;
 - tests for positive, negative, multiple and zero winding;
-- examples for an instantaneous segment-contact twist and a synthetic winding loop;
+- examples for an instantaneous segment-contact twist, a synthetic winding loop and the published oloid zero-winding cycle;
 - Mermaid diagrams of the geometry-to-state dependency and state-memory boundary.
 
 ### Scientific boundary
