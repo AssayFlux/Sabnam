@@ -113,3 +113,22 @@ def test_solid_inertia_rejects_invalid_inputs():
         oloid_homogeneous_solid_inertia_tensor(0.0,1.0)
     with pytest.raises(ValueError):
         oloid_homogeneous_solid_inertia_tensor(1.0,float("nan"))
+
+
+
+def test_solid_reduced_inertia_endpoint_asymptotic_coefficient():
+    from sabnam.dynamics import (
+        oloid_homogeneous_solid_inertia_tensor,
+        oloid_solid_reduced_mass_coefficient,
+    )
+    mass, radius = 1.3, 0.7
+    inertia = oloid_homogeneous_solid_inertia_tensor(mass, radius)
+    jp = inertia[0][0]/(mass*radius*radius)
+    jpar = inertia[1][1]/(mass*radius*radius)
+    expected = mass*radius*radius*3*(4*jp+12*jpar+9)/64
+    limit = 2*math.pi/3
+    theta = limit-1e-5
+    observed = oloid_solid_reduced_mass_coefficient(theta,mass,radius) * (
+        1+2*math.cos(theta)
+    )
+    assert observed == pytest.approx(expected, rel=2e-5)
