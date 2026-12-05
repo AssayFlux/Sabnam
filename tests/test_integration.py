@@ -1,0 +1,58 @@
+import math
+import pytest
+
+from sabnam.compliant_contact import ContactParameters, RigidBodyState
+from sabnam.integration import (
+    compliant_contact_refinement_study,
+    integrate_compliant_contacts_adaptive,
+)
+
+I3 = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
+P = ContactParameters(1000.0, 12.0, 0.2, 0.02, 0.001)
+Q = (1.0, 0.0, 0.0, 0.0)
+
+
+def test_adaptive_free_fall_matches_analytic_solution():
+    initial = RigidBodyState((0, 0, 10), Q, (0, 0, 0), (0, 0, 0))
+    result = integrate_compliant_contacts_adaptive(
+        initial, mass=1, inertia_body=I3, body_contact_points=[(0, 0, 0)],
+        support_planes=[((0, 0, 1), 0)], parameters=P, duration=0.5,
+        absolute_tolerance=1e-11, relative_tolerance=1e-9,
+    )
+    final = result.trajectory.frames[-1].state
+    assert final.position[2] == pytest.approx(10 - 0.5*9.81*0.5**2, abs=2e-9)
+    assert final.linear_velocity[2] == pytest.approx(-9.81*0.5, abs=2e-9)
+    assert result.statistics.accepted_steps > 0
+    assert result.statistics.smallest_step > 0
+
+
+def test_adaptive_solver_rejects_bad_tolerances_and_step_bounds():
+    initial = RigidBodyState((0, 0, 1), Q, (0, 0, 0), (0, 0, 0))
+    args = dict(mass=1, inertia_body=I3, body_contact_points=[(0, 0, 0)],
+                support_planes=[((0, 0, 1), 0)], parameters=P, duration=0.1)
+    with pytest.raises(ValueError):
+        integrate_compliant_contacts_adaptive(initial, absolute_tolerance=0, **args)
+    with pytest.raises(ValueError):
+        integrate_compliant_contacts_adaptive(initial, minimum_step=1, maximum_step=0.1, **args)
+
+
+def test_adaptive_contact_run_preserves_unit_quaternion():
+    initial = RigidBodyState((0, 0, -0.005), Q, (0.1, 0, 0), (0, 0.2, 0))
+    result = integrate_compliant_contacts_adaptive(
+        initial, mass=1, inertia_body=I3, body_contact_points=[(0, 0, 0)],
+        support_planes=[((0, 0, 1), 0)], parameters=P, duration=0.02,
+        initial_step=1e-4, absolute_tolerance=1e-8, relative_tolerance=1e-6,
+    )
+    for frame in result.trajectory.frames:
+        assert math.sqrt(sum(x*x for x in frame.state.orientation)) == pytest.approx(1, abs=1e-12)
+        assert all(math.isfinite(x) for x in frame.state.position)
+
+
+def test_refinement_study_recovers_fourth_order_on_free_fall():
+    initial = RigidBodyState((0, 0, 10), Q, (0, 0, 0), (0, 0, 0))
+    result = compliant_contact_refinement_study(
+        initial, mass=1, inertia_body=I3, body_contact_points=[(0, 0, 0)],
+        support_planes=[((0, 0, 1), 0)], parameters=P, duration=0.5, steps=2,
+    )
+    assert result.coarse_to_fine_error >= result.fine_to_reference_error
+    assert result.estimated_order > 3.5
