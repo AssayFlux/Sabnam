@@ -3,8 +3,8 @@
 **Full name:** Spatial Algebraic Basis for Nonlinear Analysis of Motion  
 **Project:** AssayFlux/Sabnam  
 **Researcher:** Md Safarujjaman  
-**Version:** 1.6 — contact-complete kinematic reference model  
-**Status:** Exploratory mathematical research programme; point/segment ideal-contact kinematics implemented
+**Version:** 1.7 — contact-reduced geometric–algebraic theory  
+**Status:** Formal reference theory documented; novelty and physical reachability remain open
 
 ## 1. Mission
 
@@ -240,3 +240,26 @@ The point-contact case fixes v_s from its single contact point. The resulting in
 5. Prove a genuinely new result or document a counterexample; obtain independent review.
 
 The new kinematic closure advances the baseline, but does not satisfy the novelty, physical-dynamics or cryptographic milestones.
+
+
+## 13. Step 5 — Contact-reduced geometric–algebraic theory
+
+The Alpha branch now consolidates the model in research/SABNAM_CONTACT_REDUCED_THEORY.md.
+
+### Proved for the stated model
+1. Segment-contact no-slip is equivalent to angular velocity parallel to the contact segment and the translation component fixed by one endpoint.
+2. Since the segment lies in the support plane, angular velocity is tangent to that plane and the spatial linear twist component is normal to it.
+3. Standard SU(2) conjugation depends only on endpoint orientation; it cannot retain the detailed contact history.
+4. A closed, nondegenerate planar contact-axis loop has an integer winding number invariant under homotopies through such loops.
+
+### Implemented
+- contact-axis winding estimator with validation of closure, planarity and ambiguous sampling;
+- tests for positive, negative, multiple and zero winding;
+- examples for an instantaneous segment-contact twist and a synthetic winding loop;
+- Mermaid diagrams of the geometry-to-state dependency and state-memory boundary.
+
+### Scientific boundary
+The segment-twist result is a direct consequence of standard rigid-body kinematics and known oloid segment contact. The winding number is the standard degree of a circle map. No novelty claim is made for either construction. The synthetic winding example is not a physically realized oloid trajectory.
+
+### Next research gate
+Determine the physically reachable contact-axis loops under the complete oloid rolling equations, including contact-mode transitions. Compare the resulting winding/reachability classification with Kuleshov et al. (2011), Dirnböck–Stachel (1997), and the broader theory of geometric mechanics. Only a theorem not reducible to those results can support a mathematical novelty claim.
