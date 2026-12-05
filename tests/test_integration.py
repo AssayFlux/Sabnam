@@ -76,3 +76,10 @@ def test_quaternion_sign_equivalence_has_zero_rotation_error():
     b = RigidBodyState((1, 2, 3), (-1, 0, 0, 0), (0, 0, 0), (0, 0, 0))
     assert _quaternion_distance(a.orientation, b.orientation) == pytest.approx(0.0)
     assert _final_state_error(a, b) == pytest.approx(0.0)
+
+
+def test_scaled_error_treats_quaternion_antipodes_as_identical():
+    from sabnam.integration import _scaled_error
+    a = RigidBodyState((0, 0, 0), (1, 0, 0, 0), (0, 0, 0), (0, 0, 0))
+    b = RigidBodyState((0, 0, 0), (-1, 0, 0, 0), (0, 0, 0), (0, 0, 0))
+    assert _scaled_error(a, b, 1e-9, 1e-7) == pytest.approx(0.0)
