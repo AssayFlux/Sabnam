@@ -1,0 +1,190 @@
+# SABNAM — One-Coordinate Oloid Lagrangian (Thin-Lamina Model)
+
+**Document:** SABNAM-OL-01  
+**Status:** Derived reduced model under explicit idealizations; not a novelty or validation claim  
+**Branch:** Alpha  
+**Date:** 2026-12-05
+
+## 1. Model choice
+
+This note selects one explicit physical idealization: two equal-mass, uniform, zero-thickness circular laminae of radius \(R\), in perpendicular planes, with their centres separated by \(R\). Their midpoint \(G\) is the centre of mass. The body axes are:
+- \(e_1\): in the first disk plane and normal to the second;
+- \(e_2\): along the line joining the disk centres;
+- \(e_3\): in the second disk plane and normal to the first.
+
+This is a two-lamina assembly. It is **not** the inertia model of a homogeneous solid convex hull, a thick shell, or an arbitrary manufactured oloid. The distinction is essential.
+
+The derivation assumes:
+1. ideal rigid body;
+2. persistent two-point contact on a fixed horizontal plane;
+3. exact no-slip at both contacts;
+4. gravity as the only applied external field;
+5. no impact, deformation, rolling resistance or slip;
+6. the Kuleshov one-coordinate branch, with \(-2\pi/3<\theta<2\pi/3\).
+
+## 2. Body inertia tensor
+
+Each lamina has mass \(M/2\). A uniform thin circular disk has centroidal principal moments \(I_{\rm diam}=m_dR^2/4\) in its plane and \(I_{\rm normal}=m_dR^2/2\) about its normal. Applying the parallel-axis theorem to the two centres at \((0,\mp R/2,0)\), and summing, gives
+\[
+\boxed{
+I_b=MR^2
+\begin{pmatrix}
+5/8&0&0\\
+0&1/4&0\\
+0&0&5/8
+\end{pmatrix}.
+}
+\]
+This result is specific to the thin-lamina model.
+
+## 3. Published no-slip kinematics used
+
+Kuleshov et al. parameterize the first contact by \(s=R\theta\), and show that the angular velocity is parallel to the line joining the two contact points. Their Frenet-frame relation for the body angular velocity is
+\[
+\omega=\dot\varphi\,\tau_1+\dot\theta\sin\varphi\,\nu_1,
+\]
+because the support-plane-normal component vanishes under their two-contact constraint. Here \(\tau_1,\nu_1\) are orthonormal directions in the support plane.
+
+Their support-plane normal gives
+\[
+\cos\varphi=\frac{\sqrt{1+2\cos\theta}}{2\cos(\theta/2)}.
+\]
+On the open parameter interval,
+\[
+\sin\varphi=\frac{1}{2\cos(\theta/2)},\qquad
+\frac{d\varphi}{d\theta}=
+\frac{\tan(\theta/2)}{2\sqrt{1+2\cos\theta}}.
+\]
+Consequently
+\[
+\|\omega\|^2
+=\dot\theta^2\left[
+\left(\frac{d\varphi}{d\theta}\right)^2+\sin^2\varphi
+\right]
+=\frac{3\dot\theta^2}{4(1+2\cos\theta)}.
+\]
+Define
+\[
+\kappa(\theta)=\frac{\sqrt3}{2\sqrt{1+2\cos\theta}},
+\qquad \|\omega\|=\kappa|\dot\theta|.
+\]
+The body-frame contact points relative to \(G\) are
+\[
+r_A=R\begin{pmatrix}\sin\theta\\-(1/2+\cos\theta)\\0\end{pmatrix},
+\quad
+r_B=R\begin{pmatrix}
+0\\1/2-\dfrac{\cos\theta}{1+\cos\theta}\\
+-\dfrac{\sqrt{1+2\cos\theta}}{1+\cos\theta}
+\end{pmatrix}.
+\]
+They satisfy \(\|r_B-r_A\|=\sqrt3R\). Let
+\[
+\widehat d=\frac{r_B-r_A}{\sqrt3R}.
+\]
+The two-contact no-slip condition fixes the angular-velocity axis to \(\widehat d\). Its magnitude is \(\kappa\dot\theta\), up to the consistent orientation sign; the sign does not affect kinetic energy.
+
+## 4. Generalized kinetic energy
+
+No slip at \(A\) gives the centre-of-mass velocity in body coordinates:
+\[
+v_G=-\omega\times r_A.
+\]
+The rigid-body kinetic energy is
+\[
+T=\frac12M\|v_G\|^2+\frac12\omega^TI_b\omega
+=\frac12A(\theta)\dot\theta^2,
+\]
+where
+\[
+A(\theta)=M\kappa(\theta)^2
+\left(
+\|\widehat d\times r_A\|^2+
+\widehat d^T\frac{I_b}{M}\widehat d
+\right).
+\]
+Substitution and simplification yield
+\[
+\boxed{
+A(\theta)=
+MR^2\frac{(2+2c-c^2)(5c^2+12c+12)}
+{32(1+c)^2(1+2c)},\qquad c=\cos\theta.
+}
+\]
+The implementation evaluates this closed form. At \(\theta=0\),
+\[
+A(0)=\frac{29}{128}MR^2.
+\]
+The analytic derivative used by the equation of motion is
+\[
+\boxed{
+A'(\theta)=
+MR^2\frac{\sin\theta\,
+(5c^5+20c^4+37c^3+77c^2+74c+24)}
+{16(1+c)^3(1+2c)^2}.
+}
+\]
+The derivative is tested against a central finite difference.
+
+## 5. Gravitational potential and reduced equation
+
+In the Kuleshov body frame, the fixed support plane has unit normal \(n(\theta)\) and equation
+\[
+n(\theta)\cdot x+\frac R2(2+\cos\theta)=0.
+\]
+Since \(G\) is the origin and the plane normal is unit, the centre-of-mass height is
+\[
+h_G(\theta)=\frac R2(2+\cos\theta).
+\]
+Thus
+\[
+V(\theta)=\frac12MgR(2+\cos\theta),\qquad
+V'(\theta)=-\frac12MgR\sin\theta.
+\]
+For the Lagrangian \(L=T-V\), the one-coordinate Euler–Lagrange equation is
+\[
+\boxed{
+A(\theta)\ddot\theta+
+\frac12A'(\theta)\dot\theta^2
+-\frac12MgR\sin\theta=0.
+}
+\]
+Equivalently,
+\[
+\boxed{
+\ddot\theta=
+\frac{\frac12MgR\sin\theta-\frac12A'(\theta)\dot\theta^2}
+{A(\theta)}.
+}
+\]
+The conserved mechanical energy for this ideal autonomous model is
+\[
+E=\frac12A(\theta)\dot\theta^2+V(\theta).
+\]
+The implementation evaluates \(A,A',V,\ddot\theta\); it does not yet integrate trajectories.
+
+## 6. Singular endpoints and limitations
+
+As \(\theta\to\pm2\pi/3\), \(1+2\cos\theta\to0\), and both \(\kappa\) and \(A\) diverge in this coordinate chart. The implementation therefore rejects the endpoints rather than extrapolating through them. This is a coordinate/contact-branch boundary requiring a separate transition chart or a physically justified endpoint treatment.
+
+The model still does not establish:
+- whether the thin-lamina model matches the mass distribution used in every published simulation;
+- whether the contact-force distribution is feasible under a specified friction coefficient;
+- how point/segment contact changes at the endpoints;
+- impact or loss-of-contact behaviour;
+- a validated numerical trajectory against measured data;
+- any novel mathematical theorem or cryptographic property.
+
+## 7. Literature relationship
+
+The kinematic relations used here are reproduced from A. S. Kuleshov, M. Hubbard, D. L. Peterson and G. Gede, “Motion of the oloid on the horizontal plane,” *Russian Journal of Nonlinear Dynamics*, 7(4), 825–835 (2011), DOI: [10.20537/nd1104006](https://doi.org/10.20537/nd1104006), and their ENOC 2011 conference paper “Motion of the Oloid-toy.” The generalized inertia \(A(\theta)\) is derived here for the explicitly declared two-uniform-lamina mass model. It is not claimed to be the authors' mass model or a novel result until independently checked against their complete simulation assumptions and other prior work.
+
+## 8. Reproducibility
+
+Run python examples/oloid_reduced_dynamics.py. Tests cover:
+- the parallel-axis inertia tensor;
+- the closed-form generalized inertia and even symmetry;
+- the analytic derivative against finite differences;
+- the Lagrange equation identity and potential-energy shape;
+- rejection of singular parameter endpoints.
+
+A passing test suite checks the implementation of the stated derivation; it does not prove that the physical assumptions describe a real oloid or that the model is experimentally validated.
