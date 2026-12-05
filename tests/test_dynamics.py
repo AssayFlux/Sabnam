@@ -1,0 +1,68 @@
+import math
+import pytest
+
+from sabnam.dynamics import (
+    contact_wrench, newton_euler_acceleration, sticking_contact_residual,
+)
+
+
+IDENTITY = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
+
+
+def test_translation_under_gravity_and_applied_force():
+    result = newton_euler_acceleration(
+        2.0, IDENTITY, IDENTITY, (0, 0, 0), (4, 0, 0),
+        gravity_world=(0, 0,, -10),
+    )
+    assert result.linear == pytest.approx((2, 0, -10))
+    assert result.angular == pytest.approx((0, 0, 0))
+
+
+def test_spherical_body_angular_acceleration():
+    inertia = ((2, 0, 0), (0, 2, 0), (0, 0, 2))
+    result = newton_euler_acceleration(
+        1, inertia, IDENTITY, (0, 0, 3), (0, 0, 0), (0, 0, 8),
+        gravity_world=(0, 0, 0),
+    )
+    assert result.angular == pytest.approx((0, 0, 4))
+
+
+def test_asymmetric_body_includes_gyroscopic_term():
+    inertia = ((2, 0, 0), (0, 3, 0), (0, 0, 4))
+    result = newton_euler_acceleration(
+        1, inertia, IDENTITY, (1, 2, 3), (0, 0, 0),
+        gravity_world=(0, 0, 0),
+    )
+    # I*omega=(2,6,12); omega x I*omega=(6,-6,2).
+    assert result.angular == pytest.approx((-3, 2, -0.5))
+
+
+def test_contact_wrench_sums_force_and_moment_about_com():
+    wrench = contact_wrench((0, 0, 0), [
+        ((1, 0, 0), (0, 2, 0)),
+        ((0, 1, 0), (3, 0, 0)),
+    ])
+    assert wrench.force == pytest.approx((3, 2, 0))
+    assert wrench.torque == pytest.approx((0, 0, 2 - 3))
+
+
+def test_sticking_contact_velocity_residual():
+    residual = sticking_contact_residual(
+        (0, 1, 0), (0, 0, 1), (0, 0, 0), (1, 0, 0)
+    )
+    assert residual == pytest.approx((0, 0, 0))
+
+
+def test_rejects_nonphysical_mass_and_inertia():
+    with pytest.raises(ValueError):
+        newton_euler_acceleration(0, IDENTITY, IDENTITY, (0, 0, 0), (0, 0, 0))
+    with pytest.raises(ValueError):
+        newton_euler_acceleration(
+            1, ((1, 0, 0), (0, -1, 0), (0, 0, 1)),
+            IDENTITY, (0, 0, 0), (0, 0, 0),
+        )
+    with pytest.raises(ValueError):
+        newton_euler_acceleration(
+            1, ((1, 0, 0), (0, 1, 0), (0, 0, 1)),
+            IDENTITY, (0, 0, 0), (0, 0, 0),
+        )
