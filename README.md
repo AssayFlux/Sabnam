@@ -151,6 +151,7 @@ A candidate contribution must have:
 | research/WORKED_EXAMPLES_AND_PURPOSE.md | Worked examples and explanation of what the model does |
 | research/LITERATURE_AND_NOVELTY_AUDIT.md | External literature comparison and novelty boundaries |
 | research/REPOSITORY_AUDIT_2026-12-05.md | Repository inspection, implementation status and audit findings |
+| research/IMPLEMENTATION_TRACEABILITY.md | Maps mathematical statements to software and test coverage |
 | research/RESEARCH_NOTEBOOK.md | Chronological research record |
 | research/RESEARCH_PLAN.md | Research methodology and next-phase plan |
 | paper/SABNAM_preliminary_research_note.md | Preliminary concept and mathematical summary |
