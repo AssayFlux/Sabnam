@@ -52,3 +52,17 @@ def test_oloid_no_slip_requires_actual_contact():
     from sabnam.geometry import oloid_no_slip_linear_velocity
     with pytest.raises(ValueError):
         oloid_no_slip_linear_velocity((0,0,1), IDENTITY, (0,0,3))
+
+def test_oloid_rolling_kinematics_enforces_contact_velocity():
+    from sabnam.geometry import oloid_rolling_kinematics
+    result = oloid_rolling_kinematics((0,0,2), IDENTITY, (0,0,1))
+    assert result.spatial_linear_velocity == pytest.approx((1,0,0))
+    assert result.translation_derivative == pytest.approx((1,0,0))
+    x = result.world_contact_generators[0]
+    assert no_slip_residual(result.angular_velocity,
+                            result.spatial_linear_velocity, x) == pytest.approx((0,0,0))
+
+def test_oloid_rolling_kinematics_rejects_noncontact_pose():
+    from sabnam.geometry import oloid_rolling_kinematics
+    with pytest.raises(ValueError):
+        oloid_rolling_kinematics((0,0,1), IDENTITY, (0,0,2))
