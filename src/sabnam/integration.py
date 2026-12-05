@@ -51,11 +51,20 @@ def _rk4_step(state, h, mass, inertia, inverse, points, planes, params, gravity)
     return _combine(state, (k1, k2, k3, k4), (1/6, 1/3, 1/3, 1/6), h)
 
 
+def _quaternion_distance(a, b) -> float:
+    """Geodesic SO(3) distance; q and -q represent the same orientation."""
+    from .compliant_contact import _qnormalize
+    qa, qb = _qnormalize(a), _qnormalize(b)
+    cosine = abs(sum(x*y for x, y in zip(qa, qb)))
+    cosine = min(1.0, max(0.0, cosine))
+    return 2.0 * __import__("math").acos(cosine)
+
+
 def _scaled_error(coarse: RigidBodyState, fine: RigidBodyState,
                   atol: float, rtol: float) -> float:
+    """Scaled embedded error using a rotation-invariant quaternion metric."""
     pairs = (
         (coarse.position, fine.position),
-        (coarse.orientation, fine.orientation),
         (coarse.linear_velocity, fine.linear_velocity),
         (coarse.angular_velocity_body, fine.angular_velocity_body),
     )
@@ -64,6 +73,9 @@ def _scaled_error(coarse: RigidBodyState, fine: RigidBodyState,
         for x, y in zip(a, b):
             scale = atol + rtol * max(abs(x), abs(y))
             worst = max(worst, abs(x-y) / scale)
+    angle = _quaternion_distance(coarse.orientation, fine.orientation)
+    rotation_scale = atol + rtol * max(1.0, angle)
+    worst = max(worst, angle / rotation_scale)
     # Step doubling for a fourth-order method: divide the difference by 15.
     return worst / 15.0
 
@@ -168,13 +180,15 @@ def integrate_compliant_contacts_adaptive(
 
 
 def _final_state_error(a: RigidBodyState, b: RigidBodyState) -> float:
+    """Mixed Euclidean/rotation-invariant final-state discrepancy."""
     components = (
         (a.position, b.position),
-        (a.orientation, b.orientation),
         (a.linear_velocity, b.linear_velocity),
         (a.angular_velocity_body, b.angular_velocity_body),
     )
-    return sqrt(sum((x-y)**2 for aa, bb in components for x, y in zip(aa, bb)))
+    euclidean = sum((x-y)**2 for aa, bb in components for x, y in zip(aa, bb))
+    angle = _quaternion_distance(a.orientation, b.orientation)
+    return sqrt(euclidean + angle*angle)
 
 
 def compliant_contact_refinement_study(
