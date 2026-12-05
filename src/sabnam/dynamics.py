@@ -230,3 +230,63 @@ def oloid_reduced_acceleration(
     inertia_prime = oloid_reduced_mass_derivative(theta, mass, radius)
     potential_prime = -0.5 * mass * gravity * radius * sin(theta)
     return -(0.5*inertia_prime*theta_rate*theta_rate + potential_prime) / inertia
+
+
+@dataclass(frozen=True)
+class OloidReducedTrajectory:
+    """Fixed-step RK4 samples for the ideal one-coordinate model."""
+    time: tuple[float, ...]
+    theta: tuple[float, ...]
+    theta_rate: tuple[float, ...]
+    energy: tuple[float, ...]
+
+
+def integrate_oloid_reduced(
+    theta0: float, theta_rate0: float, total_mass: float, radius: float,
+    duration: float, steps: int, gravity: float = 9.81,
+) -> OloidReducedTrajectory:
+    """Integrate the reduced Lagrange equation with classical fixed-step RK4.
+
+    This is a numerical integrator for the stated thin-lamina model only.
+    It is not symplectic and does not preserve energy exactly; refinement
+    should reduce the energy error for smooth trajectories away from endpoints.
+    """
+    from math import isfinite
+    theta, mass, radius = _validate_oloid_reduced_state(theta0, total_mass, radius)
+    rate = float(theta_rate0)
+    duration, gravity = float(duration), float(gravity)
+    if not isfinite(rate) or not isfinite(duration) or duration <= 0.0:
+        raise ValueError("initial rate and duration must be finite; duration must be positive")
+    if not isfinite(gravity) or gravity < 0.0:
+        raise ValueError("gravity must be finite and nonnegative")
+    if isinstance(steps, bool) or not isinstance(steps, int) or steps <= 0:
+        raise ValueError("steps must be a positive integer")
+
+    dt = duration / steps
+    times = [0.0]
+    angles = [theta]
+    rates = [rate]
+    energies = [oloid_reduced_potential_energy(theta, mass, radius, gravity)
+                + 0.5*oloid_reduced_mass_coefficient(theta, mass, radius)*rate*rate]
+
+    def rhs(q: float, q_rate: float) -> tuple[float, float]:
+        return q_rate, oloid_reduced_acceleration(q, q_rate, mass, radius, gravity)
+
+    for index in range(steps):
+        k1q, k1v = rhs(theta, rate)
+        k2q, k2v = rhs(theta + 0.5*dt*k1q, rate + 0.5*dt*k1v)
+        k3q, k3v = rhs(theta + 0.5*dt*k2q, rate + 0.5*dt*k2v)
+        k4q, k4v = rhs(theta + dt*k3q, rate + dt*k3v)
+        theta += dt*(k1q + 2*k2q + 2*k3q + k4q)/6.0
+        rate += dt*(k1v + 2*k2v + 2*k3v + k4v)/6.0
+        time = (index+1)*dt
+        energy = (
+            oloid_reduced_potential_energy(theta, mass, radius, gravity)
+            + 0.5*oloid_reduced_mass_coefficient(theta, mass, radius)*rate*rate
+        )
+        times.append(time)
+        angles.append(theta)
+        rates.append(rate)
+        energies.append(energy)
+
+    return OloidReducedTrajectory(tuple(times), tuple(angles), tuple(rates), tuple(energies))
