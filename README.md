@@ -117,7 +117,7 @@ The standard matrix state \(X\) depends only on the endpoint orientation under u
 \[
 W=\frac1{2\pi}\int n\cdot(\hat d\times\dot{\hat d})\,dt\in\mathbb Z.
 \]
-This is the standard degree of a circle map applied to the contact axis, not a newly discovered topological invariant. The published Kuleshov one-cycle branch has zero winding: its second component is bounded below by 7R√3/9, so it remains in one open semicircle. The API is `oloid_contact_axis_direction`; the numerical diagnostic is `contact_axis_winding_number`. This result does not classify arbitrary initial conditions, mode transitions or other support surfaces.
+This is the standard degree of a circle map applied to the contact axis, not a newly discovered topological invariant. The published Kuleshov horizontal-plane contact-axis branch has zero winding for every closed path within its image: its second component is bounded below by 7R√3/9, so it remains in one open semicircle. The API is `oloid_contact_axis_direction`; the numerical diagnostic is `contact_axis_winding_number`. This result does not classify arbitrary initial conditions, mode transitions or other support surfaces.
 
 
 ## Software map
