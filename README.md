@@ -127,3 +127,19 @@ For \(R\in SO(3)\), define the standard rotation action \(\alpha_R(X)=U_RXU_R^\d
 
 See [Step 2 — Internal Algebra and Spatial Action](research/MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md) for definitions, properties, limitations and validation checks.
 
+
+
+### Step 3 — Dynamics, reversibility and invariant audit
+
+The reference evolution for a prescribed spatial pose path is
+
+\[
+\dot T=\widehat{\xi}_sT,\qquad
+\dot X=-\frac{i}{2}[\omega_s\cdot\sigma,X],
+\]
+
+where \(\xi_s=(\omega_s,v_s)\) is the spatial twist. In Pauli coordinates, \(\dot a=0\) and \(\dot w=\omega_s\times w\). The internal transport is unitary conjugation and has an explicit inverse. Trace, determinant, spectrum and Frobenius norm are preserved.
+
+For rolling on a fixed plane, admissible poses must satisfy the contact and no-slip conditions documented in Step 3. Existing literature already studies oloid rolling and its integrable no-slip constraints. These formulas are standard reference mathematics, **not original SABNAM discoveries**.
+
+See [Step 3 — Dynamics, Reversibility and Invariant Audit](research/MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md). The three-step reference construction is documented; a genuinely new oloid-dependent coupling has not yet been discovered or validated.
