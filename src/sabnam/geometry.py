@@ -159,3 +159,39 @@ def no_slip_linear_velocity(
         if norm(residual) > tol:
             raise ValueError("contact set is incompatible with pure no-slip motion")
     return velocity
+
+
+def world_contact_generators(
+    rotation: tuple[Vec3, Vec3, Vec3], translation: Iterable[float],
+    support: OloidSupport,
+) -> tuple[Vec3, ...]:
+    """Map finite support generators from body coordinates into world space."""
+    r = _rotation3(rotation, 1e-8)
+    p = _v3(translation)
+    return tuple(
+        tuple(dot(r[i], b)+p[i] for i in range(3))  # type: ignore[misc]
+        for b in support.minimizers
+    )  # type: ignore[return-value]
+
+
+def oloid_no_slip_linear_velocity(
+    angular_velocity: Iterable[float],
+    rotation: tuple[Vec3, Vec3, Vec3],
+    translation: Iterable[float],
+    plane_normal: Iterable[float] = (0.0, 0.0, 1.0),
+    *, tol: float = 1e-8,
+) -> Vec3:
+    """Find translation velocity compatible with all finite active contacts.
+
+    Raises if the pose is not in contact, the support face is degenerate
+    (a whole generating circle), or simultaneous no-slip constraints conflict.
+    If two active circle generators define a straight support segment, checking
+    both endpoints also checks the full segment because the residual is affine.
+    """
+    geometry = contact_geometry(rotation, translation, plane_normal, tol=tol)
+    if not geometry.in_contact:
+        raise ValueError("the oloid pose is not in contact with the plane")
+    if geometry.support.degenerate or not geometry.support.minimizers:
+        raise ValueError("degenerate contact face requires a full contact-set model")
+    points = world_contact_generators(rotation, translation, geometry.support)
+    return no_slip_linear_velocity(angular_velocity, points, tol=tol)
