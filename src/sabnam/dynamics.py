@@ -949,6 +949,8 @@ class OloidExtendedPoseTrajectory:
     angular_velocity_body: tuple[Vec3, ...]
     contact_gaps: tuple[tuple[float,float], ...]
     contact_velocity_residuals: tuple[tuple[Vec3,Vec3], ...]
+    normal_reactions: tuple[tuple[float,float], ...]
+    minimum_friction_coefficient: tuple[float, ...]
     energy: tuple[float, ...]
 
 
@@ -988,7 +990,7 @@ def integrate_oloid_extended_pose(
     dt=duration/steps
     times=[]; chis=[]; thetas=[]; speeds=[]; theta_rates=[]
     positions=[]; orientations=[]; velocities=[]; angular_velocities=[]
-    gaps=[]; residuals=[]; energies=[]
+    gaps=[]; residuals=[]; normal_reactions=[]; friction_demand=[]; energies=[]
 
     def kinematics(y: tuple[float,...]):
         qchi,u=y[0],y[1]
@@ -1034,7 +1036,13 @@ def integrate_oloid_extended_pose(
         positions.append(position); orientations.append(quat)
         velocities.append(v_world); angular_velocities.append(omega)
         gaps.append((gap_a,gap_b))
-        residuals.append((residual_a,residual_b)); energies.append(energy)
+        residuals.append((residual_a,residual_b))
+        reaction=oloid_extended_two_contact_reactions(
+            y[0],y[1],mass,radius,gravity,mass_model
+        )
+        normal_reactions.append((reaction.normal_a,reaction.normal_b))
+        friction_demand.append(reaction.minimum_friction_coefficient)
+        energies.append(energy)
 
     record(0.0,state)
     for index in range(steps):
@@ -1050,7 +1058,8 @@ def integrate_oloid_extended_pose(
     return OloidExtendedPoseTrajectory(
         tuple(times),tuple(chis),tuple(thetas),tuple(speeds),tuple(theta_rates),
         tuple(positions),tuple(orientations),tuple(velocities),
-        tuple(angular_velocities),tuple(gaps),tuple(residuals),tuple(energies)
+        tuple(angular_velocities),tuple(gaps),tuple(residuals),
+        tuple(normal_reactions),tuple(friction_demand),tuple(energies)
     )
 
 
