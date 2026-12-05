@@ -209,3 +209,39 @@ def test_3d_pose_integrator_preserves_support_plane_and_no_slip():
         )
         assert body_contact_velocity == pytest.approx((0.0,0.0,0.0),abs=2e-9)
     assert max(abs(e-trajectory.energy[0]) for e in trajectory.energy)<1e-8
+
+
+
+def test_endpoint_regularized_metric_is_finite_at_both_boundaries():
+    from sabnam.dynamics import (
+        oloid_endpoint_regularized_metric, oloid_endpoint_regularized_rhs,
+    )
+    for model in ("solid","thin_lamina"):
+        left=oloid_endpoint_regularized_metric(-math.pi/2,1.0,0.7,model)
+        right=oloid_endpoint_regularized_metric(math.pi/2,1.0,0.7,model)
+        assert left == pytest.approx(right,rel=1e-14)
+        assert math.isfinite(left) and left>0.0
+        for chi in (-math.pi/2,-1.4,0.0,1.4,math.pi/2):
+            metric=oloid_endpoint_regularized_metric(chi,1.0,0.7,model)
+            assert math.isfinite(metric) and metric>0.0
+            chi_rate,arc_acc=oloid_endpoint_regularized_rhs(
+                chi,0.3,1.0,0.7,mass_model=model
+            )
+            assert math.isfinite(chi_rate)
+            assert math.isfinite(arc_acc)
+        assert oloid_endpoint_regularized_rhs(
+            math.pi/2,0.3,1.0,0.7,mass_model=model
+        )[1] == pytest.approx(0.0,abs=1e-12)
+
+
+def test_regularized_metric_matches_sqrt_generalized_inertia_interior():
+    from sabnam.dynamics import (
+        oloid_endpoint_regularized_metric, oloid_solid_reduced_mass_coefficient,
+    )
+    for theta in (-0.8,-0.2,0.2,0.8):
+        chi=math.asin(math.sin(theta/2)/(math.sqrt(3)/2))
+        metric=oloid_endpoint_regularized_metric(chi,1.2,0.8,"solid")
+        a=math.sqrt(3)/2
+        theta_prime=2*a*math.cos(chi)/math.sqrt(1-a*a*math.sin(chi)**2)
+        expected=math.sqrt(oloid_solid_reduced_mass_coefficient(theta,1.2,0.8))*theta_prime
+        assert metric == pytest.approx(expected,rel=1e-12)
