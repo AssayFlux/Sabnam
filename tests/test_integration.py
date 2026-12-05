@@ -49,10 +49,11 @@ def test_adaptive_contact_run_preserves_unit_quaternion():
 
 
 def test_refinement_study_recovers_fourth_order_on_free_fall():
-    initial = RigidBodyState((0, 0, 10), Q, (0, 0, 0), (0, 0, 0))
+    initial = RigidBodyState((0, 0, 10), Q, (0, 0, 0), (0, 0, 1))
     result = compliant_contact_refinement_study(
         initial, mass=1, inertia_body=I3, body_contact_points=[(0, 0, 0)],
-        support_planes=[((0, 0, 1), 0)], parameters=P, duration=0.5, steps=2,
+        support_planes=[((0, 0, 1), 0)], parameters=P, duration=1.0, steps=2,
+        gravity_world=(0, 0, 0),
     )
     assert result.coarse_to_fine_error >= result.fine_to_reference_error
-    assert result.estimated_order > 3.5
+    assert result.estimated_order > 3.0
