@@ -77,7 +77,7 @@ This controls local truncation error for the regularized ODE. It does not detect
 
 The refinement study runs fixed-step RK4 at N, 2N, and 4N steps and reports final-state differences and an observed order estimate. This is a diagnostic; it is not by itself a proof of convergence. Smooth free-fall tests compare against the exact constant-acceleration solution and exercise the expected fourth-order trend.
 
-## 4. Verification matrix
+The hand-derived regression cases are catalogued in [Step 1 Analytical Benchmarks](../benchmarks/STEP_1_ANALYTICAL_BENCHMARKS.md). They are analytic checks, not independent external-solver or physical validation.\n\n## 4. Verification matrix
 
 | Area | Implemented verification | What it establishes |
 |---|---|---|
