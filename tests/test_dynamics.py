@@ -12,7 +12,7 @@ IDENTITY = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
 def test_translation_under_gravity_and_applied_force():
     result = newton_euler_acceleration(
         2.0, IDENTITY, IDENTITY, (0, 0, 0), (4, 0, 0),
-        gravity_world=(0, 0,, -10),
+        gravity_world=(0, 0, -10),
     )
     assert result.linear == pytest.approx((2, 0, -10))
     assert result.angular == pytest.approx((0, 0, 0))
