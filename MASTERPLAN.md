@@ -251,7 +251,7 @@ The Alpha branch now consolidates the model in research/SABNAM_CONTACT_REDUCED_T
 2. Since the segment lies in the support plane, angular velocity is tangent to that plane and the spatial linear twist component is normal to it.
 3. Standard SU(2) conjugation depends only on endpoint orientation; it cannot retain the detailed contact history.
 4. A closed, nondegenerate planar contact-axis loop has an integer winding number invariant under homotopies through such loops.
-5. The published Kuleshov one-cycle contact-axis loop has winding zero, proved from the strict bound (D_y\ge7R\sqrt3/9).
+5. Every closed contact-axis path within the published Kuleshov horizontal-plane branch has winding zero, proved from the strict bound (D_y\ge7R\sqrt3/9).
 
 ### Implemented
 - contact-axis winding estimator with validation of closure, planarity and ambiguous sampling;
