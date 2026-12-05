@@ -66,3 +66,50 @@ def test_rk4_trajectory_energy_error_decreases_under_refinement():
     assert len(fine.theta) == 41
     assert fine_error < coarse_error
     assert coarse.theta[-1] > coarse.theta[0]
+
+
+
+def test_homogeneous_solid_oloid_inertia_matches_published_elliptic_values():
+    from sabnam.dynamics import oloid_homogeneous_solid_inertia_tensor
+    inertia = oloid_homogeneous_solid_inertia_tensor(1.0, 1.0)
+    assert inertia[0][0] == pytest.approx(0.47683923044159904, rel=2e-13)
+    assert inertia[1][1] == pytest.approx(0.2507356921766397, rel=2e-13)
+    assert inertia[2][2] == pytest.approx(inertia[0][0])
+    assert inertia[0][1] == inertia[0][2] == inertia[1][2] == 0.0
+
+
+def test_homogeneous_solid_reduced_inertia_derivative_matches_difference():
+    from sabnam.dynamics import (
+        oloid_solid_reduced_mass_coefficient,
+        oloid_solid_reduced_mass_derivative,
+    )
+    theta, mass, radius, h = 0.61, 1.8, 0.7, 1e-6
+    numerical = (
+        oloid_solid_reduced_mass_coefficient(theta+h,mass,radius)
+        - oloid_solid_reduced_mass_coefficient(theta-h,mass,radius)
+    )/(2*h)
+    analytic = oloid_solid_reduced_mass_derivative(theta,mass,radius)
+    assert analytic == pytest.approx(numerical, rel=2e-8, abs=1e-9)
+
+
+def test_solid_and_thin_lamina_models_are_distinct_and_energy_convergent():
+    from sabnam.dynamics import (
+        integrate_oloid_solid_reduced, oloid_solid_reduced_mass_coefficient,
+    )
+    assert oloid_solid_reduced_mass_coefficient(0.0,1.0,1.0) != pytest.approx(
+        oloid_reduced_mass_coefficient(0.0,1.0,1.0), rel=1e-3
+    )
+    coarse = integrate_oloid_solid_reduced(0.2,0.1,1.0,1.0,0.5,20)
+    fine = integrate_oloid_solid_reduced(0.2,0.1,1.0,1.0,0.5,40)
+    coarse_error = max(abs(x-coarse.energy[0]) for x in coarse.energy)
+    fine_error = max(abs(x-fine.energy[0]) for x in fine.energy)
+    assert fine_error < coarse_error
+    assert len(fine.time) == 41
+
+
+def test_solid_inertia_rejects_invalid_inputs():
+    from sabnam.dynamics import oloid_homogeneous_solid_inertia_tensor
+    with pytest.raises(ValueError):
+        oloid_homogeneous_solid_inertia_tensor(0.0,1.0)
+    with pytest.raises(ValueError):
+        oloid_homogeneous_solid_inertia_tensor(1.0,float("nan"))
