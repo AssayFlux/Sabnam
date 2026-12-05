@@ -370,3 +370,43 @@ so the world contact-axis loop is closed and has winding zero. Because the suppo
 **Status:** derived proposition with analytic proof; implementation in oloid_extended_contact_axis_turning_density; tests compare against finite differences and full-cycle quadrature. The code/test commit `6b89b91b56d77a660c5582bf37ae1d07fe0b4bca` passed 153 tests across Python 3.10–3.13, all examples, and distribution/Twine validation (CI run 47534383925).
 
 **Interpretation:** this is a branch-specific kinematic result, not a new general topological invariant. It does not establish physical reachability for all initial states; the signed-branch reaction solver includes a negative-normal counterexample. Compare this result with the earlier zero-winding proof for the published Kuleshov one-cycle branch and with the literature on rolling constraints and geometric phase before any novelty claim.
+
+
+## 18. Step 8 — Hybrid contact formulation and connection-selection theorem
+
+A formal model note has been added at
+\`research/HYBRID_CONTACT_AND_COUPLING_COMPLETION.md\` and incorporated into
+the mathematical manuscript.
+
+### Derived results
+- Unilateral support gap and active contact set are stated for the rigid body.
+- Segment contact is represented by a distributed traction measure; resultant
+  force and moment are obtained by integration over the support face.
+- Maximum-dissipation Coulomb friction is formulated, including its
+  set-valued sticking branch.
+- **Proposition:** during persistent contact, if normal contact velocity is
+  zero and the tangential traction follows maximum dissipation, contact power
+  is non-positive.
+- **Proposition:** a single frictionless Newton impact with restitution
+  \(e\\in[0,1]\) loses or preserves normal impact kinetic energy according to
+  \(-\\tfrac12m_{\\rm eff}(1-e^2)(v_n^-)^2\\).
+- **Theorem:** geometry and contact constraints alone do not select a unique
+  SU(2) connection on a fixed bundle; the space of connections is affine and
+  an additional selection principle is necessary.
+
+### Explicitly not completed
+- A general time-dependent complementarity solver.
+- A physically justified segment traction constitutive law for the actual
+  specimen.
+- Multi-contact impact selection and frictional impact reset maps.
+- Global existence/uniqueness or non-Zeno theorem for the hybrid oloid.
+- A unique connection derived from a physical or variational principle.
+- Independent numerical benchmark or physical experiment.
+
+### Gate decision
+This step completes the **formal specification and the stated conditional
+proofs**, not the full physical hybrid mechanics. The next valid research
+step is to select and justify a concrete contact constitutive model, then
+prove/characterize its solution properties and implement event-driven
+numerics. The internal SU(2) connection remains underdetermined until a
+selection principle is supplied. No cryptographic claim is permitted.
