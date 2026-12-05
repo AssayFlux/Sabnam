@@ -164,3 +164,16 @@ The two-equal-mass-disk geometry is published, but the thin-lamina inertia in SA
 New validation checks cover the published A/B contact geometry, the contact segment, both contact no-slip residuals, support-plane gaps, quaternion normalization and 3D pose integration refinement. These raise internal verification quality but do not complete independent dynamic validation.
 
 See research/VALIDATION_AND_MILESTONE_GATES.md for the formal evidence ladder and exit gates. The open blockers are source parameter recovery, global unilateral reaction/friction feasibility along the signed branch, any distinct point-contact/free-flight transition laws, independent numerical data or physical measurements, and independent mathematical review.
+
+
+## 12. M1–M5 resolution (2026-12-05)
+
+The coordinated M1–M5 mathematical resolution is now recorded in [SABNAM_M1_M5_MATHEMATICAL_RESOLUTION.md](SABNAM_M1_M5_MATHEMATICAL_RESOLUTION.md).
+
+- **M1:** targeted literature/equivalence audit resolved; not an exhaustive prior-art search.
+- **M2:** a general su(2)-valued connection model and curvature criterion are derived; no unique physical connection follows from current assumptions.
+- **M3:** endpoint-factorization no-go, local curvature/holonomy criterion, isospectrality and the stated winding limits are proved or classified under explicit assumptions.
+- **M4:** existence, uniqueness, unitarity, continuous dependence and inverse transport are proved for a prescribed regular finite path.
+- **M5:** standard invariants are classified; smooth dissipation, hybrid resets and finite-precision reversibility are distinguished.
+
+This closes the mathematical analysis of the current reference model. It does **not** close the research programme's physical-coupling question. The next decisive scientific task is to derive a contact connection from an identified physical internal degree of freedom, a constitutive/variational principle, or a symmetry requirement. Do not insert an arbitrary formula into production code or claim a new physical theory before that derivation and independent review.
