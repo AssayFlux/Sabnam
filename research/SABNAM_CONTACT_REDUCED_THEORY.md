@@ -243,7 +243,7 @@ At both endpoints \(\theta=\pm2\pi/3\), the square-root factor in \(D_x\) vanish
 \boxed{W=0.}
 \]
 
-**Proof.** The strict inequality \(D_y>0\) places the complete axis loop inside the open semicircle of unit vectors with positive second coordinate. This open semicircle is contractible, so the loop is null-homotopic in \(S^1\). Its degree/winding number is therefore zero. The endpoint formula shows the loop is closed. \(\square\)
+**Proof.** The strict inequality \(D_y>0\) places the complete axis loop inside the open semicircle of unit vectors with positive second coordinate. This open semicircle is contractible, so the loop is null-homotopic in \(S^1\). Its degree/winding number is therefore zero. The published full parameter interval itself closes at the two endpoint directions. \(\square\)
 
 This is a derived corollary of the published Kuleshov contact trajectories, not a new trajectory formula. It rules out nonzero winding for any closed path that remains in this published contact-axis image, not merely for one traversal. A fixed change of initial ground-plane yaw rotates the entire image and does not change this conclusion. It does not classify other contact geometries, mode transitions through point contact, different support surfaces or non-ideal rolling.
 
