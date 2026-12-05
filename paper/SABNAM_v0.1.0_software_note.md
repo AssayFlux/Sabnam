@@ -67,7 +67,7 @@ For a unit plane normal (n) and pose ((R,p)), the signed support gap is
 g(R,p;n)=n\cdot p+h_B^-(R^Tn).
 \]
 
-For every nonzero support direction, the exposed face of this particular convex hull is a point or a segment. A segment occurs when the two nondegenerate circle minima tie. Although a zero projected direction makes a functional constant on one generating circle, that circle cannot be the active global minimum for nonzero (q): the other circle has a strictly lower support value. The proof is documented in the contact-closure note.
+For every nonzero support direction, the exposed face of this particular convex hull is a point or a segment. A segment occurs when the two nondegenerate circle minima tie. Its length is exactly R√3 for circle radius R, a constant already reported by Kuleshov et al. (2011); SABNAM reproduces rather than claims this property. Although a zero projected direction makes a functional constant on one generating circle, that circle cannot be the active global minimum for nonzero q: the other circle has a strictly lower support value. The proof is documented in the contact-closure note.
 
 ## 5. No-slip kinematics
 
