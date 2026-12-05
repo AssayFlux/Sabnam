@@ -22,7 +22,7 @@ The working `Alpha` branch currently contains:
 - an endpoint-factorization result showing what the matrix state cannot remember;
 - a sampled contact-axis winding-number diagnostic for closed planar loops;
 - a general Newton–Euler acceleration layer driven by supplied external wrenches;
-- a one-coordinate Lagrangian model for two uniform thin disks, with an explicit mass tensor and reduced acceleration.
+- a one-coordinate Lagrangian model for two uniform thin disks, with an explicit mass tensor, reduced acceleration and fixed-step RK4 integration.
 
 The components are established mathematics assembled into a reproducible research baseline. No new algebra, novel physical law, cryptographic hardness result or post-quantum security claim is made.
 
@@ -131,7 +131,7 @@ This is the standard degree of a circle map applied to the contact axis, not a n
 | `transport.py` | SU(2) rotation lifts, conjugation, inverse and constant-angular-velocity transport |
 | `geometry.py` | Oloid support minimum, contact gap, no-slip residual and instantaneous pose kinematics |
 | `rolling.py` | Contact-face classification, no-slip twist, published contact benchmarks, contact-axis direction and winding diagnostics |
-| `dynamics.py` | Newton–Euler acceleration, contact-wrench aggregation, sticking residuals, thin-lamina inertia and reduced one-coordinate Lagrangian |
+| `dynamics.py` | Newton–Euler acceleration, contact-wrench aggregation, sticking residuals, thin-lamina inertia, reduced one-coordinate Lagrangian and RK4 integrator |
 
 ## Install and test
 
