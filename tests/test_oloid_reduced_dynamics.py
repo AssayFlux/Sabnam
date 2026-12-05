@@ -203,11 +203,18 @@ def test_3d_pose_integrator_preserves_support_plane_and_no_slip():
         assert p[2]+world_a[2] == pytest.approx(0.0,abs=2e-9)
         assert p[2]+world_b[2] == pytest.approx(0.0,abs=2e-9)
         spin=trajectory.angular_velocity_body[i]
-        body_contact_velocity=tuple(
+        body_contact_velocity_a=tuple(
             trajectory.com_velocity_world[i][j]
             +_quat_rotate(q,cross(spin,r_a))[j] for j in range(3)
         )
-        assert body_contact_velocity == pytest.approx((0.0,0.0,0.0),abs=2e-9)
+        r_b=(0.0,0.5-math.cos(theta)/(1+math.cos(theta)),
+             -math.sqrt(1+2*math.cos(theta))/(1+math.cos(theta)))
+        body_contact_velocity_b=tuple(
+            trajectory.com_velocity_world[i][j]
+            +_quat_rotate(q,cross(spin,r_b))[j] for j in range(3)
+        )
+        assert body_contact_velocity_a == pytest.approx((0.0,0.0,0.0),abs=2e-9)
+        assert body_contact_velocity_b == pytest.approx((0.0,0.0,0.0),abs=2e-9)
     assert max(abs(e-trajectory.energy[0]) for e in trajectory.energy)<1e-8
 
 
@@ -245,3 +252,35 @@ def test_regularized_metric_matches_sqrt_generalized_inertia_interior():
         theta_prime=2*a*math.cos(chi)/math.sqrt(1-a*a*math.sin(chi)**2)
         expected=math.sqrt(oloid_solid_reduced_mass_coefficient(theta,1.2,0.8))*theta_prime
         assert metric == pytest.approx(expected,rel=1e-12)
+
+
+
+@pytest.mark.parametrize("mass_model",["solid","thin_lamina"])
+def test_3d_pose_has_both_contact_points_fixed_and_energy_converges(mass_model):
+    from sabnam.dynamics import integrate_oloid_pose, _quat_rotate, _oloid_support_normal
+    from sabnam.geometry import cross
+    trajectory=integrate_oloid_pose(
+        0.25,0.15,1.2,0.2,0.12,24,mass_model=mass_model
+    )
+    max_velocity_residual=0.0
+    max_gap_residual=0.0
+    for i,theta in enumerate(trajectory.theta):
+        q=trajectory.orientation_body_to_world[i]
+        p=trajectory.position_world[i]
+        n=_oloid_support_normal(theta)
+        assert _quat_rotate(q,n)==pytest.approx((0,0,1),abs=3e-9)
+        ra=(math.sin(theta),-(0.5+math.cos(theta)),0.0)
+        rb=(0.0,0.5-math.cos(theta)/(1+math.cos(theta)),
+            -math.sqrt(1+2*math.cos(theta))/(1+math.cos(theta)))
+        omega=trajectory.angular_velocity_body[i]
+        for contact in (ra,rb):
+            world=_quat_rotate(q,contact)
+            max_gap_residual=max(max_gap_residual,abs(p[2]+world[2]))
+            rotational=_quat_rotate(q,cross(omega,contact))
+            residual=tuple(trajectory.com_velocity_world[i][j]+rotational[j] for j in range(3))
+            max_velocity_residual=max(max_velocity_residual,math.sqrt(sum(x*x for x in residual)))
+    assert max_gap_residual<3e-9
+    assert max_velocity_residual<3e-9
+    assert max(abs(e-trajectory.energy[0]) for e in trajectory.energy)<2e-8
+    assert min(min(pair) for pair in trajectory.normal_reactions)>0.0
+    assert max(trajectory.minimum_friction_coefficient)<float("inf")
