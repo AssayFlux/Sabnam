@@ -1,0 +1,120 @@
+# SABNAM v0.1.0 — Release Audit
+
+**Date:** 2026-12-05  
+**Author:** Md Safarujjaman  
+**Target branch:** Alpha  
+**Purpose:** Reconcile mathematical documentation with the current reference implementation and prepare a reproducible Zenodo software archive.
+
+## 1. Release identity
+
+- Distribution: `sabnam`
+- Import package: `sabnam`
+- Version: `0.1.0`
+- Python: `>=3.10`
+- License: MIT
+- Author: Md Safarujjaman
+- Branch for release preparation: `Alpha`
+
+The release version is a pre-alpha research-software version. A Zenodo DOI is not assigned until the archive is successfully deposited and published.
+
+## 2. Implemented mathematical components
+
+### 2.1 Complex scalar flow
+
+The scalar reference equation is
+[
+\dot z=i\omega z,\qquad z(t)=z(0)e^{i\omega t},
+\]
+for real constant angular velocity `omega`. Its inverse is evolution for negative time. This is a standard complex rotation.
+
+### 2.2 Matrix algebra
+
+The package implements complex 2x2 matrix construction and validation, addition, scalar multiplication, multiplication, adjoint, trace, determinant, Frobenius norm, commutator, unitarity checks and Pauli decomposition/reconstruction:
+[
+X=aI_2+w_x\sigma_x+w_y\sigma_y+w_z\sigma_z.
+]
+The coordinate identities and Pauli commutator are documented in `research/MATHEMATICAL_FOUNDATION_IMPLEMENTATION.md`.
+
+### 2.3 SU(2) transport
+
+For a real rotation vector (r=\theta n),
+[
+U(r)=\cos(\theta/2)I_2-i\sin(\theta/2)n\cdot\sigma.
+]
+The package applies (X\mapsto UXU^\dagger) and its inverse. The constant-angular-velocity generator is
+[
+\dot X=-\frac{i}{2}[\omega_s\cdot\sigma,X].
+]
+This is standard unitary conjugation. Its trace, determinant, eigenvalues and Frobenius norm preservation are established consequences, not new SABNAM results.
+
+### 2.4 Oloid support and contact kinematics
+
+The body is modelled as the convex hull of two unit-radius circles in perpendicular planes, with centres separated by one unit along their common axis. The minimum support value for (q=(q_x,q_y,q_z)) is
+[
+h_B^-(q)=\min\left(
+-\frac12q_y-\sqrt{q_x^2+q_y^2},
+\frac12q_y-\sqrt{q_y^2+q_z^2}
+\right).
+]
+For plane normal (n), pose ((R,p)), the signed gap is
+[
+g(R,p;n)=n\cdot p+h_B^-(R^Tn).
+]
+The implementation identifies active generating-circle minimizers, flags degeneracies, computes contact geometry and checks finite-generator no-slip compatibility. For each contact point (x_i=Rb_i+p),
+[
+v_s=-\omega_s\times x_i.
+]
+A common (v_s) exists for all listed points exactly when
+[
+\omega_s\times(x_i-x_j)=0
+]
+for every pair. The code evaluates the instantaneous pose derivative for a supplied angular velocity.
+
+This is not a complete rolling dynamics model. It does not derive angular velocity from forces, mass distribution, gravity, energy, friction or a complete constraint system. Full contact-set parameterization in all degenerate cases remains incomplete.
+
+## 3. What has been verified
+
+The repository includes automated tests for:
+- scalar complex rotation, inverse recovery and magnitude preservation;
+- matrix construction, Pauli decomposition/reconstruction and commutator identity;
+- SU(2) unitarity/determinant and conjugation inverse;
+- preservation of standard matrix invariants under transport;
+- constant-angular-velocity forward/backward transport;
+- oloid support values, homogeneity and degenerate directions;
+- support-plane gap and contact generator handling;
+- no-slip residual and finite-contact compatibility;
+- instantaneous kinematics and invalid input rejection.
+
+The previous implementation pull request's CI completed successfully for Python 3.10–3.13. A new final-commit workflow result must be checked after these release-documentation changes; historical CI success is not a substitute for that run.
+
+## 4. Mathematical classification
+
+| Component | Classification | Novelty claim |
+|---|---|---|
+| (SE(3)) pose and product state space | Standard geometry; modelling choice | None |
+| (M_2(\mathbb C)), Pauli basis | Standard algebra | None |
+| (SU(2)\to SO(3)) and conjugation | Standard representation theory | None |
+| Commutator transport and spectral invariants | Standard unitary/ispectral flow | None |
+| Oloid convex-hull support calculation | Analytic reference derivation for the chosen body coordinates | No prior-art clearance claimed |
+| No-slip point velocity | Standard rigid-body kinematics | None |
+| Combined SABNAM research programme and implementation | Author's organized research/software contribution | Does not establish a new mathematical theory |
+
+## 5. Open research tasks
+
+1. Reproduce primary-source oloid contact geometry and published rolling equations, with exact frame and sign conventions.
+2. Fully characterize the contact set, including transitions and degenerate support faces.
+3. Formulate a mechanically closed model with forces, mass properties, gravity and constraint reactions.
+4. Prove existence/uniqueness conditions and compare numerical integration against analytical or published results.
+5. Investigate whether contact geometry induces a nontrivial internal-state law not reducible to established mechanics, representation theory, connections or Lax flows.
+6. State and prove a genuinely new theorem or record counterexamples; seek independent review.
+7. Keep any future cryptographic exploration separate and require a formal computational problem, security reduction and independent cryptanalysis.
+
+## 6. Zenodo status
+
+The repository-root `.zenodo.json` and `CITATION.cff` provide metadata for a software archive. The account owner must connect the GitHub repository to Zenodo, publish a GitHub Release from the correct source commit, review the imported metadata, and publish the Zenodo record. A DOI cannot be generated or asserted from repository metadata alone.
+
+See `docs/ZENODO_RELEASE_CHECKLIST.md`.
+
+## 7. Release conclusion
+
+Version 0.1.0 is a coherent, testable reference-software snapshot when the final Alpha CI and package-build checks pass. It is suitable for archival as **pre-alpha research software**, provided the archive clearly states its limitations. It is not a completed mathematical discovery, full oloid simulator, or security product.
