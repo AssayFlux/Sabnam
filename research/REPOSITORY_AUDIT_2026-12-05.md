@@ -272,3 +272,23 @@ The exact code/test commit \`53543fb22bbed54f4af3e2c01e6263754936b7ee\` passed *
 For the runnable low-speed extended pose example, maximum support-gap residuals were \(2.34\times10^{-15}\) or smaller and maximum two-contact no-slip residuals were \(1.20\times10^{-16}\) or smaller. The minimum sampled normal reactions were \(0.1616445\) (solid) and \(0.1671320\) (thin-lamina); maximum sampled friction demands were \(0.100598\) and \(0.095433\), respectively, for the example's stated parameters.
 
 **Scientific boundary:** these are sampled pointwise diagnostics on two selected trajectories. The negative-normal counterexample proves that kinematic continuation is not universally unilateral-contact feasible. Positive sampled reactions do not prove positivity between samples or for all initial conditions. No time-dependent complementarity, impact, stick-slip or distributed traction solver is implemented. The manuscript remains a draft; mathematical novelty and independent validation remain open.
+
+
+## 12. Full signed contact-axis turning result (2026-12-05)
+
+The signed two-contact frame yields the exact turning density
+\[
+\rho(\chi)=n_b\cdot(\hat d_b\times\hat d_{b,\chi})
+=2-\frac{4}{4-3\sin^2\chi}.
+\]
+For a no-slip pose lift, the world contact-axis derivative has no additional rotational term because the body angular velocity is parallel to the contact axis. The full signed cycle therefore has net angular increment
+\[
+\int_0^{2\pi}\rho(\chi)\,d\chi
+=4\pi-4\int_0^{2\pi}\frac{d\chi}{4-3\sin^2\chi}
+=0.
+\]
+This proves closure and zero winding for the geometric signed branch. The implementation \`oloid_extended_contact_axis_turning_density\` is tested against centered finite differences and full-cycle quadrature.
+
+The code/test commit \`6b89b91b56d77a660c5582bf37ae1d07fe0b4bca\` passed 153 tests across Python 3.10–3.13, all worked examples, and Python 3.12 source/wheel build plus Twine validation. CI run: https://github.com/AssayFlux/Sabnam/actions/runs/47534383925.
+
+**Interpretation:** this is a branch-specific kinematic corollary, not a claim of a new general topological invariant. It does not imply physical reachability for every initial condition; the negative-normal counterexample remains. A full prior-art comparison with geometric phase and rolling-constraint literature is still required before any novelty statement.
