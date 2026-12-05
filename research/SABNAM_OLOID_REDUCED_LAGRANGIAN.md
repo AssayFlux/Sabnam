@@ -333,7 +333,7 @@ g(\chi)=\frac{ds}{d\chi}
 Although \(A(\theta)\) diverges, \(g(\chi)\) has the finite endpoint limit
 \[
 g\left(\pm\frac\pi2\right)
-=\frac{MR}{4}\sqrt{3(4j_p+12j_\parallel+9)}.
+=\frac{\sqrt{M}R}{4}\sqrt{3(4j_p+12j_\parallel+9)}.
 \]
 The implementation evaluates this limit directly at the boundary and evaluates the transformed expression in the interior.
 
@@ -410,7 +410,7 @@ g(\chi)=\frac{ds}{d\chi}
 This metric is positive and finite for all real \(\chi\), with endpoint value
 \[
 g\left(\frac{(2k+1)\pi}{2}\right)
-=\frac{MR}{4}\sqrt{3(4j_p+12j_\parallel+9)}.
+=\frac{\sqrt{M}R}{4}\sqrt{3(4j_p+12j_\parallel+9)}.
 \]
 The extended reduced equations are
 \[
