@@ -295,3 +295,144 @@ def integrate_oloid_reduced(
         energies.append(energy)
 
     return OloidReducedTrajectory(tuple(times), tuple(angles), tuple(rates), tuple(energies))
+
+
+
+def _oloid_complete_elliptic_ke() -> tuple[float, float]:
+    """Complete elliptic K and E at parameter m=3/4 via the AGM."""
+    from math import pi, sqrt
+    parameter = 0.75
+    a, b = 1.0, sqrt(1.0-parameter)
+    coefficients = [sqrt(parameter)]
+    for _ in range(32):
+        c = 0.5*(a-b)
+        next_a = 0.5*(a+b)
+        next_b = sqrt(a*b)
+        coefficients.append(c)
+        a, b = next_a, next_b
+        if abs(a-b) <= 2.0e-16*a:
+            break
+    else:
+        raise ArithmeticError("elliptic AGM did not converge")
+    first = pi/(2.0*a)
+    correction = sum((2.0**(index-1))*value*value
+                     for index, value in enumerate(coefficients))
+    second = first*(1.0-correction)
+    return first, second
+
+
+def oloid_homogeneous_solid_inertia_tensor(total_mass: float, radius: float) -> Mat3:
+    """Centroidal inertia of a uniform-density solid convex-hull oloid.
+
+    Body axes follow Kuleshov et al.: e2 joins the generating-circle centres;
+    e1 and e3 are the two perpendicular transverse principal axes. The
+    dimensionless moments are derived from Huisman (2026), arXiv:2603.15145.
+    The mass is the mass of the solid convex hull, not the two generating disks.
+    """
+    mass, radius = float(total_mass), float(radius)
+    if not isfinite(mass) or not isfinite(radius) or mass <= 0.0 or radius <= 0.0:
+        raise ValueError("total mass and radius must be finite and positive")
+    from math import sqrt
+    k, e = _oloid_complete_elliptic_ke()
+    i_parallel_density = (32.0*e/45.0 - 2.0*k/45.0)
+    i_transverse_density = (71.0*e/45.0 - 19.0*k/90.0)
+    volume_density = (2.0*k/3.0 + 4.0*e/3.0)
+    i_parallel = i_parallel_density/volume_density
+    i_transverse = i_transverse_density/volume_density
+    scale = mass*radius*radius
+    return (
+        (i_transverse*scale, 0.0, 0.0),
+        (0.0, i_parallel*scale, 0.0),
+        (0.0, 0.0, i_transverse*scale),
+    )
+
+
+def oloid_solid_reduced_mass_coefficient(theta: float, total_mass: float, radius: float) -> float:
+    """Generalized inertia for a homogeneous solid convex-hull oloid."""
+    from math import cos
+    theta, mass, radius = _validate_oloid_reduced_state(theta, total_mass, radius)
+    inertia = oloid_homogeneous_solid_inertia_tensor(mass, radius)
+    jp = inertia[0][0]/(mass*radius*radius)
+    jpar = inertia[1][1]/(mass*radius*radius)
+    c = cos(theta)
+    numerator = (
+        4*jp*c**4 - 4*jpar*c**4 + c**4
+        + 8*jp*c**3 - 8*jpar*c**3 - 2*c**3
+        - 12*jpar*c**2 - 8*c**2 - 16*jp*c - 8*jpar*c
+        - 12*c - 8*jp - 4*jpar - 6
+    )
+    denominator = 16.0*(1.0+c)**2*(1.0+2.0*c)
+    return -mass*radius*radius*numerator/denominator
+
+
+def oloid_solid_reduced_mass_derivative(theta: float, total_mass: float, radius: float) -> float:
+    """Analytic derivative of the homogeneous-solid generalized inertia."""
+    from math import cos, sin
+    theta, mass, radius = _validate_oloid_reduced_state(theta, total_mass, radius)
+    inertia = oloid_homogeneous_solid_inertia_tensor(mass, radius)
+    jp = inertia[0][0]/(mass*radius*radius)
+    jpar = inertia[1][1]/(mass*radius*radius)
+    c = cos(theta)
+    polynomial = (
+        (4*jp-4*jpar+1)*c**5
+        + (16*jp-16*jpar+4)*c**4
+        + (28*jp-16*jpar+5)*c**3
+        + (44*jp-8*jpar+13)*c**2
+        + (32*jp+4*jpar+16)*c
+        + 8*jp+4*jpar+6
+    )
+    return mass*radius*radius*sin(theta)*polynomial / (
+        8.0*(1.0+c)**3*(1.0+2.0*c)**2
+    )
+
+
+def oloid_solid_reduced_acceleration(
+    theta: float, theta_rate: float, total_mass: float, radius: float,
+    gravity: float = 9.81,
+) -> float:
+    """Gravity-driven theta acceleration for the homogeneous-solid oloid."""
+    from math import isfinite, sin
+    theta, mass, radius = _validate_oloid_reduced_state(theta, total_mass, radius)
+    theta_rate, gravity = float(theta_rate), float(gravity)
+    if not isfinite(theta_rate) or not isfinite(gravity) or gravity < 0.0:
+        raise ValueError("theta_rate must be finite and gravity nonnegative")
+    a = oloid_solid_reduced_mass_coefficient(theta, mass, radius)
+    ap = oloid_solid_reduced_mass_derivative(theta, mass, radius)
+    vp = -0.5*mass*gravity*radius*sin(theta)
+    return -(0.5*ap*theta_rate*theta_rate+vp)/a
+
+
+def integrate_oloid_solid_reduced(
+    theta0: float, theta_rate0: float, total_mass: float, radius: float,
+    duration: float, steps: int, gravity: float = 9.81,
+) -> OloidReducedTrajectory:
+    """Fixed-step RK4 integration for the homogeneous-solid reduced model."""
+    from math import isfinite
+    theta, mass, radius = _validate_oloid_reduced_state(theta0, total_mass, radius)
+    rate, duration, gravity = float(theta_rate0), float(duration), float(gravity)
+    if not isfinite(rate) or not isfinite(duration) or duration <= 0.0:
+        raise ValueError("initial rate and duration must be finite; duration must be positive")
+    if not isfinite(gravity) or gravity < 0.0:
+        raise ValueError("gravity must be finite and nonnegative")
+    if isinstance(steps, bool) or not isinstance(steps, int) or steps <= 0:
+        raise ValueError("steps must be a positive integer")
+    dt = duration/steps
+    times, angles, rates, energies = [0.0], [theta], [rate], []
+    def energy(q: float, q_rate: float) -> float:
+        return (0.5*oloid_solid_reduced_mass_coefficient(q, mass, radius)*q_rate*q_rate
+                + oloid_reduced_potential_energy(q, mass, radius, gravity))
+    energies.append(energy(theta, rate))
+    def rhs(q: float, q_rate: float) -> tuple[float, float]:
+        return q_rate, oloid_solid_reduced_acceleration(q, q_rate, mass, radius, gravity)
+    for index in range(steps):
+        k1q,k1v=rhs(theta,rate)
+        k2q,k2v=rhs(theta+dt*k1q/2,rate+dt*k1v/2)
+        k3q,k3v=rhs(theta+dt*k2q/2,rate+dt*k2v/2)
+        k4q,k4v=rhs(theta+dt*k3q,rate+dt*k3v)
+        theta += dt*(k1q+2*k2q+2*k3q+k4q)/6
+        rate += dt*(k1v+2*k2v+2*k3v+k4v)/6
+        times.append((index+1)*dt)
+        angles.append(theta)
+        rates.append(rate)
+        energies.append(energy(theta,rate))
+    return OloidReducedTrajectory(tuple(times),tuple(angles),tuple(rates),tuple(energies))
