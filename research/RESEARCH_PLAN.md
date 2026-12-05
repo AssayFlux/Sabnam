@@ -133,7 +133,13 @@ A standard rigid-body mechanics layer has been added in `src/sabnam/dynamics.py`
 
 This is not yet a closed oloid dynamics model. The contact force distribution, friction feasibility, unilateral gap complementarity, body mass distribution and hybrid contact transitions remain unresolved. The new derivation and exact conventions are documented in `research/SABNAM_NEWTON_EULER_BASELINE.md`.
 
-## 10. Next mechanics work package
+## 10. Reduced one-coordinate model
+
+A reduced Lagrangian has now been derived for a specific two-uniform-thin-lamina assembly using the published Kuleshov contact kinematics. The derivation gives the body inertia tensor, generalized inertia A(theta), its analytic derivative, gravitational potential and one-coordinate Euler–Lagrange acceleration. It is explicitly not the homogeneous solid convex-hull model and has not yet been validated against the authors' simulation assumptions or physical measurements.
+
+See research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md. Tests verify the algebraic derivative, inertia values and the Lagrange equation identity. These checks validate implementation consistency, not the physical mass assumption or novelty.
+
+## 11. Next mechanics work package
 
 1. Choose and state one physical oloid model (homogeneous solid convex hull, thin shell, or two joined disks); do not mix their inertias.
 2. Derive its centre of mass and inertia tensor analytically or by a convergent volume/surface integration.
@@ -144,6 +150,6 @@ This is not yet a closed oloid dynamics model. The contact force distribution, f
 
 **Exit gate:** a reproducible force-driven trajectory with a stated body and contact model, convergence evidence, and independent validation. Until then, the Newton–Euler module is a general mechanics baseline only.
 
-## 11. Theory maturity
+## 12. Theory maturity
 
-The current model is a closed reference construction for ideal segment-contact kinematics and standard matrix transport, with a separate topological descriptor. It is not a complete force-driven mechanical theory. The next step is to complete the physical parameterization and contact solver, then derive the physically admissible contact-axis paths and test the candidate descriptor against known rolling mechanics.
+The current model is a closed reference construction for ideal segment-contact kinematics and standard matrix transport, with a separate topological descriptor. It is not a complete force-driven mechanical theory. The next step is to compare the thin-lamina reduced equation against the exact mass assumptions and generalized-speed data in the published simulation, then implement energy-preserving numerical integration and study the singular endpoint chart. A separate mass-property calculation is still required for a homogeneous solid convex-hull body.
