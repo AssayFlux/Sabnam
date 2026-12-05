@@ -29,7 +29,7 @@ The README and research plan contained stale statements that Step 2 was the next
 | Default branch | main |
 | Visibility | Public |
 | Archived | No |
-| Package name | sabnam-math |
+| Distribution name | Sabnam (normalized by PyPI to `sabnam`) |
 | Import package | sabnam |
 | Package version | 0.1.0 |
 | Python requirement | 3.10 or newer |
