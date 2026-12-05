@@ -1,6 +1,6 @@
 # SABNAM Research Plan
 
-**Working expansion:** Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
+**Official expansion:** Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
 **Project:** AssayFlux/Sabnam  
 **Researcher:** Md Safarujjaman  
 **Status:** Contact-reduced reference theory documented; reachability and novelty investigation in progress
