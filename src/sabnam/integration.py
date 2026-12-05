@@ -6,12 +6,13 @@ integrator for the regularized ODE, not an event-driven rigid-impact method.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import isfinite, sqrt
+from math import acos, isfinite, log, sqrt
 from typing import Iterable
 
 from .compliant_contact import (
     ContactParameters, RigidBodyState, SolverFrame, Trajectory, _add, _combine,
     _contact_forces, _rhs, _scale, _state_add, _energies, _validate_planes,
+    _qnormalize,
 )
 from .dynamics import _inverse_spd, _matrix3
 from .geometry import Vec3, _v3
@@ -53,11 +54,10 @@ def _rk4_step(state, h, mass, inertia, inverse, points, planes, params, gravity)
 
 def _quaternion_distance(a, b) -> float:
     """Geodesic SO(3) distance; q and -q represent the same orientation."""
-    from .compliant_contact import _qnormalize
     qa, qb = _qnormalize(a), _qnormalize(b)
     cosine = abs(sum(x*y for x, y in zip(qa, qb)))
     cosine = min(1.0, max(0.0, cosine))
-    return 2.0 * __import__("math").acos(cosine)
+    return 2.0 * acos(cosine)
 
 
 def _scaled_error(coarse: RigidBodyState, fine: RigidBodyState,
@@ -99,9 +99,11 @@ def integrate_compliant_contacts_adaptive(
 ) -> AdaptiveTrajectory:
     """Integrate the regularized contact ODE with RK4 step-doubling control.
 
-    Returned frames occur at accepted adaptive time nodes. Error control is
-    componentwise with absolute/relative scaling. It does not detect or resolve
-    rigid impact events because this model has no impulsive reset map.
+    Returned frames occur at accepted adaptive time nodes. Translation and
+    velocity use componentwise absolute/relative scaling; orientation error
+    uses the sign-invariant SO(3) geodesic angle. ``maximum_scaled_error`` is
+    the maximum trial error over accepted and rejected attempts. This method
+    does not detect rigid impacts because this compliant model has no reset map.
     """
     mass, duration = float(mass), float(duration)
     atol, rtol = float(absolute_tolerance), float(relative_tolerance)
@@ -128,7 +130,6 @@ def integrate_compliant_contacts_adaptive(
         _v3(initial_state.linear_velocity), _v3(initial_state.angular_velocity_body),
     )
     # Normalize and validate the quaternion through the public model's state path.
-    from .compliant_contact import _qnormalize
     state = RigidBodyState(state.position, _qnormalize(state.orientation),
                            state.linear_velocity, state.angular_velocity_body)
 
@@ -227,5 +228,5 @@ def compliant_contact_refinement_study(
     reference = integrate_compliant_contacts(initial_state, steps=4*int(steps), **common)
     e1 = _final_state_error(coarse.frames[-1].state, fine.frames[-1].state)
     e2 = _final_state_error(fine.frames[-1].state, reference.frames[-1].state)
-    order = float("nan") if e1 == 0 or e2 == 0 else __import__("math").log(e1/e2, 2)
+    order = float("nan") if e1 == 0 or e2 == 0 else log(e1/e2, 2)
     return RefinementResult(int(steps), 2*int(steps), 4*int(steps), e1, e2, order)
