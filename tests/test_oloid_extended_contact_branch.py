@@ -218,6 +218,7 @@ def test_extended_apis_are_exported_from_package_root():
         oloid_extended_two_contact_reactions,
         oloid_endpoint_regularized_metric_derivative,
         oloid_extended_contact_axis_turning_density,
+        oloid_extended_unilateral_speed_interval,
     )
     assert callable(integrate_oloid_extended_pose)
     assert callable(integrate_oloid_extended_reduced)
@@ -225,6 +226,7 @@ def test_extended_apis_are_exported_from_package_root():
     assert callable(oloid_extended_two_contact_reactions)
     assert callable(oloid_endpoint_regularized_metric_derivative)
     assert callable(oloid_extended_contact_axis_turning_density)
+    assert callable(oloid_extended_unilateral_speed_interval)
 
 
 def test_extended_contact_axis_turning_density_matches_geometric_derivative():
