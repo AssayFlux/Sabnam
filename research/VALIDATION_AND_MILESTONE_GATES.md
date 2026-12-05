@@ -39,7 +39,7 @@ The ENOC 2011 conference paper's Figure 3 reports normalized generalized-speed w
 The source does not provide a machine-readable trajectory dataset, a table of the plotted initial conditions, a fully specified inertia tensor, or a reproducible numerical parameter file. The journal article focuses on contact kinematics and does not supply those missing dynamic data. Therefore:
 - the Figure 3 qualitative observation is a valid target for a later qualitative comparison;
 - a quantitative pointwise error against a digitized plot would have significant extraction uncertainty;
-- the current one-branch integrator cannot reproduce a complete cycle through contact-mode transitions;
+- the reduced integrator covers the signed two-segment support branch, but cannot reproduce a full physical cycle through distinct point-contact/free-flight transitions;
 - no claim that SABNAM reproduces the Figure 3 waveform is currently justified.
 
 The next comparison must first establish the authors' precise generalized coordinate, mass/inertia assumptions, initial conditions, time normalization, and contact continuation. If those cannot be recovered, the report must label any comparison as qualitative and parameter-uncertain.
