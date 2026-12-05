@@ -77,6 +77,6 @@ def test_impact_solver_is_scale_consistent_for_small_mass():
         initial, mass=1e-12, inertia_body=I3,
         contacts=[ImpactContact((0, 0, 0), (0, 0, 1))], restitution=0.5,
     )
-    assert result.normal_impulses == pytest.approx((1.5e-12,), rel=1e-10)
+    assert result.normal_impulses == pytest.approx((3.0e-12,), rel=1e-10)
     assert result.state_after.linear_velocity[2] == pytest.approx(1.0)
     assert result.postimpact_normal_speeds == pytest.approx((1.0,))
