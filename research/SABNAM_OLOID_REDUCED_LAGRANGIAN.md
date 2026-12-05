@@ -345,3 +345,97 @@ With \(u=\dot s=g(\chi)\dot\chi\), the regular first-order equations are
 Both right-hand sides remain finite at \(\chi=\pm\pi/2\). The functions oloid_endpoint_regularized_metric and oloid_endpoint_regularized_rhs implement this chart for both mass models, with endpoint-limit and interior-equivalence tests.
 
 This removes the coordinate blow-up from the local equations; it does **not** determine the continuation after the boundary. The body changes its active contact description there, so a new contact-mode chart and matching conditions are still required. The current fixed-branch pose integrator therefore stops before crossing the original theta-domain boundary.
+
+
+## 14. Signed two-contact continuation across the endpoint chart
+
+The endpoint-regularized coordinate can be extended beyond the closed interval
+\([-\pi/2,\pi/2]\). Define
+\[
+a=\frac{\sqrt3}{2},\qquad
+\sin\frac{\theta(\chi)}2=a\sin\chi,\qquad
+D(\chi)=1-a^2\sin^2\chi.
+\]
+Then
+\[
+\theta_\chi=\frac{\sqrt3\cos\chi}{\sqrt{D(\chi)}},
+\qquad
+\sqrt{1+2\cos\theta}=\sqrt3\,|\cos\chi|.
+\]
+The nonnegative square root in the original branch formula must be replaced by the **signed** quantity
+\[
+q_3(\chi)=\sqrt3\cos\chi.
+\]
+The corresponding body support normal is
+\[
+n_b(\chi)=\frac{1}{2\sqrt{D(\chi)}}
+\begin{pmatrix}
+-\sin\theta(\chi)\\
+\cos\theta(\chi)\\
+\sqrt3\cos\chi
+\end{pmatrix}.
+\]
+It is a unit vector for every real \(\chi\).
+
+The two body contact points on the signed sheet are
+\[
+r_A=R\begin{pmatrix}\sin\theta\\-(1/2+\cos\theta)\\0\end{pmatrix},
+\quad
+r_B=R\begin{pmatrix}
+0\\
+1/2-\dfrac{\cos\theta}{1+\cos\theta}\\
+-\dfrac{\sqrt3\cos\chi}{1+\cos\theta}
+\end{pmatrix}.
+\]
+Substitution into the two generating-circle equations shows that \(r_A\in C_1\) and \(r_B\in C_2\). Direct evaluation of the support functional gives
+\[
+n_b\cdot r_A=n_b\cdot r_B=h_B^-(n_b),
+\qquad
+\|r_B-r_A\|=\sqrt3R.
+\]
+Thus both points remain the endpoints of the same exposed support segment through each chart boundary. The third component of the support normal and the \(z\)-coordinate of \(r_B\) change sign continuously; no point-contact mode is introduced by this continuation.
+
+Let \(\hat d=(r_B-r_A)/(\sqrt3R)\). The finite body angular velocity is
+\[
+\boxed{\omega_b=
+\frac{\sqrt3}{2\sqrt{D(\chi)}}\,\dot\chi\,\hat d.}
+\]
+It is the signed-coordinate form of the published reduced rolling twist. It remains finite at \(\chi=(2k+1)\pi/2\), where \(\dot\theta=0\) but \(\dot\chi\) need not vanish. With \(v_b=-\omega_b\times r_A\), both contact points have zero material velocity because \(\omega_b\) is parallel to \(r_B-r_A\).
+
+For either declared mass model, put \(u=\dot s\), where
+\[
+g(\chi)=\frac{ds}{d\chi}
+=\sqrt{A(\theta(\chi))}\,|\theta_\chi|.
+\]
+This metric is positive and finite for all real \(\chi\), with endpoint value
+\[
+g\left(\frac{(2k+1)\pi}{2}\right)
+=\frac{MR}{4}\sqrt{3(4j_p+12j_\parallel+9)}.
+\]
+The extended reduced equations are
+\[
+\boxed{
+\dot\chi=\frac{u}{g(\chi)},\qquad
+\dot u=-\frac{V_\theta(\theta(\chi))\,\theta_\chi}{g(\chi)}.
+}
+\]
+The absolute value belongs in the positive metric \(g\); the signed derivative \(\theta_\chi\) belongs in the potential force. Consequently \(\theta\) reverses direction at a chart edge while \(\chi\) can pass through it smoothly. The conserved energy of the exact reduced flow is
+\[
+E=\frac12u^2+V(\theta(\chi)).
+\]
+
+### What this establishes
+
+The code now includes:
+- \`oloid_extended_contact_frame\`: signed support normal, contact endpoints and segment axis for arbitrary real \(\chi\);
+- \`oloid_extended_angular_velocity_body\`: finite body angular velocity in the signed chart;
+- \`oloid_endpoint_regularized_metric\` and \`oloid_endpoint_regularized_rhs\`: extended positive metric and reduced equations;
+- \`integrate_oloid_extended_reduced\`: reduced RK4 integration through chart edges;
+- \`integrate_oloid_extended_pose\`: quaternion/COM pose reconstruction with both contact gaps and both no-slip residuals recorded;
+- \`examples/extended_contact_branch.py\`: a runnable two-mass-model continuation check.
+
+The new tests verify the support-face equality, constant segment length, two-sided continuity at both chart boundaries, finite metric/RHS, reduced energy conservation, 3D contact gaps, both material no-slip residuals and pose convergence under time-step refinement.
+
+### Critical scope boundary
+
+This is a continuation of the same ideal two-segment support branch on the two signed sheets. It resolves the square-root chart edge in the reduced kinematic/Lagrangian description. It does **not** derive a transition to point contact, unilateral contact activation/deactivation, impact impulses, stick-slip switching, or a full complementarity solution. Nor does the reduced model prove that the computed normal reactions remain nonnegative and the friction demand remains feasible for every extended trajectory. Those remain separate mechanical admissibility gates.
