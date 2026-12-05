@@ -129,3 +129,29 @@ The new public functions are exported from the package:
 The software-defined Step 1 baseline is substantially implemented: compliant contact, a scoped rigid normal-impact solver, adaptive integration, refinement diagnostics, mathematical notes and regression tests. The following remain explicitly open before Step 1 can be called independently validated or mechanically complete in the broadest sense: frictional rigid impacts, persistent rigid contact/event handling, comparison against an independent solver, and physical specimen characterization/validation.
 
 No mathematical novelty, actual oloid physical accuracy, unique SU(2) coupling, or cryptographic hardness is claimed by this milestone.
+
+
+
+## 8. Stage 1 scope decision and evidence update — 2026-12-05
+
+The Stage 1 target is frozen as a **reproducible reference mechanics foundation**, not a general-purpose rigid Coulomb hybrid solver. This scope decision is deliberate: specimen-specific traction measurements and physical selection data needed to justify a unique frictional impact law are not currently available. Implementing arbitrary stick/slip or impact-selection rules before those inputs are specified would conceal modelling choices as physical results.
+
+Stage 1 therefore closes the software-defined baseline with these explicit boundaries:
+
+- The compliant finite-site regularized ODE is the persistent-contact continuous-time reference model.
+- The frictionless Newton-restitution LCP is an instantaneous rigid-impact reference map for at most 16 supplied contacts.
+- The reduced oloid branch remains a reference model under its stated assumptions.
+- Persistent rigid Coulomb contact, exact static-friction inclusion, a general stick/slip event system, a non-Zeno theorem and specimen-specific distributed traction are not implemented or claimed.
+- Physical calibration and held-out experiment are Stage 2 obligations.
+- External solver review is an independent-evidence obligation; CI and analytic-oracle tests do not substitute for it.
+
+Additional numerical regressions compare randomized single-contact impacts with an independently derived effective-mass formula and check mass/inertia covariance across nine orders of magnitude. The adaptive integrator documentation now accurately describes its SO(3) metric and error-statistic semantics.
+
+### Stage 1 gate result
+
+**Internal software and documentation scope:** complete pending CI on the exact close-out commit.  
+**External independent benchmark/review:** not complete.  
+**General rigid frictional hybrid mechanics:** explicitly outside this baseline, not implemented.  
+**Physical validity and mathematical novelty:** not established; carried to Stage 2.
+
+This is a scoped milestone closure, not a declaration that every broad mechanics problem has been solved.
