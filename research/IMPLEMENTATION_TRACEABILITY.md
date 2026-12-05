@@ -75,7 +75,7 @@ The existing Pauli, SU(2), SE(3), unitary-conjugation, circle-map degree and rig
 
 ## 6. Reproducibility record
 
-The earlier Alpha CI workflow verified commit ab00b56a0b4c619963d7ced3d61f37108f6973a1 with 92 passing tests. The current expanded mechanics code is being revalidated; record its final test count and exact commit only after the latest workflow passes. A passing workflow is software evidence, not a mathematical novelty certificate.
+The expanded mechanics implementation at commit a9b7a2af91f7f1030576c54674a7ad524b81a860 passed 100 tests on Python 3.10–3.13. The Python 3.12 job also built source/wheel distributions and passed Twine validation; all seven worked examples passed. A passing workflow is software evidence, not a mathematical novelty certificate.
 
 
 
