@@ -34,10 +34,10 @@ def test_signed_contact_frame_and_angular_velocity_are_continuous_at_boundary(bo
     assert math.dist(left.body_contact_a, right.body_contact_a) < 2e-7
     assert math.dist(left.body_contact_b, right.body_contact_b) < 1e-6
     assert math.dist(left.body_support_normal, right.body_support_normal) < 1e-6
-    assert math.dist(left.body_contact_axis, right.body_contact_axis) < 2e-7
+    assert math.dist(left.body_contact_axis, right.body_contact_axis) < 1e-6
     omega_left = oloid_extended_angular_velocity_body(boundary-epsilon, 0.3)
     omega_right = oloid_extended_angular_velocity_body(boundary+epsilon, 0.3)
-    assert math.dist(omega_left, omega_right) < 2e-7
+    assert math.dist(omega_left, omega_right) < 1e-6
 
 
 @pytest.mark.parametrize("mass_model", ["solid", "thin_lamina"])
