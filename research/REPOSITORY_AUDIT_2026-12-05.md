@@ -202,3 +202,21 @@ The repository is suitable as an openly documented exploratory research project 
 The most important improvement is now in place: the public-facing explanation, worked examples, literature boundaries and repository audit distinguish what the project proposes, what established mathematics supplies, what the current package actually implements, and what still needs to be discovered.
 
 The next milestone should be a reproducible oloid-kinematics reproduction and a precise research-gap statement—not an unsupported novelty claim.
+
+
+## 11. Alpha follow-up audit — contact-reduced theory
+
+This section supersedes the earlier implementation snapshot where it described only the initial scalar complex-flow package. The earlier sections remain as a historical audit record.
+
+The current Alpha branch additionally contains:
+- matrix algebra, Pauli coordinates and SU(2) transport;
+- analytic oloid support geometry and point/segment contact classification;
+- instantaneous no-slip twist evaluation and published oloid contact trajectory formulas;
+- a formal contact-reduced theory with segment-twist, endpoint-factorization and winding propositions;
+- the published one-cycle zero-winding corollary;
+- contact-axis winding estimator and direct published-axis function;
+- runnable examples and Mermaid architecture/proof diagrams.
+
+The latest CI run after the zero-winding implementation passed 77 tests on Python 3.10–3.13; Python 3.12 also built source/wheel distributions and passed Twine validation. The CI workflow now additionally executes all three worked examples.
+
+Scientific limitations remain: no force-driven rolling solver, no complete classification of all contact-mode transitions or winding reachability, no demonstrated theorem-level novelty, and no cryptographic primitive or hardness claim. The new mathematical work is a formal reference model and derived corollary from published oloid equations, not proof of a new mathematical discipline.
