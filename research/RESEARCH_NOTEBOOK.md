@@ -430,3 +430,24 @@ The signed extension is a continuation of the same segment-contact support face,
 2. Quantify friction demand along full signed trajectories and compare it with measured static friction.
 3. Derive a complementarity/impact law only if the body actually leaves or re-establishes contact; do not impose a reset map without deriving the active geometry and impulse constraints.
 4. Keep the novelty claim open: this signed chart is a model-specific reparameterization and continuation, not yet a theorem independent of established geometric mechanics.
+
+
+## Entry 006 — Full signed contact-axis winding (2026-12-05)
+
+For a no-slip pose lift \(R(\chi)\), the world contact axis is \(\hat d_w=R\hat d_b\). Because the body angular velocity per unit \(\chi\) is parallel to \(\hat d_b\), the term \((K\hat d_b)\times\hat d_b\) vanishes in the derivative:
+\[
+\hat d_{w,\chi}=R\hat d_{b,\chi}.
+\]
+The world support normal is \(e_z=Rn_b\), hence the planar turning density reduces to
+\[
+e_z\cdot(\hat d_w\times\hat d_{w,\chi})
+=n_b\cdot(\hat d_b\times\hat d_{b,\chi})
+=2-\frac{4}{4-3\sin^2\chi}.
+\]
+Over \([0,2\pi]\), the integral is \(4\pi-4\pi=0\), using
+\[
+\int_0^{2\pi}\frac{d\chi}{4-3\sin^2\chi}=\pi.
+\]
+Therefore the full signed contact-axis loop closes with zero winding.
+
+The code exposes the turning density, and tests compare it with finite-difference frame derivatives and numerical full-cycle quadrature. This is a branch-specific kinematic corollary, not a general new invariant. It must be compared with established geometric phase/rolling results before any novelty claim. It also does not imply physical reachability: the previous entry's negative-normal counterexample remains in force.
