@@ -131,18 +131,18 @@ Tasks:
 
 A standard rigid-body mechanics layer has been added in `src/sabnam/dynamics.py`. It accepts body-frame inertia and world-frame applied force/torque, rotates inertia into the world frame, and evaluates translational and angular acceleration. Contact-wrench aggregation and a sticking-point velocity residual are also implemented.
 
-This is not yet a closed oloid dynamics model. The contact force distribution, friction feasibility, unilateral gap complementarity, body mass distribution and hybrid contact transitions remain unresolved. The new derivation and exact conventions are documented in `research/SABNAM_NEWTON_EULER_BASELINE.md`.
+This is not yet a closed oloid dynamics model. The contact force distribution, friction feasibility, unilateral gap complementarity, body mass distribution and hybrid contact transitions remain unresolved. The new derivation and exact conventions are documented in `research/SABNAM_NEWTON_EULER_BASELINE.md`; the two reduced Lagrangians and mass-model distinctions are in `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md`.
 
 ## 10. Reduced one-coordinate model
 
-A reduced Lagrangian has now been derived for a specific two-uniform-thin-lamina assembly using the published Kuleshov contact kinematics. The derivation gives the body inertia tensor, generalized inertia A(theta), its analytic derivative, gravitational potential and one-coordinate Euler–Lagrange acceleration. It is explicitly not the homogeneous solid convex-hull model and has not yet been validated against the authors' simulation assumptions or physical measurements.
+Reduced Lagrangians are now implemented for two distinct models: a two-uniform-thin-lamina assembly and a homogeneous solid convex-hull oloid. The latter uses the exact principal inertia tensor published by Huisman (2026), reproduced through complete elliptic integrals evaluated by the arithmetic-geometric mean. The generalized inertia and analytic derivative are derived from the published Kuleshov contact kinematics. Neither model has yet been independently validated against measured motion.
 
 See research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md. Tests verify the algebraic derivative, inertia values and the Lagrange equation identity. These checks validate implementation consistency, not the physical mass assumption or novelty.
 
 ## 11. Next mechanics work package
 
-1. Choose and state one physical oloid model (homogeneous solid convex hull, thin shell, or two joined disks); do not mix their inertias.
-2. Derive its centre of mass and inertia tensor analytically or by a convergent volume/surface integration.
+1. Keep the homogeneous solid, thin-lamina assembly and any future thin-shell models distinct; never mix their inertias.
+2. The homogeneous-solid centre of mass and inertia tensor are now specified from Huisman (2026). A thin-shell inertia remains a separate unresolved model.
 3. Formulate the segment-contact traction distribution and determine whether its resultant wrench is unique under the chosen friction law.
 4. Implement unilateral contact and friction feasibility, including contact loss and impact handling.
 5. Integrate the constrained equations and verify energy, momentum and no-slip residuals under refinement.
