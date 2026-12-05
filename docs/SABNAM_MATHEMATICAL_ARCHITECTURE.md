@@ -55,7 +55,23 @@ flowchart TD
 
 For the published Kuleshov parameter interval, the contact-axis vector has a strictly positive second coordinate, with lower bound (7R\sqrt3/9). The loop remains in an open semicircle and is therefore contractible; its winding number is zero. See Proposition 4 in the contact-reduced theory document. This result is specific to that one-cycle parameterization.
 
-## 5. Evidence and maturity legend
+
+## 5. Zero-winding proof structure
+
+```mermaid
+flowchart TD
+    A["Published contact trajectories A(theta), B(theta)"] --> B["D = B - A"]
+    B --> C["u = sin²(theta/2), 0 ≤ u ≤ 3/4"]
+    C --> D["D_y = R√3/9 · f(u)"]
+    D --> E["f(u) = 7 + 2/(1-u) - 8u"]
+    E --> F["Minimum f = 7 at u = 1/2"]
+    F --> G["D_y ≥ 7R√3/9 > 0"]
+    G --> H["Axis remains in open upper semicircle"]
+    H --> I["Closed loop is contractible"]
+    I --> J["Winding number W = 0"]
+```
+
+## 6. Evidence and maturity legend
 
 - **Proved for the model:** written derivation with explicit assumptions.
 - **Implemented and tested:** code path has automated numerical tests.
@@ -63,6 +79,6 @@ For the published Kuleshov parameter interval, the contact-axis vector has a str
 - **Candidate descriptor:** mathematically defined, but physical reachability is open.
 - **Not established:** no claim should be made.
 
-## 6. Scope warning
+## 7. Scope warning
 
 The winding-number example uses a synthetic loop to demonstrate the API. The published Kuleshov one-cycle contact-axis branch is separately computed and proved to have zero winding because its second component remains strictly positive. The repository does not yet solve force-driven oloid dynamics, nor establish a new cryptographic primitive.
