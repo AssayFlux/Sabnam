@@ -164,6 +164,7 @@ A candidate contribution must have:
 | research/IMPLEMENTATION_TRACEABILITY.md | Maps mathematical statements to software and test coverage |
 | research/RESEARCH_NOTEBOOK.md | Chronological research record |
 | research/RESEARCH_PLAN.md | Research methodology and next-phase plan |
+| research/SECURITY_FOUNDATIONS_AND_MATHEMATICAL_GATES.md | Formal security requirements, corrected reference equations and readiness gates |
 | paper/SABNAM_preliminary_research_note.md | Preliminary concept and mathematical summary |
 | src/sabnam/ | Python reference implementation |
 | tests/ | Automated tests |
