@@ -11,9 +11,6 @@ requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [{ name = "Md Safarujjaman" }]
 keywords = ["mathematics", "complex-numbers", "dynamical-systems", "geometry", "research"]
-
-[project.optional-dependencies]
-dev = ["pytest>=8", "build>=1.2"]
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
   "Intended Audience :: Science/Research",
@@ -25,6 +22,9 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
   "Topic :: Scientific/Engineering :: Mathematics",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "build>=1.2"]
 
 [project.urls]
 Homepage = "https://github.com/AssayFlux/Binary"
