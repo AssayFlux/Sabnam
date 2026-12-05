@@ -81,4 +81,4 @@ flowchart TD
 
 ## 7. Scope warning
 
-The synthetic winding-number example demonstrates the API. The published Kuleshov one-cycle contact-axis branch is separately computed and proved to have zero winding because its second component remains strictly positive. The repository does not yet solve force-driven oloid dynamics, nor establish a new cryptographic primitive.
+The synthetic winding-number example demonstrates the API. The published Kuleshov horizontal-plane contact-axis branch is separately computed and proved to have zero winding for every closed path within its image because its second component remains strictly positive. The repository does not yet solve force-driven oloid dynamics, nor establish a new cryptographic primitive.
