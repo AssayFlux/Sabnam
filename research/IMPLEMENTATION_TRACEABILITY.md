@@ -117,3 +117,15 @@ The reduced equation is restricted to the open Kuleshov parameter interval and t
 | Solid-body reduced acceleration and RK4 | dynamics.oloid_solid_reduced_acceleration / integrate_oloid_solid_reduced | energy-drift refinement test |
 
 The exact inertia is prior art, not a SABNAM result. The reduced equation remains conditional on the published one-coordinate ideal two-contact branch.
+
+
+## Instantaneous contact reactions and Coulomb demand
+
+| Mathematical object | Implementation | Validation |
+|---|---|---|
+| Reduced body angular velocity/acceleration | dynamics.oloid_two_contact_reactions | wrench compatibility residual |
+| Net contact force and torque | dynamics.oloid_two_contact_reactions | recovered force/moment from returned point forces |
+| One-dimensional self-stress split | scalar lambda minimization in dynamics.oloid_two_contact_reactions | finite outputs and force/torque closure |
+| Minimum Coulomb coefficient | result.minimum_friction_coefficient | low/high-speed demand regression |
+
+This is an instantaneous two-contact feasibility calculation, not a hybrid contact integrator. It assumes the reduced ideal rolling state and two active point contacts.
