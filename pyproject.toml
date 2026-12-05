@@ -3,7 +3,7 @@ requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 
 [project]
-name = "sabnam-math"
+name = "Sabnam"
 version = "0.1.0"
 description = "Experimental mathematical tools for studying continuous and reversible geometric-algebraic transformations."
 readme = "README.md"
