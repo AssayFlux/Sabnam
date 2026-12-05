@@ -74,3 +74,13 @@ A good fit after tuning is not independent validation. Reserve at least one init
 ## 7. Current status
 
 No measured specimen metadata, raw marker tracks, calibration files, or independently measured friction data are presently in the repository. Therefore the experimental-validation milestone remains open. This document is a reproducibility protocol, not evidence that an experiment has been performed.
+
+
+## 8. Repository intake templates
+
+Empty templates are maintained in `experiments/stage2/`:
+- `specimen_metadata_template.yaml` for specimen identity, geometry, mass properties, contact pair, environment, uncertainty and provenance;
+- `trajectory_template.csv` for synchronized centre-of-mass, quaternion, angular-velocity and contact-point observations;
+- `README.md` for intake and raw-data preservation rules.
+
+These files are schemas only. They contain no observations and must not be used as synthetic experimental evidence. Copy them into a specimen/run-specific dataset and fill them only from traceable measurements. Preserve raw instrument output and calibration files separately.
