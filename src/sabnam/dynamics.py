@@ -560,3 +560,168 @@ def oloid_two_contact_reactions(
         force_a,force_b,normal_a,normal_b,friction_a,friction_b,
         mu,compatibility,lam,contact_force,contact_torque,
     )
+
+
+
+Quat = tuple[float, float, float, float]
+
+
+def _quat_normalize(q: Iterable[float]) -> Quat:
+    from math import sqrt
+    values = tuple(float(x) for x in q)
+    if len(values) != 4 or not all(isfinite(x) for x in values):
+        raise ValueError("a finite quaternion is required")
+    norm = sqrt(sum(x*x for x in values))
+    if norm <= 1e-15:
+        raise ValueError("quaternion norm must be nonzero")
+    return tuple(x/norm for x in values)  # type: ignore[return-value]
+
+
+def _quat_multiply(a: Quat, b: Quat) -> Quat:
+    aw,ax,ay,az=a
+    bw,bx,by,bz=b
+    return (
+        aw*bw-ax*bx-ay*by-az*bz,
+        aw*bx+ax*bw+ay*bz-az*by,
+        aw*by-ax*bz+ay*bw+az*bx,
+        aw*bz+ax*by-ay*bx+az*bw,
+    )
+
+
+def _quat_rotate(q: Quat, vector: Vec3) -> Vec3:
+    q = _quat_normalize(q)
+    pure = (0.0,vector[0],vector[1],vector[2])
+    conjugate = (q[0],-q[1],-q[2],-q[3])
+    rotated = _quat_multiply(_quat_multiply(q,pure),conjugate)
+    return (rotated[1],rotated[2],rotated[3])
+
+
+def _oloid_support_normal(theta: float) -> Vec3:
+    from math import cos, sin, sqrt
+    q = sqrt(1.0+2.0*cos(theta))
+    return tuple(x/(2.0*cos(theta/2.0)) for x in (-sin(theta),cos(theta),q))  # type: ignore[return-value]
+
+
+def _oloid_initial_orientation(theta: float) -> Quat:
+    """Minimal rotation mapping the body support normal to world +z."""
+    from math import sqrt
+    n = _oloid_support_normal(theta)
+    denominator = sqrt(2.0*(1.0+n[2]))
+    return _quat_normalize((1.0+n[2],n[1],-n[0],0.0))
+
+
+@dataclass(frozen=True)
+class OloidPoseTrajectory:
+    """Three-dimensional pose reconstructed from the reduced rolling branch."""
+    time: tuple[float, ...]
+    theta: tuple[float, ...]
+    theta_rate: tuple[float, ...]
+    position_world: tuple[Vec3, ...]
+    orientation_body_to_world: tuple[Quat, ...]
+    com_velocity_world: tuple[Vec3, ...]
+    angular_velocity_body: tuple[Vec3, ...]
+    energy: tuple[float, ...]
+    normal_reactions: tuple[tuple[float,float], ...]
+    minimum_friction_coefficient: tuple[float, ...]
+
+
+def integrate_oloid_pose(
+    theta0: float, theta_rate0: float, total_mass: float, radius: float,
+    duration: float, steps: int, gravity: float = 9.81,
+    mass_model: str = "solid",
+) -> OloidPoseTrajectory:
+    """Integrate the full 3D pose along the ideal one-coordinate two-contact branch.
+
+    The scalar dynamics use the selected mass model. Quaternion and COM
+    translation are reconstructed from the exact reduced body twist. The
+    integrator does not model contact-mode changes, impacts, rolling resistance
+    or a finite contact patch; reaction/friction diagnostics are recorded at
+    every sample.
+    """
+    from math import cos, isfinite, sin, sqrt
+    theta, mass, radius = _validate_oloid_reduced_state(theta0,total_mass,radius)
+    rate, duration, gravity = float(theta_rate0), float(duration), float(gravity)
+    if not isfinite(rate) or not isfinite(duration) or duration <= 0.0:
+        raise ValueError("initial rate and duration must be finite; duration must be positive")
+    if not isfinite(gravity) or gravity < 0.0:
+        raise ValueError("gravity must be finite and nonnegative")
+    if isinstance(steps,bool) or not isinstance(steps,int) or steps<=0:
+        raise ValueError("steps must be a positive integer")
+    if mass_model not in ("solid","thin_lamina"):
+        raise ValueError("mass_model must be 'solid' or 'thin_lamina'")
+
+    def scalar_acc(q: float, q_rate: float) -> float:
+        if mass_model=="solid":
+            return oloid_solid_reduced_acceleration(q,q_rate,mass,radius,gravity)
+        return oloid_reduced_acceleration(q,q_rate,mass,radius,gravity)
+
+    def kinetic_coefficient(q: float) -> float:
+        if mass_model=="solid":
+            return oloid_solid_reduced_mass_coefficient(q,mass,radius)
+        return oloid_reduced_mass_coefficient(q,mass,radius)
+
+    initial_q = _oloid_initial_orientation(theta)
+    initial_h = radius*(2.0+cos(theta))/(4.0*cos(theta/2.0))
+    # State layout: theta, theta_rate, quaternion(wxyz), COM position(xyz).
+    state = (theta,rate,*initial_q,0.0,0.0,initial_h)
+    dt=duration/steps
+    times=[]; angles=[]; rates=[]; positions=[]; orientations=[]
+    velocities=[]; angular_velocities=[]; energies=[]; normals=[]; mus=[]
+
+    def derivative(y: tuple[float,...]) -> tuple[float,...]:
+        qtheta,qrate=y[0],y[1]
+        quat=_quat_normalize(y[2:6])
+        c,s=cos(qtheta),sin(qtheta)
+        root=sqrt(1.0+2.0*c)
+        d=(-s,(1.0+c+c*c)/(1.0+c),-root/(1.0+c))
+        dnorm=sqrt(dot(d,d))
+        dhat=tuple(x/dnorm for x in d)
+        omega=tuple(sqrt(3.0)/(2.0*root)*qrate*x for x in dhat)
+        r_a=(radius*s,-radius*(0.5+c),0.0)
+        v_body=tuple(-x for x in cross(omega,r_a))
+        qdot=tuple(0.5*x for x in _quat_multiply(quat,(0.0,*omega)))
+        v_world=_quat_rotate(quat,v_body)
+        return (qrate,scalar_acc(qtheta,qrate),*qdot,*v_world)
+
+    def advance(y: tuple[float,...], k: tuple[float,...], factor: float) -> tuple[float,...]:
+        return tuple(y[i]+factor*k[i] for i in range(len(y)))
+
+    def record(t: float, y: tuple[float,...]) -> None:
+        qtheta,qrate=y[0],y[1]
+        quat=_quat_normalize(y[2:6])
+        c,s=cos(qtheta),sin(qtheta)
+        root=sqrt(1.0+2.0*c)
+        d=(-s,(1.0+c+c*c)/(1.0+c),-root/(1.0+c))
+        dhat=tuple(x/sqrt(dot(d,d)) for x in d)
+        omega=tuple(sqrt(3.0)/(2.0*root)*qrate*x for x in dhat)
+        r_a=(radius*s,-radius*(0.5+c),0.0)
+        v_body=tuple(-x for x in cross(omega,r_a))
+        v_world=_quat_rotate(quat,v_body)
+        reaction=oloid_two_contact_reactions(
+            qtheta,qrate,mass,radius,gravity,mass_model
+        )
+        energy=0.5*kinetic_coefficient(qtheta)*qrate*qrate
+        energy+=oloid_reduced_potential_energy(qtheta,mass,radius,gravity)
+        times.append(t); angles.append(qtheta); rates.append(qrate)
+        positions.append(tuple(y[6:9]))
+        orientations.append(quat); velocities.append(v_world)
+        angular_velocities.append(omega); energies.append(energy)
+        normals.append((reaction.normal_a,reaction.normal_b))
+        mus.append(reaction.minimum_friction_coefficient)
+
+    record(0.0,state)
+    for index in range(steps):
+        k1=derivative(state)
+        k2=derivative(advance(state,k1,dt/2.0))
+        k3=derivative(advance(state,k2,dt/2.0))
+        k4=derivative(advance(state,k3,dt))
+        state=tuple(state[i]+dt*(k1[i]+2*k2[i]+2*k3[i]+k4[i])/6.0
+                    for i in range(len(state)))
+        state=(*state[:2],*_quat_normalize(state[2:6]),*state[6:9])
+        _validate_oloid_reduced_state(state[0],mass,radius)
+        record((index+1)*dt,state)
+    return OloidPoseTrajectory(
+        tuple(times),tuple(angles),tuple(rates),tuple(positions),
+        tuple(orientations),tuple(velocities),tuple(angular_velocities),
+        tuple(energies),tuple(normals),tuple(mus),
+    )
