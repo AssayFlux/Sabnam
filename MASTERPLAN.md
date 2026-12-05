@@ -1,6 +1,6 @@
 # SABNAM Masterplan
 
-**Full name:** Spatial Algebraic Basis for Nonlinear Analysis of Motion  
+**Full name:** Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
 **Project:** AssayFlux/Sabnam  
 **Researcher:** Md Safarujjaman  
 **Version:** 1.7 — contact-reduced geometric–algebraic theory  
