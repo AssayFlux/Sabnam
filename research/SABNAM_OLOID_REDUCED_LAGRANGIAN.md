@@ -506,3 +506,49 @@ The same one-dimensional point-force self-stress split used on the original bran
 The new API \`oloid_endpoint_regularized_metric_derivative\` and \`oloid_extended_two_contact_reactions\` evaluate these expressions without dividing by \(\sqrt{1+2\cos\theta}\). Tests compare the metric derivative to finite differences and check force/moment closure at interior and endpoint states for both mass models.
 
 **Interpretation:** this is a regular instantaneous reaction/friction diagnostic on the signed reduced trajectory. It does not integrate the contact forces or solve complementarity, impacts or stick-slip. A sampled low-speed gravity-driven trajectory has positive normal reactions for both mass models, but a separate zero-gravity, nonzero-speed trajectory produces a negative normal reaction at one contact. This is an explicit counterexample to the assumption that every kinematically admissible signed-branch trajectory is physically maintainable with unilateral contact. A negative normal reaction is reported as infeasible and the friction demand as infinite; it must not be clipped to zero to conceal loss of contact.
+
+
+## 16. Full signed-cycle contact-axis turning and zero winding
+
+Let \(R(\chi)\in SO(3)\) be any differentiable body-to-world pose lift that keeps the support normal vertical and satisfies the signed two-contact no-slip twist. Let
+\[
+\hat d_w(\chi)=R(\chi)\hat d_b(\chi)
+\]
+be the world contact-axis direction. The body angular velocity per unit \(\chi\) is \(K(\chi)\hat d_b\), so
+\[
+\frac{d\hat d_w}{d\chi}
+=R\left(\frac{d\hat d_b}{d\chi}
++K\hat d_b\times\hat d_b\right)
+=R\frac{d\hat d_b}{d\chi}.
+\]
+Since the world support normal is \(e_z=Rn_b\), the ground-plane turning density is
+\[
+e_z\cdot\left(\hat d_w\times\frac{d\hat d_w}{d\chi}\right)
+=n_b\cdot\left(\hat d_b\times\frac{d\hat d_b}{d\chi}\right).
+\]
+Direct differentiation of the signed contact frame simplifies this to
+\[
+\boxed{
+\rho(\chi)=
+\frac{2(3\sin^2\chi-2)}{3\sin^2\chi-4}
+=2-\frac{4}{4-3\sin^2\chi}.
+}
+\]
+
+### Proposition 3. Zero winding of the full signed contact-axis cycle
+
+For any smooth no-slip pose lift over one full signed chart cycle \(\chi\in[0,2\pi]\), the world contact-axis direction is closed and has winding number zero.
+
+**Proof.** The net angular increment of the planar unit vector is
+\[
+\Delta\varphi=\int_0^{2\pi}\rho(\chi)\,d\chi
+=4\pi-4\int_0^{2\pi}\frac{d\chi}{4-3\sin^2\chi}.
+\]
+The standard trigonometric integral
+\[
+\int_0^{2\pi}\frac{d\chi}{a-b\sin^2\chi}
+=\frac{2\pi}{\sqrt{a(a-b)}}\qquad(a>b>0)
+\]
+with \(a=4,b=3\) equals \(\pi\). Hence \(\Delta\varphi=4\pi-4\pi=0\). The direction therefore returns to its initial value and its degree is \(W=\Delta\varphi/(2\pi)=0\). \(\square\)
+
+The API \`oloid_extended_contact_axis_turning_density\` evaluates \(\rho\). Tests compare it with a centered finite-difference derivative of the contact frame and numerically integrate it over a full cycle. This proposition concerns the geometric signed branch and its ideal no-slip pose lift. It does not assert that every such cycle is physically realizable under unilateral contact: the negative-normal counterexample above shows that some kinematic trajectories lose contact feasibility. This is a derived branch-specific result, not a claim of a new general topological invariant.
