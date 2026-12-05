@@ -123,3 +123,15 @@ Version 0.1.0 is a coherent, testable reference-software snapshot when the final
 ## 8. Contact-closure supplement
 
 The current Alpha source includes `src/sabnam/rolling.py`, which classifies point and segment support faces and evaluates their exact instantaneous ideal no-slip compatibility. The segment compatibility theorem and constant √3 contact-segment length are proved in `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md` and tested in `tests/test_rolling_constraints.py`. The constant length is known from Kuleshov et al. (2011), not claimed as new. The support analysis also proves that a full generating circle cannot be the active contact face for a nonzero plane-normal direction in this oloid model. This expands the kinematic reference layer; it does not provide force-driven dynamics or establish mathematical novelty. The historical v0.1.0 Git tag was previously found to point to an older commit, so this additional implementation must not be represented as part of that tag until a new release snapshot is prepared.
+
+
+## 9. Published-kinematics reproduction on Alpha
+
+The current Alpha branch additionally exposes:
+- the published relation \(\cos\psi=-\cos\theta/(1+\cos\theta)\) and the two body-frame contact-point coordinates;
+- the published fixed-plane contact trajectories \((x_A(\theta),y_A(\theta))\) and \((x_B(\theta),y_B(\theta))\);
+- tests for the open parameter domain, radius scaling and constant contact-point separation \(R\sqrt3\).
+
+These formulas reproduce Kuleshov, Hubbard, Peterson and Gede (2011), especially pp. 829–834. Their paper explicitly states the angular velocity is collinear with the two-point contact segment and derives the contact-point paths. The SABNAM implementation is a reproduction/benchmark, not a novelty claim. Source: https://doi.org/10.20537/nd1104006.
+
+The new source files remain on the current Alpha branch and are not included in the historical `v0.1.0` tag inspected earlier. Do not deposit the historical tag as though it contains these additions.
