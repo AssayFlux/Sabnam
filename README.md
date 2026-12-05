@@ -25,7 +25,7 @@ The working `Alpha` branch currently contains:
 - one-coordinate Lagrangian models for both a two-uniform-thin-lamina assembly and a uniform-density solid convex-hull oloid, with analytic reduced inertia and fixed-step RK4 integration;
 - an instantaneous two-contact reaction solver that minimizes the required Coulomb friction coefficient over the internal contact-force self-stress;
 - a quaternion-based 3D pose integrator that reconstructs COM translation and orientation from the reduced rolling twist, recording energy and contact-friction diagnostics;
-- a finite endpoint-regularized coordinate chart for the reduced equations, without assuming a post-endpoint contact transition;
+- an extended signed contact chart that continues the same two-segment support face across both square-root endpoints, with reduced RK4 and quaternion/COM pose reconstruction plus recorded two-contact gap and no-slip residuals;
 - automated regression checks for the published contact curves and both-contact no-slip pose reconstruction.
 
 The components are established mathematics assembled into a reproducible research baseline. No new algebra, novel physical law, cryptographic hardness result or post-quantum security claim is made.
@@ -135,7 +135,7 @@ This is the standard degree of a circle map applied to the contact axis, not a n
 | `transport.py` | SU(2) rotation lifts, conjugation, inverse and constant-angular-velocity transport |
 | `geometry.py` | Oloid support minimum, contact gap, no-slip residual and instantaneous pose kinematics |
 | `rolling.py` | Contact-face classification, no-slip twist, published contact benchmarks, contact-axis direction and winding diagnostics |
-| `dynamics.py` | Newton–Euler baseline, two mass models, reduced Lagrangians, RK4 integrators and two-contact reaction/friction feasibility |
+| `dynamics.py` | Newton–Euler baseline, two mass models, reduced Lagrangians, signed endpoint continuation, extended 3D pose reconstruction, and original-branch reaction/friction feasibility |
 
 ## Install and test
 
@@ -159,13 +159,13 @@ python -m twine check dist/*
 The working `Alpha` branch does **not** include:
 - an experimentally validated rolling initial-value problem with measured contact/friction parameters;
 - a closed contact-reaction/friction solver for the full Newton–Euler equations;
-- a hybrid unilateral contact/impact solver, endpoint transition chart or experimental 3D trajectory validation;
+- a hybrid unilateral contact/impact solver, point-contact mode switch, time-dependent complementarity/stick-slip solver or experimental 3D trajectory validation;
 - frictional slip, impacts, elastic deformation or a validated contact-transition integrator;
 - a machine-checked symbolic proof system;
 - a demonstrated new algebra, original physical theorem or independent invariant;
 - a cryptographic primitive, finite hardness assumption, security reduction, constant-time implementation or post-quantum security claim.
 
-The matrix path is driven by a prescribed admissible angular-velocity path. The reduced one-coordinate equations derive theta acceleration for both the thin-lamina and homogeneous-solid mass models. The current 3D pose integrator reconstructs that specified branch and the reaction routine computes instantaneous two-point forces; the repository does not yet solve hybrid contact-mode changes, impacts or a general 3D contact-complementarity problem. The synthetic winding example is not a simulated physical roll; the published one-cycle branch is separately proved to have zero winding. `examples/published_kinematics_validation.py` runs the published-geometry and reconstructed two-contact residual checks.
+The matrix path is driven by a prescribed admissible angular-velocity path. The reduced one-coordinate equations derive theta acceleration for both the thin-lamina and homogeneous-solid mass models. The original 3D pose integrator reconstructs the open theta branch. A second extended integrator now crosses the signed square-root endpoints while remaining on the same ideal two-segment support face; it records both contact gaps and both no-slip residuals. This is not a point-contact transition and does not establish reaction/friction feasibility across the extended path. The repository still does not solve hybrid unilateral contact, impacts or a general 3D complementarity problem. The synthetic winding example is not a simulated physical roll; the published one-cycle branch is separately proved to have zero winding. `examples/published_kinematics_validation.py` checks the published branch, and `examples/extended_contact_branch.py` checks signed-sheet continuation.
 
 ## Research status
 
@@ -187,6 +187,7 @@ Reversibility does not imply computational hardness. SABNAM must not be used to 
 - `research/SABNAM_CONTACT_REDUCED_THEORY.md` — consolidated definitions, segment-twist proposition, matrix endpoint theorem and contact-axis winding result.
 - `research/SABNAM_NEWTON_EULER_BASELINE.md` — force/torque balance, inertia-frame conventions and contact-solver limitations.
 - `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md` — reduced one-coordinate models for thin laminae and the homogeneous solid convex hull, with explicit prior-art attribution.
+- `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md` Section 14 — signed two-contact continuation, extended reduced dynamics and 3D pose checks.
 - `research/VALIDATION_AND_MILESTONE_GATES.md` — evidence levels, benchmark limits and explicit exit gates for remaining milestones.
 - `research/EXPERIMENTAL_VALIDATION_PROTOCOL.md` — specimen, motion-capture, data schema and held-out validation protocol.
 - `docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md` — Mermaid diagrams of the model and dependencies.
