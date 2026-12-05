@@ -1,0 +1,135 @@
+# SABNAM — Validation Evidence and Milestone Gates
+
+**Branch:** Alpha  
+**Date:** 2026-12-05  
+**Purpose:** Define what has actually been reproduced, numerically checked, independently validated, and what remains blocked.
+
+## 1. Evidence levels
+
+SABNAM uses four separate evidence levels. A result at one level must not be described as a result at a higher level.
+
+| Level | Meaning | Current status |
+|---|---|---|
+| E1 — analytic reproduction | Formulae agree with a cited source under the same conventions | Contact-point geometry and contact segment |
+| E2 — numerical consistency | Internal equations, constraints and convergence checks agree | Reduced Lagrangians, reconstructed 3D pose, instantaneous reaction balance |
+| E3 — independent benchmark | Output agrees quantitatively with independent published numerical data under matched parameters | Not achieved |
+| E4 — experiment | Measured physical trajectories, forces and contact/friction parameters agree | Not achieved |
+
+A unit test is E2 evidence unless its expected value is an independently sourced analytic result, in which case it can support E1. Neither test coverage nor CI success establishes E3 or E4.
+
+## 2. Published geometry benchmark
+
+Kuleshov, Hubbard, Peterson and Gede (2011) define the oloid using two equal-radius, equal-mass disks and derive the relation between their two contact parameters, the constant contact-segment length \(AB=\sqrt3R\), the support plane, and the ground-plane contact traces. The journal article gives the contact-point trajectory equations in pp. 830–834. The ENOC 2011 conference paper also describes the qualitative change in generalized-speed waveform with initial speed.
+
+SABNAM reproduces the contact-point parameterization and ground-plane traces in `src/sabnam/rolling.py`. The tests check:
+- (AB=sqrt3R) over a sample of the published parameter interval;
+- the derivative of contact trace A against the paper's tangent/arc-length relation;
+- the exact vector relation from A to B using the paper's (alpha+gamma) formula;
+- both contact-point no-slip residuals in the reconstructed 3D pose;
+- support-plane gaps at both contacts for both mass models.
+
+These are analytic/numerical reproduction checks, not a proof of priority or a physical experiment.
+
+**Source:** Kuleshov et al., “Motion of the oloid on the horizontal plane,” *Russian Journal of Nonlinear Dynamics* 7(4), 825–835 (2011), DOI 10.20537/nd1104006. Open PDF: https://nd.ics.org.ru/upload/iblock/ce1/ND_2011_v7_n4_06.pdf.
+
+## 3. What the ENOC generalized-speed figure does and does not provide
+
+The ENOC 2011 conference paper's Figure 3 reports normalized generalized-speed waveforms for a range of initial speeds. Its accompanying text describes a qualitative change: lower initial speeds initially decrease, higher initial speeds initially rise, and the waveform changes from two large speed minima to four smaller minima over the plotted cycle.
+
+The source does not provide a machine-readable trajectory dataset, a table of the plotted initial conditions, a fully specified inertia tensor, or a reproducible numerical parameter file. The journal article focuses on contact kinematics and does not supply those missing dynamic data. Therefore:
+- the Figure 3 qualitative observation is a valid target for a later qualitative comparison;
+- a quantitative pointwise error against a digitized plot would have significant extraction uncertainty;
+- the current one-branch integrator cannot reproduce a complete cycle through contact-mode transitions;
+- no claim that SABNAM reproduces the Figure 3 waveform is currently justified.
+
+The next comparison must first establish the authors' precise generalized coordinate, mass/inertia assumptions, initial conditions, time normalization, and contact continuation. If those cannot be recovered, the report must label any comparison as qualitative and parameter-uncertain.
+
+**Source:** Kuleshov et al., “Motion of the Oloid-toy,” ENOC 2011, Figure 3. Public conference PDF: https://istina.fnkcrr.ru/download/9649068/1uYAqh%3AwJXo4KRDp1SghqmJAA6senpAi1HbTWGC91raWUhBqMo/.
+
+## 4. Mass models and attribution
+
+Two different idealizations are implemented and must remain separate:
+
+1. **Two equal-mass thin laminae:** a disk-assembly model with the parallel-axis inertia tensor derived in `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md`.
+2. **Uniform-density solid convex hull:** the exact principal inertia is reproduced from Huisman (2026), arXiv:2603.15145, using complete elliptic integrals.
+
+The Kuleshov geometry paper's statement that the body consists of two equal-mass disks does not by itself fully specify thickness, density distribution, or the inertia tensor used in the ENOC numerical simulation. Thus the thin-lamina inertia is a declared modelling assumption, not a verified reconstruction of the conference simulation's mass model.
+
+The homogeneous-solid inertia is prior art. SABNAM credits Huisman and makes no claim to have discovered the tensor.
+
+## 5. Current mechanics implementation boundary
+
+The current package contains:
+- reduced one-coordinate Lagrangian acceleration for each declared mass model;
+- fixed-step RK4 integration on the open two-contact branch;
+- quaternion and centre-of-mass pose reconstruction along that branch;
+- instantaneous two-contact reaction reconstruction, with a one-parameter self-stress split and a minimum Coulomb-friction demand diagnostic;
+- a finite coordinate chart at the singular theta endpoints.
+
+These are not a general force-driven 3D contact solver. In particular, the code does not yet integrate a complementarity problem with unilateral gaps, contact activation/deactivation, impacts, slip/stick switching, or a distributed segment traction law. The endpoint chart regularizes the coordinate equations but does not determine the physical continuation after a contact-mode boundary.
+
+## 6. Current automated validation
+
+The Alpha CI suite is intended to verify:
+- published contact-segment length and contact-trajectory identities;
+- reduced-inertia derivatives against finite differences;
+- energy-drift reduction under RK4 refinement;
+- wrench force and moment closure for the instantaneous two-point reaction split;
+- positive normal reactions in tested states;
+- support-plane gap and both contact-point no-slip residuals in the reconstructed pose;
+- finite endpoint-chart metric and right-hand side;
+- Python 3.10–3.13 compatibility, examples, and package build/distribution metadata.
+
+The CI result and exact test count must be read from the latest workflow run for the exact Alpha head SHA. A passing run is software evidence only.
+
+## 7. Required next milestones and exit gates
+
+### M1 — Reproduce published contact geometry
+**Exit gate:** tests cover the source's parameter relation, contact segment, support plane and ground traces; derivation and source page references are documented.
+
+**Status:** implemented; CI must confirm latest head.
+
+### M2 — Verify reconstructed 3D no-slip pose
+**Exit gate:** both contacts remain on the plane and have zero material velocity over the trajectory; quaternion norm remains one; errors decrease under time-step refinement.
+
+**Status:** new two-contact residual tests added. A dedicated step-refinement study for pose/constraint error is still required.
+
+### M3 — Reconcile the reduced Lagrangian with the ENOC dynamics
+**Exit gate:** exact mass/inertia and initial-condition assumptions are recovered, or uncertainty is explicitly bounded; a complete-cycle model is compared to Figure 3 and the waveform transition is assessed.
+
+**Status:** blocked by missing source parameter metadata and missing post-boundary contact continuation. Do not call this complete.
+
+### M4 — Close unilateral contact and friction transitions
+**Exit gate:** a mathematically specified hybrid/contact-complementarity model handles positive gap, positive normal force, complementarity, Coulomb friction, impacts and transition reset maps; independent convergence tests pass.
+
+**Status:** not implemented. The current minimum-friction result is an instantaneous feasibility diagnostic only.
+
+### M5 — Independent numerical/experimental validation
+**Exit gate:** a reproducible independent simulation or measured trajectory with known mass properties, contact/friction parameters and uncertainty; report position, orientation, speed, force and energy errors.
+
+**Status:** not achieved. No source dataset or physical measurements are currently included in the repository.
+
+### M6 — Novel mathematical contribution
+**Exit gate:** a precise theorem/model not reducible to established rigid-body mechanics, representation theory, matrix conjugation, standard connections or known oloid results; complete literature search, proof/counterexample analysis and independent review.
+
+**Status:** open. Current mathematical building blocks are standard or explicitly attributed.
+
+### M7 — Cryptographic application
+**Exit gate:** a defined finite problem, security parameter, threat model, reduction or defensible hardness argument, constant-time implementation and independent cryptanalysis.
+
+**Status:** not started. The current project must not be used for real cryptographic protection.
+
+## 8. Stop conditions and integrity rules
+
+- Never invent missing experimental data, initial conditions or source inertia.
+- Never infer physical contact feasibility solely from a positive normal reaction at a few sampled states.
+- Never equate finite coordinate equations with a valid contact-mode transition.
+- Never call a reduced kinematic reconstruction a full Newton–Euler simulation.
+- Never call numerical reversibility or an invariant a cryptographic hardness result.
+- If an exit gate cannot be met from available evidence, report the exact blocker and preserve the result as an open milestone.
+
+## 9. Additional contemporary context
+
+Flapper et al., “Settling dynamics of an oloid,” *Journal of Fluid Mechanics* (published online 30 November 2026), studies an oloid settling in a fluid with fluid–body coupling and numerical immersed-boundary methods. It is useful contemporary context for fluid-coupled oloid dynamics, but it is not a dry rigid-body oloid rolling-on-a-plane benchmark and must not be used as if it validated this model.
+
+Reference: https://doi.org/10.1017/jfm.2026.10.103
