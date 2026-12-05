@@ -165,3 +165,6 @@ The regularized chart is a finite local coordinate description only. Post-endpoi
 | Reproducible command-line diagnostics | examples/published_kinematics_validation.py | executed in Alpha CI |
 
 The pose model remains a reconstruction on one reduced branch. These tests do not validate the post-boundary contact transition, a full complementarity solver, or a real specimen. The independent benchmark and experiment gates are documented in research/VALIDATION_AND_MILESTONE_GATES.md.
+
+
+The instantaneous two-contact self-stress minimizer is additionally checked against an independent 1001-point grid over its admissible cancellation interval for both mass models (`test_contact_self_stress_friction_minimum_beats_independent_grid`). This validates the scalar minimizer against a numerical oracle on tested states; it does not validate a distributed contact traction or a time-dependent hybrid contact law.
