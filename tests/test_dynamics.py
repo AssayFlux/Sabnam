@@ -78,3 +78,19 @@ def test_world_inertia_rotates_with_body_orientation():
     )
     # A quarter-turn maps the body y principal axis to world -x, so I_world,xx=3.
     assert result.angular == pytest.approx((2/3, 0, 0))
+
+
+
+def test_positive_definiteness_check_is_scale_aware():
+    tiny = ((2e-15, 0, 0), (0, 3e-15, 0), (0, 0, 4e-15))
+    result = newton_euler_acceleration(
+        1, tiny, IDENTITY, (0, 0, 0), (0, 0, 0), (2e-15, 0, 0),
+        gravity_world=(0, 0, 0),
+    )
+    assert result.angular == pytest.approx((1, 0, 0))
+    asymmetric = ((1e-15, 1e-15, 0), (0, 1e-15, 0), (0, 0, 1e-15))
+    with pytest.raises(ValueError):
+        newton_euler_acceleration(
+            1, asymmetric, IDENTITY, (0, 0, 0), (0, 0, 0),
+            gravity_world=(0, 0, 0),
+        )
