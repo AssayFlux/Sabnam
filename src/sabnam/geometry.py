@@ -1,0 +1,122 @@
+"""Analytic support/contact geometry for the standard oloid convex hull.
+
+Body circles:
+ C1: x² + (y + 1/2)² = 1, z = 0
+ C2: x = 0, (y - 1/2)² + z² = 1
+ B = conv(C1 union C2)
+
+This module computes support minimizers and no-slip residuals; it is not a
+rolling dynamics integrator.
+"""
+from __future__ import annotations
+from dataclasses import dataclass
+from math import hypot, isfinite, sqrt
+from typing import Iterable
+
+Vec3 = tuple[float, float, float]
+
+def _v3(v: Iterable[float]) -> Vec3:
+    q = tuple(float(x) for x in v)
+    if len(q) != 3 or not all(isfinite(x) for x in q):
+        raise ValueError("a finite 3-vector is required")
+    return q  # type: ignore[return-value]
+
+def dot(a: Vec3, b: Vec3) -> float:
+    return sum(x*y for x, y in zip(a, b))
+
+def cross(a: Vec3, b: Vec3) -> Vec3:
+    return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2],
+            a[0]*b[1]-a[1]*b[0])
+
+def norm(a: Vec3) -> float:
+    return sqrt(dot(a, a))
+
+def mat_vec(r: tuple[Vec3, Vec3, Vec3], v: Vec3) -> Vec3:
+    return tuple(dot(row, v) for row in r)  # type: ignore[return-value]
+
+def transpose(r: tuple[Vec3, Vec3, Vec3]) -> tuple[Vec3, Vec3, Vec3]:
+    return tuple(tuple(r[i][j] for i in range(3)) for j in range(3))  # type: ignore[return-value]
+
+@dataclass(frozen=True)
+class CircleMinimum:
+    value: float
+    point: Vec3 | None
+    whole_circle: bool
+
+@dataclass(frozen=True)
+class OloidSupport:
+    minimum: float
+    minimizers: tuple[Vec3, ...]
+    active_circles: tuple[int, ...]
+    degenerate: bool
+
+@dataclass(frozen=True)
+class ContactGeometry:
+    gap: float
+    in_contact: bool
+    support: OloidSupport
+
+def _circle_minimum(q: Vec3, which: int, tol: float) -> CircleMinimum:
+    if which == 1:
+        center = (0.0, -0.5, 0.0)
+        rho = hypot(q[0], q[1])
+        if rho <= tol:
+            return CircleMinimum(dot(q, center), None, True)
+        point = (-q[0]/rho, -0.5-q[1]/rho, 0.0)
+    else:
+        center = (0.0, 0.5, 0.0)
+        rho = hypot(q[1], q[2])
+        if rho <= tol:
+            return CircleMinimum(dot(q, center), None, True)
+        point = (0.0, 0.5-q[1]/rho, -q[2]/rho)
+    return CircleMinimum(dot(q, point), point, False)
+
+def oloid_support_minimum(direction_body: Iterable[float], *, tol: float = 1e-12) -> OloidSupport:
+    """Return min(q dot b) over B and its finite generator minimizers.
+
+    If a projected direction vanishes, the corresponding whole circle
+    minimizes; this degeneracy is explicitly reported.
+    """
+    q = _v3(direction_body)
+    if not isfinite(tol) or tol <= 0:
+        raise ValueError("tol must be finite and positive")
+    c1, c2 = _circle_minimum(q, 1, tol), _circle_minimum(q, 2, tol)
+    minimum = min(c1.value, c2.value)
+    active, points, degenerate = [], [], False
+    if abs(c1.value-minimum) <= tol:
+        active.append(1)
+        if c1.whole_circle:
+            degenerate = True
+        elif c1.point is not None:
+            points.append(c1.point)
+    if abs(c2.value-minimum) <= tol:
+        active.append(2)
+        if c2.whole_circle:
+            degenerate = True
+        elif c2.point is not None:
+            points.append(c2.point)
+    return OloidSupport(minimum, tuple(points), tuple(active), degenerate)
+
+def contact_geometry(
+    rotation: tuple[Vec3, Vec3, Vec3], translation: Iterable[float],
+    plane_normal: Iterable[float] = (0.0, 0.0, 1.0), *, tol: float = 1e-9
+) -> ContactGeometry:
+    """Signed support gap for plane n dot x=0; R maps body to world."""
+    p, n = _v3(translation), _v3(plane_normal)
+    nn = norm(n)
+    if nn <= tol:
+        raise ValueError("plane normal must be nonzero")
+    n = tuple(x/nn for x in n)  # type: ignore[assignment]
+    q = mat_vec(transpose(rotation), n)
+    support = oloid_support_minimum(q, tol=tol)
+    gap = dot(n, p) + support.minimum
+    return ContactGeometry(gap, abs(gap) <= tol, support)
+
+def no_slip_residual(
+    angular_velocity: Iterable[float], linear_velocity: Iterable[float],
+    world_contact_point: Iterable[float]
+) -> Vec3:
+    """Return v + omega cross x; ideal no-slip requires the zero vector."""
+    w, v, x = _v3(angular_velocity), _v3(linear_velocity), _v3(world_contact_point)
+    wx = cross(w, x)
+    return (v[0]+wx[0], v[1]+wx[1], v[2]+wx[2])
