@@ -228,7 +228,7 @@ For a closed nondegenerate contact-axis curve in a fixed support plane, the unit
 [
 W=rac{1}{2pi}int ncdot(hat d	imesdot{hat d}),dt
 ]
-is its integer degree. The integer and homotopy invariance are standard facts about the degree of circle maps. SABNAM applies this descriptor to the oloid contact axis and implements a sampled estimator. The published Kuleshov one-cycle contact-axis branch is proved in the current theory note to have zero winding, because its second component remains strictly positive. Whether other initial conditions, contact-mode transitions or different rolling branches can realize nonzero winding is not established.
+is its integer degree. The integer and homotopy invariance are standard facts about the degree of circle maps. SABNAM applies this descriptor to the oloid contact axis and implements a sampled estimator. The published Kuleshov horizontal-plane contact-axis branch is proved in the current theory note to have zero winding for every closed path within its image, because its second component remains strictly positive. Whether other initial conditions, contact-mode transitions or different rolling branches can realize nonzero winding is not established.
 
 ### 12.4 Related geometric-mechanics literature
 
