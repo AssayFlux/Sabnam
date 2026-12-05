@@ -143,3 +143,10 @@ Step 1 establishes a candidate state space \(SE(3)\times\mathbb C^m\) as a preci
 
 ---
 This manuscript is an initial project proposal. It is not ready to be represented as a completed discovery or submitted as a results paper.
+
+
+## Step 2 — Internal algebra and spatial action
+
+Choose the established complex matrix algebra \(\mathcal A=M_2(\mathbb C)\cong\mathbb C^4\). The working state space is \(SE(3)\times M_2(\mathbb C)\), of real dimension 14. Every internal matrix can be written uniquely as \(X=aI_2+\sigma(w)\) in the Pauli basis. For \(R\in SO(3)\), choose either lift \(U_R\in SU(2)\) under the standard double cover and define \(\alpha_R(X)=U_RXU_R^\dagger\). In Pauli coordinates this sends \((a,w)\) to \((a,Rw)\). This action is independent of lift sign and preserves the standard matrix-algebra structure.
+
+The algebra, Pauli representation and conjugation action are established mathematics. They are a reference construction, not a claimed original SABNAM result. The detailed definitions, action identities and limitations are recorded in [Step 2 specification](../research/MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md). Time-dependent dynamics, oloid rolling constraints and any new invariants remain open.
