@@ -146,4 +146,4 @@ The current Alpha branch now includes:
 - a closed planar contact-axis winding definition and proof of integer/homotopy invariance;
 - a sampled winding estimator, automated tests, runnable examples and Mermaid architecture diagrams.
 
-The winding number is the standard degree of a circle map. Its application to the oloid contact axis is a project-specific descriptor, not a new topological invariant. The published Kuleshov one-cycle contact-axis branch is now proved to have zero winding. General reachability across arbitrary initial conditions, mode transitions and support surfaces remains unproved. The new material is on Alpha and not in the historical v0.1.0 tag.
+The winding number is the standard degree of a circle map. Its application to the oloid contact axis is a project-specific descriptor, not a new topological invariant. The published Kuleshov one-cycle contact-axis branch is now proved to have zero winding by the positivity bound D_y >= 7R√3/9. General reachability across arbitrary initial conditions, mode transitions and support surfaces remains unproved. The new material is on Alpha and not in the historical v0.1.0 tag.
