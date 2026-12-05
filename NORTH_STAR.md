@@ -5,7 +5,7 @@
 **SABNAM**  
 **Spatial Algebraic Basis for Nonlinear Analysis of Motion**
 
-An exploratory mathematical research programme maintained in AssayFlux/Binary by Md Safarujjaman.
+An exploratory mathematical research programme maintained in AssayFlux/Sabnam by Md Safarujjaman.
 
 ## One-sentence vision
 
