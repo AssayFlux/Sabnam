@@ -1,7 +1,7 @@
 """Exact support-face classification and no-slip constraints for the oloid."""
 from __future__ import annotations
 from dataclasses import dataclass
-from math import atan2, cos, isfinite, pi, sin, sqrt
+from math import asin, atan2, cos, isfinite, log, pi, sin, sqrt
 from typing import Iterable
 from .geometry import Vec3, _v3, _rotation3, contact_geometry, mat_vec, transpose, norm, cross, dot, no_slip_linear_velocity
 
@@ -117,3 +117,46 @@ def oloid_contact_parameterization(theta: float, radius: float = 1.0) -> OloidCo
     r2: Vec3 = (0.0, radius/2.0 + radius*cos_psi, -radius*sin_psi)
     separation = norm(tuple(r2[i]-r1[i] for i in range(3)))
     return OloidContactParameterization(theta, psi, r1, r2, separation)
+
+
+@dataclass(frozen=True)
+class OloidContactTrajectories:
+    """Published ground-plane trajectories of the two oloid contact points."""
+    theta: float
+    alpha: float
+    point_a: tuple[float, float]
+    point_b: tuple[float, float]
+    separation: float
+
+
+def oloid_contact_trajectories(theta: float, radius: float = 1.0) -> OloidContactTrajectories:
+    """Evaluate Kuleshov et al. (2011), pp. 832-834, contact trajectories.
+
+    Coordinates are in the paper's fixed ground-plane frame. The parameter
+    domain is the open interval (-2pi/3, 2pi/3). These are published formulas
+    reproduced for validation, not a new SABNAM trajectory law.
+    """
+    theta, radius = float(theta), float(radius)
+    limit = 2.0*pi/3.0
+    if not isfinite(theta) or not isfinite(radius) or radius <= 0.0:
+        raise ValueError("theta must be finite and radius must be finite and positive")
+    if not -limit < theta < limit:
+        raise ValueError("theta must lie strictly inside (-2pi/3, 2pi/3)")
+    half = theta/2.0
+    c_half, s_half = cos(half), sin(half)
+    c = cos(theta)
+    root = sqrt(1.0 + 2.0*c)
+    a1 = asin(2.0*s_half/sqrt(3.0)
+    arg2 = s_half/(sqrt(3.0)*c_half)
+    a2 = atan2(arg2, sqrt(max(0.0, 1.0-arg2*arg2)))
+    alpha = 2.0*a1-a2
+    common = a1+a2
+    factor = 2.0*radius*sqrt(3.0)/9.0
+    x_a = factor*(common + 2.0*s_half*root)
+    y_a = (8.0*radius*sqrt(3.0)/9.0)*s_half*s_half - factor*log(c_half)
+    x_b = factor*(common - (2.0*s_half/(1.0+c))*root)
+    y_b = (7.0*radius*sqrt(3.0)/9.0
+           + 2.0*radius*sqrt(3.0)/(9.0*c_half*c_half)
+           - factor*__import__("math").log(c_half))
+    separation = ((x_b-x_a)**2 + (y_b-y_a)**2)**0.5
+    return OloidContactTrajectories(theta, alpha, (x_a,y_a), (x_b,y_b), separation)
