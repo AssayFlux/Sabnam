@@ -160,7 +160,7 @@ def resolve_frictionless_simultaneous_impact(
     characteristic_length = max((sqrt(dot(r, r)) for r in r_world), default=0.0)
     inertia_scale = max(abs(inertia[i][i]) for i in range(3))
     effective_mass_scale = max(mass, inertia_scale / max(characteristic_length**2, 1e-24))
-    impulse_tol = tol * max(1.0, effective_mass_scale * speed_scale)
+    impulse_tol = tol * effective_mass_scale * speed_scale
 
     chosen = None
     chosen_active = ()
