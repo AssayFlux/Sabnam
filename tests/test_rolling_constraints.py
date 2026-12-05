@@ -1,0 +1,58 @@
+import math
+import pytest
+from sabnam.rolling import classify_oloid_contact_face, oloid_rolling_constraint
+from sabnam.geometry import contact_geometry, cross, norm, mat_vec
+
+IDENTITY = ((1.,0.,0.), (0.,1.,0.), (0.,0.,1.))
+
+def _ry(theta):
+    c, s = math.cos(theta), math.sin(theta)
+    return ((c,0.,s),(0.,1.,0.),(-s,0.,c))
+
+def _contact_translation(rotation):
+    gap = contact_geometry(rotation, (0.,0.,0.)).gap
+    return (0.,0.,-gap)
+
+def test_point_contact_mode_and_constraint():
+    face = classify_oloid_contact_face(IDENTITY, (0.,0.,1.))
+    assert face.kind == "point"
+    result = oloid_rolling_constraint((0.,0.,2.), IDENTITY, (0.,0.,1.))
+    assert result.spatial_linear_velocity == pytest.approx((1.,0.,0.))
+    assert result.translation_derivative == pytest.approx((1.,0.,0.))
+
+def test_segment_contact_face_is_two_generators():
+    rotation = _ry(-math.pi/4)
+    p = _contact_translation(rotation)
+    face = classify_oloid_contact_face(rotation, p)
+    assert face.kind == "segment"
+    assert len(face.body_generators) == 2
+
+def test_segment_contact_requires_rate_parallel_to_segment():
+    rotation = _ry(-math.pi/4)
+    p = _contact_translation(rotation)
+    face = classify_oloid_contact_face(rotation, p)
+    b0, b1 = face.body_generators
+    d = mat_vec(rotation, tuple(b1[i]-b0[i] for i in range(3)))
+    omega = tuple(3.*x/norm(d) for x in d)
+    result = oloid_rolling_constraint(omega, rotation, p)
+    assert result.contact_face.kind == "segment"
+    assert norm(cross(omega, d)) == pytest.approx(0., abs=1e-8)
+
+def test_segment_contact_rejects_incompatible_rate():
+    rotation = _ry(-math.pi/4)
+    p = _contact_translation(rotation)
+    with pytest.raises(ValueError, match="incompatible"):
+        oloid_rolling_constraint((0.,1.,0.), rotation, p)
+
+def test_circle_contact_requires_zero_twist():
+    rotation = _ry(math.pi)
+    p = _contact_translation(rotation)
+    assert classify_oloid_contact_face(rotation, p).kind == "circle"
+    result = oloid_rolling_constraint((0.,0.,0.), rotation, p)
+    assert result.spatial_linear_velocity == (0.,0.,0.)
+    with pytest.raises(ValueError, match="two-dimensional"):
+        oloid_rolling_constraint((1.,0.,0.), rotation, p)
+
+def test_classifier_rejects_noncontact_pose():
+    with pytest.raises(ValueError, match="not in contact"):
+        classify_oloid_contact_face(IDENTITY, (0.,0.,2.))
