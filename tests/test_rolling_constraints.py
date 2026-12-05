@@ -44,14 +44,14 @@ def test_segment_contact_rejects_incompatible_rate():
     with pytest.raises(ValueError, match="incompatible"):
         oloid_rolling_constraint((0.,1.,0.), rotation, p)
 
-def test_circle_contact_requires_zero_twist():
+def test_nonzero_plane_support_direction_never_exposes_whole_circle():
+    # With q along z, C1 has a constant support value, but C2 has a
+    # strictly smaller value. Thus the exposed face is a point, not C1.
     rotation = _ry(math.pi)
     p = _contact_translation(rotation)
-    assert classify_oloid_contact_face(rotation, p).kind == "circle"
-    result = oloid_rolling_constraint((0.,0.,0.), rotation, p)
-    assert result.spatial_linear_velocity == (0.,0.,0.)
-    with pytest.raises(ValueError, match="two-dimensional"):
-        oloid_rolling_constraint((1.,0.,0.), rotation, p)
+    face = classify_oloid_contact_face(rotation, p)
+    assert face.kind == "point"
+    assert not face.degenerate
 
 def test_classifier_rejects_noncontact_pose():
     with pytest.raises(ValueError, match="not in contact"):
