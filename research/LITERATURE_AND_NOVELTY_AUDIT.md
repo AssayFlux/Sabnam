@@ -288,3 +288,8 @@ The volume is \(V=\frac23K(3/4)+\frac43E(3/4)\). The code converts these density
 This result predates the present implementation and must be credited. SABNAM now implements the published tensor and derives the corresponding one-coordinate generalized inertia from the established contact kinematics. Neither the tensor nor its classical Lagrangian use is claimed as original mathematics.
 
 Reference: Huisman, S. G. (2026), arXiv:2603.15145, https://arxiv.org/abs/2603.15145.
+
+
+### What the ENOC 2011 speed plot actually establishes
+
+The conference paper's Figure 3 states that the normalized generalized-speed waveform changes with initial speed: at lower initial speeds it initially decreases, while at higher initial speeds it initially rises; the authors also describe a change from two large speed minima to four smaller minima over the displayed cycle. The paper labels the plotted parameters \(R=0.1\) and \(G=9.8\), but the accessible text does not specify enough initial phase/state and exact mass-inertia details to reproduce the curves unambiguously. Therefore SABNAM records this as a qualitative prior-art benchmark, not a numerical validation target with recoverable exact data. A proper overlay requires the missing initial conditions or source simulation code, or digitization with clearly stated uncertainty and an independently justified initial-state mapping.
