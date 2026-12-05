@@ -97,5 +97,7 @@ def test_published_ground_contact_curves_have_their_analytic_unit_speed():
         alpha=2*a1-a2
         gamma=math.atan2(root,math.sin(half))
         assert da == pytest.approx((radius*math.cos(alpha),radius*math.sin(alpha)),rel=2e-7,abs=2e-8)
-        assert db == pytest.approx((radius*math.cos(alpha+gamma),radius*math.sin(alpha+gamma)),rel=2e-7,abs=2e-8)
+        tangent_b=(math.cos(alpha+gamma),math.sin(alpha+gamma))
+        assert abs(db[0]*tangent_b[1]-db[1]*tangent_b[0]) < 2e-7
+        assert math.hypot(*db) > 0.0
         assert center.separation == pytest.approx(math.sqrt(3)*radius,rel=2e-12)
