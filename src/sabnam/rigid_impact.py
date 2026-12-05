@@ -1,0 +1,190 @@
+"""Rigid frictionless simultaneous-impact resolver for a finite contact set.
+
+The solver uses a perfectly inelastic/restitution Newton normal law and an
+enumerated active-set solution of the associated finite-dimensional LCP.
+It does not include frictional impulses, persistent contact or event detection.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from itertools import combinations
+from math import isfinite, sqrt
+from typing import Iterable
+
+from .compliant_contact import RigidBodyState, _rotate, _transpose_rotate
+from .dynamics import _inverse_spd, _matrix3
+from .geometry import Vec3, _v3, cross, dot, mat_vec
+
+
+@dataclass(frozen=True)
+class ImpactContact:
+    body_point: Vec3
+    normal_world: Vec3
+
+
+@dataclass(frozen=True)
+class ImpactResult:
+    state_before: RigidBodyState
+    state_after: RigidBodyState
+    normal_impulses: tuple[float, ...]
+    preimpact_normal_speeds: tuple[float, ...]
+    postimpact_normal_speeds: tuple[float, ...]
+    kinetic_energy_before: float
+    kinetic_energy_after: float
+    active_contacts: tuple[int, ...]
+
+
+def _solve_linear(a, b, tolerance):
+    n = len(b)
+    aug = [list(map(float, a[i])) + [float(b[i])] for i in range(n)]
+    for col in range(n):
+        pivot = max(range(col, n), key=lambda row: abs(aug[row][col]))
+        if abs(aug[pivot][col]) <= tolerance:
+            raise ArithmeticError("singular active-set Delassus matrix")
+        aug[col], aug[pivot] = aug[pivot], aug[col]
+        scale = aug[col][col]
+        aug[col] = [x / scale for x in aug[col]]
+        for row in range(n):
+            if row == col:
+                continue
+            factor = aug[row][col]
+            if factor:
+                aug[row] = [x - factor*y for x, y in zip(aug[row], aug[col])]
+    return tuple(aug[i][-1] for i in range(n))
+
+
+def _world_inertia(q, inertia_body):
+    columns = tuple(_rotate(q, axis) for axis in ((1.,0.,0.),(0.,1.,0.),(0.,0.,1.)))
+    r = tuple(tuple(columns[j][i] for j in range(3)) for i in range(3))
+    temp = tuple(tuple(sum(r[i][k]*inertia_body[k][j] for k in range(3))
+                       for j in range(3)) for i in range(3))
+    return tuple(tuple(sum(temp[i][k]*r[j][k] for k in range(3))
+                       for j in range(3)) for i in range(3))
+
+
+def _energy(state, mass, inertia_body):
+    linear = 0.5 * mass * dot(state.linear_velocity, state.linear_velocity)
+    angular = 0.5 * dot(state.angular_velocity_body,
+                        mat_vec(inertia_body, state.angular_velocity_body))
+    return linear + angular
+
+
+def resolve_frictionless_simultaneous_impact(
+    state: RigidBodyState,
+    *,
+    mass: float,
+    inertia_body: Iterable[Iterable[float]],
+    contacts: Iterable[ImpactContact],
+    restitution: float = 0.0,
+    tolerance: float = 1e-10,
+) -> ImpactResult:
+    """Resolve a finite simultaneous rigid-body impact using normal impulses.
+
+    Each contact has a body-fixed point and an outward world normal. The
+    restitution coefficient is Newton's scalar e in [0,1]. The LCP is solved
+    by exhaustive active-set enumeration (at most 16 contacts), selecting the
+    first feasible independent active set in lexicographic order. This
+    deterministic convention handles redundant-contact non-uniqueness but is
+    not a frictional or universally physical impact-selection principle.
+    """
+    mass, e, tol = float(mass), float(restitution), float(tolerance)
+    if not isfinite(mass) or mass <= 0:
+        raise ValueError("mass must be finite and positive")
+    if not isfinite(e) or not 0 <= e <= 1:
+        raise ValueError("restitution must lie in [0, 1]")
+    if not isfinite(tol) or tol <= 0:
+        raise ValueError("tolerance must be finite and positive")
+    inertia = _matrix3(inertia_body)
+    inverse_body = _inverse_spd(inertia)
+    q = tuple(float(x) for x in state.orientation)
+    if len(q) != 4 or not all(isfinite(x) for x in q):
+        raise ValueError("orientation must be a finite scalar-first quaternion")
+    qnorm = sqrt(sum(x*x for x in q))
+    if qnorm <= 1e-14:
+        raise ValueError("orientation quaternion must be nonzero")
+    q = tuple(x/qnorm for x in q)
+    points = tuple(_v3(c.body_point) for c in contacts)
+    normals = []
+    for c in contacts:
+        n = _v3(c.normal_world)
+        length = sqrt(dot(n, n))
+        if length <= 1e-14:
+            raise ValueError("impact normals must be nonzero")
+        normals.append(tuple(x/length for x in n))
+    if not points or len(points) != len(normals):
+        raise ValueError("at least one impact contact is required")
+    count = len(points)
+    if count > 16:
+        raise ValueError("active-set enumeration is limited to 16 simultaneous contacts")
+
+    r_world = tuple(_rotate(q, b) for b in points)
+    omega_world = _rotate(q, _v3(state.angular_velocity_body))
+    inertia_world = _world_inertia(q, inertia)
+    inverse_world = _inverse_spd(inertia_world)
+    rows = []
+    pre = []
+    for r, n in zip(r_world, normals):
+        angular_row = cross(r, n)
+        rows.append(tuple(n) + tuple(angular_row))
+        velocity_at_contact = tuple(state.linear_velocity[i] +
+                                    cross(omega_world, r)[i] for i in range(3))
+        pre.append(dot(n, velocity_at_contact))
+
+    def apply_inverse(row):
+        linear = tuple(row[:3])
+        angular = tuple(row[3:])
+        il = tuple(x/mass for x in linear)
+        ia = mat_vec(inverse_world, angular)
+        return il + ia
+
+    minv_rows = tuple(apply_inverse(row) for row in rows)
+    W = tuple(tuple(sum(rows[i][k]*minv_rows[j][k] for k in range(6))
+                    for j in range(count)) for i in range(count))
+    qvec = tuple((1.0 + e)*x for x in pre)
+
+    chosen = None
+    chosen_active = ()
+    for size in range(count + 1):
+        for active in combinations(range(count), size):
+            impulses = [0.0] * count
+            if active:
+                sub = tuple(tuple(W[i][j] for j in active) for i in active)
+                rhs = tuple(-qvec[i] for i in active)
+                try:
+                    values = _solve_linear(sub, rhs, tol)
+                except ArithmeticError:
+                    continue
+                if any(x < -tol for x in values):
+                    continue
+                for i, value in zip(active, values):
+                    impulses[i] = max(0.0, value)
+            post = tuple(pre[i] + sum(W[i][j]*impulses[j] for j in range(count))
+                         for i in range(count))
+            if all(x >= -tol for x in post) and all(
+                impulses[i] <= tol or abs(post[i]) <= 10*tol
+                for i in range(count)
+            ):
+                chosen = tuple(impulses)
+                chosen_active = active
+                break
+        if chosen is not None:
+            break
+    if chosen is None:
+        raise RuntimeError("no feasible independent active set found for impact LCP")
+
+    delta_generalized = tuple(sum(minv_rows[j][k]*chosen[j] for j in range(count))
+                              for k in range(6))
+    v_after = tuple(state.linear_velocity[i] + delta_generalized[i] for i in range(3))
+    omega_after_world = tuple(omega_world[i] + delta_generalized[i+3] for i in range(3))
+    omega_after_body = _transpose_rotate(q, omega_after_world)
+    before = RigidBodyState(_v3(state.position), q, _v3(state.linear_velocity),
+                            _v3(state.angular_velocity_body))
+    after = RigidBodyState(before.position, q, v_after, omega_after_body)
+    post_speeds = tuple(pre[i] + sum(W[i][j]*chosen[j] for j in range(count))
+                        for i in range(count))
+    ke_before = _energy(before, mass, inertia)
+    ke_after = _energy(after, mass, inertia)
+    if ke_after > ke_before + 100*tol*max(1.0, ke_before):
+        raise RuntimeError("impact solution violates the expected non-increase of kinetic energy")
+    return ImpactResult(before, after, chosen, tuple(pre), post_speeds,
+                        ke_before, ke_after, chosen_active)
