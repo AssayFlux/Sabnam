@@ -2,78 +2,124 @@
 
 **Author:** Md Safarujjaman  
 **Affiliation:** Independent research; AssayFlux  
-**Version:** Preliminary concept note, 0.1  
+**Version:** Preliminary concept note, 0.2  
 **Status:** Research proposal, not a peer-reviewed paper
 
 ## Abstract
 
-This note proposes SABNAM (working expansion: *Spatial Algebraic Basis for Nonlinear Analysis of Motion*) as a research programme motivated by the geometry and rolling motion of the oloid. The programme aims to investigate coupled spatial, algebraic, and complex-valued states evolving under continuous transformations, with particular attention to reversibility and conserved quantities. A standard complex rotation flow is presented as a baseline example. The note does not claim a new mathematical structure, theorem, or cryptographic primitive. Its purpose is to define research questions, a staged methodology, and criteria for establishing mathematical novelty.
+This note proposes SABNAM (working expansion: *Spatial Algebraic Basis for Nonlinear Analysis of Motion*) as a research programme motivated by spatial geometry and the rolling motion of the oloid. The programme investigates whether a spatial configuration can be paired with an internal algebraic state and whether meaningful transformations can later be defined on the combined state. Step 1 specifies a candidate product state space \(SE(3)\times\mathbb C^m\). This construction uses established rigid-body geometry and complex vector spaces; it is not claimed as a novel mathematical structure. No new algebra, evolution law, theorem, invariant, or cryptographic primitive is claimed. The purpose of this note is to state the research questions and the criteria by which future contributions will be assessed.
 
 ## 1. Motivation
 
-The oloid provides a concrete geometric object whose rolling motion connects shape, orientation, contact geometry, and time evolution. Existing work has studied its geometry and kinematics; therefore, the oloid itself and its rolling behaviour are not claimed here as new. SABNAM asks whether this geometric inspiration can motivate a carefully defined framework for studying continuous transformations of coupled geometric and algebraic states.
+The oloid provides a concrete geometric object whose rolling motion connects shape, orientation, contact geometry, and time evolution. Existing work has studied its geometry and kinematics; therefore, the oloid itself and its rolling behaviour are not claimed here as new. SABNAM asks whether this geometric inspiration can motivate a carefully defined framework for studying transformations of coupled geometric and algebraic states.
 
 ## 2. Research objectives
 
-The initial objectives are:
+1. Define a state space combining rigid-body pose and internal algebraic variables.
+2. Determine whether an additional algebraic structure on the internal variables is mathematically justified.
+3. Specify any interaction between geometry and internal state.
+4. Define transformations and establish conditions for existence, uniqueness and reversibility.
+5. Identify candidate invariants and prove whether they are preserved.
+6. Build reproducible computational experiments.
+7. Assess applications only after the underlying mathematics is clear.
 
-1. Define a state space combining position, orientation, and algebraic variables.
-2. Specify continuous evolution laws on that state space.
-3. Establish conditions under which the evolution is unique and reversible.
-4. Identify candidate invariants and prove whether they are preserved.
-5. Build reproducible computational experiments.
-6. Assess whether any resulting mathematical problem has a useful application, without presuming cryptographic hardness.
+## 3. Step 1: candidate state space
 
-## 3. Preliminary mathematical language
+### 3.1 Reference body
 
-Let a candidate state be
+In body coordinates \((x,y,z)\), take the unit-radius generating circles
 
-    X(t) = (q(t), R(t), z(t), p(t)),
+\[
+\begin{aligned}
+C_1&=\{(x,y,z):x^2+(y+\tfrac12)^2=1,\ z=0\},\\
+C_2&=\{(x,y,z):x=0,\ (y-\tfrac12)^2+z^2=1\}.
+\end{aligned}
+\]
 
-where q is a position vector, R is an orientation representation, z is a complex-valued variable, and p denotes optional auxiliary variables. A candidate evolution law is
+Let
 
-    dX/dt = V(X), for an autonomous system.
+\[
+B=\operatorname{conv}(C_1\cup C_2).
+\]
 
-Where existence and uniqueness conditions hold, denote the solution map by Phi_t. A flow satisfies
+This is the reference oloid solid. The construction is established geometry; its coordinate representation is a chosen convention and must be checked against the primary geometric literature.
 
-    Phi_(t+s) = Phi_t o Phi_s
+### 3.2 Spatial pose
 
-on its valid domain. If negative-time evolution exists and is unique, then
+A rigid pose is \(T=(R,p)\), where
 
-    Phi_(-t) o Phi_t = Id.
-
-These equations summarize standard theory of flows. A future SABNAM contribution would need to define a specific state space and vector field and prove a genuinely new property, not merely restate these identities.
-
-## 4. Baseline example: complex rotation
-
-Consider
-
-    dz/dt = i * omega * z,     omega in R.
-
-The solution is
-
-    z(t) = z(0) exp(i omega t).
-
-It has the properties
-
-    |z(t)| = |z(0)|
+\[
+R\in SO(3),\qquad p\in\mathbb R^3,
+\]
 
 and
 
-    z(0) = z(t) exp(-i omega t).
+\[
+SO(3)=\{R\in\mathbb R^{3\times3}:R^TR=I_3,\det R=1\}.
+\]
 
-This example illustrates continuous evolution, magnitude preservation, and exact analytic reversibility. It is standard mathematics and serves only as a reference test for the software.
+A body point \(b\in B\) has world position
 
-## 5. Proposed investigation
+\[
+x=Rb+p.
+\]
 
-The research will examine whether the complex state can be coupled to geometric orientation and oloid-inspired configuration variables. Candidate questions include:
+The pose space is \(SE(3)=SO(3)\ltimes\mathbb R^3\), a six-dimensional real smooth manifold.
 
-- Which configuration space correctly represents the oloid's pose?
-- What constraints describe rolling without slipping?
-- Can a coupled evolution law be written intrinsically on that configuration space?
-- Which quantities, if any, are conserved?
-- Under what assumptions is the evolution invertible?
-- Does the resulting system reduce to a known model or reveal a distinct theorem?
+### 3.3 Internal state
+
+For a fixed integer \(m\geq1\), let
+
+\[
+z=(z_1,\ldots,z_m)\in\mathbb C^m.
+\]
+
+At this stage \(\mathbb C^m\) is only a complex vector space. No new multiplication, norm, physical meaning, or coupling is assumed.
+
+### 3.4 Proposed definition
+
+Define the candidate state space and state by
+
+\[
+\boxed{\mathcal M_m=SE(3)\times\mathbb C^m,\qquad
+\mathsf X=(T,z).}
+\]
+
+Since \(\dim_{\mathbb R}SE(3)=6\) and \(\dim_{\mathbb R}\mathbb C^m=2m\),
+
+\[
+\dim_{\mathbb R}\mathcal M_m=6+2m.
+\]
+
+This is a proposed modelling definition using standard ingredients, not a novelty claim. It specifies configuration plus internal data. It does not yet specify dynamics, rolling constraints, or a complete second-order mechanical state.
+
+## 4. What remains undefined
+
+The following are deliberately left for later work:
+
+- whether the internal state should remain \(\mathbb C^m\) or carry an additional algebraic operation;
+- whether and how the internal state should interact with the geometric pose;
+- which transformations are admissible;
+- whether an evolution exists uniquely;
+- whether inverse evolution or nontrivial invariants exist.
+
+These questions must be answered through definitions, literature comparison, examples, proof and counterexample testing.
+
+## 5. Baseline example: complex rotation
+
+Consider the standard equation
+
+\[
+\frac{dz}{dt}=i\omega z,\qquad \omega\in\mathbb R.
+\]
+
+Its solution is
+
+\[
+z(t)=z(0)e^{i\omega t}.
+\]
+
+It preserves \(|z|\) and is reversed by evolving for negative time. This is established mathematics and serves only as a reference test for the software. It is not an original SABNAM equation.
 
 ## 6. Computational methodology
 
@@ -85,14 +131,15 @@ Reversibility alone is not a cryptographic hardness assumption: an invertible tr
 
 ## 8. Conclusion
 
-SABNAM is proposed as a structured research programme, not as an established mathematical discipline. Its first task is to define an oloid-inspired geometric state model and investigate its continuous reversible dynamics. Novelty will be claimed only after comparison with existing literature and proof of original results.
+Step 1 establishes a candidate state space \(SE(3)\times\mathbb C^m\) as a precise starting point for the research. It does not establish a new algebra or a new mathematical theory. The next task is to justify an internal algebraic structure and determine whether a meaningful interaction with geometry can be defined.
 
 ## References and starting literature
 
 1. H. Dirnböck and H. Stachel, “The Development of the Oloid,” *Journal for Geometry and Graphics* (1997). The work studies analytic properties and rolling of the oloid.
 2. A. S. Kuleshov, M. Hubbard, D. L. Peterson, and G. Gede, “Motion of the Oloid-toy,” ENOC 2011. Kinematic analysis and dynamic simulation of oloid motion. [Conference paper PDF](https://istina.fnkcrr.ru/download/9649068/1uYAqh%3AwJXo4KRDp1SghqmJAA6senpAi1HbTWGC91raWUhBqMo/).
 3. Y. I. Sobolev et al., “Solid-body trajectoids shaped to roll along desired pathways,” *Nature* 620, 310–315 (2023), DOI: [10.1038/s41586-023-06306-y](https://doi.org/10.1038/s41586-023-06306-y). Related work on rolling bodies and prescribed trajectories.
-4. Standard references on ordinary differential equations, dynamical systems, Lie groups, and geometric mechanics should be added after the literature review is completed.
+4. Standard references on Lie groups and rigid-body kinematics for \(SO(3)\) and \(SE(3)\).
+5. Standard references on complex vector spaces and smooth product manifolds.
 
 ---
 This manuscript is an initial project proposal. It is not ready to be represented as a completed discovery or submitted as a results paper.
