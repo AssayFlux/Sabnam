@@ -48,7 +48,7 @@ def test_contact_wrench_sums_force_and_moment_about_com():
 
 def test_sticking_contact_velocity_residual():
     residual = sticking_contact_residual(
-        (0, 1, 0), (0, 0, 1), (0, 0, 0), (1, 0, 0)
+        (0, -1, 0), (0, 0, 1), (0, 0, 0), (1, 0, 0)
     )
     assert residual == pytest.approx((0, 0, 0))
 
