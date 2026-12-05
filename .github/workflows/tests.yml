@@ -35,6 +35,7 @@ jobs:
           python examples/oloid_contact_reactions.py
           python examples/oloid_3d_pose.py
           python examples/published_kinematics_validation.py
+          python examples/extended_contact_branch.py
       - name: Build distributions
         if: matrix.python-version == '3.12'
         run: python -m build
