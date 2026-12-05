@@ -13,70 +13,67 @@ This is deliberately a **general rigid-body equation layer**. It does not yet so
 
 ## 2. Frames and state
 
-Let the centre-of-mass state be ((c,v,R,omega)), where:
-- (c,vinmathbb R^3) are world-frame centre-of-mass position and velocity;
-- (Rin SO(3)) maps body coordinates to world coordinates;
-- (omegainmathbb R^3) is world-frame angular velocity;
-- (m>0) is total mass;
-- (I_b) is the constant symmetric positive-definite inertia tensor about the centre of mass, expressed in body coordinates.
+Let the centre-of-mass state be \((c,v,R,\omega)\), where:
+- \(c,v\in\mathbb R^3\) are world-frame centre-of-mass position and velocity;
+- \(R\in SO(3)\) maps body coordinates to world coordinates;
+- \(\omega\in\mathbb R^3\) is world-frame angular velocity;
+- \(m>0\) is total mass;
+- \(I_b\) is the constant symmetric positive-definite inertia tensor about the centre of mass, expressed in body coordinates.
 
 Then
-[
-I_w=R I_b R^T,qquad H_w=I_womega.
-]
-For total applied force (F_a), applied torque (	au_a) about the centre of mass, and gravitational acceleration (g),
-[
-mdot v=F_a+mg,
-]
-[
-rac{d}{dt}(I_womega)+omega	imes(I_womega)=	au_a
-]
-is not the correct expanded form if the first derivative is interpreted as the full spatial derivative of angular momentum. The unambiguous world-frame balance is
-[
-oxed{dot H_w+omega	imes H_w=	au_a,quad H_w=I_womega.}
-]
-Thus
-[
-oxed{dotomega=I_w^{-1}left(	au_a-omega	imes(I_womega)ight).}
-]
+\[
+I_w=R I_b R^T,\qquad H_w=I_w\omega.
+\]
+For total applied force \(F_a\), applied torque \(\tau_a\) about the centre of mass, and gravitational acceleration \(g\), the world-frame balance laws are
+\[
+m\dot v=F_a+mg,\qquad \dot H_w=\tau_a.
+\]
+Since \(I_w\) changes with orientation, differentiating \(H_w=I_w\omega\) gives
+\[
+\dot I_w\,\omega=\omega\times(I_w\omega).
+\]
+Therefore
+\[
+\boxed{\dot\omega=I_w^{-1}\left(\tau_a-\omega\times(I_w\omega)\right).}
+\]
 The pose kinematics are
-[
-dot c=v,qquad dot R=widehatomega R.
-]
+\[
+\dot c=v,\qquad \dot R=\widehat\omega R.
+\]
 
-The implementation returns ((dot v,dotomega)), the net force and the applied torque. Gravity is included in the net force. The inertia tensor is rotated into the world frame before solving the angular equation.
+The implementation returns \((\dot v,\dot\omega)\), the net force and the applied torque. Gravity is included in the net force. The inertia tensor is rotated into the world frame before solving the angular equation.
 
 ## 3. Contact forces as an external wrench
 
-For point forces (f_j) applied at world positions (x_j), the resultant wrench about the centre of mass is
-[
-F_c=sum_j f_j,qquad
-	au_c=sum_j(x_j-c)	imes f_j.
-]
-The implementation's `contact_wrench` function evaluates this finite sum. For a distributed traction density (f(s)) over a contact segment (S), the continuum expression is
-[
-F_c=int_S f(s),ds,qquad
-	au_c=int_S(x(s)-c)	imes f(s),ds.
-]
+For point forces \(f_j\) applied at world positions \(x_j\), the resultant wrench about the centre of mass is
+\[
+F_c=\sum_j f_j,\qquad
+\tau_c=\sum_j(x_j-c)\times f_j.
+\]
+The implementation's contact_wrench function evaluates this finite sum. For a distributed traction density \(f(s)\) over a contact segment \(S\), the continuum expression is
+\[
+F_c=\int_S f(s)\,ds,\qquad
+\tau_c=\int_S(x(s)-c)\times f(s)\,ds.
+\]
 A finite endpoint-force approximation is a modelling choice, not an exact representation of arbitrary distributed traction.
 
 ## 4. Sticking kinematics and unilateral contact
 
-For a contact material point at (x_j), its world velocity is
-[
-v_j=v+omega	imes(x_j-c).
-]
+For a contact material point at \(x_j\), its world velocity is
+\[
+v_j=v+\omega\times(x_j-c).
+\]
 Ideal sticking requires
-[
-oxed{v+omega	imes(x_j-c)=0.}
-]
-This is implemented as `sticking_contact_residual`. For a segment, the condition must hold at every point of the segment; because the residual is affine along a straight segment, checking both endpoints is sufficient for a rigid body.
+\[
+\boxed{v+\omega\times(x_j-c)=0.}
+\]
+This is implemented as sticking_contact_residual. For a segment, the condition must hold at every point of the segment; because the residual is affine along a straight segment, checking both endpoints is sufficient for a rigid body.
 
 A physical contact solver must additionally impose:
-- nonnegative normal reaction (Nge0);
-- nonnegative gap (gge0);
-- complementarity (Ng=0);
-- a friction law, for example (|f_t|lemu N) for Coulomb static friction;
+- nonnegative normal reaction \(N\ge0\);
+- nonnegative gap \(g\ge0\);
+- complementarity \(Ng=0\);
+- a friction law, for example \(\|f_t\|\le\mu N\) for Coulomb static friction;
 - impact/restitution rules when a contact is created or lost.
 
 For a segment contact, a traction distribution or a justified finite-dimensional contact-force parameterization is required. The rigid-body equations alone do not determine that distribution.
@@ -86,7 +83,7 @@ For a segment contact, a traction distribution or a justified finite-dimensional
 Established standard mechanics:
 - Newton's translational balance;
 - Euler's angular-momentum balance;
-- transformation (I_w=RI_bR^T);
+- transformation \(I_w=RI_bR^T\);
 - point-contact velocity and wrench summation.
 
 SABNAM implementation choices:
