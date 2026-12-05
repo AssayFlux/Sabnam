@@ -93,9 +93,9 @@ Since \(\dim_{\mathbb R}SE(3)=6\) and \(\dim_{\mathbb R}\mathbb C^m=2m\),
 
 This is a proposed modelling definition using standard ingredients, not a novelty claim. It specifies configuration plus internal data. It does not yet specify dynamics, rolling constraints, or a complete second-order mechanical state.
 
-## 4. What remains undefined
+## 4. Questions left open at the initial proposal stage
 
-The following are deliberately left for later work:
+At the time of the initial state-space proposal, the following questions were deliberately left for later work. The subsequent Step 2 and Step 3 sections below record the reference choices made since then; the deeper novelty questions remain open.
 
 - whether the internal state should remain \(\mathbb C^m\) or carry an additional algebraic operation;
 - whether and how the internal state should interact with the geometric pose;
