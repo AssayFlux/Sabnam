@@ -174,3 +174,14 @@ Updated status:
 - **Cryptographic hardness/security:** not started.
 
 The document is a mathematical specification and theorem note. No implementation, physical experiment, or cryptographic primitive is implied by its existence.
+
+
+## 12. Step 1 numerical engine and rigid normal-impact implementation — 2026-12-05
+
+The Alpha branch now contains:
+- adaptive RK4 step-doubling integration for the regularized compliant finite-site ODE;
+- an N/2N/4N refinement diagnostic and analytic free-fall regression;
+- a finite-contact frictionless simultaneous Newton-restitution impact LCP solver, with an energy inequality and deterministic active-set tie-break for redundant contacts;
+- tests and worked examples for the new numerical components.
+
+The exact scope and equations are recorded in research/STEP_1_MECHANICS_COMPLETION.md. The new rigid impact map is instantaneous and normal-only. It does not close the full hybrid-contact gate: frictional impact, persistent rigid contact, exact static friction, stick/slip transitions, event localization and scalable contact selection remain open. Independent solver benchmarking and actual specimen validation are also open.
