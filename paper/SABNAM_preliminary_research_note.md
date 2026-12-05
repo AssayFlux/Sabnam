@@ -32,7 +32,7 @@ Let a candidate state be
 
 where q is a position vector, R is an orientation representation, z is a complex-valued variable, and p denotes optional auxiliary variables. A candidate evolution law is
 
-    dX/dt = V(X,t).
+    dX/dt = V(X), for an autonomous system.
 
 Where existence and uniqueness conditions hold, denote the solution map by Phi_t. A flow satisfies
 
@@ -90,8 +90,8 @@ SABNAM is proposed as a structured research programme, not as an established mat
 ## References and starting literature
 
 1. H. Dirnböck and H. Stachel, “The Development of the Oloid,” *Journal for Geometry and Graphics* (1997). The work studies analytic properties and rolling of the oloid.
-2. A. S. Kuleshov, M. Hubbard, D. L. Peterson, and G. Gede, “Motion of the Oloid-toy,” ENOC 2011. Kinematic analysis and dynamic simulation of oloid motion.
-3. Y. I. Sobolev et al., “Solid-body trajectoids shaped to roll along desired pathways,” *Nature* 620, 310–315 (2023), DOI: 10.1038/s41586-023-06306-y. Related work on rolling bodies and prescribed trajectories.
+2. A. S. Kuleshov, M. Hubbard, D. L. Peterson, and G. Gede, “Motion of the Oloid-toy,” ENOC 2011. Kinematic analysis and dynamic simulation of oloid motion. [Conference paper PDF](https://istina.fnkcrr.ru/download/9649068/1uYAqh%3AwJXo4KRDp1SghqmJAA6senpAi1HbTWGC91raWUhBqMo/).
+3. Y. I. Sobolev et al., “Solid-body trajectoids shaped to roll along desired pathways,” *Nature* 620, 310–315 (2023), DOI: [10.1038/s41586-023-06306-y](https://doi.org/10.1038/s41586-023-06306-y). Related work on rolling bodies and prescribed trajectories.
 4. Standard references on ordinary differential equations, dynamical systems, Lie groups, and geometric mechanics should be added after the literature review is completed.
 
 ---
