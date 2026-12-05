@@ -34,23 +34,32 @@ class ImpactResult:
     active_contacts: tuple[int, ...]
 
 
-def _solve_linear(a, b, tolerance):
+def _solve_linear(a, b):
+    """Solve a small dense system with scale-relative pivot rejection."""
     n = len(b)
-    aug = [list(map(float, a[i])) + [float(b[i])] for i in range(n)]
+    matrix_scale = max((abs(float(x)) for row in a for x in row), default=0.0)
+    if not isfinite(matrix_scale) or matrix_scale == 0.0:
+        raise ArithmeticError("singular active-set Delassus matrix")
+    aug = [[float(x) / matrix_scale for x in a[i]] +
+           [float(b[i]) / matrix_scale] for i in range(n)]
+    pivot_floor = 64.0 * 2.220446049250313e-16 * max(1, n)
     for col in range(n):
         pivot = max(range(col, n), key=lambda row: abs(aug[row][col]))
-        if abs(aug[pivot][col]) <= tolerance:
-            raise ArithmeticError("singular active-set Delassus matrix")
+        if abs(aug[pivot][col]) <= pivot_floor:
+            raise ArithmeticError("singular or numerically rank-deficient active-set matrix")
         aug[col], aug[pivot] = aug[pivot], aug[col]
-        scale = aug[col][col]
-        aug[col] = [x / scale for x in aug[col]]
+        diagonal = aug[col][col]
+        aug[col] = [x / diagonal for x in aug[col]]
         for row in range(n):
             if row == col:
                 continue
             factor = aug[row][col]
             if factor:
                 aug[row] = [x - factor*y for x, y in zip(aug[row], aug[col])]
-    return tuple(aug[i][-1] for i in range(n))
+    result = tuple(aug[i][-1] for i in range(n))
+    if not all(isfinite(x) for x in result):
+        raise ArithmeticError("non-finite active-set solution")
+    return result
 
 
 def _world_inertia(q, inertia_body):
@@ -146,6 +155,13 @@ def resolve_frictionless_simultaneous_impact(
                     for j in range(count)) for i in range(count))
     qvec = tuple((1.0 + e)*x for x in pre)
 
+    speed_scale = max(1.0, *(abs(x) for x in pre))
+    velocity_tol = tol * speed_scale
+    characteristic_length = max((sqrt(dot(r, r)) for r in r_world), default=0.0)
+    inertia_scale = max(abs(inertia[i][i]) for i in range(3))
+    effective_mass_scale = max(mass, inertia_scale / max(characteristic_length**2, 1e-24))
+    impulse_tol = tol * max(1.0, effective_mass_scale * speed_scale)
+
     chosen = None
     chosen_active = ()
     for size in range(count + 1):
@@ -155,18 +171,18 @@ def resolve_frictionless_simultaneous_impact(
                 sub = tuple(tuple(W[i][j] for j in active) for i in active)
                 rhs = tuple(-qvec[i] for i in active)
                 try:
-                    values = _solve_linear(sub, rhs, tol)
+                    values = _solve_linear(sub, rhs)
                 except ArithmeticError:
                     continue
-                if any(x < -tol for x in values):
+                if any(x < -impulse_tol for x in values):
                     continue
                 for i, value in zip(active, values):
                     impulses[i] = max(0.0, value)
             post = tuple(pre[i] + sum(W[i][j]*impulses[j] for j in range(count))
                          for i in range(count))
             lcp_residual = tuple(post[i] + e*pre[i] for i in range(count))
-            if all(x >= -tol for x in lcp_residual) and all(
-                impulses[i] <= tol or abs(lcp_residual[i]) <= 10*tol
+            if all(x >= -velocity_tol for x in lcp_residual) and all(
+                impulses[i] <= impulse_tol or abs(lcp_residual[i]) <= 10*velocity_tol
                 for i in range(count)
             ):
                 chosen = tuple(impulses)
