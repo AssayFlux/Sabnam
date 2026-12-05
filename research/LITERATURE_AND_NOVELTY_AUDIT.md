@@ -369,3 +369,14 @@ using the standard integral \(\int_0^{2\pi}(4-3\sin^2\chi)^{-1}d\chi=\pi\). Ther
 The API \`oloid_extended_contact_axis_turning_density\` is checked against finite-difference derivatives of the contact frame and a full-cycle quadrature. The corresponding code/test commit passed 153 tests across Python 3.10–3.13, all examples, and distribution/Twine validation (CI run 47534383925).
 
 **Novelty boundary:** this is a branch-specific kinematic calculation. Geometric phase, holonomy and nonholonomic reconstruction are established subjects, as discussed in Section 17. The zero integral is not evidence of a new general topological invariant. It also does not imply physical reachability for all initial states: the signed-branch reaction diagnostic includes a negative-normal counterexample.
+
+
+## 19. Pointwise unilateral speed interval (2026-12-05 update)
+
+At fixed \(\chi\), the reduced Newton–Euler reaction equations give
+\[
+N_i(\chi,u,G)=G A_i(\chi)+u^2B_i(\chi),\quad i\in\{A,B\}.
+\]
+The two coefficients are evaluated from unit-gravity/rest and zero-gravity/unit-speed states. Intersecting \(N_A,N_B\ge0\) yields an exact pointwise interval in absolute arc speed for nonnegative endpoint normal reactions. The package implements this interval for both declared mass models and tests the decomposition and threshold behavior.
+
+This is a model-specific admissibility diagnostic, not a new general mechanics principle. It does not include Coulomb friction, impacts or a time-dependent complementarity solver. A trajectory must stay inside the pointwise interval at every \(\chi\), and the required friction must separately be below a measured material coefficient. If the interval becomes empty or the actual speed exits it, the segment-contact branch is physically inadmissible at that state and a different active contact/free-flight mode must be derived.
