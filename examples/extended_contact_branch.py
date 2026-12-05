@@ -44,6 +44,8 @@ for mass_model in ("solid", "thin_lamina"):
     print("maximum energy drift:", energy_drift)
     print("maximum contact gap:", max_gap)
     print("maximum contact no-slip residual:", max_no_slip)
+    print("minimum sampled normal reaction:", min(min(pair) for pair in trajectory.normal_reactions))
+    print("maximum sampled friction demand:", max(trajectory.minimum_friction_coefficient))
     print("contact A continuity error:", math.dist(before.body_contact_a, after.body_contact_a))
     print("contact B continuity error:", math.dist(before.body_contact_b, after.body_contact_b))
     print("support-normal continuity error:", math.dist(before.body_support_normal, after.body_support_normal))
