@@ -7,9 +7,9 @@
 
 ## 1. Purpose and scope
 
-The previous reference model specifies ideal no-slip kinematics but supplies angular velocity as input. It therefore cannot predict motion from gravity and contact forces. This note adds the standard Newton–Euler baseline needed before a force-driven oloid model can be claimed.
+The previous reference model specifies ideal no-slip kinematics but supplies angular velocity as input. It therefore cannot predict motion from gravity and contact forces. This note adds the standard Newton–Euler baseline. A separate reduced-branch routine now reconstructs two-contact reactions from the selected Lagrangian model; it is documented in SABNAM_OLOID_REDUCED_LAGRANGIAN.md and does not close the general 3D contact problem.
 
-This is deliberately a **general rigid-body equation layer**. It does not yet solve the oloid's unilateral contact, distributed segment traction, friction cone, impacts, or contact-mode transitions. The module accepts an externally determined wrench. It must not be described as a complete oloid simulator. A separate reduced one-coordinate Lagrangian for a two-uniform-thin-lamina idealization is documented in SABNAM_OLOID_REDUCED_LAGRANGIAN.md; it is not a general contact-force solution.
+This is deliberately a **general rigid-body equation layer**. It does not yet solve the oloid's unilateral contact, distributed segment traction, friction cone, impacts, or contact-mode transitions. The generic Newton–Euler module accepts an externally determined wrench. It must not be described as a complete oloid simulator. The separate reduced branch computes ideal two-contact reactions and minimum Coulomb demand for two specified mass models, then reconstructs a 3D pose; it does not handle unilateral mode changes, impacts or arbitrary segment traction.
 
 ## 2. Frames and state
 
@@ -94,7 +94,7 @@ SABNAM implementation choices:
 
 Not established:
 - the mass and inertia tensor of a specified manufactured or homogeneous oloid;
-- a closed contact-force solution for its segment contact;
+- a general closed contact-force solution for arbitrary segment traction (a reduced two-point branch diagnostic now exists);
 - static/dynamic friction feasibility;
 - the hybrid point/segment contact transition law;
 - a force-driven oloid trajectory or energy-conservation result;
