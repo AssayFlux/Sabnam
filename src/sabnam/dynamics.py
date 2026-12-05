@@ -29,12 +29,17 @@ def _matrix3(value: Iterable[Iterable[float]]) -> Mat3:
 
 
 def _inverse_spd(a: Mat3, tol: float = 1e-12) -> Mat3:
-    """Invert a symmetric positive-definite 3x3 matrix."""
-    if any(abs(a[i][j] - a[j][i]) > tol for i in range(3) for j in range(3)):
+    """Invert a symmetric positive-definite 3x3 matrix with scale-aware checks."""
+    if any(abs(a[i][j] - a[j][i]) > tol*max(1.0, abs(a[i][j]), abs(a[j][i]))
+           for i in range(3) for j in range(3)):
         raise ValueError("inertia tensor must be symmetric")
-    a00, a01, a02 = a[0]
-    a10, a11, a12 = a[1]
-    a20, a21, a22 = a[2]
+    scale = max(abs(value) for row in a for value in row)
+    if scale == 0.0:
+        raise ValueError("inertia tensor must be positive definite")
+    b = tuple(tuple(value/scale for value in row) for row in a)
+    a00, a01, a02 = b[0]
+    a10, a11, a12 = b[1]
+    a20, a21, a22 = b[2]
     c00 = a11*a22 - a12*a21
     c01 = a12*a20 - a10*a22
     c02 = a10*a21 - a11*a20
@@ -48,10 +53,10 @@ def _inverse_spd(a: Mat3, tol: float = 1e-12) -> Mat3:
     minor2 = a00*a11 - a01*a10
     if a00 <= tol or minor2 <= tol or det <= tol:
         raise ValueError("inertia tensor must be positive definite")
-    return tuple(tuple(x/det for x in row) for row in (
+    inverse_scaled = tuple(tuple(x/det for x in row) for row in (
         (c00, c10, c20), (c01, c11, c21), (c02, c12, c22)
-    ))  # type: ignore[return-value]
-
+    ))
+    return tuple(tuple(x/scale for x in row) for row in inverse_scaled)  # type: ignore[return-value]
 
 @dataclass(frozen=True)
 class NewtonEulerAcceleration:
