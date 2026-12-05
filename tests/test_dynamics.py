@@ -66,3 +66,15 @@ def test_rejects_nonphysical_mass_and_inertia():
             1, ((1, 0, 0), (0, 1, 0), (0, 0, 0)),
             IDENTITY, (0, 0, 0), (0, 0, 0),
         )
+
+
+
+def test_world_inertia_rotates_with_body_orientation():
+    quarter_turn = ((0, -1, 0), (1, 0, 0), (0, 0, 1))
+    inertia = ((2, 0, 0), (0, 3, 0), (0, 0, 4))
+    result = newton_euler_acceleration(
+        1, inertia, quarter_turn, (0, 0, 0), (0, 0, 0), (2, 0, 0),
+        gravity_world=(0, 0, 0),
+    )
+    # A quarter-turn maps the body y principal axis to world -x, so I_world,xx=3.
+    assert result.angular == pytest.approx((2/3, 0, 0))
