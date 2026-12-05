@@ -295,7 +295,7 @@ The absolute value is required in the positive metric, while the signed \(\theta
 
 A regular pointwise reaction diagnostic is also implemented on the signed branch. It uses the analytic metric derivative, differentiates the finite body twist, reconstructs the required contact wrench, and solves the one-dimensional endpoint-force self-stress split. The implementation checks wrench compatibility and reports the two normal reactions and minimum local Coulomb coefficient. Tests compare the metric derivative with finite differences, check wrench closure, and compare the scalar friction minimizer with an independent 1001-point grid.
 
-This closes the reduced-coordinate and kinematic continuation through the square-root endpoint under the declared ideal two-contact model and adds pointwise reaction diagnostics at selected signed-chart states. It does not prove unilateral reaction feasibility across every initial condition or the entire extended path. No impact, point-contact transition, complementarity or stick-slip solver is claimed.
+This closes the reduced-coordinate and kinematic continuation through the square-root endpoint under the declared ideal two-contact model and adds pointwise reaction diagnostics at selected signed-chart states. A sampled low-speed gravity-driven trajectory has positive normal reactions for both declared mass models, but a zero-gravity, nonzero-speed test trajectory produces a negative normal reaction at one contact. Thus kinematic continuation alone does not guarantee unilateral physical feasibility. No impact, point-contact transition, complementarity or stick-slip solver is claimed.
 
 ## 8. Computational implementation and validation
 
