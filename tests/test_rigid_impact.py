@@ -69,3 +69,14 @@ def test_off_centre_impact_updates_rotation_consistently():
     assert result.state_after.angular_velocity_body == pytest.approx((0,0,0.5))
     assert result.postimpact_normal_speeds == pytest.approx((0,), abs=1e-12)
     assert result.kinetic_energy_after == pytest.approx(0.25)
+
+
+def test_impact_solver_is_scale_consistent_for_small_mass():
+    initial = RigidBodyState((0, 0, 0), Q, (0, 0, -2), (0, 0, 0))
+    result = resolve_frictionless_simultaneous_impact(
+        initial, mass=1e-12, inertia_body=I3,
+        contacts=[ImpactContact((0, 0, 0), (0, 0, 1))], restitution=0.5,
+    )
+    assert result.normal_impulses == pytest.approx((1.5e-12,), rel=1e-10)
+    assert result.state_after.linear_velocity[2] == pytest.approx(1.0)
+    assert result.postimpact_normal_speeds == pytest.approx((1.0,))
