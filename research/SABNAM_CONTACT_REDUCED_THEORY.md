@@ -204,3 +204,48 @@ Not established:
 ## 12. Research status
 
 SABNAM now has a formal contact-reduced geometric–algebraic reference theory with proved model-level propositions and a reproducible topological diagnostic. It remains a research framework assembled from established mathematics. A genuinely original mathematical discovery requires a further result—such as a nontrivial reachability theorem, a new contact-induced invariant, or a justified transport law—that survives comparison with the cited literature and independent review.
+
+
+## 13. Zero-winding theorem for the published oloid one-cycle
+
+The published contact trajectories provide more than a constant contact separation. Let
+\[
+D(\theta)=B(\theta)-A(\theta)=(D_x(\theta),D_y(\theta)),
+\qquad -\frac{2\pi}{3}\le\theta\le\frac{2\pi}{3}.
+\]
+Subtracting the published coordinates gives
+\[
+D_x(\theta)=-\frac{4R_0\sqrt3}{9}
+\frac{(2+\cos\theta)\sin(\theta/2)\sqrt{1+2\cos\theta}}
+{1+\cos\theta},
+\]
+\[
+D_y(\theta)=\frac{R_0\sqrt3}{9}
+\left(7+2\sec^2\frac\theta2-8\sin^2\frac\theta2\right).
+\]
+Set \(u=\sin^2(\theta/2)\). On the full parameter interval, \(0\le u\le3/4\), and
+\[
+f(u)=7+\frac{2}{1-u}-8u.
+\]
+Now
+\[
+f'(u)=\frac{2}{(1-u)^2}-8,\qquad
+f''(u)=\frac{4}{(1-u)^3}>0.
+\]
+The unique minimum on \([0,3/4]\) occurs at \(u=1/2\), where \(f(1/2)=7\). Therefore
+\[
+\boxed{D_y(\theta)\ge\frac{7R_0\sqrt3}{9}>0.}
+\]
+At both endpoints \(\theta=\pm2\pi/3\), the square-root factor in \(D_x\) vanishes and \(D_y=R_0\sqrt3\). Hence the unit contact axis \(D(\theta)/\|D(\theta)\|\) begins and ends at \((0,1)\), and the entire closed curve remains in the open half-plane \(D_y>0\).
+
+**Proposition 4 (zero winding of the published one-cycle contact axis).** The contact-axis loop obtained from the Kuleshov et al. published parameterization over \([-2\pi/3,2\pi/3]\) has
+\[
+\boxed{W=0.}
+\]
+
+**Proof.** The strict inequality \(D_y>0\) places the complete axis loop inside the open semicircle of unit vectors with positive second coordinate. This open semicircle is contractible, so the loop is null-homotopic in \(S^1\). Its degree/winding number is therefore zero. The endpoint formula shows the loop is closed. \(\square\)
+
+This is a derived corollary of the published Kuleshov contact trajectories, not a new trajectory formula. It rules out nonzero winding for this particular published one-cycle parameter interval. It does not yet classify arbitrary initial conditions, multiple contact branches, mode transitions, different support surfaces or non-ideal rolling.
+
+The API oloid_contact_axis_direction evaluates the unit direction directly from these formulas, including both endpoints. Tests check its agreement with the published trajectory difference, positivity of its second component, radius independence and zero winding over the full interval.
+
