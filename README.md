@@ -99,7 +99,7 @@ The Python package is imported as `sabnam` and contains:
 | `complex_flow.py` | Closed-form complex rotation and inverse |
 | `algebra.py` | Dependency-free complex 2×2 matrix operations, Pauli conversion, commutator and invariants |
 | `transport.py` | SU(2) rotation lifts, matrix conjugation, inverse transport and constant-angular-velocity transport |
-| `geometry.py` | Oloid support minimum, signed contact gap, no-slip residual and instantaneous pose kinematics |\n| `rolling.py` | Complete support-face classification and point/segment/circle no-slip constraints |
+| `geometry.py` | Oloid support minimum, signed contact gap, no-slip residual and instantaneous pose kinematics |\n| `rolling.py` | Point/segment support-face classification and exact no-slip compatibility |
 
 Install from the published Python distribution, if available for your platform:
 
