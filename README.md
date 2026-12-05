@@ -82,7 +82,7 @@ g(R,p;n)=n\cdot p+h_B^-(R^Tn).
 \]
 Contact occurs when (g=0).
 
-For nonzero (q), the exposed face of this oloid convex hull is either a point or a segment. If both nondegenerate circle minima tie, the exposed face is the segment joining the two minimizers. A zero projected direction on one circle cannot be active because the other circle has a strictly lower support value. The proof is in `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md`.
+For nonzero (q), the exposed face of this oloid convex hull is either a point or a segment. If both nondegenerate circle minima tie, the exposed face is the segment joining the two minimizers. A zero projected direction on one circle cannot be active because the other circle has a strictly lower support value. The segment length is exactly √3 for the unit-radius model, independent of orientation. This is already reported by Kuleshov et al. (2011), so it is a reproduced property, not a new discovery. The proof is in `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md`.
 
 ### Exact no-slip compatibility
 
