@@ -243,7 +243,10 @@ The Python package is in src/sabnam. Its principal modules are:
 | transport.py | SU(2) lifts, conjugation and inverse transport |
 | geometry.py | Oloid support geometry, gaps and rigid-body kinematics |
 | rolling.py | Contact-face classification, no-slip constraints and contact-axis diagnostics |
-| dynamics.py | Newton–Euler baseline, reduced Lagrangian dynamics, pose reconstruction and instantaneous reaction diagnostics |\n| compliant_contact.py | Regularized finite-site compliant 3-D contact ODE |\n| integration.py | Adaptive RK4 step-doubling and N/2N/4N refinement diagnostics |\n| rigid_impact.py | Finite-contact frictionless Newton-restitution simultaneous impact LCP |
+| dynamics.py | Newton–Euler baseline, reduced Lagrangian dynamics, pose reconstruction and instantaneous reaction diagnostics |
+| compliant_contact.py | Regularized finite-site compliant 3-D contact ODE |
+| integration.py | Adaptive RK4 step-doubling and N/2N/4N refinement diagnostics |
+| rigid_impact.py | Finite-contact frictionless Newton-restitution simultaneous impact LCP |
 
 Examples are in examples/ and automated tests are in tests/. The project targets Python 3.10–3.13.
 
@@ -264,6 +267,14 @@ python -m twine check dist/*
 
 A passing test suite demonstrates that the tested implementation satisfies its programmed checks. It does not establish mathematical novelty, physical validity, experimental accuracy or cryptographic security. The CI workflow must be checked against the exact commit being reported.
 
+### 4.1 Step 1 numerical engine extensions
+
+The compliant ODE now has an RK4 step-doubling adaptive integrator with componentwise absolute/relative error control. A separate N/2N/4N fixed-step refinement diagnostic reports observed final-state differences; it is a diagnostic rather than a convergence proof.
+
+A finite-contact rigid impact resolver implements the frictionless Newton restitution complementarity problem using the Delassus matrix and exhaustive active-set enumeration. It is limited to 16 simultaneous contacts and uses a deterministic lexicographic tie-break for redundant active sets. It is not a frictional impact law or a persistent-contact time integrator.
+
+The exact model equations, energy identity, implementation boundary and tests are recorded in the Step 1 completion note.
+
 ## 5. Limitations and remaining research gates
 
 The following goals remain open or only partially closed:
@@ -281,7 +292,7 @@ These goals are not interchangeable. A compliant regularization can yield a trac
 
 The compliant model equations, implementation, dissipation identity and global well-posedness proof are maintained in [the Regularized Contact Model and Well-Posedness Note](research/REGULARIZED_CONTACT_MODEL_AND_WELLPOSEDNESS.md). The adaptive integrator, refinement diagnostic, finite frictionless impact LCP and their exact scope are documented in [the Step 1 Mechanics Completion Record](research/STEP_1_MECHANICS_COMPLETION.md). The complete proof obligations, model distinctions and exit evidence for all eight goals are maintained in [the Eight-Gate Completion Dossier](research/EIGHT_GATE_COMPLETION_DOSSIER.md).
 
-### 4.1 Step 1 numerical engine extensions\n\nThe compliant ODE now has an RK4 step-doubling adaptive integrator with componentwise absolute/relative error control. A separate N/2N/4N fixed-step refinement diagnostic reports observed final-state differences; it is a diagnostic rather than a convergence proof.\n\nA finite-contact rigid impact resolver implements the frictionless Newton restitution complementarity problem using the Delassus matrix and exhaustive active-set enumeration. It is limited to 16 simultaneous contacts and uses a deterministic lexicographic tie-break for redundant active sets. It is not a frictional impact law or a persistent-contact time integrator.\n\nThe exact model equations, energy identity, implementation boundary and tests are recorded in the Step 1 completion note.\n\n## 6. Research and publication integrity
+## 6. Research and publication integrity
 
 SABNAM uses an evidence hierarchy that distinguishes analytic reproduction, numerical consistency, independent benchmarking and physical experiment. Published oloid geometry and rolling relations are attributed to the relevant literature [1,2]. The homogeneous-solid inertia result is attributed to Huisman [3]. Standard Lie-group and geometric-mechanics structures are not claimed as original discoveries [4,5].
 
