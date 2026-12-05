@@ -5,12 +5,12 @@ build-backend = "hatchling.build"
 [project]
 name = "Sabnam"
 version = "0.1.0"
-description = "Experimental mathematical tools for studying continuous and reversible geometric-algebraic transformations."
+description = "Research software for Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [{ name = "Md Safarujjaman" }]
-keywords = ["mathematics", "complex-numbers", "dynamical-systems", "geometry", "research"]
+keywords = ["mathematics", "spatial-algebra", "nonlinear-mechanics", "analytical-mechanics", "bidirectional", "complex-numbers", "dynamical-systems", "geometry", "research"]
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
   "Intended Audience :: Science/Research",
