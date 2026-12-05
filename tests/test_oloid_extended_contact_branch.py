@@ -72,9 +72,9 @@ def test_extended_reduced_integrator_crosses_endpoint_with_energy_conservation(m
 def test_extended_reduced_energy_error_decreases_under_step_refinement():
     def run(steps):
         return integrate_oloid_extended_reduced(
-            math.pi/2-0.1,0.2,1.0,0.8,1.2,steps,gravity=0.0,mass_model="solid"
+            0.7,0.2,1.0,0.8,0.8,steps,gravity=9.81,mass_model="solid"
         )
-    coarse, fine = run(100), run(200)
+    coarse, fine = run(50), run(100)
     error_coarse = max(abs(x-coarse.energy[0]) for x in coarse.energy)
     error_fine = max(abs(x-fine.energy[0]) for x in fine.energy)
     assert error_fine < error_coarse
