@@ -1,235 +1,311 @@
 # SABNAM
 
-**Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics**  
-**Research identity:** Spatial geometry, reversible transformations and nonlinear analytical mechanics  
+## Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics
+
+**A mathematical and computational research framework for oloid contact geometry, rigid-body motion and matrix transport**
+
 **Author:** Md Safarujjaman  
+**Research group / repository namespace:** AssayFlux  
 **Repository:** https://github.com/AssayFlux/Sabnam  
-**Package version:** 0.1.0  
-**Research status:** Pre-alpha contact-reduced geometric–algebraic reference theory
+**Working branch:** Alpha  
+**Software version:** 0.1.0 (pre-alpha research development)  
+**Document type:** Scientific project paper and software reference  
+**Research status:** Mathematical baseline established; hybrid dynamics, physical coupling, experimental validation, novelty review and cryptographic security remain open.
 
-## Overview
+---
 
-SABNAM is an exploratory research programme investigating whether an oloid's exact contact geometry can support a mathematically justified coupling to an internal algebraic state.
+## Abstract
 
-The working `Alpha` branch currently contains:
-- complex scalar rotation and inverse;
-- complex 2×2 matrix algebra and Pauli-coordinate decomposition;
-- standard SU(2) rotation lifts and unitary-conjugation transport;
-- analytic support geometry for the convex hull of two generating circles;
-- point/segment support-face classification;
-- exact instantaneous no-slip compatibility for those contact modes;
-- instantaneous pose derivatives for a caller-supplied angular velocity;
-- a proved segment-contact twist reduction;
-- an endpoint-factorization result showing what the matrix state cannot remember;
-- a sampled contact-axis winding-number diagnostic for closed planar loops;
-- a general Newton–Euler acceleration layer driven by supplied external wrenches;
-- one-coordinate Lagrangian models for both a two-uniform-thin-lamina assembly and a uniform-density solid convex-hull oloid, with analytic reduced inertia and fixed-step RK4 integration;
-- instantaneous two-contact reaction solvers on both branches, exact pointwise unilateral normal-load speed intervals, and minimum Coulomb-friction diagnostics over the internal contact-force self-stress;
-- a quaternion-based 3D pose integrator that reconstructs COM translation and orientation from the reduced rolling twist, recording energy and contact-friction diagnostics;
-- an extended signed contact chart that continues the same two-segment support face across both square-root endpoints, with reduced RK4 and quaternion/COM pose reconstruction plus recorded two-contact gap and no-slip residuals;
-- automated regression checks for the published contact curves and both-contact no-slip pose reconstruction.
+### Background
 
-The components are established mathematics assembled into a reproducible research baseline. No new algebra, novel physical law, cryptographic hardness result or post-quantum security claim is made.
+SABNAM investigates whether the exact support geometry of an oloid can provide a rigorous setting for studying constrained rigid-body motion and the transport of an internal algebraic state. The project combines convex support geometry, rigid-body kinematics on SE(3), reduced Lagrangian mechanics and the standard SU(2) action on complex 2 × 2 matrices. The central research question is whether a physically justified coupling can be derived from contact mechanics rather than introduced as an arbitrary mathematical term.
 
-**Versioning warning:** the existing historical Git tag `v0.1.0` was found to point to a commit older than the current `Alpha` branch. The newer `rolling.py` contact-closure implementation is on `Alpha` and is not part of that historical tag. Do not archive or cite the old tag as containing the newer implementation. A new reviewed release snapshot must be tagged after the version decision.
+### Methods
 
-## Mathematical reference model
+The oloid is represented as the convex hull of two congruent circles in perpendicular planes. Its minimum support function determines the signed gap and active support face. Spatial-twist kinematics give necessary and sufficient instantaneous no-slip conditions for point and segment contact. The repository implements the support geometry, contact classification, reduced one-coordinate models for two explicitly different mass distributions, instantaneous two-contact reaction diagnostics, and standard unitary-conjugation transport in the Pauli basis. Mathematical assumptions and evidence levels are recorded separately from numerical tests.
 
-### State space and matrix algebra
+### Results
 
-A rigid pose is (T=(R,p)\in SE(3)), where (R\in SO(3)) and (p\in\mathbb R^3). The implemented algebraic state is (X\in M_2(\mathbb C)), giving the product modelling space
+The current reference model establishes an explicit support-gap formula and a point-or-segment support-face classification. For a segment contact with endpoints x₀ and x₁, a common spatial twist is compatible with no slip on the entire segment precisely when ωₛ × (x₁ − x₀) = 0 and vₛ = −ωₛ × x₀. The matrix transport is the standard SU(2) adjoint action and preserves unitary-similarity invariants; it does not retain arbitrary contact history independently of endpoint orientation. Conditional contact-energy propositions and a connection-underdetermination result are documented with their assumptions.
+
+### Conclusion
+
+SABNAM currently provides a reproducible mathematical and computational reference framework, not a completed general theory of oloid dynamics or a new cryptographic system. A general hybrid impact solver, a global well-posedness theorem for a specified friction law, measured specimen traction parameters, a uniquely derived physical SU(2) connection, independent experiment, a novelty-cleared theorem and a cryptographic hardness reduction remain open. These limitations are explicit research requirements, not results that can be inferred from software tests.
+
+**Keywords:** oloid; convex geometry; support function; rigid-body mechanics; rolling contact; SE(3); SU(2); Pauli matrices; matrix transport; nonlinear dynamics; hybrid systems; reproducible research.
+
+---
+
+## 1. Introduction
+
+The oloid is a convex body generated by two congruent circular disks in perpendicular planes, each passing through the centre of the other. Its geometry, development and rolling motion have been studied in the mathematical and mechanics literature [1,2]. The body is therefore a useful nontrivial reference object, but its established geometric properties are not new discoveries of this project.
+
+SABNAM began with a question about the relationship between exact contact geometry and an internal algebraic state. A defensible investigation must distinguish four layers:
+
+1. **Geometry:** the convex body, its support function and active contact set.
+2. **Kinematics:** pose evolution and no-slip compatibility.
+3. **Dynamics:** mass distribution, external wrench, contact reactions, friction and impact laws.
+4. **Internal transport:** a mathematically defined state evolution and, if physically meaningful, a coupling derived from an identified mechanism.
+
+A formula in one layer does not automatically determine the next. In particular, a support function does not determine contact pressure, a no-slip constraint does not determine a force-driven trajectory, and a reversible matrix equation does not establish computational hardness.
+
+The present document is organized as a scientific paper-style summary of the current repository. It is deliberately conservative about priority and novelty. Standard mathematical structures are attributed to their established contexts, and the project contribution is described as a coordinated formulation, explicit derivation, implementation and reproducibility effort.
+
+## 2. Mathematical methods
+
+### 2.1 Oloid geometry and conventions
+
+Let R > 0 denote the generating-circle radius. In body coordinates define
+
 \[
-\mathcal M_{\mathrm{alg}}=SE(3)\times M_2(\mathbb C).
+C_1=\{(x,y,0):x^2+(y+R/2)^2=R^2\},
 \]
-Its real dimension is 14.
 
-Every complex 2×2 matrix has a unique Pauli decomposition
+\[
+C_2=\{(0,y,z):(y-R/2)^2+z^2=R^2\},
+\]
+
+and let
+
+\[
+B=\operatorname{conv}(C_1\cup C_2).
+\]
+
+A pose is
+
+\[
+T=(R_b,p)\in SE(3),
+\]
+
+where R_b ∈ SO(3) is the body-to-world rotation and p ∈ ℝ³ is the translation. The symbol R_b is used here for the rotation matrix to distinguish it from the scalar generating radius R.
+
+For a fixed support plane with unit normal n and equation n · x = 0, the body-frame support direction is q = R_bᵀn. The minimum support value is
+
+\[
+h_B^-(q)=\min\left\{
+-\frac R2q_y-R\sqrt{q_x^2+q_y^2},
+\frac R2q_y-R\sqrt{q_y^2+q_z^2}
+\right\}.
+\]
+
+The signed support gap is
+
+\[
+g(T;n)=n\cdot p+h_B^-(R_b^Tn).
+\]
+
+Under this convention, nonpenetration requires g ≥ 0 and contact occurs at g = 0. The active material contact set is the set of body points attaining the support minimum.
+
+### 2.2 Spatial rigid-body kinematics
+
+The repository uses a spatial twist convention:
+
+\[
+\widehat{\xi}_s=\dot T T^{-1}
+=\begin{pmatrix}\widehat{\omega}_s&v_s\\0&0\end{pmatrix}.
+\]
+
+Consequently,
+
+\[
+\dot R_b=\widehat{\omega}_sR_b,\qquad
+\dot p=\omega_s\times p+v_s.
+\]
+
+For a fixed body point b ∈ B, its world position is x = R_b b + p and its velocity is
+
+\[
+\dot x=\omega_s\times x+v_s.
+\]
+
+The spatial and body twist conventions are not interchangeable without the appropriate SE(3) adjoint transformation.
+
+### 2.3 Point and segment contact
+
+At a point contact x₀, ideal instantaneous no slip requires
+
+\[
+v_s+\omega_s\times x_0=0.
+\]
+
+For a nondegenerate segment S = {x₀ + s d : 0 ≤ s ≤ 1}, with d = x₁ − x₀ ≠ 0, no slip at every point requires
+
+\[
+v_s+\omega_s\times(x_0+s d)=0
+\quad\text{for every }s\in[0,1].
+\]
+
+Subtracting the endpoint equations gives the equivalent condition
+
+\[
+\boxed{\omega_s\times d=0,\qquad
+v_s=-\omega_s\times x_0.}
+\]
+
+Thus the spatial angular velocity must be parallel to the segment, and the spatial linear component is fixed by either endpoint. This is a kinematic compatibility theorem; it is not a force law or a time-evolution law.
+
+The active support-face classification and the constant segment length are treated as oloid geometry results with prior literature context [1,2]. The repository includes regression checks for the chosen coordinates.
+
+### 2.4 Reduced mechanics
+
+The package contains two distinct idealized mass models:
+
+- a two-equal-mass, uniform, zero-thickness lamina assembly;
+- a uniform-density solid convex-hull oloid, using an independently published inertia result [3].
+
+The corresponding reduced one-coordinate Lagrangian equations are kept separate. Their numerical trajectories are integrated using fixed-step classical fourth-order Runge–Kutta. The integrator is not symplectic and does not preserve energy exactly; step refinement is required when assessing numerical error.
+
+The current reaction routines evaluate instantaneous force and moment balance for selected two-contact states and provide normal-load and Coulomb-friction diagnostics. These routines do not constitute a general time-dependent 3D complementarity solver.
+
+### 2.5 Internal matrix state and standard SU(2) transport
+
+The internal algebraic state is X ∈ M₂(ℂ). Using the Pauli matrices,
+
 \[
 X=aI_2+w_x\sigma_x+w_y\sigma_y+w_z\sigma_z,
 \quad a\in\mathbb C,\quad w\in\mathbb C^3.
 \]
-The coefficient formulas and matrix operations are implemented in `algebra.py`.
 
-### Standard rotation transport
+For a prescribed spatial angular velocity, define
 
-For a real rotation vector (r=\theta n),
 \[
-U(r)=\exp\left(-\frac{i}{2}r\cdot\sigma\right)
-=\cos\frac\theta2 I_2-i\sin\frac\theta2(n\cdot\sigma).
+\Omega_s(t)=-\frac i2\,\omega_s(t)\cdot\sigma,
+\qquad \dot X=[\Omega_s(t),X].
 \]
-The transport and inverse are
+
+If U solves U̇ = ΩₛU, then U ∈ SU(2) and
+
 \[
-\Phi_U(X)=UXU^\dagger,\qquad
-\Phi_U^{-1}(X)=U^\dagger XU.
+X(t)=U(t)X(0)U(t)^\dagger.
 \]
-For prescribed spatial angular velocity (\omega_s),
+
+The Pauli commutation relations give
+
 \[
-\dot X=-\frac{i}{2}[\omega_s\cdot\sigma,X],
-\qquad \dot a=0,\qquad \dot w=\omega_s\times w.
+\dot a=0,\qquad \dot w=\omega_s\times w.
 \]
-This is the standard adjoint/conjugation action associated with (SU(2)\to SO(3)), not a newly claimed SABNAM equation. Trace, determinant, spectrum and Frobenius norm are preserved by unitary similarity.
 
-### Oloid support geometry
+This is the standard adjoint/conjugation action associated with SU(2) → SO(3), not a newly claimed SABNAM algebra. Trace, determinant, characteristic polynomial, eigenvalues and Frobenius norm are preserved by unitary similarity.
 
-In body coordinates, define
+The baseline transport depends on the endpoint propagator. It therefore does not record arbitrary details of the contact path independently of endpoint orientation. A path-dependent extension would require a connection or another explicitly defined coupling law. Writing down an su(2)-valued one-form is not enough to determine it physically.
+
+### 2.6 Conditional connection framework
+
+A general connection-based transport can be written
+
 \[
-C_1=\{(x,y,0):x^2+(y+\tfrac12)^2=1\},\quad
-C_2=\{(0,y,z):(y-\tfrac12)^2+z^2=1\},
+\dot U=-A_q(\dot q)U,\qquad X=UX_0U^\dagger,
 \]
+
+where A is an su(2)-valued connection one-form over a specified configuration space. Its curvature is
+
 \[
-B=\operatorname{conv}(C_1\cup C_2).
+F_A=dA+A\wedge A.
 \]
-For (q=(q_x,q_y,q_z)), the minimum support value is
-\[
-h_B^-(q)=\min\left\{
--\frac12q_y-\sqrt{q_x^2+q_y^2},
-\frac12q_y-\sqrt{q_y^2+q_z^2}
-\right\}.
-\]
-For a unit world plane normal (n), pose ((R,p)), and plane (n\cdot x=0), the signed support gap is
-\[
-g(R,p;n)=n\cdot p+h_B^-(R^Tn).
-\]
-Contact occurs when (g=0).
 
-For nonzero (q), the exposed face of this oloid convex hull is either a point or a segment. If both nondegenerate circle minima tie, the exposed face is the segment joining the two minimizers. A zero projected direction on one circle cannot be active because the other circle has a strictly lower support value. The segment length is exactly √3 for the unit-radius model, independent of orientation. This is already reported by Kuleshov et al. (2011), so it is a reproduced property, not a new discovery. The proof is in `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md`.
+Nonzero curvature can produce local path-dependent holonomy. This is a conditional mathematical framework, not a physically derived oloid coupling. The present geometry/contact data do not select a unique A: connections on a fixed principal bundle form an affine space modelled on adjoint-valued one-forms. A physical selection principle, such as a constitutive law, variational principle, symmetry requirement or measured microscopic coupling, is required.
 
-### Exact no-slip compatibility
+## 3. Current results
 
-For a contact point (x=Rb+p), spatial rigid-body kinematics gives
-\[
-\dot x=\omega_s\times x+v_s.
-\]
-No-slip requires (v_s+\omega_s\times x=0). For segment endpoints (x_0,x_1), a common (v_s) satisfies no-slip on the entire segment if and only if
-\[
-\omega_s\times(x_1-x_0)=0,
-\qquad v_s=-\omega_s\times x_0.
-\]
-The proof follows by subtracting the endpoint equations and using the affine dependence of the residual along the segment. For point contact, any instantaneous angular velocity is compatible, with translation fixed by the point constraint.
+### 3.1 Support geometry
 
-The resulting pose derivative is evaluated for caller-supplied angular velocity. This is a kinematic constraint evaluator, not a full force-driven simulator. The reduced Lagrangians in dynamics.py predict theta acceleration under either a two-thin-lamina assembly or a uniform-density solid convex-hull inertia model, each on the same ideal two-contact branch.
+The support function gives an explicit signed gap for the convex-hull model. For a nonzero support direction, the exposed minimum face is either one point or the segment joining the two unique generating-circle minimizers. The derivation and degenerate-direction cases are recorded in the mathematical foundation documents.
 
-### Contact-reduced theory and path descriptor
+### 3.2 Segment-contact twist reduction
 
-For a segment contact with endpoints \(x_0,x_1\) in a fixed support plane with unit normal \(n\), let \(d=x_1-x_0\). Exact no-slip across the full segment is equivalent to
-\[
-\omega_s=
-u\hat d,\qquad v_s=-
-u\hat d\times x_0,
-\quad \hat d=d/\|d\|.
-\]
-Thus \(\omega_s\cdot n=0\) and \(v_s\) is parallel to \(n\). The proof and assumptions are in `research/SABNAM_CONTACT_REDUCED_THEORY.md`.
+The endpoint subtraction argument establishes a necessary and sufficient condition for a single spatial twist to satisfy no slip along the entire active segment. The result is exact under the stated rigid-body and ideal no-slip assumptions.
 
-The standard matrix state \(X\) depends only on the endpoint orientation under unitary conjugation. It does not retain the detailed contact path. To study path history separately, SABNAM now defines the winding number of a closed contact-axis loop:
-\[
-W=\frac1{2\pi}\int n\cdot(\hat d\times\dot{\hat d})\,dt\in\mathbb Z.
-\]
-This is the standard degree of a circle map applied to the contact axis, not a newly discovered topological invariant. The published Kuleshov horizontal-plane contact-axis branch has zero winding for every closed path within its image: its second component is bounded below by 7R√3/9, so it remains in one open semicircle. The API is `oloid_contact_axis_direction`; the numerical diagnostic is `contact_axis_winding_number`. This result does not classify arbitrary initial conditions, mode transitions or other support surfaces.
+### 3.3 Reduced dynamics and numerical reconstruction
 
+The repository includes reduced dynamics for the two declared mass distributions, an extended signed two-contact chart, quaternion-based pose reconstruction, and diagnostics for support gaps, contact residuals, reaction balance and friction demand. These results are restricted to the implemented idealized branch and its assumptions. They do not establish general point-contact transitions, arbitrary multi-contact dynamics or measured rolling behaviour.
 
-## Software map
+### 3.4 Conditional contact-energy statements
 
-| Module | Functionality |
+The research note on hybrid contact proves two limited statements under explicit assumptions:
+
+- persistent maximum-dissipation Coulomb friction with zero normal contact velocity cannot add mechanical energy;
+- a single frictionless Newton impact with positive effective mass and restitution coefficient e ∈ [0,1] has a nonpositive change in normal kinetic energy.
+
+The second identity is not a theorem for arbitrary simultaneous frictional impacts. Neither statement establishes existence or uniqueness of a general multi-contact solution.
+
+### 3.5 Connection underdetermination
+
+The present geometric/contact data do not select a unique SU(2) connection. This follows from the affine structure of the space of connections on a fixed principal bundle. It is a standard structural fact, not a novel theorem about all possible physical couplings. Additional physical structure may select a connection or a gauge-equivalence class.
+
+## 4. Software implementation and reproducibility
+
+The Python package is in src/sabnam. Its principal modules are:
+
+| Module | Scope |
 |---|---|
-| `complex_flow.py` | Closed-form complex rotation and inverse |
-| `algebra.py` | Complex 2×2 matrix operations, Pauli conversion, commutator and matrix norms/invariants |
-| `transport.py` | SU(2) rotation lifts, conjugation, inverse and constant-angular-velocity transport |
-| `geometry.py` | Oloid support minimum, contact gap, no-slip residual and instantaneous pose kinematics |
-| `rolling.py` | Contact-face classification, no-slip twist, published contact benchmarks, contact-axis direction and winding diagnostics |
-| `dynamics.py` | Newton–Euler baseline, two mass models, signed endpoint continuation, extended 3D pose reconstruction, analytic reaction/friction diagnostics, and unilateral speed intervals |
+| algebra.py | Complex 2 × 2 matrix algebra and Pauli coordinates |
+| complex_flow.py | Complex scalar rotation and inverse |
+| transport.py | SU(2) lifts, conjugation and inverse transport |
+| geometry.py | Oloid support geometry, gaps and rigid-body kinematics |
+| rolling.py | Contact-face classification, no-slip constraints and contact-axis diagnostics |
+| dynamics.py | Newton–Euler baseline, reduced Lagrangian dynamics, pose reconstruction and instantaneous reaction diagnostics |
 
-## Install and test
+Examples are in examples/ and automated tests are in tests/. The project targets Python 3.10–3.13.
 
-From a source checkout:
+Install and test from a source checkout:
 
-```bash
+\`\`\`bash
 python -m pip install -e ".[dev]"
 python -m pytest
-```
+\`\`\`
 
-Build and validate distributions:
+Build the package:
 
-```bash
+\`\`\`bash
 python -m pip install build twine
 python -m build
 python -m twine check dist/*
-```
+\`\`\`
 
-## Scope and limitations
+A passing test suite demonstrates that the tested implementation satisfies its programmed checks. It does not establish mathematical novelty, physical validity, experimental accuracy or cryptographic security. The CI workflow must be checked against the exact commit being reported.
 
-The working `Alpha` branch does **not** include:
-- an experimentally validated rolling initial-value problem with measured contact/friction parameters;
-- a closed contact-reaction/friction solver for the full Newton–Euler equations;
-- a hybrid unilateral contact/impact solver, point-contact mode switch, time-dependent complementarity/stick-slip solver or experimental 3D trajectory validation;
-- frictional slip, impacts, elastic deformation or a validated contact-transition integrator;
-- a machine-checked symbolic proof system;
-- a demonstrated new algebra, original physical theorem or independent invariant;
-- a cryptographic primitive, finite hardness assumption, security reduction, constant-time implementation or post-quantum security claim.
+## 5. Limitations and remaining research gates
 
-The matrix path is driven by a prescribed admissible angular-velocity path. The reduced one-coordinate equations derive theta acceleration for both the thin-lamina and homogeneous-solid mass models. The original 3D pose integrator reconstructs the open theta branch. A second extended integrator now crosses the signed square-root endpoints while remaining on the same ideal two-segment support face; it records both contact gaps and both no-slip residuals. This is not a point-contact transition and does not establish reaction/friction feasibility across the extended path. The repository still does not solve hybrid unilateral contact, impacts or a general 3D complementarity problem. The synthetic winding example is not a simulated physical roll; the published one-cycle branch is separately proved to have zero winding. `examples/published_kinematics_validation.py` checks the published branch, and `examples/extended_contact_branch.py` checks signed-sheet continuation.
+The following goals remain open:
 
-## Research status
+1. A fully functioning general hybrid contact/impact solver with unilateral contact activation, stick/slip transitions, simultaneous impact handling and documented event selection.
+2. A global existence-and-uniqueness theorem for one fully specified multi-contact friction model and solution concept.
+3. A physically justified distributed traction law for the actual manufactured oloid specimen, supported by specimen and contact measurements.
+4. A uniquely derived physical SU(2) connection, or a proof that the physical data determine only a gauge-equivalence class.
+5. Independent physical validation using calibrated motion/force data and held-out runs.
+6. A genuinely new theorem that survives independent literature and proof review.
+7. A finite cryptographic problem with a formal classical/quantum hardness argument, reduction or explicit assumption, concrete parameters and independent cryptanalysis.
+8. A reviewed release snapshot with accurate archival metadata and publication claims.
 
-The oloid geometry, rigid-body kinematics, (SE(3)), Pauli matrices, (SU(2)\to SO(3)), unitary conjugation, commutator flows and no-slip constraints are established mathematics. The current author contribution is the organized research framework, explicit derivations for the chosen coordinates, implementation and reproducibility work—not a claim to have invented these mathematical structures.
+These goals are not interchangeable. A compliant regularization can yield a tractable ODE but is not the same model as rigid Coulomb impact. A proof for the regularized model cannot be transferred to a set-valued dry-friction law without a separate argument. A geometric connection is not physically unique merely because it can be written down. Reversibility and complex-valued state variables do not imply one-wayness or post-quantum security.
 
-The central open research question is whether exact oloid contact geometry can justify a genuinely distinct internal-state transport law or theorem not reducible to established geometric mechanics, representation theory, connection/holonomy theory or matrix dynamics.
+The complete proof obligations, model distinctions and exit evidence for all eight goals are maintained in [the Eight-Gate Completion Dossier](research/EIGHT_GATE_COMPLETION_DOSSIER.md).
 
-Reversibility does not imply computational hardness. SABNAM must not be used to protect real data or described as quantum-resistant cryptography.
+## 6. Research and publication integrity
 
-## Documentation
+SABNAM uses an evidence hierarchy that distinguishes analytic reproduction, numerical consistency, independent benchmarking and physical experiment. Published oloid geometry and rolling relations are attributed to the relevant literature [1,2]. The homogeneous-solid inertia result is attributed to Huisman [3]. Standard Lie-group and geometric-mechanics structures are not claimed as original discoveries [4,5].
 
-- `MASTERPLAN.md` — research stages and milestones.
-- `NORTH_STAR.md` — research question and principles.
-- `research/MATHEMATICAL_STEP_1_STATE_SPACE.md` — state-space definition.
-- `research/MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md` — matrix algebra and spatial action.
-- `research/MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md` — transport derivation and invariant audit.
-- `research/MATHEMATICAL_FOUNDATION_IMPLEMENTATION.md` — implemented equations and numerical scope.
-- `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md` — support-face theorem and no-slip proof.
-- `research/SABNAM_CONTACT_REDUCED_THEORY.md` — consolidated definitions, segment-twist proposition, matrix endpoint theorem and contact-axis winding result.
-- `research/SABNAM_NEWTON_EULER_BASELINE.md` — force/torque balance, inertia-frame conventions and contact-solver limitations.
-- `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md` — both mass models, signed two-contact continuation, extended reactions, and full-cycle contact-axis zero-winding derivation.
-- `research/VALIDATION_AND_MILESTONE_GATES.md` — evidence levels, benchmark limits and explicit exit gates for remaining milestones.
-- `research/HYBRID_CONTACT_AND_COUPLING_COMPLETION.md` — distributed contact traction, unilateral complementarity, maximum-dissipation friction, conditional impact-energy result, and the connection underdetermination theorem.
-- `research/EXPERIMENTAL_VALIDATION_PROTOCOL.md` — specimen, motion-capture, data schema and held-out validation protocol.
-- `docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md` — Mermaid diagrams of the model and dependencies.
-- `research/IMPLEMENTATION_TRACEABILITY.md` — equations-to-code-to-tests map.
-- `research/LITERATURE_AND_NOVELTY_AUDIT.md` — preliminary prior-work comparison.
-- `research/RELEASE_AUDIT_v0.1.0.md` — release scope and archival caveats.
-- `docs/ZENODO_RELEASE_CHECKLIST.md` — Zenodo deposit steps.
-- `paper/SABNAM_v0.1.0_software_note.md` — software research note.
-- `paper/SABNAM_mathematical_manuscript_draft.md` — full mathematical/computational manuscript draft; explicitly not yet a novelty-cleared journal submission.
-- `paper/references.bib` and `paper/README.md` — bibliography records and manuscript preparation guidance.
-- `paper/PUBLICATION_READINESS_CHECKLIST.md` — proof, novelty, mechanics, reproducibility and submission gates.
-- `examples/` — runnable segment-twist, synthetic winding, published zero-winding, generic Newton–Euler, thin-lamina oloid, homogeneous-solid oloid, two-contact reaction, published-kinematics validation, extended signed-branch 3D pose, and full signed contact-axis winding examples.
-- `tests/` — automated tests.
+The manuscript in paper/ is a draft. The literature audit is preliminary, not an exhaustive novelty search. No independent novelty review has been completed. No experimental dataset is currently included. No cryptographic primitive or post-quantum security claim is made.
 
-## Citation
+The historical v0.1.0 tag predates parts of the current Alpha implementation. It must not be cited as if it contains later work. Any future release must be created from the exact reviewed source snapshot. A DOI must only be added after an actual archive deposit assigns it.
 
-Before Zenodo assigns a DOI:
+## 7. Conclusion
 
-> Safarujjaman, M. (2026). *SABNAM: Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics* (Version 0.1.0) [Computer software]. https://github.com/AssayFlux/Sabnam
+SABNAM provides a structured reference model connecting oloid support geometry, exact instantaneous no-slip kinematics, reduced mechanics and standard matrix transport. Its value at this stage is the explicit separation of assumptions, derivations, software behaviour and open research questions. The central open problem remains the derivation of a physically justified coupling that is not reducible to established rigid-body mechanics and standard geometric transport. The project will advance by closing the mechanical, experimental, mathematical and security gates with reproducible evidence rather than by treating the requested outcomes as established in advance.
 
-The repository includes `CITATION.cff` and `.zenodo.json`. Do not invent a DOI. After the correct source snapshot is archived, add the actual version DOI to the citation metadata.
+## References
 
-## License and authorship
+1. Dirnböck H, Stachel H. The development of the oloid. J Geom Graph. 1997;1(2):105-118.
+2. Kuleshov AS, Hubbard M, Peterson DL, Gede G. Motion of the oloid on the horizontal plane. Russ J Nonlinear Dyn. 2011;7(4):825-835. doi:10.20537/nd1104006.
+3. Huisman SG. The moment of inertia tensor of an oloid [preprint]. arXiv:2603.15145. 2026. Available from: https://arxiv.org/abs/2603.15145.
+4. Hall BC. Lie groups, Lie algebras, and representations: an elementary introduction. 2nd ed. Cham: Springer; 2015.
+5. Lynch KM, Park FC. Modern robotics: mechanics, planning, and control. Cambridge: Cambridge University Press; 2017.
+6. Kelly SD, Murray RM. Geometric phases and robotic locomotion. J Robot Syst. 1995;12(6):417-431. doi:10.1002/rob.4620120607.
+7. Montgomery R. How much does the rigid body rotate? A Berry's phase from the 18th century. Am J Phys. 1991;59(5):394-398. doi:10.1119/1.16514.
 
-MIT License. SABNAM is authored by **Md Safarujjaman** and maintained in the AssayFlux repository namespace. Third-party mathematical results remain attributable to their original sources.
+---
 
-
-## M1–M5 mathematical resolution
-
-The coordinated M1–M5 analysis is documented in [SABNAM M1–M5 Mathematical Resolution](research/SABNAM_M1_M5_MATHEMATICAL_RESOLUTION.md). It classifies established mathematics, proves the endpoint-factorization limitation of the current transport, derives a conditional connection/curvature framework for path-dependent transport, and establishes conditional existence, uniqueness, stability and invariant results.
-
-**Important:** the connection framework is not yet a physical oloid coupling. The current assumptions do not select a unique connection, so no arbitrary contact term has been added to the implementation. The mathematical resolution is complete for the stated reference model; physical derivation, full hybrid contact dynamics and independent validation remain open.
-
-
-### Hybrid-contact and coupling status
-
-The hybrid model and conditional energy propositions are specified in
-\`research/HYBRID_CONTACT_AND_COUPLING_COMPLETION.md\`. The note proves that
-persistent maximum-dissipation Coulomb contact cannot add mechanical energy,
-and gives the single frictionless Newton-impact energy identity. It also
-establishes that the present geometry/contact data do not select a unique
-SU(2) connection. The general hybrid solver, multi-contact well-posedness,
-and a physically derived connection remain open; this is not a completed
-force-driven oloid theory.
+**Authorship:** Md Safarujjaman  
+**Project namespace:** AssayFlux  
+**License:** MIT  
+**Research contact:** See the repository issue tracker.
