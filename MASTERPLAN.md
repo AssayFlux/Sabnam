@@ -475,3 +475,16 @@ The impact energy identity is proved for the implemented normal-only law. Full-r
 **Step 1 status:** software-defined compliant contact and a limited rigid frictionless impact map are implemented. Full rigid hybrid mechanics remains open: frictional impacts, persistent rigid contact, exact static friction, stick/slip transitions, event localization and a scalable general solver are not implemented. Independent solver benchmarking and specimen experiments remain open and are not claimed complete.
 
 See [research/STEP_1_MECHANICS_COMPLETION.md](research/STEP_1_MECHANICS_COMPLETION.md) for equations, proof, verification matrix and limitations.
+
+
+---
+
+## 11. Three-stage execution plan (canonical)
+
+The programme is now governed by [ROADMAP.md](ROADMAP.md), which is the single canonical execution plan.
+
+1. **Stage 1 — Mathematical and Computational Foundation:** complete and verify the mechanics models, numerical reliability, independent solver checks, proofs scoped to exact models, and synchronized documentation. This is the active stage.
+2. **Stage 2 — Original Theory and Physical Validation:** characterize the actual specimen, calibrate a justified traction law, derive any physical internal connection from an explicit principle, validate against independent measurements, and submit any proposed theorem to independent novelty/proof review.
+3. **Stage 3 — Security Research and Release:** only if a finite SABNAM-derived computational problem has a defensible hardness basis, define a cryptographic construction, formal classical/quantum threat model, security argument, attack analysis and independent cryptanalysis.
+
+The stages are evidence-gated. A software implementation does not by itself establish a theorem; a theorem does not establish physical validity; and geometry, complex numbers, SU(2) transport or reversibility do not establish cryptographic hardness. The detailed tasks, exit criteria, documentation rules and current status are maintained in ROADMAP.md.
