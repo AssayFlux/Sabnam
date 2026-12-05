@@ -304,3 +304,16 @@ The research/code state is maintained on the sole branch \`Alpha\`. Code/test co
 The code and documentation snapshot at commit \`e4e8ac562865114694749a0c1c9a604374385e86\` passed CI run 47535240847: 153 tests on Python 3.10–3.13, every worked example including the new full signed contact-axis winding example, Python 3.12 source/wheel builds, and Twine validation for both distributions.
 
 The winding example's 20,000-interval trapezoidal integral returned \(-2.23\times10^{-16}\) radians, corresponding to winding \(-3.55\times10^{-17}\), consistent with the exact zero result. The new geometric-phase bibliography and manuscript workspace files are documentation-only; no DOI, release tag or publication claim was created.
+
+
+## 15. Unilateral speed interval and latest-head CI
+
+The exact latest Alpha head \`21ec8cac83623e0f96641ca197f504dfc93c7b0f\` passed CI run 47535608074: **163 tests** on Python 3.10–3.13, all examples, Python 3.12 source/wheel builds, and Twine validation.
+
+The new pointwise normal-load interval is
+\[
+N_i(\chi,u,G)=G A_i(\chi)+u^2B_i(\chi).
+\]
+For the example parameters \(M=1\), \(R=0.8\), \(G=0.5\), at \(\chi=\pi/2\), the maximum absolute arc speeds retaining nonnegative endpoint normal reactions are approximately \(0.5277276\) for the solid model and \(0.5033866\) for the thin-lamina model. These are model-specific pointwise limits, not measured physical limits. The extended pose example separately reports sampled normal reactions and minimum Coulomb demands along its low-speed trajectory.
+
+The interval is exact for the stated reduced Newton–Euler model but remains pointwise. Global trajectory feasibility, measured friction, contact persistence between samples, and hybrid transitions remain open.
