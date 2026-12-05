@@ -1052,3 +1052,191 @@ def integrate_oloid_extended_pose(
         tuple(positions),tuple(orientations),tuple(velocities),
         tuple(angular_velocities),tuple(gaps),tuple(residuals),tuple(energies)
     )
+
+
+def _oloid_extended_metric_polynomial(c: float, mass_model: str) -> tuple[float,float]:
+    """Return P(c), P'(c) in g=M R sqrt(-P)/(8 D^(3/2))."""
+    if mass_model == "thin_lamina":
+        return (
+            2.5*c**4+c**3-11.0*c**2-24.0*c-12.0,
+            10.0*c**3+3.0*c**2-22.0*c-24.0,
+        )
+    if mass_model != "solid":
+        raise ValueError("mass_model must be 'solid' or 'thin_lamina'")
+    inertia=oloid_homogeneous_solid_inertia_tensor(1.0,1.0)
+    jp=inertia[0][0]
+    jpar=inertia[1][1]
+    p=(
+        (4*jp-4*jpar+1)*c**4
+        +(8*jp-8*jpar-2)*c**3
+        -(12*jpar+8)*c**2
+        -(16*jp+8*jpar+12)*c
+        -8*jp-4*jpar-6
+    )
+    dp=(
+        4*(4*jp-4*jpar+1)*c**3
+        +3*(8*jp-8*jpar-2)*c**2
+        -2*(12*jpar+8)*c
+        -(16*jp+8*jpar+12)
+    )
+    return p,dp
+
+
+def oloid_endpoint_regularized_metric_derivative(
+    chi: float, total_mass: float, radius: float, mass_model: str = "solid",
+) -> float:
+    """Analytic derivative of the positive signed-chart metric g(chi)."""
+    from math import cos, isfinite, sin, sqrt
+    chi,mass,radius=float(chi),float(total_mass),float(radius)
+    if not all(isfinite(x) for x in (chi,mass,radius)) or mass<=0.0 or radius<=0.0:
+        raise ValueError("chi must be finite; mass and radius must be finite and positive")
+    a=sqrt(3.0)/2.0
+    s,cchi=sin(chi),cos(chi)
+    D=1.0-a*a*s*s
+    theta=2.0*__import__("math").asin(a*s)
+    c=cos(theta)
+    p,dp=_oloid_extended_metric_polynomial(c,mass_model)
+    if p>=0.0:
+        raise ArithmeticError("reduced metric polynomial must be negative on the support branch")
+    metric=mass*radius*sqrt(-p)/(8.0*D**1.5)
+    cprime=-3.0*s*cchi
+    return metric*cprime*(0.5*dp/p-0.75/D)
+
+
+def oloid_extended_two_contact_reactions(
+    chi: float, arc_speed: float, total_mass: float, radius: float,
+    gravity: float = 9.81, mass_model: str = "solid",
+) -> OloidContactReaction:
+    """Compute instantaneous two-point reactions on the signed extended branch.
+
+    Unlike oloid_two_contact_reactions, this formulation uses chi and its
+    regular metric directly, so the angular velocity and acceleration remain
+    finite at the former theta endpoints. It is still an instantaneous
+    two-point Coulomb feasibility diagnostic, not a complementarity/impact
+    integrator. A finite result does not prove global contact persistence.
+    """
+    from math import cos, isfinite, sin, sqrt
+    chi,u,mass,radius,gravity=(
+        float(chi),float(arc_speed),float(total_mass),float(radius),float(gravity)
+    )
+    if not all(isfinite(x) for x in (chi,u,mass,radius,gravity)):
+        raise ValueError("all state and physical parameters must be finite")
+    if mass<=0.0 or radius<=0.0 or gravity<0.0:
+        raise ValueError("mass and radius must be positive; gravity nonnegative")
+    if mass_model not in ("solid","thin_lamina"):
+        raise ValueError("mass_model must be 'solid' or 'thin_lamina'")
+
+    frame=oloid_extended_contact_frame(chi,radius)
+    metric=oloid_endpoint_regularized_metric(chi,mass,radius,mass_model)
+    metric_prime=oloid_endpoint_regularized_metric_derivative(
+        chi,mass,radius,mass_model
+    )
+    chi_rate=u/metric
+    _,u_rate=oloid_endpoint_regularized_rhs(
+        chi,u,mass,radius,gravity,mass_model
+    )
+    chi_acc=u_rate/metric-(u*u*metric_prime)/(metric**3)
+
+    a=sqrt(3.0)/2.0
+    sine,cosine=sin(chi),cos(chi)
+    D=1.0-a*a*sine*sine
+    theta=frame.theta
+    theta_chi=frame.theta_chi
+    c,s=cos(theta),sin(theta)
+    theta_chichi=(
+        -2.0*a*sine/sqrt(D)
+        +2.0*a**3*sine*cosine*cosine/(D**1.5)
+    )
+
+    # Differentiate the unit contact axis analytically with respect to chi.
+    dhat=frame.body_contact_axis
+    c_chi=-s*theta_chi
+    dhat_chi=(
+        -c*theta_chi/sqrt(3.0),
+        c*(c+2.0)*c_chi/(sqrt(3.0)*(1.0+c)**2),
+        sine/(1.0+c)+cosine*c_chi/(1.0+c)**2,
+    )
+    K=sqrt(3.0)/(2.0*sqrt(D))
+    D_chi=-1.5*sine*cosine
+    K_chi=-0.5*K*D_chi/D
+    omega=tuple(K*chi_rate*x for x in dhat)
+    alpha=tuple(
+        (K_chi*chi_rate*chi_rate+K*chi_acc)*dhat[i]
+        +K*chi_rate*chi_rate*dhat_chi[i]
+        for i in range(3)
+    )
+
+    r_a=frame.body_contact_a
+    r_b=frame.body_contact_b
+    r_a_chi=(
+        radius*c*theta_chi,
+        radius*s*theta_chi,
+        0.0,
+    )
+    v_com=tuple(-x for x in cross(omega,r_a))
+    a_com=tuple(
+        -cross(alpha,r_a)[i]
+        -cross(omega,tuple(chi_rate*x for x in r_a_chi))[i]
+        +cross(omega,v_com)[i]
+        for i in range(3)
+    )
+
+    if mass_model=="solid":
+        inertia=oloid_homogeneous_solid_inertia_tensor(mass,radius)
+    else:
+        inertia=oloid_two_lamina_inertia_tensor(mass,radius)
+    contact_force=tuple(mass*(a_com[i]+gravity*frame.body_support_normal[i])
+                        for i in range(3))
+    angular_momentum=mat_vec(inertia,omega)
+    contact_torque=tuple(
+        mat_vec(inertia,alpha)[i]+cross(omega,angular_momentum)[i]
+        for i in range(3)
+    )
+
+    d=tuple(r_b[i]-r_a[i] for i in range(3))
+    b=tuple(cross(r_b,contact_force)[i]-contact_torque[i] for i in range(3))
+    compatibility=dot(d,b)
+    compatibility_scale=max(1.0,sqrt(dot(d,d))*sqrt(dot(b,b)))
+    if abs(compatibility)>2e-7*compatibility_scale:
+        raise ArithmeticError(
+            "extended reduced state is incompatible with two point-contact wrenches"
+        )
+    d2=dot(d,d)
+    f_a0=tuple(-x/d2 for x in cross(d,b))
+    f_b0=tuple(contact_force[i]-f_a0[i] for i in range(3))
+    normal=frame.body_support_normal
+    normal_a,normal_b=dot(f_a0,normal),dot(f_b0,normal)
+    if normal_a<=0.0 or normal_b<=0.0:
+        return OloidContactReaction(
+            f_a0,f_b0,normal_a,normal_b,
+            tuple(f_a0[i]-normal_a*normal[i] for i in range(3)),
+            tuple(f_b0[i]-normal_b*normal[i] for i in range(3)),
+            float("inf"),compatibility,0.0,contact_force,contact_torque,
+        )
+    tangent_a=tuple(f_a0[i]-normal_a*normal[i] for i in range(3))
+    tangent_b=tuple(f_b0[i]-normal_b*normal[i] for i in range(3))
+    axis=frame.body_contact_axis
+    parallel_b=dot(tangent_b,axis)
+    lo,hi=min(0.0,parallel_b),max(0.0,parallel_b)
+    def demand(lam: float) -> float:
+        fa=tuple(tangent_a[i]+lam*axis[i] for i in range(3))
+        fb=tuple(tangent_b[i]-lam*axis[i] for i in range(3))
+        return max(sqrt(dot(fa,fa))/normal_a,sqrt(dot(fb,fb))/normal_b)
+    for _ in range(100):
+        left=(2.0*lo+hi)/3.0
+        right=(lo+2.0*hi)/3.0
+        if demand(left)<=demand(right):
+            hi=right
+        else:
+            lo=left
+    lam=0.5*(lo+hi)
+    force_a=tuple(f_a0[i]+lam*axis[i] for i in range(3))
+    force_b=tuple(f_b0[i]-lam*axis[i] for i in range(3))
+    friction_a=tuple(force_a[i]-normal_a*normal[i] for i in range(3))
+    friction_b=tuple(force_b[i]-normal_b*normal[i] for i in range(3))
+    mu=max(sqrt(dot(friction_a,friction_a))/normal_a,
+           sqrt(dot(friction_b,friction_b))/normal_b)
+    return OloidContactReaction(
+        force_a,force_b,normal_a,normal_b,friction_a,friction_b,
+        mu,compatibility,lam,contact_force,contact_torque,
+    )
