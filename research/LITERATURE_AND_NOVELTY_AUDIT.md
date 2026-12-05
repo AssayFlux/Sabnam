@@ -1,0 +1,204 @@
+# SABNAM — Literature and Novelty Audit
+
+**Audit date:** 2026-12-05  
+**Author:** Md Safarujjaman  
+**Scope:** Publicly discoverable sources relevant to the current three-step reference construction  
+**Status:** Targeted preliminary literature audit; not an exhaustive systematic review or legal prior-art search
+
+## 1. Executive finding
+
+The exact current reference construction is assembled from established mathematical ingredients. In particular:
+
+- the oloid geometry and explicit rolling development were studied before this project;
+- the oloid's horizontal-plane motion and no-slip constraints were analyzed in 2011;
+- the SU(2)-to-SO(3) double cover and Pauli-matrix adjoint action are standard representation theory;
+- spatial twists and rigid-body point-velocity equations are standard SE(3) kinematics;
+- the Step 3 matrix equation is a unitary-conjugation commutator flow and belongs to the established family of isospectral/Lax-type flows.
+
+The search did not establish that the exact combined SABNAM research programme has appeared under the same name. That is not evidence that its component mathematics is novel. The present construction should be described as **Md Safarujjaman's research framework built from established mathematics**, not as a newly discovered algebra, theorem or dynamical law.
+
+The most promising research opportunity is not to rename these ingredients. It is to identify a precise, physically justified question arising from the oloid's contact geometry that is not already answered by existing rolling mechanics or standard geometric transport.
+
+## 2. Search scope and method
+
+Targeted public web searches were made for:
+
+- the exact SABNAM expansion and phrase;
+- primary work on oloid geometry and rolling;
+- SU(2), SO(3), Pauli matrices and adjoint representations;
+- SE(3) spatial twists and rigid-body point velocities;
+- commutator matrix flows, Lax equations and isospectral invariants;
+- broader rolling-body and geometric-mechanics literature.
+
+The search was exploratory. It did not cover every journal index, dissertation repository, patent database, conference proceeding, non-English publication, or unpublished work. It cannot prove that no equivalent idea exists.
+
+## 3. Oloid geometry and rolling are established subjects
+
+### 3.1 Dirnböck and Stachel (1997)
+
+Hans Dirnböck and Hellmuth Stachel define the oloid as the convex hull of two unit circles in perpendicular planes, each passing through the centre of the other. Their paper develops analytic properties of the bounding surface and gives an explicit description of the oloid rolling on a fixed tangent plane, including contact curves.
+
+This source directly supports the oloid coordinate construction used in Step 1. It also shows why the oloid's geometry and rolling development cannot be claimed as new SABNAM discoveries.
+
+Reference: H. Dirnböck and H. Stachel, “The Development of the Oloid,” *Journal for Geometry and Graphics*, 1(2), 105–118 (1997).  
+Publicly indexed article text and bibliographic information: https://www.researchgate.net/publication/250312099_The_Development_of_the_Oloid
+
+### 3.2 Kuleshov, Hubbard, Peterson and Gede (2011)
+
+This paper presents kinematic analysis and numerical simulation of the oloid on a horizontal plane. Its abstract explicitly reports that the no-slip constraints are integrable and the system is essentially holonomic. It also gives analytic expressions for trajectories of ground contact points and basic dynamic analysis.
+
+This is a direct overlap with any attempt to present oloid no-slip kinematics, contact trajectories, or their integrability as new. SABNAM's next mechanics task must reproduce and compare with this work.
+
+Reference: A. S. Kuleshov, M. Hubbard, D. L. Peterson and G. Gede, “Motion of the oloid on the horizontal plane,” *Russian Journal of Nonlinear Dynamics*, 7(4), 825–835 (2011), DOI: 10.20537/nd1104006.  
+Primary article: https://nd.ics.org.ru/nd1104006/  
+Bibliographic record: https://www.mathnet.ru/php/archive.phtml?jrnid=nd&option_lang=eng&paperid=294&wshow=paper
+
+### 3.3 Later rolling-body design research
+
+Sobolev and co-authors' 2023 *Nature* paper studies solid bodies shaped to roll along desired pathways. It demonstrates that trajectory design for unusual rolling bodies is an active research area beyond the classical oloid.
+
+Reference: Y. I. Sobolev et al., “Solid-body trajectoids shaped to roll along desired pathways,” *Nature*, 620, 310–315 (2023), DOI: 10.1038/s41586-023-06306-y.  
+https://www.nature.com/articles/s41586-023-06306-y
+
+**Consequence for SABNAM:** an oloid is a useful test object, but any new result must be more specific than “a special shape rolls in a special way.”
+
+## 4. The internal algebra and rotation action are established
+
+The algebra \(M_2(\mathbb C)\), Pauli basis, unitary conjugation and the double cover \(SU(2)\to SO(3)\) are standard.
+
+The action
+
+\[
+\alpha_R(X)=U_RXU_R^\dagger
+\]
+
+is independent of the choice between the two lifts \(U_R\) and \(-U_R\), because the sign cancels in conjugation. On the traceless Pauli component it is the ordinary three-dimensional rotation representation.
+
+This is the adjoint representation, not a newly defined SABNAM rotation algebra.
+
+Useful background:
+- B. C. Hall, *Lie Groups, Lie Algebras, and Representations: An Elementary Introduction*, 2nd ed., Springer, 2015.
+- A. Lukas, *Groups and Representations* lecture notes, Oxford theoretical physics course. The notes explain the SU(2) adjoint action, its kernel \(\{\pm I\}\), and the quotient relation with SO(3): https://www-thphys.physics.ox.ac.uk/people/AndreLukas/GroupsandRepresentations/groupsrepslecturenotes.pdf
+
+**Consequence for SABNAM:** choosing \(M_2(\mathbb C)\) is a modelling choice. The algebra and its rotation action are not original discoveries.
+
+## 5. The pose and contact equations are standard rigid-body kinematics
+
+The spatial twist is conventionally defined by
+
+\[
+\widehat{\xi}_s=\dot T T^{-1},
+\qquad \dot T=\widehat{\xi}_sT.
+\]
+
+For a body-fixed point \(b\), its world position is \(x=Rb+p\), and its velocity in the spatial frame is
+
+\[
+\dot x=\omega_s\times x+v_s.
+\]
+
+Setting this velocity to zero at an ideal no-slip contact point gives the familiar instantaneous contact condition. The exact contact set depends on the shape and pose.
+
+These equations are not oloid-specific and do not determine a physical trajectory without a complete mechanical model.
+
+Useful background:
+- K. M. Lynch and F. C. Park, *Modern Robotics: Mechanics, Planning, and Control*, Cambridge University Press, 2017, especially the treatment of rigid-body motions and twists.
+- Public teaching reference on spatial and body twists: https://mohammadijoo.github.io/CaaT_Academy/Lectures/Robotics_Kinematics_and_Dynamics_Course/Chapter07/Lesson1.html
+
+## 6. The Step 3 matrix flow is a known isospectral form
+
+The reference equation is
+
+\[
+\dot X=[\Omega(t),X],
+\qquad \Omega(t)^\dagger=-\Omega(t).
+\]
+
+Its solution is a unitary conjugation when the propagator is unitary. This is a special case of the standard Lax/commutator equation and an isospectral flow. Trace powers and the eigenvalue spectrum are preserved under the corresponding similarity evolution.
+
+Therefore:
+- the commutator form is not, by itself, an original SABNAM equation;
+- preservation of trace, determinant and eigenvalues is not a new invariant result;
+- reversibility follows from the invertibility of the unitary propagator;
+- the Pauli-coordinate equation \(\dot w=\omega_s\times w\) is ordinary vector rotation.
+
+**Important distinction:** a general Lax equation can have a matrix generator that depends on the evolving state. The current SABNAM reference model uses a generator supplied by a prescribed spatial path. It is a particularly simple, externally driven isospectral transport, not a newly discovered integrable system.
+
+Useful background:
+- S. Krešić-Jurić and T. Martinić-Bilać, “Isospectral method for solving the Landau–Lifshitz equation,” *Mathematical Communications* (source discusses the Lax equation, conjugation solution and spectral preservation): https://hrcak.srce.hr/file/437404
+- Standard treatments of matrix differential equations and Lax pairs should be included in the full bibliography before any manuscript submission.
+
+## 7. Novelty map
+
+| Current component | Assessment | Reason |
+|---|---|---|
+| Oloid as reference geometry | Established | Analytic geometry and rolling have prior publications |
+| Pose in SE(3) | Established | Standard rigid-body configuration space |
+| Internal complex vector | Modelling choice | Standard vector space |
+| Internal algebra M2(C) | Established | Standard matrix algebra |
+| Pauli coordinates | Established | Standard basis for 2×2 complex matrices |
+| SU(2) lift of SO(3) | Established | Standard double-cover relation |
+| Unitary-conjugation action | Established | Standard adjoint/representation action |
+| Spatial twist equation | Established | Standard rigid-body kinematics |
+| Commutator transport | Established form | Special case of isospectral/Lax-type flow |
+| Trace, determinant and spectrum preservation | Established consequence | Follows from similarity |
+| Inverse along a known path | Established consequence | Inverse unitary conjugation |
+| The combined SABNAM exposition | Research formulation by the author | A coherent arrangement of known components; no theorem-level novelty demonstrated |
+| Contact-dependent internal coupling | Open research question | Not yet derived or compared sufficiently |
+| New oloid-specific invariant | Open research question | None established |
+| Cryptographic hardness | Not established | No hard computational problem or security proof exists |
+
+## 8. Where original research could responsibly begin
+
+The following are research questions, not claims that a discovery has already been made.
+
+### Question A — Does the actual contact geometry matter to the internal state?
+
+The current internal evolution depends on angular velocity only. It does not use the contact curve, contact point, translation, or oloid-specific rolling constraints.
+
+Investigate whether a contact-dependent internal transport can be derived from a clearly stated geometric or physical principle. Compare it with standard connections, moving frames, rolling constraints, and existing geometric mechanics.
+
+### Question B — Is the current internal representation too coarse?
+
+The map \(U\mapsto(X\mapsto UXU^\dagger)\) identifies \(U\) and \(-U\). Consequently, the current matrix state cannot record the sign distinction of the SU(2) lift.
+
+Investigate whether a different state representation is justified by the intended physical or mathematical question. Any use of spinorial states, covering groups, or holonomy must be compared with established representation theory and topology.
+
+### Question C — Can the rolling path induce a meaningful geometric phase?
+
+The current model returns \(X\) to its original value when the orientation path closes. A different transport structure might produce nontrivial holonomy, but geometric phase and connection theory are established subjects. A candidate result must be compared with those theories and derived from the actual configuration/contact structure.
+
+### Question D — Is there a new invariant independent of standard spectral data?
+
+Any candidate invariant must be shown not to be a function of trace, determinant, characteristic polynomial, eigenvalues, singular values or ordinary geometric invariants already present in the model. It must be proved under precisely stated dynamics.
+
+## 9. A disciplined novelty test
+
+Before adding a candidate equation to the formal model, answer:
+
+1. What are its variables and domains?
+2. What geometric or physical assumption derives it?
+3. Is it equivalent to a known rolling constraint, representation action, connection, Lax equation or coordinate change?
+4. What special cases reduce it to known equations?
+5. What would disprove the claimed property?
+6. Can the statement be proved?
+7. Can an independent researcher reproduce the result?
+8. What is the exact contribution beyond the prior work?
+
+If these questions are unanswered, keep the idea labelled as a hypothesis or research question.
+
+## 10. Conclusion
+
+The three-step construction is a sound reference framework for organizing the investigation. It is not yet a new mathematical theory. The most defensible original contribution at this stage is the research programme and its explicit modelling choices, authored by Md Safarujjaman. A mathematical discovery remains a future objective.
+
+The next research phase should reproduce known oloid rolling results, formulate the contact geometry precisely, and test whether it can justify a new internal-state transport law or a theorem not reducible to established geometric mechanics and matrix dynamics.
+
+## 11. Sources consulted
+
+1. Dirnböck and Stachel (1997), “The Development of the Oloid,” *Journal for Geometry and Graphics*, 1(2), 105–118.
+2. Kuleshov, Hubbard, Peterson and Gede (2011), “Motion of the oloid on the horizontal plane,” *Russian Journal of Nonlinear Dynamics*, 7(4), 825–835. DOI: 10.20537/nd1104006.
+3. Sobolev et al. (2023), “Solid-body trajectoids shaped to roll along desired pathways,” *Nature*, 620, 310–315. DOI: 10.1038/s41586-023-06306-y.
+4. Hall (2015), *Lie Groups, Lie Algebras, and Representations*, 2nd ed., Springer.
+5. Lynch and Park (2017), *Modern Robotics: Mechanics, Planning, and Control*, Cambridge University Press.
+6. Oxford theoretical physics lecture notes, *Groups and Representations*, SU(2) and SO(3) representation discussion.
+7. Literature on Lax equations and isospectral matrix flows, including the survey-style source linked in Section 6.
