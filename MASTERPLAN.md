@@ -457,3 +457,21 @@ Added the finite-site compliant model, tests, demonstration and proof note:
 The selected constitutive law is explicit: normal penalty plus penetration-activated damping and regularized sliding friction. A global existence-and-uniqueness theorem is established for this exact ODE, with a dissipation identity. The proof does not transfer to rigid set-valued Coulomb contact or simultaneous impulsive impacts.
 
 This closes the global well-posedness gate **only for the regularized compliant model**. The general hybrid impact solver remains partial. The specimen traction law, unique physical SU(2) connection, independent experiment, independently reviewed novelty claim and cryptographic hardness proof remain open for the evidence and physical inputs specified in the eight-gate dossier.
+
+
+## 21. Step 1 — Adaptive numerical engine and rigid normal-impact reference solver
+
+Implemented on Alpha:
+
+- `src/sabnam/integration.py`: RK4 step-doubling adaptive integration with absolute/relative tolerances, accepted/rejected-step statistics and a bounded controller.
+- `compliant_contact_refinement_study`: N/2N/4N final-state refinement diagnostic with observed-order estimate.
+- `src/sabnam/rigid_impact.py`: finite-contact frictionless Newton-restitution simultaneous impact LCP using the Delassus matrix and deterministic active-set enumeration (maximum 16 contacts).
+- Tests for analytic free fall, adaptive contact, quaternion normalization, impact restitution, simultaneous orthogonal contacts, redundant contacts and off-centre angular impulse.
+- Worked examples and CI execution for the new solvers.
+- Mathematical completion note and manuscript/README updates.
+
+The impact energy identity is proved for the implemented normal-only law. Full-row-rank contact Jacobians give a positive-definite Delassus matrix and a unique impulse solution. Redundant contact rows may produce non-unique impulses; the implementation documents its lexicographic tie-break.
+
+**Step 1 status:** software-defined compliant contact and a limited rigid frictionless impact map are implemented. Full rigid hybrid mechanics remains open: frictional impacts, persistent rigid contact, exact static friction, stick/slip transitions, event localization and a scalable general solver are not implemented. Independent solver benchmarking and specimen experiments remain open and are not claimed complete.
+
+See [research/STEP_1_MECHANICS_COMPLETION.md](research/STEP_1_MECHANICS_COMPLETION.md) for equations, proof, verification matrix and limitations.
