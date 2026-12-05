@@ -188,3 +188,10 @@ Run python examples/oloid_reduced_dynamics.py. It integrates a short trajectory 
 - rejection of singular parameter endpoints;\n- reduced RK4 trajectory sampling and decreasing energy error under refinement.
 
 A passing test suite checks the implementation of the stated derivation; it does not prove that the physical assumptions describe a real oloid or that the model is experimentally validated.
+
+
+## 9. Comparison target in the prior dynamics literature
+
+The ENOC 2011 conference paper by Kuleshov et al. reports a numerical one-degree-of-freedom simulation with conserved energy and describes a qualitative change in the generalized-speed waveform as the initial speed changes. The present reduced equation has not yet been calibrated against that figure or shown to reproduce the reported waveform transition. In particular, the thin-lamina inertia assumption must not be silently treated as the authors' exact simulation mass model.
+
+The next reproducibility task is to digitize the published speed curves (with uncertainty), recover the authors' exact initial conditions and mass/inertia assumptions if available, and compare the predicted generalized speed and energy drift. Until that is done, this note is a derived candidate mechanics model, not a reproduction of their dynamics.
