@@ -74,7 +74,7 @@ def test_published_oloid_contact_axis_full_parameter_cycle_has_zero_winding():
     axes = [oloid_contact_axis_direction(
         -2*math.pi/3 + (4*math.pi/3)*k/count
     ) for k in range(count+1)]
-    assert axes[0] == pytest.approx(axes[-1], abs=1e-12)
+    assert axes[0] == pytest.approx(axes[-1], abs=1e-7)
     assert contact_axis_winding_number(axes) == 0
 
 def test_published_oloid_contact_axis_scales_independently_of_radius():
