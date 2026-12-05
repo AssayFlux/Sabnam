@@ -172,3 +172,35 @@ What is established, what remains uncertain, and what is the next test?
 
 #### 10. References
 List sources and the specific claims they support.
+
+
+---
+
+## Entry 002 — Step 2: Internal matrix algebra and spatial rotation action
+
+**Date:** 2026-12-05  
+**Status:** Formal baseline construction from established mathematics; no novelty claim
+
+### Question
+Can the internal complex vector be given explicit algebraic operations and a well-defined relationship with spatial orientation?
+
+### Algebra choice
+Choose \(\mathcal A=M_2(\mathbb C)\). It is a four-dimensional complex vector space, isomorphic to \(\mathbb C^4\), so this specializes Step 1 to \(m=4\). Use ordinary matrix addition, scalar multiplication, matrix multiplication, identity \(I_2\), and conjugate transpose \(X^\dagger\). Matrix multiplication is associative and generally noncommutative.
+
+### Pauli coordinates and action
+Every matrix has a unique expression \(X=aI_2+\sigma(w)\), with \(w\in\mathbb C^3\). For \(R\in SO(3)\), choose either lift \(U_R\in SU(2)\) and define \(\alpha_R(X)=U_RXU_R^\dagger\). The definition is independent of lift sign and acts in Pauli coordinates as \((a,w)\mapsto(a,Rw)\). It obeys \(\alpha_{R_1R_2}=\alpha_{R_1}\circ\alpha_{R_2}\). Translation acts trivially in this reference model.
+
+### Preserved standard structure
+Unitary conjugation preserves matrix multiplication, identity, adjoint, trace, determinant, eigenvalues and unitarily invariant norms. These are standard consequences, not new SABNAM invariants.
+
+### Scientific status
+The matrix algebra, Pauli basis, SU(2)-SO(3) double cover and conjugation action are established mathematics. No original algebra or theorem is claimed. See [Step 2 specification](MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md).
+
+### Open questions
+- Is this representation the best model for the intended geometric research?
+- How should oloid contact geometry and rolling constraints enter?
+- Should the internal matrix be body-fixed or world-covariant?
+- Does a future time-dependent coupling reduce to known representation theory or geometric mechanics?
+
+### Conclusion
+The working internal algebra is \(M_2(\mathbb C)\), and the combined state space is \(SE(3)\times M_2(\mathbb C)\), of real dimension 14. Dynamics and any SABNAM-specific mathematical contribution remain for Step 3 and later novelty review.
