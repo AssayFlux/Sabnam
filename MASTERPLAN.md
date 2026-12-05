@@ -365,6 +365,6 @@ For any no-slip pose lift, the world contact axis has the same turning density b
 \]
 so the world contact-axis loop is closed and has winding zero.
 
-**Status:** derived proposition with analytic proof; implementation in oloid_extended_contact_axis_turning_density; tests compare against finite differences and full-cycle quadrature.
+**Status:** derived proposition with analytic proof; implementation in oloid_extended_contact_axis_turning_density; tests compare against finite differences and full-cycle quadrature. The code/test commit `6b89b91b56d77a660c5582bf37ae1d07fe0b4bca` passed 153 tests across Python 3.10–3.13, all examples, and distribution/Twine validation (CI run 47534383925).
 
 **Interpretation:** this is a branch-specific kinematic result, not a new general topological invariant. It does not establish physical reachability for all initial states; the signed-branch reaction solver includes a negative-normal counterexample. Compare this result with the earlier zero-winding proof for the published Kuleshov one-cycle branch and with the literature on rolling constraints and geometric phase before any novelty claim.
