@@ -21,6 +21,9 @@ flowchart TD
     F --> M["Closed contact-axis path"]
     M --> N["Winding number W in Z"]
     N --> Z["Published one-cycle branch: W = 0"]
+    I --> P["External force and torque model"]
+    P --> Q["Newton–Euler acceleration"]
+    Q --> S["Contact reaction / friction solver still required"]
 ```
 
 ## 2. What each state remembers
@@ -82,3 +85,24 @@ flowchart TD
 ## 7. Scope warning
 
 The synthetic winding-number example demonstrates the API. The published Kuleshov horizontal-plane contact-axis branch is separately computed and proved to have zero winding for every closed path within its image because its second component remains strictly positive. The repository does not yet solve force-driven oloid dynamics, nor establish a new cryptographic primitive.
+
+
+## 8. Force-to-motion mechanics layer
+
+```mermaid
+flowchart TD
+    A["Mass m and body inertia I_b"] --> C["World inertia I_w = R I_b Rᵀ"]
+    B["Applied and contact forces"] --> D["Net force and torque about COM"]
+    C --> E["Euler angular-momentum balance"]
+    D --> E
+    D --> F["Newton translation: m a = F"]
+    E --> G["Angular acceleration"]
+    F --> H["Rigid-body acceleration"]
+    G --> H
+    H --> I["Pose integrator"]
+    J["Gap + unilateral normal + friction + sticking constraints"] --> K["Contact solver"]
+    K --> B
+    I --> J
+```
+
+The implemented Newton–Euler module evaluates the acceleration stage when the external wrench is already known. The contact solver and pose integrator shown here are future components, not current capabilities.
