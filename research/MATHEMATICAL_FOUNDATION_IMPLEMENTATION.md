@@ -39,7 +39,7 @@ b_2(q)=(0,\tfrac12-q_y/r_2,-q_z/r_2),\quad
 r_2=\sqrt{q_y^2+q_z^2}.
 \]
 
-If a projected direction vanishes, the whole generating circle minimizes. The implementation flags this degeneracy. If both circles attain the same minimum, the minimizer set in the convex hull includes their convex hull; the returned finite points identify active generators, not a complete parametrization of that set.
+If a projected direction vanishes, the linear functional is constant on that generating circle. However, for any nonzero q this circle cannot be the global minimizing support face of this particular oloid: the other circle has a strictly smaller support value. The support routine reports active minimizers after comparing both circles. For a unit plane normal and a valid rotation, q=R^T n is nonzero.
 
 For a world plane \(n\cdot x=0\), pose \(x=Rb+p\), and unit normal \(n\), the signed support gap is
 
@@ -132,8 +132,8 @@ This is a reproducible baseline, not a claim that the open geometric-coupling qu
 
 ## 6. Contact-face-complete kinematic closure (added 2026-12-05)
 
-The additional module `rolling.py` classifies the exposed support face of the specified two-circle convex hull as a point, segment, or full generating circle. For two tied nondegenerate circle minima, the exposed face is exactly the segment between their minimizers. For one strict nondegenerate minimum it is a point. If the active circle's projected support direction vanishes, the entire circle is exposed.
+The module `rolling.py` classifies the exposed support face for a nonzero plane-normal direction as either a point or a segment. A segment occurs when both nondegenerate generating-circle minima tie. The apparent full-circle degeneracy of one circle cannot be active: if r1=0, then m1=0 and m2=-|qz|<0; if r2=0, then m2=0 and m1=-|qx|<0. Thus the other circle always has a strictly lower value. The only possible active contact faces are a point and a segment.
 
-For a segment with world endpoints `x0` and `x1`, a common no-slip spatial translation exists if and only if `omega_s × (x1 - x0) = 0`; then `v_s = -omega_s × x0`. This condition is necessary by subtracting endpoint constraints and sufficient because the no-slip residual is affine along the segment. For a full-circle contact, differences span a plane, so no-slip at every point forces `omega_s = 0` and `v_s = 0`. Point contact permits any instantaneous angular velocity, with the corresponding translation fixed by the point constraint.
+For a segment with world endpoints x0 and x1, a common no-slip spatial translation exists if and only if omega_s × (x1 - x0) = 0; then v_s = -omega_s × x0. Necessity follows by subtracting endpoint constraints; sufficiency follows because the no-slip residual is affine along the segment. Point contact permits any instantaneous angular velocity, with translation fixed by the point constraint.
 
-These statements close the instantaneous ideal rigid-body kinematic constraints for the model's support-face modes. They do not give an angular-velocity evolution law. `rolling.py` therefore does not claim to be a force-driven dynamics solver. See `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md` for definitions and proofs.
+These statements close the instantaneous ideal rigid-body kinematic constraints for the specified support model. They do not provide an angular-velocity evolution law. The implementation is not a force-driven dynamics solver. See `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md` for definitions and proofs.
