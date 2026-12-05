@@ -298,3 +298,6 @@ A full manuscript draft is now available at `paper/SABNAM_mathematical_manuscrip
 **Status:** draft completed as an auditable mathematical/computational exposition. It is not yet a novelty-cleared original research article. The propositions are presented with proofs and explicit attribution, but their relationship to the established oloid rolling literature must be checked by an independent specialist. The manuscript deliberately does not claim a new mathematical discipline, a new physical rolling law, experimental validation or cryptographic security.
 
 **Publication gate:** before journal submission, complete the equation-by-equation comparison with primary sources, check every derivation and reference independently, decide whether a genuinely new theorem can be established, and obtain external review. If no distinct new result survives that process, describe the manuscript as an expository/computational or software note rather than an original mathematical research article.
+
+
+The manuscript-specific gate list is maintained in `paper/PUBLICATION_READINESS_CHECKLIST.md`. It distinguishes completed draft-level work from tasks requiring independent mathematical review, source-level novelty comparison, validated hybrid mechanics, and external experimental or benchmark data.
