@@ -493,3 +493,10 @@ The stages are evidence-gated. A software implementation does not by itself esta
 ### Stage 1 close-out update — 2026-12-05
 
 The internal software/documentation reference-foundation scope has been closed with the additional analytic impact oracle, scale-covariance and quaternion-invariance tests. Stage 2 is the next active programme. The close-out does not claim a general rigid frictional hybrid solver, external multi-contact solver review, specimen calibration, independent physical validation, novelty clearance or cryptographic security. The current adjudication and exact evidence are maintained in ROADMAP.md and research/STEP_1_MECHANICS_COMPLETION.md.
+
+
+### Stage 2 evidence decision — 2026-12-05
+
+The Stage 2 theoretical assessment is consolidated in `research/STAGE_2_COMPLETION_DOSSIER.md`. The connection-selection question has a negative identifiability answer under the current inputs: geometry/contact constraints do not select a unique additional SU(2) connection. The existing matrix transport is standard endpoint-factorized adjoint transport. No theorem has passed independent novelty review.
+
+Physical characterization, traction calibration and held-out validation are blocked because no specimen measurements or experimental dataset are present. The project must not claim a physically justified unique coupling or experimental validation. Stage 2 remains active but blocked at its physical-evidence gate; see `experiments/stage2/` for empty intake templates.
