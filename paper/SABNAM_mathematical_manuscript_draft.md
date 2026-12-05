@@ -297,6 +297,31 @@ A regular pointwise reaction diagnostic is also implemented on the signed branch
 
 This closes the reduced-coordinate and kinematic continuation through the square-root endpoint under the declared ideal two-contact model and adds pointwise reaction diagnostics at selected signed-chart states. A sampled low-speed gravity-driven trajectory has positive normal reactions for both declared mass models, but a zero-gravity, nonzero-speed test trajectory produces a negative normal reaction at one contact. Thus kinematic continuation alone does not guarantee unilateral physical feasibility. No impact, point-contact transition, complementarity or stick-slip solver is claimed.
 
+### 7.2 Zero winding of the full signed contact-axis cycle
+
+Let \(R(\chi)\) be a body-to-world pose lift that keeps the support normal fixed and satisfies the signed two-contact no-slip twist. Write \(\hat d_w=R\hat d_b\). Since the body angular velocity per unit \(\chi\) is parallel to \(\hat d_b\), the rotational term in the derivative of \(R\hat d_b\) vanishes:
+\[
+\frac{d\hat d_w}{d\chi}=R\frac{d\hat d_b}{d\chi}.
+\]
+With \(e_z=Rn_b\), the ground-plane angular turning density is therefore
+\[
+e_z\cdot\left(\hat d_w\times\frac{d\hat d_w}{d\chi}\right)
+=n_b\cdot\left(\hat d_b\times\frac{d\hat d_b}{d\chi}\right)
+=\frac{2(3\sin^2\chi-2)}{3\sin^2\chi-4}
+=2-\frac{4}{4-3\sin^2\chi}.
+\]
+
+**Proposition 3.** The world contact-axis direction over one full signed chart cycle \(\chi\in[0,2\pi]\) is closed and has winding number zero.
+
+**Proof.** Its net angular increment is
+\[
+\Delta\varphi
+=4\pi-4\int_0^{2\pi}\frac{d\chi}{4-3\sin^2\chi}.
+\]
+Using \(\int_0^{2\pi}(a-b\sin^2\chi)^{-1}d\chi=2\pi/\sqrt{a(a-b)}\) for \(a>b>0\), the remaining integral is \(\pi\). Thus \(\Delta\varphi=0\), and \(W=\Delta\varphi/(2\pi)=0\). \(\square\)
+
+This is a branch-specific kinematic result, not a new general topological invariant. It does not imply that every full signed cycle is physically realizable: the unilateral reaction diagnostic exhibits states with negative normal reaction. The numerical implementation evaluates the turning density and tests it against finite differences and a full-cycle quadrature.
+
 ## 8. Computational implementation and validation
 
 The Python package in the accompanying repository separates:
