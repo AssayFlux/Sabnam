@@ -163,4 +163,4 @@ The two-equal-mass-disk geometry is published, but the thin-lamina inertia in SA
 
 New validation checks cover the published A/B contact geometry, the contact segment, both contact no-slip residuals, support-plane gaps, quaternion normalization and 3D pose integration refinement. These raise internal verification quality but do not complete independent dynamic validation.
 
-See research/VALIDATION_AND_MILESTONE_GATES.md for the formal evidence ladder and exit gates. The open blockers are source parameter recovery, post-boundary contact-mode matching, unilateral contact/friction/impact dynamics, independent numerical data or physical measurements, and independent mathematical review.
+See research/VALIDATION_AND_MILESTONE_GATES.md for the formal evidence ladder and exit gates. The open blockers are source parameter recovery, global unilateral reaction/friction feasibility along the signed branch, any distinct point-contact/free-flight transition laws, independent numerical data or physical measurements, and independent mathematical review.
