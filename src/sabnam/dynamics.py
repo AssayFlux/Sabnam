@@ -211,13 +211,13 @@ def oloid_reduced_mass_derivative(theta: float, total_mass: float, radius: float
 def oloid_reduced_potential_energy(
     theta: float, total_mass: float, radius: float, gravity: float = 9.81
 ) -> float:
-    """Gravitational potential M g R (2+cos(theta))/2 for the reference branch."""
+    """Gravitational potential for the normalized Kuleshov support plane."""
     from math import cos
     theta, mass, radius = _validate_oloid_reduced_state(theta, total_mass, radius)
     gravity = float(gravity)
     if not isfinite(gravity) or gravity < 0.0:
         raise ValueError("gravity must be finite and nonnegative")
-    return 0.5 * mass * gravity * radius * (2.0 + cos(theta))
+    return mass * gravity * radius * (2.0 + cos(theta)) / (4.0 * __import__("math").cos(theta/2.0))
 
 
 def oloid_reduced_acceleration(
@@ -233,7 +233,7 @@ def oloid_reduced_acceleration(
         raise ValueError("theta_rate must be finite and gravity nonnegative")
     inertia = oloid_reduced_mass_coefficient(theta, mass, radius)
     inertia_prime = oloid_reduced_mass_derivative(theta, mass, radius)
-    potential_prime = -0.5 * mass * gravity * radius * sin(theta)
+    potential_prime = -mass * gravity * radius * cos(theta) * sin(theta/2.0) / (4.0 * (1.0 + cos(theta)))
     return -(0.5*inertia_prime*theta_rate*theta_rate + potential_prime) / inertia
 
 
@@ -398,7 +398,7 @@ def oloid_solid_reduced_acceleration(
         raise ValueError("theta_rate must be finite and gravity nonnegative")
     a = oloid_solid_reduced_mass_coefficient(theta, mass, radius)
     ap = oloid_solid_reduced_mass_derivative(theta, mass, radius)
-    vp = -0.5*mass*gravity*radius*sin(theta)
+    vp = -mass*gravity*radius*cos(theta)*sin(theta/2.0)/(4.0*(1.0+cos(theta)))
     return -(0.5*ap*theta_rate*theta_rate+vp)/a
 
 
