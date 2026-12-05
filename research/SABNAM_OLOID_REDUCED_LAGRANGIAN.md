@@ -552,3 +552,26 @@ The standard trigonometric integral
 with \(a=4,b=3\) equals \(\pi\). Hence \(\Delta\varphi=4\pi-4\pi=0\). The direction therefore returns to its initial value and its degree is \(W=\Delta\varphi/(2\pi)=0\). Since both \(n_b(2\pi)=n_b(0)\) and \(\hat d_b(2\pi)=\hat d_b(0)\), and their world images are fixed/closed, the initial and final rotations agree on two independent vectors. Hence \(R(2\pi)=R(0)\) in \(SO(3)\): the signed cycle has trivial orientation holonomy. The corresponding \(SU(2)\) lift may end at either sign of its initial lift; conjugation is insensitive to that sign. \(\square\)
 
 The API \`oloid_extended_contact_axis_turning_density\` evaluates \(\rho\). Tests compare it with a centered finite-difference derivative of the contact frame and numerically integrate it over a full cycle. This proposition concerns the geometric signed branch and its ideal no-slip pose lift. It does not assert that every such cycle is physically realizable under unilateral contact: the negative-normal counterexample above shows that some kinematic trajectories lose contact feasibility. This is a derived branch-specific result, not a claim of a new general topological invariant.
+
+
+## 17. Exact unilateral normal-load speed interval
+
+At fixed \(\chi\), the signed reduced equations have
+\[
+\dot\chi=\frac{u}{g(\chi)},\qquad
+\ddot\chi=\frac{\dot u}{g}-\frac{u^2g_\chi}{g^3}.
+\]
+The potential contribution to \(\dot u\) is linear in gravitational acceleration \(G\), while the remaining terms in the body angular/linear accelerations are quadratic in \(u\). The required contact wrench and each endpoint normal reaction therefore split exactly as
+\[
+\boxed{N_i(\chi,u,G)=G\,A_i(\chi)+u^2B_i(\chi),\quad i\in\{A,B\}.}
+\]
+The coefficients are obtained without fitting:
+\[
+A_i(\chi)=N_i(\chi,0,1),\qquad
+B_i(\chi)=N_i(\chi,1,0).
+\]
+Here the second and third arguments denote arc speed and gravitational acceleration respectively. For a fixed \(G\), the unilateral condition \(N_A,N_B\ge0\) is the intersection of two scalar inequalities in \(u^2\), hence is an interval in the absolute arc speed (possibly empty or unbounded).
+
+The API \`oloid_extended_unilateral_speed_interval\` returns this interval and both coefficient pairs. Its tests verify the affine-in-\(G\), quadratic-in-\(u\) reconstruction for both mass models and verify that a speed below the endpoint threshold gives nonnegative normal loads while a speed above it produces a negative load.
+
+This is a pointwise unilateral-normal condition only. It does not impose a measured Coulomb friction bound, guarantee feasibility between time samples, or integrate a mode switch. The interval can vary with \(\chi\); a trajectory must remain inside the interval at every point to retain both contacts.
