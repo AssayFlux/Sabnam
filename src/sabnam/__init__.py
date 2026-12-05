@@ -13,7 +13,7 @@ from .transport import (
     inverse_transport_matrix, su2_from_rotation_vector, transport_matrix,
 )
 from .rolling import OloidContactFace, OloidRollingConstraint, OloidContactParameterization, OloidContactTrajectories, classify_oloid_contact_face, oloid_rolling_constraint, oloid_contact_parameterization, oloid_contact_trajectories, contact_axis_winding_number, oloid_contact_axis_direction
-from .dynamics import (ContactWrench, NewtonEulerAcceleration, contact_wrench, newton_euler_acceleration, sticking_contact_residual, oloid_two_lamina_inertia_tensor, oloid_reduced_mass_coefficient, oloid_reduced_mass_derivative, oloid_reduced_potential_energy, oloid_reduced_acceleration, OloidReducedTrajectory, integrate_oloid_reduced)
+from .dynamics import (ContactWrench, NewtonEulerAcceleration, contact_wrench, newton_euler_acceleration, sticking_contact_residual, oloid_two_lamina_inertia_tensor, oloid_reduced_mass_coefficient, oloid_reduced_mass_derivative, oloid_reduced_potential_energy, oloid_reduced_acceleration, OloidReducedTrajectory, integrate_oloid_reduced, oloid_homogeneous_solid_inertia_tensor, oloid_solid_reduced_mass_coefficient, oloid_solid_reduced_mass_derivative, oloid_solid_reduced_acceleration, integrate_oloid_solid_reduced)
 from .geometry import (
     ContactGeometry, OloidSupport, RollingKinematics, contact_geometry, no_slip_linear_velocity, no_slip_residual, oloid_no_slip_linear_velocity, oloid_rolling_kinematics, world_contact_generators,
     oloid_support_minimum,
@@ -22,7 +22,7 @@ from .geometry import (
 __all__ = [
     "complex_rotation", "inverse_complex_rotation",
     "ContactWrench", "NewtonEulerAcceleration", "contact_wrench", "newton_euler_acceleration", "sticking_contact_residual",
-    "oloid_two_lamina_inertia_tensor", "oloid_reduced_mass_coefficient", "oloid_reduced_mass_derivative", "oloid_reduced_potential_energy", "oloid_reduced_acceleration", "OloidReducedTrajectory", "integrate_oloid_reduced",
+    "oloid_two_lamina_inertia_tensor", "oloid_reduced_mass_coefficient", "oloid_reduced_mass_derivative", "oloid_reduced_potential_energy", "oloid_reduced_acceleration", "OloidReducedTrajectory", "integrate_oloid_reduced", "oloid_homogeneous_solid_inertia_tensor", "oloid_solid_reduced_mass_coefficient", "oloid_solid_reduced_mass_derivative", "oloid_solid_reduced_acceleration", "integrate_oloid_solid_reduced",
     "I2", "SIGMA_X", "SIGMA_Y", "SIGMA_Z", "add", "commutator",
     "dagger", "determinant", "frobenius_norm", "from_pauli", "is_unitary",
     "matrix2", "multiply", "pauli_vector", "scale", "to_pauli", "trace",
