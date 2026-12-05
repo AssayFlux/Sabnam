@@ -220,3 +220,14 @@ The current Alpha branch additionally contains:
 The verified Alpha commit 7e8681938a4348d03e03ef8f672a3eb0e396d639 passed 78 tests on Python 3.10–3.13. All three worked examples also executed successfully on each matrix version. Python 3.12 additionally built source/wheel distributions and passed Twine validation. The workflow is configured to keep running the tests, examples and distribution checks.
 
 Scientific limitations remain: no force-driven rolling solver, no complete classification of all contact-mode transitions or winding reachability, no demonstrated theorem-level novelty, and no cryptographic primitive or hardness claim. The new mathematical work is a formal reference model and derived corollary from published oloid equations, not proof of a new mathematical discipline.
+
+
+## 12. Alpha validation update
+
+This section supersedes the historical implementation snapshot in Sections 2–9. Alpha now includes matrix algebra and SU(2) transport, oloid support/contact geometry, published contact-trajectory reproduction, reduced thin-lamina and homogeneous-solid Lagrangians, instantaneous two-contact reaction/friction diagnostics, finite endpoint chart, and a quaternion-based pose reconstruction on the open reduced branch.
+
+Additional tests now check the published contact-trace identities, constant \(\sqrt3R\) contact-segment length, both contact-point no-slip residuals, support-plane gaps, quaternion normalization and pose-integration refinement. A new runnable example is included in examples/published_kinematics_validation.py.
+
+The pose integrator is not a general hybrid Newton–Euler solver. The two-contact force routine is an instantaneous self-stress/friction diagnostic. No contact-mode transition, unilateral complementarity/impact solver, full-cycle reconstruction, independent published dynamic-data match, or experimental validation is established. The ENOC Figure 3 qualitative speed-waveform observation is now explicitly recorded as a future comparison target, with missing parameter/data limitations documented in research/VALIDATION_AND_MILESTONE_GATES.md.
+
+All earlier claims in this file about the package containing only five tests or only a scalar complex-flow implementation are historical and must not be used as the current Alpha status.
