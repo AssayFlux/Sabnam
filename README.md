@@ -102,7 +102,7 @@ No-slip requires (v_s+\omega_s\times x=0). For segment endpoints (x_0,x_1), a co
 \]
 The proof follows by subtracting the endpoint equations and using the affine dependence of the residual along the segment. For point contact, any instantaneous angular velocity is compatible, with translation fixed by the point constraint.
 
-The resulting pose derivative is evaluated for caller-supplied angular velocity. This is a kinematic constraint evaluator, not a full force-driven simulator. The reduced Lagrangian in dynamics.py predicts theta acceleration only under its stated two-thin-lamina and ideal two-contact assumptions.
+The resulting pose derivative is evaluated for caller-supplied angular velocity. This is a kinematic constraint evaluator, not a full force-driven simulator. The reduced Lagrangians in dynamics.py predict theta acceleration under either a two-thin-lamina assembly or a uniform-density solid convex-hull inertia model, each on the same ideal two-contact branch.
 
 ### Contact-reduced theory and path descriptor
 
@@ -155,13 +155,13 @@ python -m twine check dist/*
 The working `Alpha` branch does **not** include:
 - a numerically integrated and contact-validated rolling initial-value problem;
 - a closed contact-reaction/friction solver for the full Newton–Euler equations;
-- a validated inertia model for a homogeneous solid convex-hull oloid (the reduced model assumes two uniform thin disks);
+- a closed three-dimensional contact-reaction/friction solver or validated contact-force distribution;
 - frictional slip, impacts, elastic deformation or a validated contact-transition integrator;
 - a machine-checked symbolic proof system;
 - a demonstrated new algebra, original physical theorem or independent invariant;
 - a cryptographic primitive, finite hardness assumption, security reduction, constant-time implementation or post-quantum security claim.
 
-The matrix path is driven by a prescribed admissible angular-velocity path. The reduced one-coordinate equation derives theta acceleration from a specified thin-lamina mass model, but the repository does not yet integrate or validate a full three-dimensional contact-force trajectory. The synthetic winding example is not a simulated physical roll; the published one-cycle branch is separately proved to have zero winding.
+The matrix path is driven by a prescribed admissible angular-velocity path. The reduced one-coordinate equations derive theta acceleration for both the thin-lamina and homogeneous-solid mass models, but the repository does not yet integrate or validate a full three-dimensional contact-force trajectory. The synthetic winding example is not a simulated physical roll; the published one-cycle branch is separately proved to have zero winding.
 
 ## Research status
 
@@ -189,7 +189,7 @@ Reversibility does not imply computational hardness. SABNAM must not be used to 
 - `research/RELEASE_AUDIT_v0.1.0.md` — release scope and archival caveats.
 - `docs/ZENODO_RELEASE_CHECKLIST.md` — Zenodo deposit steps.
 - `paper/SABNAM_v0.1.0_software_note.md` — software research note.
-- `examples/` — runnable segment-twist, synthetic winding, published zero-winding, generic Newton–Euler and reduced thin-lamina oloid examples.
+- `examples/` — runnable segment-twist, synthetic winding, published zero-winding, generic Newton–Euler, thin-lamina oloid and homogeneous-solid oloid examples.
 - `tests/` — automated tests.
 
 ## Citation
