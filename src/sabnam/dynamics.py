@@ -217,7 +217,7 @@ def oloid_reduced_potential_energy(
     gravity = float(gravity)
     if not isfinite(gravity) or gravity < 0.0:
         raise ValueError("gravity must be finite and nonnegative")
-    return mass * gravity * radius * (2.0 + cos(theta)) / (4.0 * __import__("math").cos(theta/2.0))
+    return mass * gravity * radius * (2.0 + cos(theta)) / (4.0 * cos(theta/2.0))
 
 
 def oloid_reduced_acceleration(
@@ -225,7 +225,7 @@ def oloid_reduced_acceleration(
     gravity: float = 9.81,
 ) -> float:
     """Evaluate theta_ddot from the one-degree-of-freedom Lagrange equation."""
-    from math import isfinite, sin
+    from math import isfinite, sin, cos
     theta, mass, radius = _validate_oloid_reduced_state(theta, total_mass, radius)
     theta_rate = float(theta_rate)
     gravity = float(gravity)
@@ -391,7 +391,7 @@ def oloid_solid_reduced_acceleration(
     gravity: float = 9.81,
 ) -> float:
     """Gravity-driven theta acceleration for the homogeneous-solid oloid."""
-    from math import isfinite, sin
+    from math import isfinite, sin, cos
     theta, mass, radius = _validate_oloid_reduced_state(theta, total_mass, radius)
     theta_rate, gravity = float(theta_rate), float(gravity)
     if not isfinite(theta_rate) or not isfinite(gravity) or gravity < 0.0:
