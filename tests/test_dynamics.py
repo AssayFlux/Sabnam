@@ -63,6 +63,6 @@ def test_rejects_nonphysical_mass_and_inertia():
         )
     with pytest.raises(ValueError):
         newton_euler_acceleration(
-            1, ((1, 0, 0), (0, 1, 0), (0, 0, 1)),
+            1, ((1, 0, 0), (0, 1, 0), (0, 0, 0)),
             IDENTITY, (0, 0, 0), (0, 0, 0),
         )
