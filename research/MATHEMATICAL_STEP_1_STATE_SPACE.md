@@ -202,7 +202,7 @@ Step 1 provides a precise candidate domain for future mathematics:
 \boxed{\mathcal M_m=SE(3)\times\mathbb C^m.}
 \]
 
-This is the current formal starting point, not the finished SABNAM theory. Step 2 must now determine whether and how an internal algebraic structure and a meaningful geometry–algebra interaction can be defined. It must not assume that a new algebra has already been discovered.
+This was the initial formal starting point, not the finished SABNAM theory. Step 2 subsequently specialized the internal factor to the established algebra M₂(ℂ) and defined a standard rotation action; Step 3 then derived prescribed-path transport. Those later steps are documented in their respective specifications. No new algebra or theorem is claimed.
 
 ## 10. References for the established foundations
 
