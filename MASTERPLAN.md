@@ -3,7 +3,7 @@
 **Full name:** Spatial Algebraic Basis for Nonlinear Analysis of Motion  
 **Project:** AssayFlux/Binary  
 **Researcher:** Md Safarujjaman  
-**Version:** 1.1 (Step 1 formalization)  
+**Version:** 1.3 (three-step reference construction documented)  
 **Status:** Exploratory research programme
 
 ## 1. Mission
@@ -164,3 +164,29 @@ The internal factor is now specialized to \(\mathcal A=M_2(\mathbb C)\cong\mathb
 
 **Remaining validation:** verify conventions, check the group-action identities and implementation, and compare with representation theory and geometric mechanics. Step 3 dynamics have not started.
 
+
+
+## Step 3 status — reference dynamics completed
+
+For a prescribed pose path \(T(t)\), define the spatial twist by \(\widehat{\xi}_s=\dot T T^{-1}\), and lift the orientation to \(U(t)\in SU(2)\) with \(\Omega=\dot U U^\dagger=-\frac{i}{2}\omega_s\cdot\sigma\). With \(Y=U^\dagger XU\), the transport identity is
+
+\[
+\dot X-[\Omega,X]=U\dot YU^\dagger.
+\]
+
+The baseline choice \(\dot Y=0\) gives
+
+\[
+\dot T=\widehat{\xi}_sT,\qquad
+\dot X=-\frac{i}{2}[\omega_s\cdot\sigma,X].
+\]
+
+This prescribed-path transport is explicitly invertible. It preserves trace, determinant, spectrum and Frobenius norm. In Pauli coordinates it is \(\dot a=0,\ \dot w=\omega_s\times w\). These are standard consequences of rigid-body kinematics and unitary conjugation, not novel SABNAM results.
+
+The no-slip contact condition for a material point \(b\) in contact with a fixed plane is \(v_s+\omega_s\times(Rb+p)=0\), with the contact set and non-penetration conditions defined in the Step 3 document. Oloid-specific contact constraints must be compared with Kuleshov et al. (2011), who already analyzed horizontal-plane oloid motion and reported integrable no-slip constraints.
+
+See [Step 3 specification](research/MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md).
+
+**Three-step reference framework:** documented.  
+**Original SABNAM theorem, invariant, or oloid-specific coupling:** not yet established.  
+**Next phase:** literature comparison, reproduce known oloid kinematics, then investigate whether a justified contact-dependent coupling yields anything mathematically new.
