@@ -203,3 +203,12 @@ Only Stage 1 is active. The existence-and-uniqueness result for the regularized 
 The internal Stage 1 reference-foundation scope is closed. The compliant finite-site ODE and finite-contact frictionless impact map remain distinct models; new tests add a randomized single-contact analytic oracle, mass/inertia covariance and quaternion-antipode invariance. The adaptive integrator documentation now states the SO(3) orientation metric and the maximum-error statistic semantics accurately.
 
 Stage 2 is next: characterize a real specimen, establish material/contact measurements, calibrate a defensible traction law, identify a physical principle for any internal connection, and plan independent validation. The open external multi-contact solver comparison and independent proof review remain quality-assurance obligations. No physical validity, mathematical novelty or cryptographic security is implied by the Stage 1 software gate.
+
+
+## 16. Stage 2 assessment and gate decision — 2026-12-05
+
+The consolidated decision is in [STAGE_2_COMPLETION_DOSSIER.md](STAGE_2_COMPLETION_DOSSIER.md).
+
+The current work supports a formal underdetermination result: on a fixed principal SU(2) bundle, connections form an affine space, so geometry/contact constraints alone do not choose one additional connection. The existing SU(2) conjugation transport is standard and endpoint-factorized. The literature audit does not clear a new theorem for novelty.
+
+The empirical programme cannot be completed from the current repository state: there are no measured specimen geometry/mass/inertia values, material/contact measurements, calibrated trajectories, raw marker tracks or held-out experiments. The empty intake schema is under experiments/stage2/. Stage 2 is therefore theoretically assessed but not passed. Physical traction calibration, physical coupling identification, experimental validation and independent review remain open.
