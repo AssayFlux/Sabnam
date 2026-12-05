@@ -214,3 +214,8 @@ A passing test suite checks the implementation of the stated derivation; it does
 The ENOC 2011 conference paper by Kuleshov et al. reports a numerical one-degree-of-freedom simulation with conserved energy and describes a qualitative change in the generalized-speed waveform as the initial speed changes. The present reduced equation has not yet been calibrated against that figure or shown to reproduce the reported waveform transition. In particular, the thin-lamina inertia assumption must not be silently treated as the authors' exact simulation mass model.
 
 The next reproducibility task is to digitize the published speed curves (with uncertainty), recover the authors' exact initial conditions and mass/inertia assumptions if available, and compare the predicted generalized speed and energy drift. Until that is done, this note is a derived candidate mechanics model, not a reproduction of their dynamics.
+
+
+### Reference run (implementation check, not experimental validation)
+
+For \(M=1\), \(R=1\), \(g=9.81\), \(\theta_0=0.2\), \(\dot\theta_0=0.1\), duration \(0.5\) s and 400 fixed RK4 steps, the example produced 401 samples and maximum absolute energy drift \(2.2664536913907796\times10^{-11}\) in the implementation's units. This is one reproducible numerical run. It does not establish physical accuracy, and the value depends on the chosen interval, initial condition and step size.
