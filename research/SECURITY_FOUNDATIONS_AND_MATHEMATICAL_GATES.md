@@ -261,3 +261,8 @@ A failed or equivalent-to-known result is useful research and must be recorded r
 ## 9. Contact-history descriptors do not imply hardness
 
 The current Alpha theory defines a winding number for a closed planar contact-axis loop and proves that the published Kuleshov one-cycle branch has winding zero. The winding number is an ordinary integer degree, not a one-way function. It is efficiently computable from a sufficiently sampled path and provides no secrecy or computational hardness. The continuous matrix transport remains invertible by the inverse unitary. None of these results changes the cryptographic readiness decision in this document.
+
+
+## 10. Mechanics validation status
+
+The Kuleshov contact parameterization and ground-plane contact trajectories are now implemented and regression-tested. The reconstructed 3D pose is checked at both contacts on the open reduced branch. This does not close the hybrid contact problem or establish an ENOC full-cycle dynamics match. See research/VALIDATION_AND_MILESTONE_GATES.md.
