@@ -9,16 +9,16 @@ An exploratory mathematical research programme maintained in AssayFlux/Binary by
 
 ## One-sentence vision
 
-Investigate whether oloid-inspired spatial geometry can be connected to algebraic and complex-valued states through continuous, reversible transformations with rigorously characterized invariants.
+Investigate whether a spatial configuration can be paired with an internal algebraic state and connected by a mathematically meaningful system of transformations with rigorously characterized properties.
 
 ## The central question
 
-Can we define a nontrivial mathematical system that combines:
-- a well-defined geometric configuration space;
-- algebraic and complex-valued state variables;
-- continuous evolution;
-- reversible transformations;
-- provable conserved quantities or structural invariants?
+Can we define a mathematically precise system that combines:
+- a geometric configuration space;
+- internal algebraic and potentially complex-valued state variables;
+- a justified interaction between those components;
+- continuous or otherwise precisely specified transformations;
+- reversibility and meaningful invariants, if they exist?
 
 ## What SABNAM is — today
 
@@ -31,6 +31,26 @@ SABNAM is a research proposal and an evolving set of mathematical investigations
 - Not a claim that every reversible transformation is difficult to invert.
 - Not a quantum-resistant encryption algorithm.
 - Not a replacement for established cryptographic standards.
+
+## Three-step mathematical construction
+
+1. **Step 1 — State space:** define the spatial pose and internal state, with exact domains, conventions and assumptions.
+2. **Step 2 — Algebraic structure and coupling:** decide what operations the internal state carries and whether a justified interaction with geometry exists.
+3. **Step 3 — Transformations and properties:** define the evolution or transformation system, then prove or refute reversibility and invariance claims.
+
+### Step 1: current formal baseline
+
+For a fixed rigid reference body and integer \(m\geq1\), the proposed state space is
+
+\[
+\mathcal M_m=SE(3)\times\mathbb C^m,
+\qquad
+\mathsf X=(T,z).
+\]
+
+The \(SE(3)\) factor represents position and orientation; \(\mathbb C^m\) is currently only a complex vector-space factor. This is a proposed modelling definition using established mathematics, not a claim of novelty. Step 1 does not define dynamics or a new algebra.
+
+See [the complete Step 1 specification](research/MATHEMATICAL_STEP_1_STATE_SPACE.md).
 
 ## Five guiding principles
 
@@ -51,10 +71,6 @@ Every proposed idea should pass these questions:
 5. Can the result be proved?
 6. Can another researcher reproduce it?
 7. What, if anything, does it enable?
-
-## First scientific target
-
-Define an oloid-inspired configuration and motion model, then investigate a coupled complex-valued state. Establish the mathematical conditions for existence, uniqueness and reversibility before claiming any new property.
 
 ## Long-term possibility
 
