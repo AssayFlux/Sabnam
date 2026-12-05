@@ -733,20 +733,20 @@ def oloid_endpoint_regularized_metric(
 ) -> float:
     """Finite metric factor ds/dchi for the endpoint-regularized chart.
 
-    The chart is sin(theta/2)=(sqrt(3)/2) sin(chi), with
-    chi in [-pi/2,pi/2]. The arc-length-like coordinate satisfies
-    ds/dtheta=sqrt(A(theta)); hence ds/dchi remains finite at both
-    theta endpoints even though A(theta) diverges in the theta chart.
+    The chart is sin(theta/2)=(sqrt(3)/2) sin(chi), now continued for
+    every real chi. The physical reduced parameter theta reverses direction
+    at chi=(2k+1)pi/2 while the signed support-normal component changes sign.
+    The positive metric is ds/dchi=sqrt(A(theta))*abs(dtheta/dchi), with
+    its analytic finite endpoint value used where dtheta/dchi=0.
     """
-    from math import asin, cos, isfinite, pi, sin, sqrt
+    from math import asin, cos, isfinite, sin, sqrt
     mass, radius = float(total_mass), float(radius)
     chi = float(chi)
     if not isfinite(mass) or not isfinite(radius) or not isfinite(chi):
         raise ValueError("chi, mass and radius must be finite")
     if mass <= 0.0 or radius <= 0.0:
         raise ValueError("mass and radius must be positive")
-    if not -pi/2.0 <= chi <= pi/2.0:
-        raise ValueError("regularized coordinate must lie in [-pi/2, pi/2]")
+    # chi is an extended chart coordinate; all real values are admissible.
     if mass_model not in ("solid","thin_lamina"):
         raise ValueError("mass_model must be 'solid' or 'thin_lamina'")
     a = sqrt(3.0)/2.0
@@ -765,7 +765,7 @@ def oloid_endpoint_regularized_metric(
         coefficient=oloid_solid_reduced_mass_coefficient(theta,mass,radius)
     else:
         coefficient=oloid_reduced_mass_coefficient(theta,mass,radius)
-    return sqrt(coefficient)*theta_prime
+    return sqrt(coefficient)*abs(theta_prime)
 
 
 def oloid_endpoint_regularized_rhs(
@@ -776,20 +776,160 @@ def oloid_endpoint_regularized_rhs(
 
     arc_speed is ds/dt for ds/dtheta=sqrt(A(theta)). This first-order form
     avoids differentiating the singular generalized inertia. It is regular
-    at chi=+/-pi/2, but does not prescribe a post-endpoint contact mode.
+    at every chi, including across the signed support-normal continuation.
+    This is a reduced-Lagrangian continuation on the same two-contact branch,
+    not a point-contact mode switch or a unilateral impact law.
     """
-    from math import asin, cos, isfinite, pi, sin, sqrt
+    from math import asin, cos, isfinite, sin, sqrt
     chi, arc_speed = float(chi), float(arc_speed)
     mass, radius, gravity = float(total_mass), float(radius), float(gravity)
     if not all(isfinite(x) for x in (chi,arc_speed,mass,radius,gravity)):
         raise ValueError("all regularized state and physical parameters must be finite")
     if mass<=0.0 or radius<=0.0 or gravity<0.0:
         raise ValueError("mass and radius must be positive and gravity nonnegative")
-    if not -pi/2.0 <= chi <= pi/2.0:
-        raise ValueError("regularized coordinate must lie in [-pi/2, pi/2]")
+    # The signed chart is defined for every real chi.
     a=sqrt(3.0)/2.0
     theta=2.0*asin(a*sin(chi))
     theta_prime=2.0*a*cos(chi)/sqrt(1.0-a*a*sin(chi)**2)
     metric=oloid_endpoint_regularized_metric(chi,mass,radius,mass_model)
     potential_prime=-mass*gravity*radius*cos(theta)*sin(theta/2.0)/(4.0*(1.0+cos(theta)))
     return arc_speed/metric, -potential_prime*theta_prime/metric
+
+
+@dataclass(frozen=True)
+class OloidExtendedContactFrame:
+    """Signed contact geometry on the extended two-segment support branch."""
+    chi: float
+    theta: float
+    theta_chi: float
+    body_contact_a: Vec3
+    body_contact_b: Vec3
+    body_support_normal: Vec3
+    body_contact_axis: Vec3
+
+
+def oloid_extended_contact_frame(chi: float, radius: float = 1.0) -> OloidExtendedContactFrame:
+    """Evaluate the signed support/contact frame for any real chart coordinate.
+
+    The chart is sin(theta/2)=(sqrt(3)/2)sin(chi). Its signed third support
+    component is sqrt(3)cos(chi), not the nonnegative square root used on the
+    original open theta branch. This makes the two-contact geometry continuous
+    through chi=(2k+1)pi/2. It is a kinematic branch continuation, not by itself
+    a proof of unilateral force feasibility or an impact/contact-mode law.
+    """
+    from math import asin, cos, isfinite, sin, sqrt
+    chi, radius = float(chi), float(radius)
+    if not isfinite(chi) or not isfinite(radius) or radius <= 0.0:
+        raise ValueError("chi must be finite and radius must be finite and positive")
+    a = sqrt(3.0)/2.0
+    denominator = sqrt(1.0-a*a*sin(chi)**2)
+    theta = 2.0*asin(a*sin(chi))
+    theta_chi = 2.0*a*cos(chi)/denominator
+    c, s = cos(theta), sin(theta)
+    signed_root = sqrt(3.0)*cos(chi)
+    contact_a = (radius*s, -radius*(0.5+c), 0.0)
+    contact_b = (
+        0.0,
+        radius*(0.5-c/(1.0+c)),
+        -radius*signed_root/(1.0+c),
+    )
+    normal = (
+        -s/(2.0*denominator),
+        c/(2.0*denominator),
+        signed_root/(2.0*denominator),
+    )
+    delta = tuple(contact_b[i]-contact_a[i] for i in range(3))
+    delta_norm = sqrt(dot(delta,delta))
+    if abs(delta_norm-sqrt(3.0)*radius) > 2e-10*max(1.0,radius):
+        raise ArithmeticError("extended contact segment lost its invariant length")
+    axis = tuple(value/delta_norm for value in delta)
+    return OloidExtendedContactFrame(
+        chi,theta,theta_chi,contact_a,contact_b,normal,axis
+    )
+
+
+def oloid_extended_angular_velocity_body(
+    chi: float, chi_rate: float,
+) -> Vec3:
+    """Body angular velocity induced by the signed contact-axis chart.
+
+    This is the finite chi-coordinate form of
+    omega = sqrt(3)*theta_dot/(2*sqrt(1+2cos(theta))) * d_hat.
+    The apparent endpoint singularity cancels analytically.
+    """
+    from math import cos, isfinite, sin, sqrt
+    chi, chi_rate = float(chi), float(chi_rate)
+    if not isfinite(chi) or not isfinite(chi_rate):
+        raise ValueError("chi and chi_rate must be finite")
+    frame = oloid_extended_contact_frame(chi)
+    denominator = sqrt(1.0-0.75*sin(chi)**2)
+    magnitude = sqrt(3.0)*chi_rate/(2.0*denominator)
+    return tuple(magnitude*x for x in frame.body_contact_axis)
+
+
+@dataclass(frozen=True)
+class OloidExtendedReducedTrajectory:
+    """RK4 samples across signed-chart endpoints on the reduced branch."""
+    time: tuple[float, ...]
+    chi: tuple[float, ...]
+    theta: tuple[float, ...]
+    arc_speed: tuple[float, ...]
+    theta_rate: tuple[float, ...]
+    energy: tuple[float, ...]
+
+
+def integrate_oloid_extended_reduced(
+    chi0: float, arc_speed0: float, total_mass: float, radius: float,
+    duration: float, steps: int, gravity: float = 9.81,
+    mass_model: str = "solid",
+) -> OloidExtendedReducedTrajectory:
+    """Integrate the regularized one-coordinate Lagrangian through chart edges.
+
+    The extended coordinate chi is unrestricted. The physical theta coordinate
+    reaches +/-2pi/3 and reverses while the signed contact geometry continues
+    onto the other sheet. Energy is evaluated as 1/2*u^2+V(theta), where
+    u=ds/dt. No contact impacts or changes to a point-contact mode are modeled.
+    """
+    from math import asin, cos, isfinite, sin, sqrt
+    chi, speed = float(chi0), float(arc_speed0)
+    mass, radius = float(total_mass), float(radius)
+    duration, gravity = float(duration), float(gravity)
+    if not all(isfinite(x) for x in (chi,speed,mass,radius,duration,gravity)):
+        raise ValueError("all initial states and physical parameters must be finite")
+    if mass <= 0.0 or radius <= 0.0 or duration <= 0.0 or gravity < 0.0:
+        raise ValueError("mass, radius and duration must be positive; gravity nonnegative")
+    if isinstance(steps,bool) or not isinstance(steps,int) or steps <= 0:
+        raise ValueError("steps must be a positive integer")
+    if mass_model not in ("solid","thin_lamina"):
+        raise ValueError("mass_model must be 'solid' or 'thin_lamina'")
+    dt = duration/steps
+    times=[0.0]; chis=[chi]; speeds=[speed]; thetas=[]; theta_rates=[]; energies=[]
+    def state_values(q: float, u: float) -> tuple[float,float,float]:
+        a=sqrt(3.0)/2.0
+        theta=2.0*asin(a*sin(q))
+        theta_chi=2.0*a*cos(q)/sqrt(1.0-a*a*sin(q)**2)
+        metric=oloid_endpoint_regularized_metric(q,mass,radius,mass_model)
+        return theta,theta_chi*u/metric,metric
+    def potential(theta: float) -> float:
+        return mass*gravity*radius*(2.0+cos(theta))/(4.0*cos(theta/2.0))
+    def energy(q: float,u: float) -> float:
+        theta,_,_=state_values(q,u)
+        return 0.5*u*u+potential(theta)
+    def rhs(q: float,u: float) -> tuple[float,float]:
+        return oloid_endpoint_regularized_rhs(q,u,mass,radius,gravity,mass_model)
+    theta,rate,_=state_values(chi,speed)
+    thetas.append(theta); theta_rates.append(rate); energies.append(energy(chi,speed))
+    for index in range(steps):
+        k1q,k1u=rhs(chi,speed)
+        k2q,k2u=rhs(chi+dt*k1q/2,speed+dt*k1u/2)
+        k3q,k3u=rhs(chi+dt*k2q/2,speed+dt*k2u/2)
+        k4q,k4u=rhs(chi+dt*k3q,speed+dt*k3u)
+        chi += dt*(k1q+2*k2q+2*k3q+k4q)/6
+        speed += dt*(k1u+2*k2u+2*k3u+k4u)/6
+        theta,rate,_=state_values(chi,speed)
+        times.append((index+1)*dt); chis.append(chi); speeds.append(speed)
+        thetas.append(theta); theta_rates.append(rate); energies.append(energy(chi,speed))
+    return OloidExtendedReducedTrajectory(
+        tuple(times),tuple(chis),tuple(thetas),tuple(speeds),
+        tuple(theta_rates),tuple(energies)
+    )
