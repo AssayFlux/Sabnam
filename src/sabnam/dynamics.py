@@ -1086,14 +1086,14 @@ def oloid_endpoint_regularized_metric_derivative(
     chi: float, total_mass: float, radius: float, mass_model: str = "solid",
 ) -> float:
     """Analytic derivative of the positive signed-chart metric g(chi)."""
-    from math import cos, isfinite, sin, sqrt
+    from math import asin, cos, isfinite, sin, sqrt
     chi,mass,radius=float(chi),float(total_mass),float(radius)
     if not all(isfinite(x) for x in (chi,mass,radius)) or mass<=0.0 or radius<=0.0:
         raise ValueError("chi must be finite; mass and radius must be finite and positive")
     a=sqrt(3.0)/2.0
     s,cchi=sin(chi),cos(chi)
     D=1.0-a*a*s*s
-    theta=2.0*__import__("math").asin(a*s)
+    theta=2.0*asin(a*s)
     c=cos(theta)
     p,dp=_oloid_extended_metric_polynomial(c,mass_model)
     if p>=0.0:
