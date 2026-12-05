@@ -289,3 +289,12 @@ The formal evidence ladder and exit gates are in research/VALIDATION_AND_MILESTO
 | Cryptographic security | Not started | No finite hard problem or security reduction |
 
 A source-code/CI milestone is complete only for the exact commit whose workflow has passed. Experimental, independent benchmark, novelty and cryptographic gates cannot be marked complete by software tests.
+
+
+## 15. Mathematical manuscript draft — 2026-12-05
+
+A full manuscript draft is now available at `paper/SABNAM_mathematical_manuscript_draft.md`. It consolidates the support-face classification, exact segment no-slip proposition, endpoint-factorization limitation of standard matrix conjugation, contact-axis winding definition, reduced Lagrangian scope, computational evidence levels and prior-work references.
+
+**Status:** draft completed as an auditable mathematical/computational exposition. It is not yet a novelty-cleared original research article. The propositions are presented with proofs and explicit attribution, but their relationship to the established oloid rolling literature must be checked by an independent specialist. The manuscript deliberately does not claim a new mathematical discipline, a new physical rolling law, experimental validation or cryptographic security.
+
+**Publication gate:** before journal submission, complete the equation-by-equation comparison with primary sources, check every derivation and reference independently, decide whether a genuinely new theorem can be established, and obtain external review. If no distinct new result survives that process, describe the manuscript as an expository/computational or software note rather than an original mathematical research article.
