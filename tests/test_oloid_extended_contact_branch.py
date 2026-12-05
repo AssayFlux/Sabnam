@@ -173,3 +173,44 @@ def test_extended_metric_scales_with_square_root_of_total_mass(chi,mass_model):
     gp4=oloid_endpoint_regularized_metric_derivative(chi,4.0,0.7,mass_model)
     assert g4 == pytest.approx(2.0*g1,rel=2e-13)
     assert gp4 == pytest.approx(2.0*gp1,rel=2e-13,abs=1e-14)
+
+
+@pytest.mark.parametrize("mass_model", ["solid", "thin_lamina"])
+@pytest.mark.parametrize("chi", [0.2, math.pi/2, 1.75])
+def test_extended_reaction_self_stress_minimum_beats_independent_grid(mass_model,chi):
+    from sabnam.dynamics import oloid_extended_two_contact_reactions
+    from sabnam.geometry import dot
+    result=oloid_extended_two_contact_reactions(
+        chi,0.025,1.0,0.7,gravity=9.81,mass_model=mass_model
+    )
+    assert result.normal_a > 0.0 and result.normal_b > 0.0
+    axis=oloid_extended_contact_frame(chi,0.7).body_contact_axis
+    lam=result.self_stress_parameter
+    fa0=tuple(result.friction_a_body[i]-lam*axis[i] for i in range(3))
+    fb0=tuple(result.friction_b_body[i]+lam*axis[i] for i in range(3))
+    parallel_b=dot(fb0,axis)
+    low,high=min(0.0,parallel_b),max(0.0,parallel_b)
+    grid=[]
+    for index in range(1001):
+        candidate=low+(high-low)*index/1000
+        fa=tuple(fa0[i]+candidate*axis[i] for i in range(3))
+        fb=tuple(fb0[i]-candidate*axis[i] for i in range(3))
+        ratio_a=math.sqrt(dot(fa,fa))/result.normal_a
+        ratio_b=math.sqrt(dot(fb,fb))/result.normal_b
+        grid.append(max(ratio_a,ratio_b))
+    assert result.minimum_friction_coefficient <= min(grid)+2e-8
+
+
+def test_extended_apis_are_exported_from_package_root():
+    from sabnam import (
+        integrate_oloid_extended_pose,
+        integrate_oloid_extended_reduced,
+        oloid_extended_contact_frame,
+        oloid_extended_two_contact_reactions,
+        oloid_endpoint_regularized_metric_derivative,
+    )
+    assert callable(integrate_oloid_extended_pose)
+    assert callable(integrate_oloid_extended_reduced)
+    assert callable(oloid_extended_contact_frame)
+    assert callable(oloid_extended_two_contact_reactions)
+    assert callable(oloid_endpoint_regularized_metric_derivative)
