@@ -439,3 +439,70 @@ The new tests verify the support-face equality, constant segment length, two-sid
 ### Critical scope boundary
 
 This is a continuation of the same ideal two-segment support branch on the two signed sheets. It resolves the square-root chart edge in the reduced kinematic/Lagrangian description. It does **not** derive a transition to point contact, unilateral contact activation/deactivation, impact impulses, stick-slip switching, or a full complementarity solution. Nor does the reduced model prove that the computed normal reactions remain nonnegative and the friction demand remains feasible for every extended trajectory. Those remain separate mechanical admissibility gates.
+
+
+## 15. Regular reaction diagnostics on the signed two-contact branch
+
+The metric has a closed form that avoids evaluating the singular generalized inertia at a chart edge. Let
+\[
+c(\chi)=1-\frac32\sin^2\chi,\qquad
+D(\chi)=1-\frac34\sin^2\chi.
+\]
+For either declared mass model write the reduced inertia as
+\[
+A(\theta)=-\frac{MR^2P(c)}
+{16(1+c)^2(1+2c)}.
+\]
+For the thin-lamina model,
+\[
+P_{\rm lam}(c)=\frac52c^4+c^3-11c^2-24c-12.
+\]
+For the homogeneous solid, \(P_{\rm sol}\) is the numerator polynomial displayed in Section 10, using the published dimensionless principal moments \(j_\perp,j_\parallel\). Since \(1+c=2D\), \(1+2c=3\cos^2\chi\), and
+\[
+\theta_\chi=\frac{\sqrt3\cos\chi}{\sqrt D},
+\]
+the positive metric is exactly
+\[
+\boxed{g(\chi)=\frac{\sqrt M\,R\sqrt{-P(c(\chi))}}{8D(\chi)^{3/2}}.}
+\]
+The square-root dependence on mass is required by \(A\propto MR^2\). Its derivative is
+\[
+\boxed{
+g_\chi=g\,c_\chi\left(\frac{P'(c)}{2P(c)}-\frac{3}{4D}\right),
+\qquad c_\chi=-3\sin\chi\cos\chi.
+}
+\]
+In particular \(g_\chi=0\) at every chart edge. The implementation tests this derivative against centered finite differences and separately checks the \(\sqrt M\) scaling.
+
+For \(u=\dot s\), the coordinate acceleration is
+\[
+\ddot\chi=\frac{\dot u}{g}-\frac{u^2g_\chi}{g^3}.
+\]
+Writing
+\[
+K(\chi)=\frac{\sqrt3}{2\sqrt D},\qquad
+\omega_b=K\dot\chi\,\hat d,
+\]
+the body angular acceleration follows by differentiating \(K\dot\chi\hat d\):
+\[
+\alpha_b=
+(K_\chi\dot\chi^2+K\ddot\chi)\hat d
++K\dot\chi^2\hat d_\chi.
+\]
+The COM acceleration is obtained by differentiating the no-slip identity at contact \(A\), with the body-frame transport term included:
+\[
+a_G^b=-\alpha_b\times r_A
+-\omega_b\times\dot r_A^b
++\omega_b\times v_G^b,\qquad
+v_G^b=-\omega_b\times r_A.
+\]
+The required contact wrench is then
+\[
+F_c=M(a_G^b+g\,n_b),\qquad
+\tau_c=I_b\alpha_b+\omega_b\times(I_b\omega_b).
+\]
+The same one-dimensional point-force self-stress split used on the original branch is solved for the two endpoint forces. The routine raises an arithmetic error if the two-point wrench compatibility residual is not sufficiently small.
+
+The new API \`oloid_endpoint_regularized_metric_derivative\` and \`oloid_extended_two_contact_reactions\` evaluate these expressions without dividing by \(\sqrt{1+2\cos\theta}\). Tests compare the metric derivative to finite differences and check force/moment closure at interior and endpoint states for both mass models.
+
+**Interpretation:** this is a regular instantaneous reaction/friction diagnostic on the signed reduced trajectory. It does not integrate the contact forces, solve complementarity or impacts, or prove that the normal forces remain nonnegative for every initial condition. A negative normal reaction is reported as infeasible; it must not be clipped to zero to conceal loss of contact.
