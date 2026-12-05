@@ -380,3 +380,8 @@ N_i(\chi,u,G)=G A_i(\chi)+u^2B_i(\chi),\quad i\in\{A,B\}.
 The two coefficients are evaluated from unit-gravity/rest and zero-gravity/unit-speed states. Intersecting \(N_A,N_B\ge0\) yields an exact pointwise interval in absolute arc speed for nonnegative endpoint normal reactions. The package implements this interval for both declared mass models and tests the decomposition and threshold behavior.
 
 This is a model-specific admissibility diagnostic, not a new general mechanics principle. It does not include Coulomb friction, impacts or a time-dependent complementarity solver. A trajectory must stay inside the pointwise interval at every \(\chi\), and the required friction must separately be below a measured material coefficient. If the interval becomes empty or the actual speed exits it, the segment-contact branch is physically inadmissible at that state and a different active contact/free-flight mode must be derived.
+
+
+## 13. M1–M5 consolidated resolution
+
+The full conditional mathematical analysis is consolidated in [SABNAM_M1_M5_MATHEMATICAL_RESOLUTION.md](SABNAM_M1_M5_MATHEMATICAL_RESOLUTION.md). The main result is a no-go statement for path memory in the current endpoint-factorized adjoint transport, together with the standard connection/curvature framework that would permit path-dependent holonomy if a physically justified connection were supplied. This does not establish that an oloid supplies such a connection. The targeted audit remains non-exhaustive, and no new invariant or cryptographic hardness result is claimed.
