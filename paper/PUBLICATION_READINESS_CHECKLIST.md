@@ -32,6 +32,8 @@ This checklist is deliberately stricter than a software release checklist. Passi
 - [x] Cite the primary oloid rolling paper by Kuleshov et al. (2011).
 - [x] Attribute the known (AB=\sqrt3R) contact-segment length.
 - [x] Attribute the homogeneous-solid inertia tensor to Huisman (2026).
+- [x] Identify geometric-phase/nonholonomic prior art: Kelly & Murray (1995) and Montgomery (1991).
+- [ ] Compare the signed contact-axis reconstruction equation explicitly with the connection/holonomy formulations in those sources.
 - [x] Identify the Pauli, (SU(2)), conjugation, rigid-body twist and circle-degree constructions as standard.
 - [ ] Compare each theorem and formula with the exact statements and page/equation numbers in the primary sources.
 - [ ] Search zbMATH Open, MathSciNet (if available), arXiv and relevant journal indexes for equivalent or stronger results.
