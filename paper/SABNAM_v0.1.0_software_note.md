@@ -127,3 +127,18 @@ SABNAM is a reproducible pre-alpha reference-software baseline for an oloid-insp
 Safarujjaman, M. (2026). *SABNAM: Oloid-Inspired Geometric-Algebraic Mathematics Research* (Version 0.1.0) [Computer software]. https://github.com/AssayFlux/Sabnam
 
 A version-specific Zenodo DOI should be added only after the correct source snapshot is archived and published.
+
+
+## 9. Contact-reduced theory addendum on Alpha
+
+The current Alpha branch now includes a consolidated contact-reduced theory in `research/SABNAM_CONTACT_REDUCED_THEORY.md`. It formalizes:
+- the segment-contact twist reduction (omega_s=
+uhat d), (v_s=-
+uhat d	imes x_0);
+- the consequences (omega_scdot n=0) and (v_sparallel n);
+- the endpoint-factorization limitation of the existing SU(2)-conjugation state;
+- the integer winding number of a closed planar contact-axis loop.
+
+The first two statements are consequences of rigid-body no-slip kinematics and the established oloid two-point contact mode. The endpoint result is standard representation theory. The winding number is the standard degree of a circle map. These are formalized and tested where computationally applicable, but no theorem-level novelty is claimed.
+
+The winding estimator and synthetic example do not establish that a real oloid trajectory can realize nonzero winding. That physical reachability problem remains open. The new theory, examples and diagrams are on Alpha and are not part of the historical v0.1.0 tag. This document is an addendum to the older software note, not a replacement release artifact.
