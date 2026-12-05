@@ -320,7 +320,7 @@ e_z\cdot\left(\hat d_w\times\frac{d\hat d_w}{d\chi}\right)
 \]
 Using \(\int_0^{2\pi}(a-b\sin^2\chi)^{-1}d\chi=2\pi/\sqrt{a(a-b)}\) for \(a>b>0\), the remaining integral is \(\pi\). Thus \(\Delta\varphi=0\), and \(W=\Delta\varphi/(2\pi)=0\). \(\square\)
 
-This is a branch-specific kinematic result, not a new general topological invariant. It does not imply that every full signed cycle is physically realizable: the unilateral reaction diagnostic exhibits states with negative normal reaction. The numerical implementation evaluates the turning density and tests it against finite differences and a full-cycle quadrature.
+This is a branch-specific kinematic result, not a new general topological invariant. Geometric phase and nonholonomic reconstruction are established subjects, so the identity must be compared with the connection/holonomy framework of Kelly and Murray [5] and the rigid-body phase analysis of Montgomery [6]. It does not imply that every full signed cycle is physically realizable: the unilateral reaction diagnostic exhibits states with negative normal reaction. The numerical implementation evaluates the turning density and tests it against finite differences and a full-cycle quadrature.
 
 ## 8. Computational implementation and validation
 
@@ -381,3 +381,8 @@ The source code, tests, worked examples, equations-to-code traceability and vali
 [3] S. G. Huisman, “The moment of inertia tensor of an oloid,” arXiv:2603.15145 (2026). https://arxiv.org/abs/2603.15145.
 
 [4] A. S. Kuleshov, M. Hubbard, D. L. Peterson and G. Gede, “Motion of the Oloid-toy,” *ENOC 2011* (conference paper), Figure 3. The figure is used only as a qualitative comparison target in the present work.
+
+
+[5] S. D. Kelly and R. M. Murray, “Geometric phases and robotic locomotion,” *Journal of Robotic Systems* 12(6), 417–431 (1995). https://doi.org/10.1002/rob.4620120607.
+
+[6] R. Montgomery, “How much does the rigid body rotate? A Berry’s phase from the 18th century,” *American Journal of Physics* 59(5), 394–398 (1991). https://doi.org/10.1119/1.16514.
