@@ -75,7 +75,7 @@ The existing Pauli, SU(2), SE(3), unitary-conjugation, circle-map degree and rig
 
 ## 6. Reproducibility record
 
-The Alpha CI workflow runs 78 tests and all three worked examples on Python 3.10–3.13. Python 3.12 additionally builds source/wheel distributions and runs Twine validation. Verified commit 7e8681938a4348d03e03ef8f672a3eb0e396d639 passed all configured checks. A passing workflow is software evidence, not a mathematical novelty certificate.
+The Alpha CI workflow is configured to run the complete test suite and all worked examples on Python 3.10–3.13. Python 3.12 additionally builds source/wheel distributions and runs Twine validation. Record the exact passing test count and commit only after the latest workflow completes. A passing workflow is software evidence, not a mathematical novelty certificate.
 
 
 
@@ -102,6 +102,6 @@ This layer evaluates accelerations only after an external wrench is supplied. It
 | \(V(\theta)=\frac12MgR(2+\cos\theta)\) | dynamics.oloid_reduced_potential_energy | potential shape test |
 | \(A\ddot\theta+\frac12A'\dot\theta^2+V'=0\) | dynamics.oloid_reduced_acceleration | Lagrange residual identity |
 
-The reduced equation is restricted to the open Kuleshov parameter interval and the two-uniform-thin-lamina mass model. It is not the homogeneous solid convex-hull model and has not yet been trajectory-validated.
+The reduced equation is restricted to the open Kuleshov parameter interval and the two-uniform-thin-lamina mass model. It is not the homogeneous solid convex-hull model and has not yet been validated against a physical experiment or the original authors' numerical data.
 
 | Fixed-step RK4 integration and energy drift | dynamics.integrate_oloid_reduced | trajectory sample count and decreasing maximum energy error under step refinement |
