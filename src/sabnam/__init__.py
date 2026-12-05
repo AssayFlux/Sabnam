@@ -1,4 +1,4 @@
-"""SABNAM: exploratory geometric-algebraic mathematics.
+"""SABNAM: Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics.
 
 The numerical reference modules are not cryptographic implementations.
 """
