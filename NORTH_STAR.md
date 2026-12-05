@@ -146,4 +146,4 @@ The central document is [SABNAM Contact-Reduced Geometric–Algebraic Theory](re
 - Proposition 3: a closed planar contact-axis loop has an integer winding number invariant under homotopies that avoid degeneracy.
 - Proposition 4: the published Kuleshov one-cycle contact-axis branch has winding zero, since its second coordinate is bounded below by 7R√3/9.
 
-The winding number is the standard degree of a circle map, applied to the oloid contact axis. It is not claimed as a new topological invariant. Its realization by actual oloid rolling is an open question. See [the architecture diagrams](docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md) and [worked examples](research/WORKED_EXAMPLES_AND_PURPOSE.md).
+The winding number is the standard degree of a circle map, applied to the oloid contact axis. It is not claimed as a new topological invariant. The published one-cycle realization is classified as zero; winding for other initial conditions and contact-mode transitions remains open. See [the architecture diagrams](docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md) and [worked examples](research/WORKED_EXAMPLES_AND_PURPOSE.md).
