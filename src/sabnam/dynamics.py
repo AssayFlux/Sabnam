@@ -1264,3 +1264,73 @@ def oloid_extended_contact_axis_turning_density(chi: float) -> float:
         raise ValueError("chi must be finite")
     sine=sin(chi)
     return 2.0*(3.0*sine*sine-2.0)/(3.0*sine*sine-4.0)
+
+
+@dataclass(frozen=True)
+class OloidUnilateralSpeedInterval:
+    """Arc-speed interval for nonnegative endpoint normal reactions."""
+    minimum_speed: float
+    maximum_speed: float
+    feasible: bool
+    normal_per_gravity: tuple[float,float]
+    normal_per_speed_squared: tuple[float,float]
+
+
+def oloid_extended_unilateral_speed_interval(
+    chi: float, total_mass: float, radius: float, gravity: float = 9.81,
+    mass_model: str = "solid",
+) -> OloidUnilateralSpeedInterval:
+    """Find |ds/dt| values giving nonnegative two-contact normal reactions.
+
+    At fixed chi the reduced Newton-Euler equations make each endpoint normal
+    load affine in gravity and in arc_speed**2:
+        N_i = gravity * A_i(chi) + arc_speed**2 * B_i(chi).
+    The coefficients are evaluated from unit-gravity/rest and zero-gravity/
+    unit-speed states. The returned interval is exact for this reduced model.
+    It is only a unilateral-normal feasibility test; Coulomb friction and
+    time-dependent contact persistence are separate conditions.
+    """
+    from math import inf, isfinite, sqrt
+    chi,mass,radius,gravity=(
+        float(chi),float(total_mass),float(radius),float(gravity)
+    )
+    if not all(isfinite(x) for x in (chi,mass,radius,gravity)):
+        raise ValueError("chi and physical parameters must be finite")
+    if mass<=0.0 or radius<=0.0 or gravity<0.0:
+        raise ValueError("mass and radius must be positive; gravity nonnegative")
+    if mass_model not in ("solid","thin_lamina"):
+        raise ValueError("mass_model must be 'solid' or 'thin_lamina'")
+    gravity_state=oloid_extended_two_contact_reactions(
+        chi,0.0,mass,radius,gravity=1.0,mass_model=mass_model
+    )
+    speed_state=oloid_extended_two_contact_reactions(
+        chi,1.0,mass,radius,gravity=0.0,mass_model=mass_model
+    )
+    a=(gravity_state.normal_a,gravity_state.normal_b)
+    b=(speed_state.normal_a,speed_state.normal_b)
+    lower,upper=0.0,inf
+    feasible=True
+    for ag,bg in zip(a,b):
+        base=gravity*ag
+        if abs(bg)<=1e-12:
+            if base < -1e-10:
+                feasible=False
+                break
+        elif bg>0.0:
+            if base < 0.0:
+                lower=max(lower,-base/bg)
+        else:
+            if base < -1e-10:
+                feasible=False
+                break
+            upper=min(upper,max(0.0,base/(-bg)))
+    if lower>upper+1e-10:
+        feasible=False
+    if not feasible:
+        return OloidUnilateralSpeedInterval(
+            inf,0.0,False,a,b
+        )
+    return OloidUnilateralSpeedInterval(
+        sqrt(max(0.0,lower)),sqrt(max(0.0,upper)) if upper<inf else inf,
+        True,a,b
+    )
