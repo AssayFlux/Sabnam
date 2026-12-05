@@ -129,3 +129,15 @@ The exact inertia is prior art, not a SABNAM result. The reduced equation remain
 | Minimum Coulomb coefficient | result.minimum_friction_coefficient | finite output and force/torque closure |
 
 This is an instantaneous two-contact feasibility calculation, not a hybrid contact integrator. It assumes the reduced ideal rolling state and two active point contacts.
+
+
+## Reconstructed 3D pose trajectory
+
+| Mathematical object | Implementation | Validation |
+|---|---|---|
+| Quaternion body-to-world kinematics | dynamics.integrate_oloid_pose | support normal maps to world vertical |
+| COM translation from no-slip twist | dynamics.integrate_oloid_pose | both contact points remain on the fixed plane |
+| Instantaneous no-slip velocity | dynamics.integrate_oloid_pose | contact material-point velocity residual |
+| Energy and reaction diagnostics along path | dynamics.integrate_oloid_pose | bounded short-run energy drift; positive normals |
+
+This is a 3D pose reconstruction of the one-coordinate reduced branch. It is not an independently solved six-degree-of-freedom contact-complementarity system and does not handle impacts or contact-mode transitions.
