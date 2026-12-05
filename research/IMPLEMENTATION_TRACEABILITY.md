@@ -27,7 +27,9 @@
 | Segment-contact twist reduction and tangent/normal decomposition | `rolling.py` | `test_rolling_constraints.py` | Derived, proved in contact-reduced theory, tested |
 | Published contact-angle parameterization and constant contact spacing | `rolling.py` | `test_rolling_constraints.py` | Reproduced and tested against Kuleshov et al. (2011) |
 | Published ground-plane contact trajectories \((x_A,y_A),(x_B,y_B)\) | `rolling.py` | `test_rolling_constraints.py` | Reproduced and tested for domain, scale and constant separation |
-| Contact-axis winding number for closed planar loops | `rolling.py` | `test_contact_topology.py` | Implemented and tested; standard circle-map degree |\n| Published oloid contact-axis direction and zero-winding result | `rolling.py` | `test_contact_topology.py` | Derived from Kuleshov trajectories; proved and tested for one parameter cycle |
+| Contact-axis winding number for closed planar loops | `rolling.py` | `test_contact_topology.py` | Implemented and tested; standard circle-map degree |
+| Published oloid contact-axis direction and zero winding | `rolling.py` | `test_contact_topology.py` | Derived from published trajectories; proved/tested on one cycle |
+| Published oloid contact-axis direction and zero-winding result | `rolling.py` | `test_contact_topology.py` | Derived from Kuleshov trajectories; proved and tested for one parameter cycle |
 | Instantaneous pose derivative for supplied angular velocity | `geometry.py`, `rolling.py` | `test_oloid_geometry.py`, `test_rolling_constraints.py` | Implemented and tested |
 | Internal matrix transport along a prescribed angular path | `transport.py` | `test_algebra_transport.py` | Implemented; path is externally prescribed |
 | Force-driven rolling dynamics | None | None | Not specified or implemented |
