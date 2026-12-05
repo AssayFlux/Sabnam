@@ -264,3 +264,28 @@ The segment-twist result is a direct consequence of standard rigid-body kinemati
 
 ### Next research gate
 Determine the physically reachable contact-axis loops under the complete oloid rolling equations, including contact-mode transitions. Compare the resulting winding/reachability classification with Kuleshov et al. (2011), Dirnböck–Stachel (1997), and the broader theory of geometric mechanics. Only a theorem not reducible to those results can support a mathematical novelty claim.
+
+
+## 14. Alpha validation and milestone status — 2026-12-05
+
+The published-kinematics reproduction work package now has explicit tests for the Kuleshov contact parameterization, the constant \(AB=\sqrt3R\) segment, the ground-plane contact trace A derivative, the exact A-to-B vector relation, and both-contact no-slip/support-plane constraints in the reconstructed 3D pose. A step-refinement test checks 3D pose convergence and quaternion normalization. The runnable validation example is examples/published_kinematics_validation.py.
+
+The ENOC 2011 Figure 3 qualitative generalized-speed observation is now recorded as a comparison target. Its public PDF does not provide a machine-readable data set or complete inertia/initial-condition metadata. The current reduced integrator does not cross the contact-branch boundary. Therefore no complete-cycle waveform reproduction or independent dynamic validation is claimed.
+
+The formal evidence ladder and exit gates are in research/VALIDATION_AND_MILESTONE_GATES.md. The physical measurement procedure and raw-data schema are in research/EXPERIMENTAL_VALIDATION_PROTOCOL.md.
+
+### Current gate table
+
+| Gate | Status | Evidence / blocker |
+|---|---|---|
+| Published contact geometry | Implemented | Source equations and regression tests |
+| Reduced thin-lamina / solid models | Implemented | Declared assumptions, derivations, RK4 tests |
+| 3D pose on open two-contact branch | Implemented | Both-contact no-slip/gap checks and refinement |
+| Instantaneous reaction/friction diagnostic | Implemented | Wrench closure and minimum-friction calculation |
+| Complete contact transition / unilateral hybrid solver | Open | Requires validated transition/reset and complementarity model |
+| Quantitative ENOC Figure 3 comparison | Open | Missing parameter table/data and complete-cycle contact continuation |
+| Independent physical experiment | Open | No specimen metadata or measured trajectory data supplied |
+| New mathematical theorem | Open | No novelty claim established; independent review absent |
+| Cryptographic security | Not started | No finite hard problem or security reduction |
+
+A source-code/CI milestone is complete only for the exact commit whose workflow has passed. Experimental, independent benchmark, novelty and cryptographic gates cannot be marked complete by software tests.
