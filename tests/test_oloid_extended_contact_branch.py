@@ -115,3 +115,49 @@ def test_extended_pose_endpoint_convergence_under_rk4_refinement():
         flipped=math.sqrt(sum((qa[i]+qb[i])**2 for i in range(4)))
         return math.hypot(pos,min(direct,flipped))
     assert distance(medium,fine) < distance(coarse,medium)
+
+
+@pytest.mark.parametrize("mass_model", ["solid", "thin_lamina"])
+def test_extended_metric_derivative_matches_finite_difference(mass_model):
+    from sabnam.dynamics import oloid_endpoint_regularized_metric_derivative
+    for chi in (-2.1,-1.2,-0.3,0.4,1.2,2.1):
+        h=1e-6
+        numeric=(
+            oloid_endpoint_regularized_metric(chi+h,1.2,0.7,mass_model)
+            -oloid_endpoint_regularized_metric(chi-h,1.2,0.7,mass_model)
+        )/(2*h)
+        analytic=oloid_endpoint_regularized_metric_derivative(
+            chi,1.2,0.7,mass_model
+        )
+        assert analytic == pytest.approx(numeric,rel=2e-7,abs=2e-8)
+    for boundary in (-math.pi/2,math.pi/2):
+        assert oloid_endpoint_regularized_metric_derivative(
+            boundary,1.2,0.7,mass_model
+        ) == pytest.approx(0.0,abs=1e-12)
+
+
+@pytest.mark.parametrize("mass_model", ["solid", "thin_lamina"])
+@pytest.mark.parametrize("chi", [0.2,1.35,math.pi/2,1.75,-math.pi/2])
+def test_extended_two_contact_reaction_wrench_closes(mass_model,chi):
+    from sabnam.dynamics import oloid_extended_two_contact_reactions
+    from sabnam.geometry import cross
+    result=oloid_extended_two_contact_reactions(
+        chi,0.025,1.0,0.7,gravity=9.81,mass_model=mass_model
+    )
+    assert abs(result.wrench_compatibility_residual) < 2e-7
+    for i in range(3):
+        assert result.force_a_body[i]+result.force_b_body[i] == pytest.approx(
+            result.required_force_body[i],abs=2e-8
+        )
+    frame=oloid_extended_contact_frame(chi,0.7)
+    torque=tuple(
+        cross(frame.body_contact_a,result.force_a_body)[i]
+        +cross(frame.body_contact_b,result.force_b_body)[i]
+        for i in range(3)
+    )
+    assert torque == pytest.approx(result.required_torque_body,abs=2e-7)
+    if result.normal_a>0.0 and result.normal_b>0.0:
+        assert math.isfinite(result.minimum_friction_coefficient)
+        assert result.minimum_friction_coefficient >= 0.0
+    else:
+        assert math.isinf(result.minimum_friction_coefficient)
