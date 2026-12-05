@@ -23,14 +23,17 @@
 | Point/segment exposed-face classification | `rolling.py` | `test_rolling_constraints.py` | Implemented and tested |
 | Segment no-slip compatibility iff \(\omega_s\times(x_1-x_0)=0\) | `rolling.py` | `test_rolling_constraints.py` | Derived, proved and tested |
 | Constant segment length \(\sqrt3\) for unit radius | `rolling.py` | `test_rolling_constraints.py` | Derived, proved and tested; known prior result |
-| Point-contact instantaneous no-slip twist | `rolling.py` | `test_rolling_constraints.py` | Implemented and tested |\n| Published contact-angle parameterization and constant contact spacing | `rolling.py` | `test_rolling_constraints.py` | Reproduced and tested against Kuleshov et al. (2011) |
+| Point-contact instantaneous no-slip twist | `rolling.py` | `test_rolling_constraints.py` | Implemented and tested |
+| Segment-contact twist reduction and tangent/normal decomposition | `rolling.py` | `test_rolling_constraints.py` | Derived, proved in contact-reduced theory, tested |
+| Published contact-angle parameterization and constant contact spacing | `rolling.py` | `test_rolling_constraints.py` | Reproduced and tested against Kuleshov et al. (2011) |
 | Published ground-plane contact trajectories \((x_A,y_A),(x_B,y_B)\) | `rolling.py` | `test_rolling_constraints.py` | Reproduced and tested for domain, scale and constant separation |
+| Contact-axis winding number for closed planar loops | `rolling.py` | `test_contact_topology.py` | Implemented and tested; standard circle-map degree |
 | Instantaneous pose derivative for supplied angular velocity | `geometry.py`, `rolling.py` | `test_oloid_geometry.py`, `test_rolling_constraints.py` | Implemented and tested |
 | Internal matrix transport along a prescribed angular path | `transport.py` | `test_algebra_transport.py` | Implemented; path is externally prescribed |
 | Force-driven rolling dynamics | None | None | Not specified or implemented |
 | Contact transitions with friction/impact | None | None | Not implemented |
 | New geometry-dependent internal-state law | None | None | Open research question |
-| New invariant or theorem beyond standard consequences | None | None | Not established |
+| Segment-contact twist reduction | `rolling.py` | `test_rolling_constraints.py` | Proved for the stated rigid-body contact model; novelty not established |\n| Endpoint factorization of orientation-only matrix transport | `transport.py` | `test_algebra_transport.py` | Proved; standard SU(2) conjugation consequence |\n| Contact-axis winding integer and homotopy invariance | `rolling.py` | `test_contact_topology.py` | Proved as standard degree of a circle map; physical reachability open |\n| New invariant or theorem beyond established structures | None | None | Not established |
 | Cryptographic primitive/security reduction | None | None | Not implemented |
 
 ## 2. Mathematical assumptions
@@ -46,7 +49,7 @@
 
 Automated tests check the listed numerical code paths and standard identities within floating-point tolerances. They do not constitute formal verification, prove every statement in the documentation, validate a physical rolling trajectory, establish mathematical novelty, or demonstrate cryptographic security.
 
-The support-face and segment compatibility propositions have written mathematical proofs in `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md`. The code tests are consistency checks against those definitions.
+The support-face and segment compatibility propositions have written mathematical proofs in `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md` and `research/SABNAM_CONTACT_REDUCED_THEORY.md`. The contact-axis winding proof and endpoint-factorization result are in the latter document. The code tests are numerical consistency checks, not formal verification.
 
 ## 4. Physical dynamics still required
 
@@ -63,7 +66,7 @@ These are physical assumptions and measurements, not free mathematical choices. 
 
 ## 5. Research novelty gate
 
-The existing Pauli, SU(2), SE(3), unitary-conjugation and rigid-body no-slip equations are standard. A new contribution requires an explicit definition, derivation from the oloid geometry, equivalence checks against known theories, a proof or counterexample, literature comparison and independent review.
+The existing Pauli, SU(2), SE(3), unitary-conjugation, circle-map degree and rigid-body no-slip equations are standard. The contact-reduced propositions are derived for this model, but novelty is not established. A new contribution requires equivalence checks against known theories, a proof or counterexample, literature comparison and independent review.
 
 ## 6. Reproducibility record
 
