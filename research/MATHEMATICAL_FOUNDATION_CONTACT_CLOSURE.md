@@ -147,3 +147,19 @@ Oloid geometry and rolling are established topics. Kuleshov, Hubbard, Peterson a
 ## 9. Conclusion
 
 The SABNAM reference foundation is kinematically closed for the stated ideal rigid-body contact model and standard internal matrix transport. Physical dynamics and discovery of a genuinely new mathematical structure remain open. SABNAM remains exploratory research software, not a completed new mathematical discipline or cryptographic system.
+
+## 9. Published one-parameter contact benchmark
+
+Kuleshov et al. (2011, pp. 830–831) parameterize the two ground-contact points using \(\theta\) and \(\psi\), with
+\[
+\cos\psi=-\frac{\cos\theta}{1+\cos\theta},\qquad
+\sin\psi=\frac{\sqrt{1+2\cos\theta}}{1+\cos\theta},
+\quad -\frac{2\pi}{3}\le\theta\le\frac{2\pi}{3}.
+\]
+In their body frame, centered at the midpoint of the disk centers,
+\[
+r_A=R(\sin\theta,-\tfrac12-\cos\theta,0),\quad
+r_B=R(0,\tfrac12+\cos\psi,-\sin\psi).
+\]
+The implementation reproduces this parameterization as `oloid_contact_parameterization` and tests its domain, scaling, and constant separation \(\|r_B-r_A\|=R\sqrt3\). Kuleshov et al. also state that the angular velocity is collinear with the line joining the two contact points (their two-point contact discussion, p. 829). Therefore the fixed separation and parallel-angular-velocity constraint are known oloid kinematics, reproduced here as validation targets rather than novelty claims.
+
