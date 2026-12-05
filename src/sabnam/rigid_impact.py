@@ -95,7 +95,10 @@ def resolve_frictionless_simultaneous_impact(
     if not isfinite(tol) or tol <= 0:
         raise ValueError("tolerance must be finite and positive")
     inertia = _matrix3(inertia_body)
-    inverse_body = _inverse_spd(inertia)
+    _inverse_spd(inertia)  # validate positive definiteness
+    position = _v3(state.position)
+    velocity_world = _v3(state.linear_velocity)
+    omega_body = _v3(state.angular_velocity_body)
     q = tuple(float(x) for x in state.orientation)
     if len(q) != 4 or not all(isfinite(x) for x in q):
         raise ValueError("orientation must be a finite scalar-first quaternion")
@@ -103,9 +106,10 @@ def resolve_frictionless_simultaneous_impact(
     if qnorm <= 1e-14:
         raise ValueError("orientation quaternion must be nonzero")
     q = tuple(x/qnorm for x in q)
-    points = tuple(_v3(c.body_point) for c in contacts)
+    contact_list = tuple(contacts)
+    points = tuple(_v3(c.body_point) for c in contact_list)
     normals = []
-    for c in contacts:
+    for c in contact_list:
         n = _v3(c.normal_world)
         length = sqrt(dot(n, n))
         if length <= 1e-14:
@@ -126,7 +130,7 @@ def resolve_frictionless_simultaneous_impact(
     for r, n in zip(r_world, normals):
         angular_row = cross(r, n)
         rows.append(tuple(n) + tuple(angular_row))
-        velocity_at_contact = tuple(state.linear_velocity[i] +
+        velocity_at_contact = tuple(velocity_world[i] +
                                     cross(omega_world, r)[i] for i in range(3))
         pre.append(dot(n, velocity_at_contact))
 
@@ -178,8 +182,7 @@ def resolve_frictionless_simultaneous_impact(
     v_after = tuple(state.linear_velocity[i] + delta_generalized[i] for i in range(3))
     omega_after_world = tuple(omega_world[i] + delta_generalized[i+3] for i in range(3))
     omega_after_body = _transpose_rotate(q, omega_after_world)
-    before = RigidBodyState(_v3(state.position), q, _v3(state.linear_velocity),
-                            _v3(state.angular_velocity_body))
+    before = RigidBodyState(position, q, velocity_world, omega_body)
     after = RigidBodyState(before.position, q, v_after, omega_after_body)
     post_speeds = tuple(pre[i] + sum(W[i][j]*chosen[j] for j in range(count))
                         for i in range(count))
