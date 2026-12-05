@@ -3,34 +3,35 @@
 **Full name:** Spatial Algebraic Basis for Nonlinear Analysis of Motion  
 **Project:** AssayFlux/Binary  
 **Researcher:** Md Safarujjaman  
-**Version:** 1.0 (planning baseline)  
+**Version:** 1.1 (Step 1 formalization)  
 **Status:** Exploratory research programme
 
 ## 1. Mission
 
-Develop and investigate a mathematically precise framework inspired by the geometry and rolling motion of the oloid. The research will explore the interaction of spatial geometry, algebraic and complex-valued states, continuous transformations, reversibility, and conserved quantities.
+Develop and investigate a mathematically precise framework inspired by spatial geometry and the rolling motion of the oloid. The research will explore the relationship between geometric configurations, algebraic and complex-valued states, transformations, reversibility, and invariants.
 
 The objective is to discover whether this programme leads to useful new mathematical definitions, theorems, algorithms, or applications. Novelty and cryptographic relevance are questions to be tested, not assumptions.
 
 ## 2. North-star research question
 
-Can an oloid-inspired geometric state space be coupled to algebraic and complex-valued variables through continuous transformations for which well-posedness, reversibility, and nontrivial invariants can be rigorously characterized?
+Can a spatial configuration be paired with an internal algebraic state through a precisely defined mathematical structure, and can transformations on that structure yield properties that are rigorously characterized and genuinely distinguishable from existing mathematics?
 
 ## 3. Scope and non-goals
 
 ### In scope
 - Oloid geometry, pose, contact and rolling kinematics.
 - Configuration spaces and geometric representations of orientation.
-- Complex variables and algebraic operations.
-- Continuous-time dynamical systems and flow maps.
-- Invariants, symmetries, reversibility and numerical stability.
+- Complex vector spaces and candidate algebraic structures.
+- Geometry–algebra coupling, if mathematically justified.
+- Transformations, continuous-time dynamics, invariants and reversibility.
 - Reproducible Python experiments and mathematical proofs.
 - Later evaluation of scientific and computational applications.
 
 ### Explicit non-goals at the current stage
 - Claiming that SABNAM is already a new branch of mathematics.
 - Claiming the baseline complex rotation is original.
-- Designing or deploying an encryption algorithm before a defensible hard problem exists.
+- Assuming that pairing geometry with complex values creates novelty.
+- Designing or deploying encryption before a defensible hard problem exists.
 - Claiming quantum resistance, unbreakability, or million-year security.
 - Treating numerical experiments as mathematical proofs.
 
@@ -44,185 +45,115 @@ Can an oloid-inspired geometric state space be coupled to algebraic and complex-
 6. **Security discipline:** reversibility and complexity of appearance do not imply cryptographic hardness.
 7. **Independent scrutiny:** seek external mathematical and security review before strong claims or deployment.
 
-## 5. Work packages and phase gates
+## 5. Three-step mathematical construction
+
+The initial mathematical build is divided into three explicit steps. These are research stages, not a promise that all desired properties will exist.
+
+### Step 1 — Define the state space (formal proposed baseline)
+
+For a fixed reference body \(B\) and integer \(m\geq1\), define
+
+\[
+\boxed{\mathcal M_m=SE(3)\times\mathbb C^m,\qquad
+\mathsf X=(T,z).}
+\]
+
+Here \(T=(R,p)\) is the rigid-body pose, with \(R\in SO(3)\) and \(p\in\mathbb R^3\); \(z\in\mathbb C^m\) is an internal complex-valued vector. The real dimension is \(6+2m\).
+
+For the oloid reference, the fixed body is the convex hull of two congruent circles in perpendicular planes, specified in the Step 1 document. The \(\mathbb C^m\) factor is presently only a vector space: no new multiplication or coupling is assumed.
+
+**Deliverable:** [Step 1 — Mathematical State Space](research/MATHEMATICAL_STEP_1_STATE_SPACE.md).
+
+**Status:** Proposed modelling definition using standard mathematical ingredients. Not a novelty claim. It defines configuration plus internal data, not a complete second-order mechanical phase state.
+
+**Validation still required:** verify the oloid coordinate convention against primary literature; check frame conventions; decide whether the chosen internal space is justified.
+
+### Step 2 — Define the algebra and interaction (not started)
+
+Tasks:
+- Decide whether the internal state should remain \(\mathbb C^m\) or carry an additional algebraic operation.
+- If an operation is proposed, define its domain, codomain, identities and inverses where applicable.
+- Test closure, associativity, distributivity, continuity and other axioms only where relevant.
+- Define a geometry–algebra interaction only after its mathematical purpose is clear.
+- Compare every candidate with known algebras, representations, bundles, actions and coupled systems.
+
+**Exit gate:** precise definitions, nontrivial worked examples, counterexample search and a documented literature comparison. No novelty claim without evidence.
+
+### Step 3 — Define transformations and prove properties (not started)
+
+Tasks:
+- Define a transformation or evolution law on the chosen state space.
+- State its domain, regularity assumptions and valid parameter range.
+- Establish existence and uniqueness where a differential equation is used.
+- Define reversibility precisely and determine whether an inverse exists.
+- Propose invariants and prove preservation or record counterexamples.
+- Distinguish exact mathematical reversibility from numerical reversibility.
+
+**Exit gate:** at least one fully specified model with proved properties or a transparent account of why the proposed properties fail.
+
+## 6. Wider research work packages
 
 ### WP0 — Project governance and mathematical notebook
-**Tasks**
-- Maintain this masterplan, a North Star document, glossary and dated research notebook.
-- Give every candidate equation an identifier and version.
-- Label each statement as established fact, definition, hypothesis, conjecture, numerical observation or theorem.
+Maintain this masterplan, North Star, glossary and dated notebook. Give each candidate equation an identifier and version. Label every statement by its epistemic status.
 
-**Exit gate**
-- Every active research claim has a precise status and source or derivation.
+**Exit gate:** every active claim has a precise status and source or derivation.
 
 ### WP1 — Literature and prerequisite audit
-**Topics**
-- Oloid construction, rolling and contact kinematics.
-- Rigid-body motion and the configuration space SE(3).
-- Differential equations, existence and uniqueness.
-- Dynamical systems and flow maps.
-- Complex analysis and linear algebra.
-- Lie groups, differential geometry and geometric mechanics.
-- Reversible computation and numerical integration.
+Study oloid construction and kinematics, rigid-body motion and \(SE(3)\), differential equations, dynamical systems, complex linear algebra, Lie groups, differential geometry, geometric mechanics and reversible computation.
 
-**Tasks**
-- Build an annotated bibliography.
-- Record what is already known and which notation will be adopted.
-- Identify the precise gap, if any, that SABNAM will investigate.
+Build an annotated bibliography and identify the exact gap, if any.
 
-**Exit gate**
-- A reviewed literature map and a defensible, narrow research question.
+**Exit gate:** a reviewed literature map and a defensible research question.
 
-### WP2 — Oloid geometric model
-**Tasks**
-- Define the oloid from its generating circles or another cited construction.
-- Specify coordinate frames, dimensions, pose and orientation representation.
-- Derive geometric constraints and contact conditions.
-- Distinguish pure rolling, slipping and unconstrained motion.
-- Validate the model against published descriptions and independent calculations.
+### WP2 — Validate the geometric reference model
+Verify the oloid construction, coordinate conventions, pose representation, contact conditions and rolling constraints. Distinguish pure rolling, slipping and unconstrained motion.
 
-**Exit gate**
-- A complete, internally consistent geometric model with assumptions and tests.
+**Exit gate:** an internally consistent geometric model with sources, assumptions and tests.
 
-### WP3 — Algebraic and complex state model
-**Tasks**
-- Define the algebraic state variables and their domains.
-- Establish how complex values couple to geometric variables.
-- Specify candidate operations, identity elements and inverses where relevant.
-- Check closure, associativity, continuity and other properties only where applicable.
-- Compare the construction with known algebraic structures.
+### WP3 — Computational experiments
+Implement reference models and candidate equations. Compare numerical and analytical solutions where possible. Measure reconstruction error, invariant drift and stability. Record versions, parameters, seeds and commands.
 
-**Exit gate**
-- Formal definitions and examples, plus a literature comparison.
+**Exit gate:** reproducible experiments with tests and limitations.
 
-### WP4 — Continuous reversible dynamics
-**Tasks**
-- Define a state space and evolution law.
-- State regularity and conditions for existence and uniqueness.
-- Define the flow map and its valid domain.
-- Derive conditions for inverse evolution.
-- Identify candidate invariants and test them analytically.
-- Separate exact mathematical reversibility from numerical reversibility.
+### WP4 — Novelty assessment and theorem development
+Search for equivalent formulations, state conjectures precisely, attempt proofs and counterexamples, and seek independent mathematical review.
 
-**Exit gate**
-- At least one complete model with proved properties or documented counterexamples.
+**Exit gate:** a scoped original result supported by proof and review, or an honest report that the candidate is known or unsuccessful.
 
-### WP5 — Computational experiments
-**Tasks**
-- Implement reference models and candidate equations.
-- Compare numerical solutions with analytical solutions when available.
-- Measure reconstruction error, invariant drift and numerical stability.
-- Use deterministic seeds, documented parameter ranges and reproducible scripts.
-- Add unit, property-based and regression tests.
-- Record software versions and experiment outputs.
+### WP5 — Scientific publication
+Prepare a manuscript with related work, precise definitions, proofs, experiments, limitations and references. Publish only when it accurately distinguishes established theory from original contribution.
 
-**Exit gate**
-- A reproducible experiment suite with tests and a report of limitations.
+### WP6 — Python package and release
+Keep the API aligned with the mathematics; maintain tests, documentation and supported Python versions; build and test distributions in a clean environment. Publish only after release review.
 
-### WP6 — Novelty assessment and theorem development
-**Tasks**
-- Search for equivalent or closely related formulations.
-- State conjectures precisely.
-- Attempt proofs and actively search for counterexamples.
-- Ask an independent mathematician to review the definitions and proofs.
-- Rewrite or withdraw claims that are not genuinely new.
+### WP7 — Optional cryptographic research
+This phase is conditional. It requires a precisely defined computational problem, attacker model, defensible hardness argument, assessment of classical and quantum algorithms, and independent cryptanalysis. No experimental construction is to protect real data.
 
-**Exit gate**
-- A clearly scoped original result supported by proof and independent review, or an honest report that the candidate is known or unsuccessful.
-
-### WP7 — Scientific publication
-**Deliverables**
-- Research manuscript with abstract, motivation, related work, definitions, methods, results, proofs, experiments, limitations and references.
-- Reproducibility instructions and versioned code.
-- Author and contribution statements.
-- Preprint only when the manuscript contains a defensible result or a clearly labelled survey/proposal.
-
-**Exit gate**
-- Internal audit complete; manuscript accurately distinguishes established theory from original contribution.
-
-### WP8 — Python package and release
-**Tasks**
-- Keep mathematical API aligned with the manuscript.
-- Maintain supported Python versions, type hints, documentation and tests.
-- Build source distribution and wheel.
-- Check metadata, license, README, citation file and dependency scope.
-- Test installation in a clean environment.
-- Configure PyPI Trusted Publishing and publish only after a release review.
-
-**Exit gate**
-- Reproducible build, passing CI, tested installation and reviewed release contents.
-
-### WP9 — Optional cryptographic research
-This phase is conditional, not guaranteed.
-
-**Entry requirements**
-- A precisely defined computational problem.
-- A clear parameterization and attacker model.
-- Evidence that the problem is not trivially invertible or reducible to a known easy problem.
-- Review of classical and quantum algorithms.
-- A credible security argument and independent cryptanalysis.
-
-**Tasks**
-- Compare against established cryptographic assumptions and post-quantum standards.
-- Investigate reductions, parameter selection, leakage, side channels and implementation risks.
-- Never use an experimental SABNAM construction to protect real data.
-
-**Exit gate**
-- Independent expert assessment supports further research. This is not equivalent to production readiness.
-
-## 6. Milestone sequence
+## 7. Milestone sequence
 
 | Milestone | Completion evidence |
 |---|---|
-| M0 — Governance | Masterplan, North Star, notebook and glossary |
-| M1 — Literature baseline | Annotated bibliography and gap statement |
-| M2 — Geometry baseline | Oloid definition, coordinate model and constraints |
-| M3 — Algebraic baseline | State space, operations and verified properties |
-| M4 — Dynamics baseline | Evolution law, existence/uniqueness and reversibility analysis |
-| M5 — Computational baseline | Reproducible simulations and test suite |
-| M6 — Mathematical result | Proof, counterexample or documented known-result comparison |
-| M7 — Manuscript | Audited research paper |
-| M8 — Software release | Tested package and PyPI release |
-| M9 — Application review | Independent assessment of any proposed application |
+| M0 — Governance | Masterplan, North Star and notebook |
+| M1 — State space | Step 1 specification and internal consistency review |
+| M2 — Literature baseline | Annotated bibliography and gap statement |
+| M3 — Geometry baseline | Verified oloid definition, coordinates and constraints |
+| M4 — Algebraic baseline | Defined state operations and verified properties |
+| M5 — Dynamics baseline | Evolution law and reversibility analysis |
+| M6 — Computational baseline | Reproducible simulations and test suite |
+| M7 — Mathematical result | Proof, counterexample or known-result comparison |
+| M8 — Manuscript | Audited research paper |
+| M9 — Software release | Tested package and release review |
+| M10 — Application review | Independent assessment of any proposed application |
 
-Milestones are sequential gates, not calendar promises. A phase is not complete merely because code or documentation exists.
+Milestones are gates, not calendar promises. Documentation alone does not complete a mathematical validation gate.
 
-## 7. First 30-day working sequence
+## 8. Current position and next actions
 
-### Week 1 — Understand the object
-- Read and summarize primary oloid geometry and kinematics sources.
-- Draw the generating geometry and define coordinates.
-- Start the glossary and bibliography.
+**Completed in the documentation:** Step 1 has a formal candidate state-space definition, coordinate conventions, dimension count, assumptions and explicit limitations.
 
-### Week 2 — Formalize motion
-- Define pose and orientation.
-- Determine the relevant rolling constraints.
-- Write the state-space model and list assumptions.
+**Not yet completed:** literature verification, independent review of the state-space choice, Step 2 algebra construction, Step 3 transformations, and any proof of novelty.
 
-### Week 3 — Add algebra
-- Define the complex-valued state.
-- Study candidate couplings without assuming they are novel.
-- Derive simple examples and look for counterexamples.
-
-### Week 4 — First reproducible model
-- Implement one explicitly defined model.
-- Test numerical forward/backward evolution.
-- Measure error and invariant drift.
-- Write a short technical report of findings and unresolved questions.
-
-The sequence may take longer if the mathematics requires it. Correctness takes priority over deadlines.
-
-## 8. Current baseline and next action
-
-The repository currently includes:
-- A preliminary research note.
-- A research plan.
-- A Python complex-rotation reference implementation.
-- Automated tests and package metadata.
-
-The complex rotation equation is standard mathematics. It is a baseline, not an original SABNAM result.
-
-**Next action:** complete WP1's annotated literature review, then define the oloid geometry and configuration space before proposing a coupled SABNAM equation.
+**Next:** perform the focused literature comparison for the product state \(SE(3)\times\mathbb C^m\), validate the oloid coordinate model, then begin Step 2 without presuming a new algebra exists.
 
 ## 9. Definition of success
 
