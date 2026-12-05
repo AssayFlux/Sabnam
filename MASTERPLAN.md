@@ -488,3 +488,8 @@ The programme is now governed by [ROADMAP.md](ROADMAP.md), which is the single c
 3. **Stage 3 — Security Research and Release:** only if a finite SABNAM-derived computational problem has a defensible hardness basis, define a cryptographic construction, formal classical/quantum threat model, security argument, attack analysis and independent cryptanalysis.
 
 The stages are evidence-gated. A software implementation does not by itself establish a theorem; a theorem does not establish physical validity; and geometry, complex numbers, SU(2) transport or reversibility do not establish cryptographic hardness. The detailed tasks, exit criteria, documentation rules and current status are maintained in ROADMAP.md.
+
+
+### Stage 1 close-out update — 2026-12-05
+
+The internal software/documentation reference-foundation scope has been closed with the additional analytic impact oracle, scale-covariance and quaternion-invariance tests. Stage 2 is the next active programme. The close-out does not claim a general rigid frictional hybrid solver, external multi-contact solver review, specimen calibration, independent physical validation, novelty clearance or cryptographic security. The current adjudication and exact evidence are maintained in ROADMAP.md and research/STEP_1_MECHANICS_COMPLETION.md.
