@@ -317,6 +317,7 @@ New documents:
 - WORKED_EXAMPLES_AND_PURPOSE.md
 - LITERATURE_AND_NOVELTY_AUDIT.md
 - REPOSITORY_AUDIT_2026-12-05.md
+- IMPLEMENTATION_TRACEABILITY.md
 
 The research plan and preliminary note were reconciled with the current three-step reference construction.
 
