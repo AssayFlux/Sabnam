@@ -118,3 +118,8 @@ See `docs/ZENODO_RELEASE_CHECKLIST.md`.
 ## 7. Release conclusion
 
 Version 0.1.0 is a coherent, testable reference-software snapshot when the final Alpha CI and package-build checks pass. It is suitable for archival as **pre-alpha research software**, provided the archive clearly states its limitations. It is not a completed mathematical discovery, full oloid simulator, or security product.
+
+
+## 8. Contact-closure supplement
+
+The current Alpha source now includes `src/sabnam/rolling.py`, which classifies point, segment and full-circle support faces and evaluates their exact instantaneous ideal no-slip compatibility. The segment theorem and full-circle zero-twist result are proved in `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md` and tested in `tests/test_rolling_constraints.py`. This expands the kinematic reference layer; it does not provide force-driven dynamics or establish mathematical novelty. The pre-existing v0.1.0 Git tag was previously found to point to an older commit, so this additional implementation must not be represented as part of that tag until the release-tag decision is made.
