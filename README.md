@@ -90,6 +90,16 @@ This example explains the current model: it transports internal matrix data cons
 
 A worked numerical example and a contact-geometry example are documented in the research walkthrough.
 
+## Python package release
+
+The Python distribution is published under the PyPI project name **sabnam** (version **0.1.0**). Install the current release with:
+
+```bash
+python -m pip install sabnam
+```
+
+The import package remains `sabnam`. This first pre-alpha release contains only the complex-rotation reference implementation described below; the broader matrix and oloid mechanics research is not yet implemented in the package.
+
 ## What the software currently does
 
 The Python package provides a small analytic reference implementation for the complex-plane equation
