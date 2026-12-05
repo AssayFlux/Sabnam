@@ -247,3 +247,16 @@ Kuleshov et al. (2011) explicitly report that the oloid's no-slip constraints ar
 | Reachable winding classes for physical oloid rolling | Open | Potential research contribution if a new classification is proved |
 
 The next genuine novelty gate is a rigorous reachability theorem or counterexample for contact-axis winding under the complete oloid rolling equations, with exact frame conventions and comparison to Kuleshov et al. (2011). Until that is complete, the project must be described as a formal reference theory built from established mathematics.
+
+
+## 13. Zero-winding corollary from the published contact trajectories
+
+The published Kuleshov contact coordinates (A(\theta),B(\theta)) define a planar contact-axis vector (D=B-A) over the complete one-cycle parameter interval. Direct subtraction gives
+[
+D_y=\frac{R\sqrt3}{9}\left(7+2\sec^2\frac\theta2-8\sin^2\frac\theta2\right).
+]
+Writing (u=\sin^2(\theta/2)\in[0,3/4]), the bracket is (f(u)=7+2/(1-u)-8u), whose minimum is 7 at (u=1/2). Thus (D_y\ge7R\sqrt3/9>0). The endpoints coincide in direction, so the complete contact-axis loop lies in an open semicircle and has winding zero.
+
+This is a derivation from Kuleshov et al.'s published equations, not a new trajectory law. The paper already provides the trajectory formulas and the constant (AB=R\sqrt3); the current repository adds a compact positivity-bound and degree argument. No priority claim is made. See Kuleshov et al. (2011), pp. 831–834: https://doi.org/10.20537/nd1104006.
+
+The result is limited to that one-cycle parameter branch. It does not classify all possible initial conditions, contact-mode transitions, arbitrary support surfaces or perturbed/slipping trajectories. A broader reachability theorem remains a research target.
