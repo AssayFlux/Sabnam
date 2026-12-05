@@ -183,6 +183,7 @@ def test_two_contact_reaction_wrench_closes_for_solid_and_lamina_models():
 def test_3d_pose_integrator_preserves_support_plane_and_no_slip():
     from sabnam.dynamics import integrate_oloid_pose, _quat_rotate
     from sabnam.dynamics import _oloid_support_normal
+    from sabnam.geometry import cross
     trajectory = integrate_oloid_pose(
         theta0=0.2,theta_rate0=0.1,total_mass=1.0,radius=1.0,
         duration=0.1,steps=20,mass_model="solid",
