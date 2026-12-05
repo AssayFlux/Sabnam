@@ -30,12 +30,12 @@ def _matrix3(value: Iterable[Iterable[float]]) -> Mat3:
 
 def _inverse_spd(a: Mat3, tol: float = 1e-12) -> Mat3:
     """Invert a symmetric positive-definite 3x3 matrix with scale-aware checks."""
-    if any(abs(a[i][j] - a[j][i]) > tol*max(1.0, abs(a[i][j]), abs(a[j][i]))
-           for i in range(3) for j in range(3)):
-        raise ValueError("inertia tensor must be symmetric")
     scale = max(abs(value) for row in a for value in row)
     if scale == 0.0:
         raise ValueError("inertia tensor must be positive definite")
+    if any(abs(a[i][j] - a[j][i])/scale > tol
+           for i in range(3) for j in range(3)):
+        raise ValueError("inertia tensor must be symmetric")
     b = tuple(tuple(value/scale for value in row) for row in a)
     a00, a01, a02 = b[0]
     a10, a11, a12 = b[1]
