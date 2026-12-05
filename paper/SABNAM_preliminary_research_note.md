@@ -131,7 +131,15 @@ Reversibility alone is not a cryptographic hardness assumption: an invertible tr
 
 ## 8. Conclusion
 
-Step 1 establishes a candidate state space \(SE(3)\times\mathbb C^m\) as a precise starting point for the research. It does not establish a new algebra or a new mathematical theory. The next task is to justify an internal algebraic structure and determine whether a meaningful interaction with geometry can be defined.
+The initial three-step reference construction is now documented. It begins with a candidate state space, specializes the internal factor to the established matrix algebra \(M_2(\mathbb C)\), and defines prescribed-path transport by unitary conjugation.
+
+The matrix action, commutator evolution, inverse and standard spectral invariants are established mathematics used as a reference model. The oloid's geometry and rolling kinematics also have prior literature. No new algebra, oloid rolling law, invariant theorem, or cryptographic hardness result is claimed.
+
+The open research question is whether the oloid's exact contact geometry can justify an internal-state coupling or a theorem that is not already covered by rigid-body kinematics, geometric mechanics, representation theory, connection/holonomy theory or isospectral matrix dynamics.
+
+The current Python package implements only the scalar complex-rotation reference flow. The matrix transport and oloid rolling equations remain documented mathematical models, not implemented package features.
+
+This document remains a preliminary research note, not a results paper. See the repository's literature audit, worked examples and repository audit for the current comparison and implementation boundaries.
 
 ## References and starting literature
 
