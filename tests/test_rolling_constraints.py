@@ -26,6 +26,7 @@ def test_segment_contact_face_is_two_generators():
     face = classify_oloid_contact_face(rotation, p)
     assert face.kind == "segment"
     assert len(face.body_generators) == 2
+    assert face.segment_length == pytest.approx(math.sqrt(3.))
 
 def test_segment_contact_requires_rate_parallel_to_segment():
     rotation = _ry(-math.pi/4)
