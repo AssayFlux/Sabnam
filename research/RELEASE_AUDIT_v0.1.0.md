@@ -135,3 +135,15 @@ The current Alpha branch additionally exposes:
 These formulas reproduce Kuleshov, Hubbard, Peterson and Gede (2011), especially pp. 829–834. Their paper explicitly states the angular velocity is collinear with the two-point contact segment and derives the contact-point paths. The SABNAM implementation is a reproduction/benchmark, not a novelty claim. Source: https://doi.org/10.20537/nd1104006.
 
 The new source files remain on the current Alpha branch and are not included in the historical `v0.1.0` tag inspected earlier. Do not deposit the historical tag as though it contains these additions.
+
+
+## 10. Contact-reduced theory extension on Alpha
+
+The current Alpha branch now includes:
+- a formal contact-reduced geometric–algebraic theory;
+- a proof of the one-dimensional segment-contact twist condition and its tangent/normal decomposition;
+- an endpoint-factorization result for standard SU(2) conjugation;
+- a closed planar contact-axis winding definition and proof of integer/homotopy invariance;
+- a sampled winding estimator, automated tests, runnable examples and Mermaid architecture diagrams.
+
+The winding number is the standard degree of a circle map. Its application to the oloid contact axis is a project-specific descriptor, not a new topological invariant. Physical reachability under the complete oloid rolling equations remains unproved. The new material is on Alpha and not in the historical v0.1.0 tag.
