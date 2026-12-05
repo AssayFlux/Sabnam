@@ -183,3 +183,14 @@ The instantaneous two-contact self-stress minimizer is additionally checked agai
 
 
 The signed-branch reaction diagnostic is instantaneous. It reports negative normal loads as infeasible and does not clip them, but it does not integrate complementarity, impacts or stick-slip. Its current evidence is pointwise wrench closure and scalar self-stress minimization on tested states, not proof of continuous contact persistence.
+
+
+
+## Numerical reliability additions — 2026-12-05
+
+| Claim | Implementation | Verification | Boundary |
+|---|---|---|---|
+| Quaternion sign invariance in adaptive error | `integration._quaternion_distance` and `_scaled_error` | Antipode regression | Does not prove global adaptive error bounds |
+| One-contact frictionless impact impulse | `rigid_impact.resolve_frictionless_simultaneous_impact` | Deterministic randomized effective-mass analytic oracle | Not a general independent multi-contact LCP solver |
+| Mass/inertia scale covariance | Rigid impact active-set scaling | Factors \(10^{-9}\) through \(10^9\), with proportionally scaled mass and inertia | Does not cover all length/time scaling or near-singular multi-contact systems |
+| Adaptive maximum error meaning | `AdaptiveStatistics.maximum_scaled_error` | Implementation docstring and tests | Maximum over all trial steps, including rejected trials |
