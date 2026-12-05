@@ -260,7 +260,7 @@ The Alpha branch now consolidates the model in research/SABNAM_CONTACT_REDUCED_T
 - Mermaid diagrams of the geometry-to-state dependency and state-memory boundary.
 
 ### Scientific boundary
-The segment-twist result is a direct consequence of standard rigid-body kinematics and known oloid segment contact. The winding number is the standard degree of a circle map. No novelty claim is made for either construction. The synthetic winding example is not a physically realized oloid trajectory.
+The segment-twist result is a direct consequence of standard rigid-body kinematics and known oloid segment contact. The winding number is the standard degree of a circle map. The zero-winding classification is a derived corollary of Kuleshov's published trajectory equations, not a new contact trajectory law. The synthetic winding example is not a physically realized oloid trajectory.
 
 ### Next research gate
 Determine the physically reachable contact-axis loops under the complete oloid rolling equations, including contact-mode transitions. Compare the resulting winding/reachability classification with Kuleshov et al. (2011), Dirnböck–Stachel (1997), and the broader theory of geometric mechanics. Only a theorem not reducible to those results can support a mathematical novelty claim.
