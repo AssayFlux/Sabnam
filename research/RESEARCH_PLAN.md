@@ -196,3 +196,10 @@ Define a finite computational problem and formal security goal, establish a defe
 
 ### Current gate decision
 Only Stage 1 is active. The existence-and-uniqueness result for the regularized compliant finite-site ODE is scoped to that ODE; the frictionless impact energy identity is scoped to its specified complementarity law. Neither result closes the general rigid frictional hybrid mechanics problem. Stage 2 and Stage 3 remain future gated programmes.
+
+
+## 15. Stage 1 close-out and next active research stage
+
+The internal Stage 1 reference-foundation scope is closed. The compliant finite-site ODE and finite-contact frictionless impact map remain distinct models; new tests add a randomized single-contact analytic oracle, mass/inertia covariance and quaternion-antipode invariance. The adaptive integrator documentation now states the SO(3) orientation metric and the maximum-error statistic semantics accurately.
+
+Stage 2 is next: characterize a real specimen, establish material/contact measurements, calibrate a defensible traction law, identify a physical principle for any internal connection, and plan independent validation. The open external multi-contact solver comparison and independent proof review remain quality-assurance obligations. No physical validity, mathematical novelty or cryptographic security is implied by the Stage 1 software gate.
