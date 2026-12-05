@@ -318,7 +318,7 @@ e_z\cdot\left(\hat d_w\times\frac{d\hat d_w}{d\chi}\right)
 \Delta\varphi
 =4\pi-4\int_0^{2\pi}\frac{d\chi}{4-3\sin^2\chi}.
 \]
-Using \(\int_0^{2\pi}(a-b\sin^2\chi)^{-1}d\chi=2\pi/\sqrt{a(a-b)}\) for \(a>b>0\), the remaining integral is \(\pi\). Thus \(\Delta\varphi=0\), and \(W=\Delta\varphi/(2\pi)=0\). \(\square\)
+Using \(\int_0^{2\pi}(a-b\sin^2\chi)^{-1}d\chi=2\pi/\sqrt{a(a-b)}\) for \(a>b>0\), the remaining integral is \(\pi\). Thus \(\Delta\varphi=0\), and \(W=\Delta\varphi/(2\pi)=0\). Since the body support normal and body contact axis both return to their initial values, while their world images are fixed/closed, the initial and final rotations agree on two independent vectors. Hence the body orientation returns exactly in \(SO(3)\). The associated \(SU(2)\) lift can differ by sign, which is invisible to unitary conjugation. \(\square\)
 
 This is a branch-specific kinematic result, not a new general topological invariant. Geometric phase and nonholonomic reconstruction are established subjects, so the identity must be compared with the connection/holonomy framework of Kelly and Murray [5] and the rigid-body phase analysis of Montgomery [6]. It does not imply that every full signed cycle is physically realizable: the unilateral reaction diagnostic exhibits states with negative normal reaction. The numerical implementation evaluates the turning density and tests it against finite differences and a full-cycle quadrature.
 
