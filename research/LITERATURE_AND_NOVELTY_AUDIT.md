@@ -347,3 +347,25 @@ is an exact oloid-branch calculation. The concepts of geometric phase, holonomy 
 - Obtain independent review before changing the novelty status.
 
 **Assessment:** the new result is mathematically precise for the stated signed branch, but originality remains unestablished and must be tested against this prior art.
+
+
+## 18. Full signed contact-axis turning result and its scope
+
+The signed two-contact frame yields the exact turning density
+\[
+\rho(\chi)=n_b\cdot(\hat d_b\times\hat d_{b,\chi})
+=2-\frac{4}{4-3\sin^2\chi}.
+\]
+For a no-slip pose lift \(R(\chi)\), the world axis is \(\hat d_w=R\hat d_b\). Since the body angular velocity per unit \(\chi\) is parallel to \(\hat d_b\), the rotational term in \(d(R\hat d_b)/d\chi\) vanishes. With the fixed world support normal \(e_z=Rn_b\), the world planar turning density equals \(\rho(\chi)\).
+
+The integral over one full signed chart cycle is
+\[
+\int_0^{2\pi}\rho(\chi)\,d\chi
+=4\pi-4\int_0^{2\pi}\frac{d\chi}{4-3\sin^2\chi}
+=4\pi-4\pi=0,
+\]
+using the standard integral \(\int_0^{2\pi}(4-3\sin^2\chi)^{-1}d\chi=\pi\). Therefore the world contact-axis direction closes with winding zero for every smooth no-slip pose lift of this geometric branch.
+
+The API \`oloid_extended_contact_axis_turning_density\` is checked against finite-difference derivatives of the contact frame and a full-cycle quadrature. The corresponding code/test commit passed 153 tests across Python 3.10–3.13, all examples, and distribution/Twine validation (CI run 47534383925).
+
+**Novelty boundary:** this is a branch-specific kinematic calculation. Geometric phase, holonomy and nonholonomic reconstruction are established subjects, as discussed in Section 17. The zero integral is not evidence of a new general topological invariant. It also does not imply physical reachability for all initial states: the signed-branch reaction diagnostic includes a negative-normal counterexample.
