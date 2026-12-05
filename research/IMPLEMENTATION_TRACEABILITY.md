@@ -99,10 +99,10 @@ This layer evaluates accelerations only after an external wrench is supplied. It
 | \(I_b=MR^2\operatorname{diag}(5/8,1/4,5/8)\) | dynamics.oloid_two_lamina_inertia_tensor | parallel-axis result test |
 | \(T=\frac12A(\theta)\dot\theta^2\) | dynamics.oloid_reduced_mass_coefficient | closed-form value and even symmetry |
 | \(A'(\theta)\) | dynamics.oloid_reduced_mass_derivative | central finite-difference comparison |
-| \(V(\theta)=\frac12MgR(2+\cos\theta)\) | dynamics.oloid_reduced_potential_energy | potential shape test |
+| \(V(\theta)=MgR(2+\cos\theta)/(4\cos(\theta/2))\) | dynamics.oloid_reduced_potential_energy | potential shape test |
 | \(A\ddot\theta+\frac12A'\dot\theta^2+V'=0\) | dynamics.oloid_reduced_acceleration | Lagrange residual identity |
 
-The reduced equation is restricted to the open Kuleshov parameter interval and the two-uniform-thin-lamina mass model. It is not the homogeneous solid convex-hull model and has not yet been validated against a physical experiment or the original authors' numerical data.
+The reduced equation is restricted to the open Kuleshov parameter interval and the selected mass model on the ideal two-contact branch. Both thin-lamina and homogeneous-solid variants are implemented; neither has yet been validated against physical measurements.
 
 | Fixed-step RK4 integration and energy drift | dynamics.integrate_oloid_reduced | trajectory sample count and decreasing maximum energy error under step refinement |
 
