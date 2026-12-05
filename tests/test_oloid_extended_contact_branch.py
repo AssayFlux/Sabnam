@@ -78,3 +78,40 @@ def test_extended_reduced_energy_error_decreases_under_step_refinement():
     error_coarse = max(abs(x-coarse.energy[0]) for x in coarse.energy)
     error_fine = max(abs(x-fine.energy[0]) for x in fine.energy)
     assert error_fine < error_coarse
+
+
+@pytest.mark.parametrize("mass_model", ["solid", "thin_lamina"])
+def test_extended_pose_integrator_crosses_endpoint_with_both_contacts_sticking(mass_model):
+    from sabnam.dynamics import integrate_oloid_extended_pose
+    trajectory = integrate_oloid_extended_pose(
+        chi0=math.pi/2-0.1, arc_speed0=0.2, total_mass=1.0, radius=0.8,
+        duration=1.2, steps=600, gravity=0.0, mass_model=mass_model,
+    )
+    assert max(trajectory.chi) > math.pi/2
+    assert max(abs(gap) for pair in trajectory.contact_gaps for gap in pair) < 2e-8
+    assert max(
+        math.sqrt(sum(component*component for component in residual))
+        for pair in trajectory.contact_velocity_residuals
+        for residual in pair
+    ) < 2e-8
+    assert max(abs(value-trajectory.energy[0]) for value in trajectory.energy) < 2e-9
+    for quat in trajectory.orientation_body_to_world:
+        assert sum(value*value for value in quat) == pytest.approx(1.0, abs=2e-14)
+
+
+def test_extended_pose_endpoint_convergence_under_rk4_refinement():
+    from sabnam.dynamics import integrate_oloid_extended_pose
+    def run(steps):
+        return integrate_oloid_extended_pose(
+            math.pi/2-0.1,0.2,1.0,0.8,1.2,steps,
+            gravity=0.0,mass_model="solid"
+        )
+    coarse, medium, fine = run(80), run(160), run(320)
+    def distance(a,b):
+        pa,pb=a.position_world[-1],b.position_world[-1]
+        pos=math.sqrt(sum((pa[i]-pb[i])**2 for i in range(3)))
+        qa,qb=a.orientation_body_to_world[-1],b.orientation_body_to_world[-1]
+        direct=math.sqrt(sum((qa[i]-qb[i])**2 for i in range(4)))
+        flipped=math.sqrt(sum((qa[i]+qb[i])**2 for i in range(4)))
+        return math.hypot(pos,min(direct,flipped))
+    assert distance(medium,fine) < distance(coarse,medium)
