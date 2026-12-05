@@ -81,3 +81,7 @@ If a precise computational problem with a defensible hardness basis emerges, SAB
 **Does this work increase mathematical understanding and produce a result that another researcher can check?**
 
 If yes, it belongs in SABNAM. If not, refine it before presenting it as a result.
+## Step 2 baseline — internal algebra and spatial action
+
+Choose \(\mathcal A=M_2(\mathbb C)\cong\mathbb C^4\), with working state space \(SE(3)\times M_2(\mathbb C)\). For \(R\in SO(3)\), the standard action is \(\alpha_R(X)=U_RXU_R^\dagger\), where \(U_R\) is either \(SU(2)\) lift. In Pauli coordinates this acts as \((a,w)\mapsto(a,Rw)\). This is established representation theory, not a new SABNAM result. See [Step 2 specification](research/MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md).
+
