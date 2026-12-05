@@ -145,3 +145,21 @@ flowchart TD
 ```
 
 The two inertia models are separate idealizations and must never be conflated. The homogeneous-solid tensor is attributed to Huisman (2026); SABNAM's implementation is a reproduction and coordinate mapping of that published result.
+
+
+## 11. Reconstructed 3D trajectory
+
+```mermaid
+flowchart TD
+    A["Reduced theta and theta-dot dynamics"] --> B["Body angular velocity from contact axis"]
+    B --> C["Quaternion orientation integration"]
+    B --> D["COM velocity from no-slip at contact A"]
+    D --> E["COM position integration"]
+    C --> F["Support plane and two contact points"]
+    E --> F
+    F --> G["No-slip and plane-height regression"]
+    A --> H["Instantaneous reaction and Coulomb diagnostic"]
+    H --> I["Normal loads and minimum friction demand"]
+    G --> J["Fixed two-contact branch only"]
+    I --> J
+```
