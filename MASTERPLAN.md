@@ -410,3 +410,36 @@ step is to select and justify a concrete contact constitutive model, then
 prove/characterize its solution properties and implement event-driven
 numerics. The internal SU(2) connection remains underdetermined until a
 selection principle is supplied. No cryptographic claim is permitted.
+
+
+## 19. Step 9 — Eight-gate completion dossier and Vancouver README
+
+The research status has been consolidated in
+research/EIGHT_GATE_COMPLETION_DOSSIER.md. The repository README has been
+rewritten as a scientific paper-style summary with a structured abstract,
+methods, results, limitations, conclusion and numbered Vancouver references.
+
+This is a documentation and research-governance milestone. It does **not**
+close the eight scientific gates. The current status remains:
+
+| Gate | Status |
+|---|---|
+| General hybrid contact/impact solver | Open |
+| Global existence and uniqueness for a fully specified multi-contact friction model | Open |
+| Measured traction law for the actual specimen | Blocked by specimen characterization |
+| Unique physically derived SU(2) connection | Open; current data underdetermine it |
+| Independent physical validation | Open; no specimen dataset in repository |
+| Novel theorem cleared by independent review | Open |
+| Cryptographic hardness proof | Not defined; no cryptographic primitive |
+| Reviewed archival/publication release | Partial |
+
+The dossier defines the model distinctions and evidence required for each
+gate. A compliant regularization must not be confused with rigid Coulomb
+impact; a theorem for one model must not be generalized to another. No
+cryptographic or post-quantum claim is permitted without a finite problem
+definition, a defensible hardness argument and independent cryptanalysis.
+
+The next mechanics implementation must begin only after the contact law,
+impact selection rule, state variables and solution concept are fixed. The
+actual specimen's construction and measured parameters must be recorded
+before calling any traction law specimen-specific.
