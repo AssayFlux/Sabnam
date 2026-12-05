@@ -7,6 +7,7 @@ import math
 
 from sabnam.dynamics import (
     integrate_oloid_extended_pose,
+    oloid_extended_two_contact_reactions,
     oloid_extended_contact_frame,
     oloid_extended_angular_velocity_body,
 )
@@ -47,3 +48,11 @@ for mass_model in ("solid", "thin_lamina"):
     print("contact B continuity error:", math.dist(before.body_contact_b, after.body_contact_b))
     print("support-normal continuity error:", math.dist(before.body_support_normal, after.body_support_normal))
     print("angular-velocity continuity error:", math.dist(omega_before, omega_after))
+    for chi in (0.2, math.pi/2, 1.75):
+        reaction = oloid_extended_two_contact_reactions(
+            chi,0.025,1.0,0.8,gravity=9.81,mass_model=mass_model
+        )
+        print("reaction chi:",chi)
+        print("normal reactions:",reaction.normal_a,reaction.normal_b)
+        print("instantaneous minimum friction coefficient:",reaction.minimum_friction_coefficient)
+        print("wrench compatibility residual:",reaction.wrench_compatibility_residual)
