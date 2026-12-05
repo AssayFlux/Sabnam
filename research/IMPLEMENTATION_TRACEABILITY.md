@@ -33,7 +33,10 @@
 | Force-driven rolling dynamics | None | None | Not specified or implemented |
 | Contact transitions with friction/impact | None | None | Not implemented |
 | New geometry-dependent internal-state law | None | None | Open research question |
-| Segment-contact twist reduction | `rolling.py` | `test_rolling_constraints.py` | Proved for the stated rigid-body contact model; novelty not established |\n| Endpoint factorization of orientation-only matrix transport | `transport.py` | `test_algebra_transport.py` | Proved; standard SU(2) conjugation consequence |\n| Contact-axis winding integer and homotopy invariance | `rolling.py` | `test_contact_topology.py` | Proved as standard degree of a circle map; physical reachability open |\n| New invariant or theorem beyond established structures | None | None | Not established |
+| Segment-contact twist reduction | `rolling.py` | `test_rolling_constraints.py` | Proved for the stated rigid-body contact model; novelty not established |
+| Endpoint factorization of orientation-only matrix transport | `transport.py` | `test_algebra_transport.py` | Proved; standard SU(2) conjugation consequence |
+| Contact-axis winding integer and homotopy invariance | `rolling.py` | `test_contact_topology.py` | Proved as standard degree of a circle map; physical reachability open |
+| New invariant or theorem beyond established structures | None | None | Not established |
 | Cryptographic primitive/security reduction | None | None | Not implemented |
 
 ## 2. Mathematical assumptions
