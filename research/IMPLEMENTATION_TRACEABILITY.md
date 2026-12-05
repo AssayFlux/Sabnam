@@ -31,8 +31,8 @@
 | Published oloid contact-axis direction and zero winding | `rolling.py` | `test_contact_topology.py` | Derived from published trajectories; proved/tested on one cycle |
 | Instantaneous pose derivative for supplied angular velocity | `geometry.py`, `rolling.py` | `test_oloid_geometry.py`, `test_rolling_constraints.py` | Implemented and tested |
 | Internal matrix transport along a prescribed angular path | `transport.py` | `test_algebra_transport.py` | Implemented; path is externally prescribed |
-| Force-driven rolling dynamics | None | None | Not specified or implemented |
-| Contact transitions with friction/impact | None | None | Not implemented |
+| Reduced one-coordinate gravity dynamics | dynamics.py | test_oloid_reduced_dynamics.py | Implemented for thin-lamina and homogeneous-solid inertia assumptions |
+| Instantaneous two-contact reactions and Coulomb demand | dynamics.oloid_two_contact_reactions | test_oloid_reduced_dynamics.py | Implemented for the reduced two-contact branch; no impacts or mode transitions |
 | New geometry-dependent internal-state law | None | None | Open research question |
 | Segment-contact twist reduction | `rolling.py` | `test_rolling_constraints.py` | Proved for the stated rigid-body contact model; novelty not established |
 | Endpoint factorization of orientation-only matrix transport | `transport.py` | `test_algebra_transport.py` | Proved; standard SU(2) conjugation consequence |
@@ -47,7 +47,7 @@
 2. The support plane is fixed and has a nonzero normal; the normal is normalized before computing the body-frame support direction.
 3. The body is rigid and contact is ideal no-slip.
 4. The spatial twist convention is \(\dot R=\widehat\omega_sR\), \(\dot p=\omega_s\times p+v_s\).
-5. In the general instantaneous rolling-kinematics API, angular velocity is supplied by the caller. The separate reduced Lagrangian derives theta acceleration only for the stated thin-lamina, two-contact, gravity-only model.
+5. In the general instantaneous rolling-kinematics API, angular velocity is supplied by the caller. The separate reduced Lagrangians derive theta acceleration for the thin-lamina and homogeneous-solid mass models on the stated two-contact, gravity-only branch.
 6. The internal matrix state follows standard unitary-conjugation transport along the prescribed orientation path.
 
 ## 3. What the tests establish
@@ -58,7 +58,7 @@ The support-face and segment compatibility propositions have written mathematica
 
 ## 4. Full 3D physical dynamics still required
 
-Beyond the reduced one-coordinate thin-lamina equation, a full 3D force-driven rolling model requires, at minimum:
+Beyond the reduced one-coordinate equations and instantaneous reaction diagnostic, a full 3D force-driven rolling model requires, at minimum:
 - a mass distribution or inertia tensor in body coordinates;
 - a precise gravity vector and external forces/torques;
 - a contact reaction model and friction assumptions;
@@ -75,7 +75,7 @@ The existing Pauli, SU(2), SE(3), unitary-conjugation, circle-map degree and rig
 
 ## 6. Reproducibility record
 
-The Alpha CI workflow verified commit ab00b56a0b4c619963d7ced3d61f37108f6973a1 with 92 passing tests and all worked examples on Python 3.10–3.13. Python 3.12 additionally built source/wheel distributions and passed Twine validation. A passing workflow is software evidence, not a mathematical novelty certificate.
+The earlier Alpha CI workflow verified commit ab00b56a0b4c619963d7ced3d61f37108f6973a1 with 92 passing tests. The current expanded mechanics code is being revalidated; record its final test count and exact commit only after the latest workflow passes. A passing workflow is software evidence, not a mathematical novelty certificate.
 
 
 
@@ -92,14 +92,14 @@ The Alpha CI workflow verified commit ab00b56a0b4c619963d7ced3d61f37108f6973a1 w
 This layer evaluates accelerations only after an external wrench is supplied. It does not infer contact forces or solve complementarity/friction.
 
 
-## Reduced oloid Lagrangian (two uniform thin laminae)
+## Reduced oloid Lagrangians (two distinct mass models)
 
 | Mathematical object | Implementation | Validation |
 |---|---|---|
 | \(I_b=MR^2\operatorname{diag}(5/8,1/4,5/8)\) | dynamics.oloid_two_lamina_inertia_tensor | parallel-axis result test |
 | \(T=\frac12A(\theta)\dot\theta^2\) | dynamics.oloid_reduced_mass_coefficient | closed-form value and even symmetry |
 | \(A'(\theta)\) | dynamics.oloid_reduced_mass_derivative | central finite-difference comparison |
-| \(V(\theta)=MgR(2+\cos\theta)/(4\cos(\theta/2))\) | dynamics.oloid_reduced_potential_energy | potential shape test |
+| \(V(\theta)=MgR(2+\cos\theta)/(4\cos(\theta/2))\) | dynamics.oloid_reduced_potential_energy | normalized plane height and derivative regression |
 | \(A\ddot\theta+\frac12A'\dot\theta^2+V'=0\) | dynamics.oloid_reduced_acceleration | Lagrange residual identity |
 
 The reduced equation is restricted to the open Kuleshov parameter interval and the selected mass model on the ideal two-contact branch. Both thin-lamina and homogeneous-solid variants are implemented; neither has yet been validated against physical measurements.
@@ -126,6 +126,6 @@ The exact inertia is prior art, not a SABNAM result. The reduced equation remain
 | Reduced body angular velocity/acceleration | dynamics.oloid_two_contact_reactions | wrench compatibility residual |
 | Net contact force and torque | dynamics.oloid_two_contact_reactions | recovered force/moment from returned point forces |
 | One-dimensional self-stress split | scalar lambda minimization in dynamics.oloid_two_contact_reactions | finite outputs and force/torque closure |
-| Minimum Coulomb coefficient | result.minimum_friction_coefficient | low/high-speed demand regression |
+| Minimum Coulomb coefficient | result.minimum_friction_coefficient | finite output and force/torque closure |
 
 This is an instantaneous two-contact feasibility calculation, not a hybrid contact integrator. It assumes the reduced ideal rolling state and two active point contacts.
