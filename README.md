@@ -332,4 +332,9 @@ SABNAM provides a structured reference model connecting oloid support geometry, 
 
 ## Three-stage roadmap
 
-The three-stage roadmap is the canonical execution plan for SABNAM: **Stage 1 — Mathematical and Computational Foundation; Stage 2 — Original Theory and Physical Validation; Stage 3 — Security Research and Release (conditional)**. Each stage has explicit work packages and evidence-based exit criteria. Stage 1 is active; later stages must not be described as complete before their gates are met. See [ROADMAP.md](ROADMAP.md).
+The three-stage roadmap is the canonical execution plan for SABNAM: **Stage 1 — Mathematical and Computational Foundation; Stage 2 — Original Theory and Physical Validation; Stage 3 — Security Research and Release (conditional)**. Each stage has explicit work packages and evidence-based exit criteria. Stage 1 internal reference-foundation scope is closed; Stage 2 is next. External solver review and physical validation remain open, and later stages must not be described as complete before their evidence gates are met. See [ROADMAP.md](ROADMAP.md).
+
+
+## Stage 1 close-out status
+
+The internal Stage 1 reference-foundation scope is closed: the repository now includes adaptive SO(3)-aware error control, randomized single-contact analytic impact-oracle tests, mass/inertia covariance regressions and explicit model boundaries. This is not a claim of a general rigid Coulomb hybrid solver or independent physical validation. See [ROADMAP.md](ROADMAP.md), [the completion record](research/STEP_1_MECHANICS_COMPLETION.md) and [the validation gates](research/VALIDATION_AND_MILESTONE_GATES.md).
