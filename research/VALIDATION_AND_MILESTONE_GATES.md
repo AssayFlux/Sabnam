@@ -161,7 +161,7 @@ The formal model and conditional propositions are now specified in
 New mathematical results:
 - A distributed normal/tangential contact-traction measure is defined for point or segment contact; its resultant force and moment are integrated over the exposed face.
 - Under persistent contact and the maximum-dissipation Coulomb law, the contact power is non-positive. This is a conditional energy proposition, not an existence theorem for the contact reaction.
-- For a single frictionless impact with Newton restitution \(e\\in[0,1]\), the normal impact kinetic-energy change is \(-\\tfrac12m_{\\rm eff}(1-e^2)(v_n^-)^2\\leq0\).
+- For a single frictionless impact with Newton restitution \(e\in[0,1]\), the normal impact kinetic-energy change is \(-\tfrac12m_{\rm eff}(1-e^2)(v_n^-)^2\leq0\).
 - The set of connections on a fixed principal SU(2) bundle is affine. Geometry and contact constraints without a connection-selection principle do not determine a unique connection. This is an underdetermination theorem, not a proof that all possible additional couplings are impossible.
 
 Updated status:
