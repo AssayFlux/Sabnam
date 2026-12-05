@@ -154,7 +154,7 @@ This is a 3D pose reconstruction of the one-coordinate reduced branch. It is not
 | \(\dot\chi=u/g,\ \dot u=-V_\theta\theta_\chi/g\) | dynamics.oloid_endpoint_regularized_rhs | finite RHS and reduced energy tests |
 | Finite body angular velocity | dynamics.oloid_extended_angular_velocity_body | two-sided continuity at both endpoints |
 | Reduced continuation through chart edge | dynamics.integrate_oloid_extended_reduced | both mass models, energy and refinement |
-| 3D pose continuation | dynamics.integrate_oloid_extended_pose | both contact gaps, both no-slip residuals, quaternion and pose refinement |
+| 3D pose continuation | dynamics.integrate_oloid_extended_pose | both contact gaps/no-slip residuals, sampled normal reactions/friction demand, quaternion and pose refinement |
 | Closed-form signed metric derivative \(g_\chi\) | dynamics.oloid_endpoint_regularized_metric_derivative | centered finite-difference comparison for both mass models |
 | Square-root mass scaling of \(g\) and \(g_\chi\) | dynamics.oloid_endpoint_regularized_metric / derivative | mass 1 versus mass 4 scaling regression |
 | Signed-branch angular acceleration | dynamics.oloid_extended_two_contact_reactions | analytic derivative of \(K\dot\chi\hat d\) and wrench compatibility |
