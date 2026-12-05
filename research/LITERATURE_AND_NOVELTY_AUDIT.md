@@ -271,3 +271,20 @@ The ENOC source states the two-contact angular-velocity alignment and the one-de
 - Kuleshov et al., “Motion of the oloid on the horizontal plane,” *Russian Journal of Nonlinear Dynamics*, 7(4), 825–835 (2011), DOI: https://doi.org/10.20537/nd1104006
 
 **Novelty consequence:** a one-coordinate energy equation for oloid rolling is not itself a novelty claim. The exact mass distribution, derivation, endpoint treatment, comparison against prior simulation, and any independently proved result must be made explicit.
+
+
+## 14. Exact homogeneous-solid oloid inertia: prior art found
+
+A major prior-art source was identified and added to the implementation: Sander G. Huisman, “The moment of inertia tensor of an oloid,” arXiv:2603.15145 (March 2026). It derives the exact principal moments of the uniform-density solid convex-hull oloid using elliptic integrals and confirms them numerically. Its body axes put the generating-circle centerline along the principal \(x\)-axis, with the other two principal moments equal.
+
+For unit radius and density it reports
+\[
+I_\parallel=\frac{32}{45}E(3/4)-\frac{2}{45}K(3/4),
+\quad
+I_\perp=\frac{71}{45}E(3/4)-\frac{19}{90}K(3/4).
+\]
+The volume is \(V=\frac23K(3/4)+\frac43E(3/4)\). The code converts these density moments to a specified total mass and maps the centerline principal axis to the Kuleshov \(e_2\) axis.
+
+This result predates the present implementation and must be credited. SABNAM now implements the published tensor and derives the corresponding one-coordinate generalized inertia from the established contact kinematics. Neither the tensor nor its classical Lagrangian use is claimed as original mathematics.
+
+Reference: Huisman, S. G. (2026), arXiv:2603.15145, https://arxiv.org/abs/2603.15145.
