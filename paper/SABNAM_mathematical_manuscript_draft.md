@@ -2,7 +2,7 @@
 
 **Author:** Md Safarujjaman  
 **Affiliation:** Independent researcher, AssayFlux  
-**Project:** SABNAM — Spatial Algebraic Basis for Nonlinear Analysis of Motion  
+**Project:** SABNAM — Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
 **Manuscript status:** Research draft; not peer reviewed; novelty not established  
 **Source branch:** \`Alpha\`  
 **Software:** https://github.com/AssayFlux/Sabnam
