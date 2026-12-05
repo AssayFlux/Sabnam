@@ -1,0 +1,203 @@
+# SABNAM Repository Audit
+
+**Audit date:** 2026-12-05  
+**Audited branch:** main  
+**Repository:** AssayFlux/Binary  
+**Researcher:** Md Safarujjaman  
+**Audit type:** Documentation, mathematical consistency, software scope, reproducibility and research-integrity audit
+
+## 1. Executive summary
+
+The repository contains a small Python package, a five-test reference suite, a GitHub Actions workflow, project metadata, and a growing set of mathematical documents.
+
+The three mathematical steps are now documented:
+1. a candidate rigid-pose/internal-state space;
+2. the standard matrix algebra \(M_2(\mathbb C)\) and its SU(2)-based rotation action;
+3. prescribed-path matrix transport, its inverse, standard invariants and general rolling-contact conditions.
+
+The central audit finding is that the mathematical documentation is more advanced than the implementation. The Python package currently implements only the scalar complex-rotation reference equation. It does not implement the oloid, SE(3) motion, matrix algebra operations, or the Step 3 transport model.
+
+The second major finding is scientific: the current Step 2 and Step 3 constructions are standard mathematics. The Step 3 commutator equation is a special isospectral/conjugation flow. The repository must keep the novelty boundary explicit.
+
+The README and research plan contained stale statements that Step 2 was the next task. Those are replaced or reconciled by this audit update.
+
+## 2. Repository metadata observed
+
+| Item | Observed state |
+|---|---|
+| Repository | AssayFlux/Binary |
+| Default branch | main |
+| Visibility | Public |
+| Archived | No |
+| Package name | sabnam-math |
+| Import package | sabnam |
+| Package version | 0.1.0 |
+| Python requirement | 3.10 or newer |
+| Build backend | Hatchling |
+| Software license | MIT |
+| Test framework | pytest |
+| CI matrix | Python 3.10, 3.11, 3.12 and 3.13 |
+| Distribution build | Configured on Python 3.12 |
+| Citation metadata | CITATION.cff, version 0.1.0 |
+
+The metadata values above were read from the repository's main branch during this audit.
+
+## 3. Software inspection
+
+### 3.1 Current public API
+
+The package exports two functions:
+
+- complex_rotation
+- inverse_complex_rotation
+
+The forward function evaluates the analytic solution
+
+\[
+z(t)=z_0e^{i\omega t}
+\]
+
+for constant real angular velocity. The inverse function applies the negative-time rotation.
+
+### 3.2 Current test coverage
+
+The visible test module contains five tests:
+
+1. agreement with the closed-form complex exponential;
+2. preservation of complex magnitude;
+3. recovery of the initial value by the inverse;
+4. negative-time backward evolution;
+5. rejection of non-finite angular velocity and time.
+
+These tests cover the implemented scalar baseline. They do not test the Step 2 or Step 3 mathematical specifications.
+
+### 3.3 Numerical and API limitations
+
+- The implementation uses Python's standard complex arithmetic and floating-point exponential.
+- It checks that angular velocity and elapsed time are finite.
+- It does not establish arbitrary-precision or exact symbolic behaviour.
+- It does not implement a numerical integrator.
+- It does not expose matrix, pose, contact or rolling APIs.
+- The tests do not yet include randomized/property-based coverage, large-phase stress cases, invalid input-type cases, or a distribution-install smoke test outside the CI build.
+- The mathematical matrix transport example is documentation, not an implemented or tested package feature.
+
+### 3.4 CI observation
+
+The repository's configured GitHub Actions test workflow completed successfully for the audited main-branch commit on 5 December 2026. The workflow is configured to test Python 3.10–3.13 and build a distribution on its Python 3.12 matrix entry.
+
+A successful workflow is evidence that the configured test/build jobs passed for that commit. It is not proof of mathematical correctness, literature completeness, or correctness of unimplemented equations.
+
+## 4. Mathematical consistency audit
+
+### Step 1 — State space
+
+The candidate space \(SE(3)\times\mathbb C^m\) has real dimension \(6+2m\). Specializing to \(m=4\) gives \(SE(3)\times M_2(\mathbb C)\), with real dimension 14.
+
+The oloid's two-circle convex-hull construction is consistent with the established definition: equal unit circles in perpendicular planes, each passing through the other's centre.
+
+**Finding:** internally consistent as a candidate configuration/internal-data space. It is not a complete mechanical phase space and does not yet include velocity, momentum, forces or a contact constraint.
+
+### Step 2 — Algebra and spatial action
+
+The algebra \(M_2(\mathbb C)\), Pauli basis and action \(X\mapsto UXU^\dagger\) are standard. The two SU(2) lifts \(U\) and \(-U\) give the same conjugation action.
+
+**Finding:** coherent as a reference representation. Translation acting trivially is a modelling choice, not a consequence of oloid mechanics.
+
+### Step 3 — Dynamics and invariants
+
+The co-moving definition \(Y=U^\dagger XU\) gives
+
+\[
+\dot X-[\Omega,X]=U\dot YU^\dagger.
+\]
+
+The baseline choice \(\dot Y=0\) gives
+
+\[
+\dot X=[\Omega,X].
+\]
+
+For skew-Hermitian \(\Omega\), the propagator is unitary, so the evolution is a similarity transformation. Its inverse and preservation of trace, determinant and spectrum follow from that fact.
+
+**Finding:** the derivation is consistent with standard unitary-conjugation and isospectral-flow theory. It should not be described as a novel differential law or a new invariant theorem.
+
+### Contact condition
+
+For a body-fixed point \(b\), world position is \(x=Rb+p\), and spatial velocity is \(\dot x=\omega_s\times x+v_s\). Setting this to zero at an ideal no-slip contact point gives the documented condition.
+
+**Finding:** correct as a general instantaneous rigid-body contact condition, subject to an accurately defined contact set. It does not determine a trajectory by itself. The actual oloid contact geometry and mechanical model must be supplied.
+
+## 5. Documentation audit findings
+
+### Issues corrected in this update
+
+- The README's roadmap said Step 2 was still the next task despite Step 2 and Step 3 documents being present.
+- The README did not adequately distinguish documented mathematics from implemented software.
+- The README did not explain the purpose of SABNAM through a worked example.
+- The README's repository map did not include the full Step 2 and Step 3 specifications.
+- The research plan described the model as if the core state and algebra were still entirely unspecified.
+- The preliminary note's early conclusion did not clearly reflect completion of the three-step reference construction.
+
+### New documentation added
+
+- Worked examples and intended-use guide.
+- Literature and novelty audit.
+- This repository audit.
+
+### Remaining documentation work
+
+- Add a glossary with consistent notation and frame conventions.
+- Add a bibliography file with verified full metadata and stable identifiers.
+- Add a mathematical/software traceability table mapping each documented equation to code and tests, marking unimplemented equations explicitly.
+- Add a reproducibility protocol for future numerical rolling experiments.
+- Keep a dated changelog of mathematical assumptions and rejected models.
+
+## 6. Research integrity and originality finding
+
+The current reference construction is a coherent author-led research formulation, but its individual mathematical components are established. In particular, the matrix commutator evolution is a standard isospectral form. The oloid's geometry and no-slip motion also have prior literature.
+
+The repository should describe its current status as:
+
+**“An exploratory mathematical research programme by Md Safarujjaman, documenting a geometric–algebraic reference model inspired by oloid geometry and investigating whether a genuinely new contact-dependent coupling or theorem can be established.”**
+
+It should not say that SABNAM has already invented a new algebra, new invariant, new rolling law, or quantum-resistant cryptosystem.
+
+The targeted literature review is not exhaustive. A formal novelty claim requires broader database searches, exact comparison of definitions and proofs, and independent mathematical review.
+
+## 7. Recommended next implementation sequence
+
+1. Add tests for Pauli decomposition/reconstruction and the SU(2) rotation action.
+2. Add a small matrix-transport reference implementation only after choosing a stable API and documenting frame conventions.
+3. Test forward transport, inverse transport, group composition and standard invariant preservation.
+4. Implement the oloid geometry independently of the matrix state.
+5. Reproduce published oloid contact curves and no-slip kinematics before adding new internal-state coupling.
+6. Add numerical integration only after the mechanical equations and initial conditions are explicit.
+7. Keep experimental code separate from any future security-related implementation.
+
+Do not implement an arbitrary contact-dependent term merely to create a distinctive-looking equation.
+
+## 8. Release-readiness assessment
+
+| Area | Audit assessment |
+|---|---|
+| Project identity and authorship | Clear |
+| README overview | Rewritten for clarity and status accuracy |
+| Three-step mathematical documentation | Present |
+| Literature/novelty boundary | Preliminary audit added; not exhaustive |
+| Scalar reference implementation | Present |
+| Scalar tests | Present; five test cases observed |
+| Matrix transport implementation | Not present |
+| Oloid geometry/rolling implementation | Not present |
+| Reproducible physical simulation | Not present |
+| Cryptographic security | Not established |
+| CI | Configured workflow passed for audited commit |
+| Publication readiness | Not ready as a results paper |
+| General software release readiness | Pre-alpha; package/build workflow exists, but broader API and documentation remain limited |
+
+## 9. Final audit conclusion
+
+The repository is suitable as an openly documented exploratory research project and software scaffold. It is not yet a complete mathematical software system or a validated new theory.
+
+The most important improvement is now in place: the public-facing explanation, worked examples, literature boundaries and repository audit distinguish what the project proposes, what established mathematics supplies, what the current package actually implements, and what still needs to be discovered.
+
+The next milestone should be a reproducible oloid-kinematics reproduction and a precise research-gap statement—not an unsupported novelty claim.
