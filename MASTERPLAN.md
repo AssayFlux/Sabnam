@@ -226,7 +226,7 @@ For a nonzero support direction, the active exposed face is a point or segment. 
 \]
 The point-contact case fixes v_s from its single contact point. The resulting instantaneous pose derivative can drive the standard SU(2) matrix transport along a caller-prescribed admissible angular-velocity path.
 
-**Status:** Implemented and tested as ideal rigid-body kinematics. Reduced one-coordinate gravity-driven Lagrangians now exist for both a two-thin-lamina assembly and a uniform-density solid convex-hull oloid. The solid inertia is reproduced from Huisman (2026). Neither model closes the general 3D contact-force/friction problem or supports a novelty claim.
+**Status:** Implemented and tested as ideal rigid-body kinematics. Reduced one-coordinate gravity-driven Lagrangians now exist for both a two-thin-lamina assembly and a uniform-density solid convex-hull oloid. The solid inertia is reproduced from Huisman (2026). The code reconstructs a 3D pose trajectory and computes instantaneous two-contact reactions/minimum friction demand along the reduced branch. It still lacks hybrid contact transitions, impacts and independent experimental validation; no novelty claim is made.
 
 **New software:** `src/sabnam/rolling.py` (support-face constraints, contact parameterization and published contact trajectories).  
 **Tests:** `tests/test_rolling_constraints.py`.
