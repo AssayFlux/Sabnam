@@ -34,10 +34,57 @@ jobs:
         run: |
           python - <<'PY'
           import os
+          import re
           import tomllib
           from pathlib import Path
 
           version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
+          init_text = Path("src/sabnam/__init__.py").read_text()
+          citation_text = Path("CITATION.cff").read_text()
+          init_match = re.search(r'^__version__ = "([^"]+)"          PY
+
+      - name: Run test suite
+        run: python -m pytest
+
+      - name: Build source distribution and wheel
+        run: python -m build
+
+      - name: Validate distributions
+        run: python -m twine check dist/*
+
+      - name: Upload distributions
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-distributions
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/sabnam/
+    permissions:
+      id-token: write
+    steps:
+      - name: Download built distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: python-distributions
+          path: dist/
+
+      - name: Publish using PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@release/v1
+, init_text, re.MULTILINE)
+          citation_match = re.search(r"^version: ([^\\s]+)$", citation_text, re.MULTILINE)
+
+          if not init_match or init_match.group(1) != version:
+              raise SystemExit("src/sabnam/__init__.py version does not match pyproject.toml")
+          if not citation_match or citation_match.group(1) != version:
+              raise SystemExit("CITATION.cff version does not match pyproject.toml")
+
           expected_tag = f"v{version}"
           actual_tag = os.environ["RELEASE_TAG"]
           if actual_tag != expected_tag:
