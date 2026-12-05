@@ -385,3 +385,12 @@ This is a model-specific admissibility diagnostic, not a new general mechanics p
 ## 13. M1–M5 consolidated resolution
 
 The full conditional mathematical analysis is consolidated in [SABNAM_M1_M5_MATHEMATICAL_RESOLUTION.md](SABNAM_M1_M5_MATHEMATICAL_RESOLUTION.md). The main result is a no-go statement for path memory in the current endpoint-factorized adjoint transport, together with the standard connection/curvature framework that would permit path-dependent holonomy if a physically justified connection were supplied. This does not establish that an oloid supplies such a connection. The targeted audit remains non-exhaustive, and no new invariant or cryptographic hardness result is claimed.
+
+
+## 20. Stage 2 novelty decision — 2026-12-05
+
+The targeted review remains non-exhaustive. The oloid rolling/contact development overlaps directly with Dirnböck–Stachel and Kuleshov et al.; the SU(2)/SO(3) adjoint action, Pauli representation, connection/curvature formalism and geometric phase/reconstruction overlap with standard representation and geometric-mechanics literature. The branch-specific zero-winding result is a precise calculation on a published branch, but its novelty is not established.
+
+The connection underdetermination result is an application of the standard affine-space theorem for connections: if A is a connection, then A+a is a connection for any ad(P)-valued one-form a. It prevents the current geometric data from selecting a unique coupling. It is not a new theorem in differential geometry.
+
+**Novelty verdict:** no original theorem is presently cleared. This audit is not exhaustive and does not replace independent peer review. The correct publication posture is a reproducible mathematical/computational study using established ingredients, with open questions stated explicitly.
