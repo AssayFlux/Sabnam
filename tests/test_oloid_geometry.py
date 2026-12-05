@@ -26,4 +26,4 @@ def test_no_slip_residual():
     assert no_slip_residual((0,0,2), (0,-2,0), (1,0,0)) == pytest.approx((0,0,0))
 
 def test_support_degeneracy_is_reported():
-    assert oloid_support_minimum((0.,0.,1.)).degenerate
+    assert oloid_support_minimum((0.,0.,-1.)).degenerate
