@@ -9,7 +9,7 @@
 
 The previous reference model specifies ideal no-slip kinematics but supplies angular velocity as input. It therefore cannot predict motion from gravity and contact forces. This note adds the standard Newton–Euler baseline needed before a force-driven oloid model can be claimed.
 
-This is deliberately a **general rigid-body equation layer**. It does not yet solve the oloid's unilateral contact, distributed segment traction, friction cone, impacts, or contact-mode transitions. The module accepts an externally determined wrench. It must not be described as a complete oloid simulator.
+This is deliberately a **general rigid-body equation layer**. It does not yet solve the oloid's unilateral contact, distributed segment traction, friction cone, impacts, or contact-mode transitions. The module accepts an externally determined wrench. It must not be described as a complete oloid simulator. A separate reduced one-coordinate Lagrangian for a two-uniform-thin-lamina idealization is documented in SABNAM_OLOID_REDUCED_LAGRANGIAN.md; it is not a general contact-force solution.
 
 ## 2. Frames and state
 
