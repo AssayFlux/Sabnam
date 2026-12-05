@@ -380,7 +380,7 @@ A complete contact-dynamics model requires declared mass distribution, inertia, 
 
 ## 10. Hybrid contact formulation and connection selection
 
-### 9.1 Unilateral contact and distributed traction
+### 10.1 Unilateral contact and distributed traction
 
 Let \(B\subset\mathbb R^3\) be the body-frame convex body and let
 \(T=(R,p)\in SE(3)\). For a fixed support plane with unit normal \(n\), define
@@ -405,7 +405,7 @@ normal reaction. Under maximum-dissipation Coulomb friction, tangential
 traction minimizes \(t\cdot u_t\) over \(\|t\|\leq\mu\). Therefore it is
 opposite nonzero slip and is set-valued at zero slip.
 
-### 9.2 Conditional energy proposition
+### 10.2 Conditional energy proposition
 
 **Proposition 4.** Suppose persistent contact holds, normal contact velocity
 vanishes wherever contact force acts, and tangential traction follows the
@@ -422,7 +422,7 @@ against the nonnegative normal-force measure proves the inequality.
 
 This does not prove existence or uniqueness of the contact measure.
 
-### 9.3 Single-contact impact identity
+### 10.3 Single-contact impact identity
 
 For a single frictionless normal impact with effective mass \(m_{\rm eff}>0\),
 closing speed \(v_n^-<0\), and Newton restitution \(e\in[0,1]\),
@@ -435,9 +435,9 @@ closing speed \(v_n^-<0\), and Newton restitution \(e\in[0,1]\),
 This identity is restricted to the stated single-contact normal-impact model;
 it is not a general multi-contact frictional impact theorem.
 
-### 9.4 Connection underdetermination
+### 10.4 Connection underdetermination
 
-**Theorem 4.** The oloid configuration manifold and contact constraints alone
+**Theorem 4.** On a positive-dimensional configuration manifold, the oloid geometry and contact constraints alone
 do not select a unique SU(2) connection on a fixed principal SU(2) bundle.
 
 **Proof.** The set of connections on a fixed principal bundle is an affine
@@ -451,7 +451,7 @@ This is an underdetermination result, not a no-go theorem against a coupling
 derived from additional structure. Curvature and holonomy are not physical
 predictions until a particular connection is selected by such a principle.
 
-### 9.5 Revised scope
+### 10.5 Revised scope
 
 The current theory now has a formal hybrid-contact specification and the two
 conditional energy results above. It does not yet have a general
