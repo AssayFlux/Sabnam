@@ -2,166 +2,128 @@
 
 **Author:** Md Safarujjaman  
 **Affiliation:** Independent researcher; AssayFlux  
-**Version:** 0.1.0  
+**Package version:** 0.1.0  
 **Date:** 2026-12-05  
 **Document type:** Software research note  
 **Status:** Pre-alpha research software; not peer reviewed
 
 ## Abstract
 
-SABNAM is an exploratory mathematical research programme investigating whether the geometry and rolling contact of an oloid can be coupled to an internal algebraic state through a precisely specified transformation system. This software release provides a floating-point reference implementation of complex (2\times2) matrix operations and Pauli-coordinate conversion, standard (SU(2)) rotation lifts and unitary-conjugation transport, and analytic support geometry with finite-contact-generator no-slip kinematics for an oloid model. The implemented mathematical ingredients are established constructions. The release contributes a documented and testable software baseline, not a claim of a new algebra, theorem, invariant, physical rolling law or cryptographic primitive. Full force-driven rolling dynamics and a genuinely novel geometry-dependent internal-state coupling remain open research problems.
+SABNAM is an exploratory mathematical research programme investigating whether the geometry and rolling contact of an oloid can be coupled to an internal algebraic state through a precisely specified transformation system. Its working Alpha branch contains complex 2×2 matrix operations and Pauli-coordinate conversion, standard SU(2) rotation lifts and unitary-conjugation transport, analytic oloid support geometry, and a point/segment contact-face classifier with exact instantaneous no-slip compatibility. The mathematical ingredients are established constructions. This work provides a documented and testable software baseline, not a claim of a new algebra, novel physical law, cryptographic primitive or post-quantum security result. A force-driven rolling model and a genuinely new geometry-dependent internal-state coupling remain open research problems.
+
+**Version note:** the historical Git tag v0.1.0 points to an earlier commit and does not include the later Alpha-branch contact-closure extension. This note describes the research programme and identifies that extension separately; the current source snapshot must receive a new reviewed tag before being archived as a version containing it.
 
 ## 1. Research question and scope
 
-The oloid is a concrete rigid body whose geometry and rolling motion connect shape, orientation, contact and time evolution. Prior work has studied its geometry and motion. SABNAM asks whether its exact contact geometry can motivate a mathematically justified interaction between spatial pose and an internal algebraic state.
+The oloid is a rigid body whose geometry and rolling motion connect shape, orientation, contact and time evolution. Prior work has studied its geometry and motion. SABNAM asks whether exact contact geometry can motivate a mathematically justified interaction between spatial pose and an internal algebraic state.
 
-The present software should be understood as a reference construction. It does not establish that the combined framework is a new branch of mathematics. Every proposed contribution must be distinguished from established rigid-body kinematics, geometric mechanics, representation theory, matrix differential equations and connection/holonomy theory.
+The present software is a reference construction. It does not establish a new branch of mathematics. Proposed contributions must be distinguished from established rigid-body kinematics, geometric mechanics, representation theory, matrix differential equations and connection/holonomy theory.
 
 ## 2. State-space model
 
-A rigid pose is (T=(R,p)\in SE(3)), with (R\in SO(3)) and (p\in\mathbb R^3). A general candidate internal state is (z\in\mathbb C^m), giving the modelling space
-[
-\mathcal M_m=SE(3)\times\mathbb C^m.
-]
-For the implemented matrix specialization, use
-[
-\mathcal M_{\mathrm{alg}}=SE(3)\times M_2(\mathbb C),
-\qquad \dim_{\mathbb R}\mathcal M_{\mathrm{alg}}=14.
-]
-This is a product of established spaces and an explicit modelling choice, not a novelty claim.
+A rigid pose is (T=(R,p)\in SE(3)), with (R\in SO(3)) and (p\in\mathbb R^3). The implemented internal state is (X\in M_2(\mathbb C)), giving
+\[
+\mathcal M_{\mathrm{alg}}=SE(3)\times M_2(\mathbb C).
+\]
+This product is a modelling choice, not a novelty claim.
 
 ## 3. Internal matrix algebra and rotation action
 
-Let (I_2) be the identity and ((\sigma_x,\sigma_y,\sigma_z)) the Pauli matrices. Every complex (2\times2) matrix has a unique representation
-[
-X=aI_2+\sigma(w),\qquad a\in\mathbb C,\quad w\in\mathbb C^3.
-]
-The coefficients are
-[
-a=\tfrac12\operatorname{tr}X,
-\quad w_x=\tfrac12(X_{12}+X_{21}),
-\quad w_y=\tfrac1{2i}(X_{21}-X_{12}),
-\quad w_z=\tfrac12(X_{11}-X_{22}).
-]
-The Pauli identity
-[
-[\sigma(u),\sigma(w)]=2i\sigma(u\times w)
-]
-is a standard matrix identity.
-
+Every complex 2×2 matrix has a unique Pauli decomposition
+\[
+X=aI_2+w_x\sigma_x+w_y\sigma_y+w_z\sigma_z,
+\quad a\in\mathbb C,\quad w\in\mathbb C^3.
+\]
 For a real rotation vector (r=\theta n), define
-[
+\[
 U(r)=\exp(-\tfrac i2r\cdot\sigma)
 =\cos(\tfrac\theta2)I_2-i\sin(\tfrac\theta2)(n\cdot\sigma).
-]
-The internal action is
-[
-\Phi_U(X)=UXU^\dagger,
-\qquad
-\Phi_U^{-1}(X)=U^\dagger XU.
-]
-This is the standard (SU(2)\to SO(3)) adjoint action. It is independent of the sign of the chosen lift. In Pauli coordinates it leaves (a) fixed and rotates (w) by the corresponding real rotation.
+\]
+The internal action is (X\mapsto UXU^\dagger), the standard adjoint action of (SU(2)) associated with (SO(3)). The sign of the lift cancels in conjugation.
 
-## 4. Time-dependent reference transport
+For prescribed spatial angular velocity \(\omega_s\),
+\[
+\dot X=-\frac{i}{2}[\omega_s\cdot\sigma,X].
+\]
+This is standard unitary-conjugation transport. It preserves trace, determinant, characteristic polynomial, eigenvalues, singular values and Frobenius norm. These are standard consequences, not new SABNAM invariants.
 
-For a prescribed differentiable spatial orientation path, let (\omega_s) be its spatial angular velocity and
-[
-\Omega=-\frac i2\omega_s\cdot\sigma.
-]
-The baseline transport equation is
-[
-\dot X=[\Omega,X]
-=-\frac i2[\omega_s\cdot\sigma,X].
-]
-In Pauli coordinates,
-[
-\dot a=0,\qquad \dot w=\omega_s\times w.
-]
-The solution is unitary conjugation along the prescribed path. It has an explicit inverse and preserves trace, determinant, eigenvalues and Frobenius norm. These are standard consequences of unitary similarity, not new SABNAM invariants.
+## 4. Oloid support geometry
 
-The angular-velocity path is supplied to the current implementation. It is not computed from an oloid's forces or mass properties.
-
-## 5. Oloid support geometry
-
-In body coordinates, define the generating circles
-[
-C_1=\{(x,y,0):x^2+(y+\tfrac12)^2=1\},
-\quad
+Let
+\[
+C_1=\{(x,y,0):x^2+(y+\tfrac12)^2=1\},\quad
 C_2=\{(0,y,z):(y-\tfrac12)^2+z^2=1\},
-]
-and the solid (B=\operatorname{conv}(C_1\cup C_2)).
-
-For (q=(q_x,q_y,q_z)), minimization of a linear functional over the convex hull reduces to minimization over the two generating circles:
-[
+\quad B=\operatorname{conv}(C_1\cup C_2).
+\]
+For (q=(q_x,q_y,q_z)), the minimum support value is
+\[
 h_B^-(q)=\min\left\{
 -\tfrac12q_y-\sqrt{q_x^2+q_y^2},
 \tfrac12q_y-\sqrt{q_y^2+q_z^2}
 \right\}.
-]
-If a projected direction vanishes, an entire generating circle minimizes; if both circle minima tie, the minimizing face includes their convex hull. The implementation records active generators and treats degenerate cases explicitly rather than pretending that a finite list always parameterizes the full contact set.
-
-For a support plane with unit normal (n), pose (x=Rb+p), the signed gap is
-[
+\]
+For a unit plane normal (n) and pose ((R,p)), the signed support gap is
+\[
 g(R,p;n)=n\cdot p+h_B^-(R^Tn).
-]
-Non-penetration requires (g\geq0), and contact occurs when (g=0).
+\]
 
-## 6. No-slip kinematics and implementation boundary
+For every nonzero support direction, the exposed face of this particular convex hull is a point or a segment. A segment occurs when the two nondegenerate circle minima tie. Although a zero projected direction makes a functional constant on one generating circle, that circle cannot be the active global minimum for nonzero (q): the other circle has a strictly lower support value. The proof is documented in the contact-closure note.
 
-A material point (b) has world position (x_b=Rb+p) and spatial velocity
-[
-\dot x_b=\omega_s\times x_b+v_s.
-]
-Ideal no-slip at contact requires
-[
-v_s+\omega_s\times x_b=0.
-]
-For a finite set of contact generators (x_i), one common translational velocity exists exactly when
-[
-\omega_s\times(x_i-x_j)=0
-]
-for every pair. The package computes the no-slip residual, checks compatibility and evaluates the instantaneous pose derivative for caller-supplied angular velocity.
+## 5. No-slip kinematics
 
-This is a kinematic constraint evaluator, not a complete mechanical simulation. A physical model still requires a complete contact-set treatment, initial conditions, mass distribution, forces, gravity and constraint reactions. Degenerate full-circle contact is not silently approximated by a finite point sample.
+A material point (b) has world position (x=Rb+p) and spatial velocity
+\[
+\dot x=\omega_s\times x+v_s.
+\]
+No-slip requires (v_s+\omega_s\times x=0). For a segment contact with endpoints (x_0,x_1), a common translation velocity exists over the entire segment if and only if
+\[
+\omega_s\times(x_1-x_0)=0,
+\qquad v_s=-\omega_s\times x_0.
+\]
+The necessity follows by subtracting endpoint constraints; sufficiency follows because the residual is affine along the segment. For point contact, any instantaneous angular velocity is compatible and the point equation determines translation.
+
+The instantaneous pose derivative is evaluated for a caller-supplied angular velocity. This is a kinematic constraint model, not a force-driven rolling simulator.
+
+## 6. Internal-state coupling boundary
+
+The contact geometry constrains which spatial angular velocities are kinematically admissible. The internal matrix is then transported using the standard SU(2) conjugation action along that prescribed path. This is a well-defined composition of established constructions. It does not yet produce an oloid-specific internal generator, nontrivial new invariant, or novel theorem.
 
 ## 7. Software and verification
 
-The package modules are:
+The working Alpha branch contains:
 - `complex_flow.py`: scalar complex rotation and inverse;
-- `algebra.py`: complex (2\times2) matrix operations and Pauli conversion;
+- `algebra.py`: complex 2×2 matrix operations and Pauli conversion;
 - `transport.py`: SU(2) lifts, conjugation and inverse transport;
-- `geometry.py`: oloid support, contact and instantaneous no-slip kinematics.
+- `geometry.py`: support minimum, signed contact gap and instantaneous pose kinematics;
+- `rolling.py`: point/segment contact-face classification and no-slip compatibility.
 
-The test suite covers the scalar flow, matrix identities, Pauli reconstruction, SU(2) unitarity, inverse transport, standard invariant preservation, support values and degeneracies, contact geometry, no-slip compatibility and invalid inputs. Test execution and package building should be repeated on the exact release commit; see the repository's release audit and Zenodo checklist.
+Tests cover scalar flow, matrix identities, Pauli reconstruction, SU(2) unitarity, inverse transport, invariant preservation, support values, contact geometry, point/segment contact modes and segment compatibility/rejection. The final Alpha CI run is recorded in the repository release audit.
 
-All numerical operations use ordinary floating-point arithmetic. Passing tests validates the tested implementation paths, not every mathematical assertion or a physical model.
+All numerical operations use ordinary floating-point arithmetic. Tests are not formal verification and do not validate a force-driven physical trajectory.
 
 ## 8. Prior work and novelty boundary
 
-Oloid geometry and rolling have a prior literature. The (SU(2)\to SO(3)) action, Pauli representation, rigid-body spatial twist, no-slip point-velocity condition and unitary-conjugation matrix flow are standard mathematics. The current research note does not claim to have invented them.
-
-The targeted literature review is preliminary and not exhaustive. Relevant starting points include:
+Oloid geometry and rolling have prior literature. Relevant starting points include:
 1. H. Dirnböck and H. Stachel, “The Development of the Oloid,” *Journal for Geometry and Graphics* 1(2), 105–118 (1997).
-2. A. S. Kuleshov, M. Hubbard, D. L. Peterson and G. Gede, “Motion of the Oloid-toy,” ENOC 2011.
-3. Y. I. Sobolev et al., “Solid-body trajectoids shaped to roll along desired pathways,” *Nature* 620, 310–315 (2023), https://doi.org/10.1038/s41586-023-06306-y.
+2. A. S. Kuleshov, M. Hubbard, D. L. Peterson and G. Gede, “Motion of the oloid on the horizontal plane,” *Russian Journal of Nonlinear Dynamics* 7(4), 825–835 (2011), DOI: 10.20537/nd1104006.
+3. Y. I. Sobolev et al., “Solid-body trajectoids shaped to roll along desired pathways,” *Nature* 620, 310–315 (2023), DOI: 10.1038/s41586-023-06306-y.
 
-The next mathematical milestone is to reproduce published oloid contact and rolling equations, then investigate whether the exact contact geometry induces an internal-state coupling or theorem not reducible to established theories. Any such claim requires precise definitions, comparison, proof or counterexample analysis and independent review.
+The Pauli representation, SU(2)-to-SO(3) action, spatial twist, no-slip point-velocity condition and unitary-conjugation matrix flow are standard. The targeted literature review is preliminary and not exhaustive. A full equation-by-equation reproduction of published oloid rolling dynamics remains necessary.
 
-## 9. Cryptographic non-claims
+## 9. Physical dynamics still open
+
+A force-driven rolling model requires mass distribution/inertia, gravity, external forces and torques, contact reactions, friction assumptions and initial pose/velocity. It also needs a derivation of constrained equations of motion, existence/uniqueness analysis, a validated integrator and comparison with published results. These assumptions cannot be selected arbitrarily merely to close the code.
+
+## 10. Cryptographic non-claims
 
 Reversibility is not computational hardness. The current code contains no cryptographic primitive, finite hardness assumption, trapdoor, security reduction, constant-time secret-key operation or post-quantum security argument. It must not be used to protect real data or described as quantum resistant.
 
-## 10. Conclusion
+## 11. Conclusion
 
-SABNAM 0.1.0 is a reproducible pre-alpha reference-software baseline for an oloid-inspired geometric–algebraic research programme. It brings together explicit mathematical definitions, a small dependency-free implementation and automated tests while keeping established mathematics distinct from open research. A complete physical rolling model and a genuinely novel geometry-dependent mathematical result remain future work.
+SABNAM is a reproducible pre-alpha reference-software baseline for an oloid-inspired geometric–algebraic research programme. The current Alpha branch closes the ideal instantaneous point/segment no-slip kinematics for the stated convex-hull model and couples an admissible prescribed path to standard matrix transport. A force-driven physical dynamics model and a genuinely novel geometry-dependent mathematical result remain future work.
 
 ## Citation
 
 Safarujjaman, M. (2026). *SABNAM: Oloid-Inspired Geometric-Algebraic Mathematics Research* (Version 0.1.0) [Computer software]. https://github.com/AssayFlux/Sabnam
 
-A version-specific Zenodo DOI should be added after the archive is published. No DOI is asserted in this pre-deposition manuscript.
-
-
-## 11. Contact-face closure added to the working Alpha branch
-
-The working Alpha branch additionally contains a support-face classifier and no-slip constraint evaluator for point and segment contact. The segment compatibility condition is proved necessary and sufficient, and the support-face analysis rules out an active full-circle contact for a nonzero plane normal in the stated oloid model. This is a mathematical and software extension on the current working branch. It is not automatically part of the historical v0.1.0 tag or its Zenodo archive. A new versioned archive must be prepared from the final reviewed commit after resolving the existing tag mismatch. The extension remains within standard convex geometry and rigid-body kinematics; it is not claimed as a novel theory.
+A version-specific Zenodo DOI should be added only after the correct source snapshot is archived and published.
