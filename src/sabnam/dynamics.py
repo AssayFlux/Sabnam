@@ -451,6 +451,8 @@ class OloidContactReaction:
     minimum_friction_coefficient: float
     wrench_compatibility_residual: float
     self_stress_parameter: float
+    required_force_body: Vec3
+    required_torque_body: Vec3
 
 
 def oloid_two_contact_reactions(
@@ -530,7 +532,7 @@ def oloid_two_contact_reactions(
             f_a_0,f_b_0,normal_a,normal_b,
             tuple(f_a_0[i]-normal_a*normal[i] for i in range(3)),
             tuple(f_b_0[i]-normal_b*normal[i] for i in range(3)),
-            float("inf"),compatibility,0.0,
+            float("inf"),compatibility,0.0,contact_force,contact_torque,
         )
     tangent_a = tuple(f_a_0[i]-normal_a*normal[i] for i in range(3))
     tangent_b = tuple(f_b_0[i]-normal_b*normal[i] for i in range(3))
@@ -556,5 +558,5 @@ def oloid_two_contact_reactions(
              sqrt(dot(friction_b,friction_b))/normal_b)
     return OloidContactReaction(
         force_a,force_b,normal_a,normal_b,friction_a,friction_b,
-        mu,compatibility,lam,
+        mu,compatibility,lam,contact_force,contact_torque,
     )
