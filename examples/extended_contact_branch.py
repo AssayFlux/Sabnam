@@ -1,25 +1,25 @@
-"""Demonstrate the signed two-contact chart through both endpoint sheets.
+"""Demonstrate signed two-contact continuation through chart endpoints.
 
-This is a reduced-Lagrangian and kinematic continuation check. It is not a
-unilateral impact solver, point-contact transition model, or experiment.
+The example checks reduced energy, 3D support gaps and both contact no-slip
+residuals. It is not a unilateral impact solver or a physical experiment.
 """
 import math
 
 from sabnam.dynamics import (
-    integrate_oloid_extended_reduced,
+    integrate_oloid_extended_pose,
     oloid_extended_contact_frame,
     oloid_extended_angular_velocity_body,
 )
 
 for mass_model in ("solid", "thin_lamina"):
-    trajectory = integrate_oloid_extended_reduced(
+    trajectory = integrate_oloid_extended_pose(
         chi0=math.pi/2-0.1,
         arc_speed0=0.2,
         total_mass=1.0,
         radius=0.8,
         duration=1.2,
         steps=600,
-        gravity=0.0,
+        gravity=0.5,
         mass_model=mass_model,
     )
     endpoint_index = min(
@@ -31,10 +31,18 @@ for mass_model in ("solid", "thin_lamina"):
     omega_before = oloid_extended_angular_velocity_body(math.pi/2-1e-6, 0.1)
     omega_after = oloid_extended_angular_velocity_body(math.pi/2+1e-6, 0.1)
     energy_drift = max(abs(value-trajectory.energy[0]) for value in trajectory.energy)
+    max_gap = max(abs(gap) for pair in trajectory.contact_gaps for gap in pair)
+    max_no_slip = max(
+        math.sqrt(sum(component*component for component in residual))
+        for pair in trajectory.contact_velocity_residuals
+        for residual in pair
+    )
     print("mass model:", mass_model)
     print("chi range:", min(trajectory.chi), max(trajectory.chi))
-    print("theta endpoint:", trajectory.theta[endpoint_index])
+    print("theta at nearest chart endpoint:", trajectory.theta[endpoint_index])
     print("maximum energy drift:", energy_drift)
+    print("maximum contact gap:", max_gap)
+    print("maximum contact no-slip residual:", max_no_slip)
     print("contact A continuity error:", math.dist(before.body_contact_a, after.body_contact_a))
     print("contact B continuity error:", math.dist(before.body_contact_b, after.body_contact_b))
     print("support-normal continuity error:", math.dist(before.body_support_normal, after.body_support_normal))
