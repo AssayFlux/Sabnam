@@ -146,9 +146,9 @@ def oloid_contact_trajectories(theta: float, radius: float = 1.0) -> OloidContac
     c_half, s_half = cos(half), sin(half)
     c = cos(theta)
     root = sqrt(1.0 + 2.0*c)
-    a1 = asin(2.0*s_half/sqrt(3.0)
+    a1 = asin(2.0*s_half/sqrt(3.0))
     arg2 = s_half/(sqrt(3.0)*c_half)
-    a2 = atan2(arg2, sqrt(max(0.0, 1.0-arg2*arg2)))
+    a2 = asin(arg2)
     alpha = 2.0*a1-a2
     common = a1+a2
     factor = 2.0*radius*sqrt(3.0)/9.0
@@ -157,6 +157,6 @@ def oloid_contact_trajectories(theta: float, radius: float = 1.0) -> OloidContac
     x_b = factor*(common - (2.0*s_half/(1.0+c))*root)
     y_b = (7.0*radius*sqrt(3.0)/9.0
            + 2.0*radius*sqrt(3.0)/(9.0*c_half*c_half)
-           - factor*__import__("math").log(c_half))
+           - factor*log(c_half))
     separation = ((x_b-x_a)**2 + (y_b-y_a)**2)**0.5
     return OloidContactTrajectories(theta, alpha, (x_a,y_a), (x_b,y_b), separation)
