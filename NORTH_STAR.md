@@ -116,10 +116,23 @@ As of 5 December 2026, the three-step reference model is documented:
 - Step 2 selects the established algebra \(M_2(\mathbb C)\) and its standard SU(2)-based rotation action.
 - Step 3 derives the prescribed-path unitary-conjugation transport and audits its inverse and standard invariants.
 
-The current Python package implements only the scalar complex-rotation baseline. It does not yet implement oloid contact geometry, matrix transport or a physical rolling solver.
+The current Alpha package implements complex scalar flow, complex 2x2 matrix algebra, Pauli coordinates, SU(2) transport, analytic oloid support geometry, point/segment contact classification and instantaneous no-slip kinematics. It does not implement force-driven rolling dynamics or a novel internal-state law.
 
 A targeted literature audit has identified prior work on oloid geometry and rolling, the SU(2)-SO(3) representation, rigid-body twists and isospectral matrix flows. The reference equations are not claimed as original mathematical discoveries.
 
 **The open north-star question:** can the oloid's actual contact geometry justify an internal-state coupling or theorem that is mathematically meaningful and not reducible to established geometric mechanics, representation theory, connection/holonomy theory or matrix dynamics?
 
 See the literature audit, worked examples and repository audit for the current evidence and limitations.
+
+
+## Contact-kinematic closure — Alpha branch
+
+The current reference model now classifies the active oloid support face as a point or segment for a nonzero plane normal. Segment no-slip is possible exactly when the spatial angular velocity is parallel to the segment; the translation velocity is then fixed by either endpoint. This is a proved kinematic compatibility statement for the chosen convex-hull model, not a new theory.
+
+The remaining north-star questions are now more sharply defined:
+- Can published oloid rolling equations be reproduced from this support/contact formulation?
+- Can a physically justified dynamics model determine angular velocity rather than taking it as input?
+- Does the exact contact path justify any internal-state transport beyond standard SU(2) co-rotation?
+- Can a resulting statement survive equivalence analysis, proof and independent review?
+
+See `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md`, `research/IMPLEMENTATION_TRACEABILITY.md` and `MASTERPLAN.md`.
