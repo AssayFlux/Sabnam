@@ -2,7 +2,7 @@
 
 **Document ID:** SABNAM-SEC-FOUND-01  
 **Author:** Md Safarujjaman  
-**Branch:** `research/security-foundations`  
+**Working branch:** `Alpha`  
 **Status:** Research specification; no cryptographic primitive or hardness claim  
 **Purpose:** Separate the current geometric–algebraic research model from the additional mathematics required for a defensible security construction.
 
@@ -256,3 +256,8 @@ A failed or equivalent-to-known result is useful research and must be recorded r
 2. A. S. Kuleshov, M. Hubbard, D. L. Peterson, and G. Gede, “Motion of the oloid on the horizontal plane,” *Russian Journal of Nonlinear Dynamics*, 7(4), 825–835 (2011). [DOI: 10.20537/nd1104006](https://doi.org/10.20537/nd1104006).
 3. NIST, *FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard* (2024). [Publication](https://csrc.nist.gov/pubs/fips/203/final).
 4. NIST, “Post-Quantum Cryptography — Security Evaluation Criteria.” [Evaluation criteria](https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)).
+
+
+## 9. Contact-history descriptors do not imply hardness
+
+The current Alpha theory defines a winding number for a closed planar contact-axis loop and proves that the published Kuleshov one-cycle branch has winding zero. The winding number is an ordinary integer degree, not a one-way function. It is efficiently computable from a sufficiently sampled path and provides no secrecy or computational hardness. The continuous matrix transport remains invertible by the inverse unitary. None of these results changes the cryptographic readiness decision in this document.
