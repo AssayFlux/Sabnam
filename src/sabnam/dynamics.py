@@ -149,3 +149,84 @@ def newton_euler_acceleration(
         mat_vec(inverse_world, angular_rhs),
         net_force, applied_torque,
     )
+
+
+def _validate_oloid_reduced_state(theta: float, mass: float, radius: float) -> tuple[float, float, float]:
+    from math import pi
+    theta, mass, radius = float(theta), float(mass), float(radius)
+    if not all(isfinite(x) for x in (theta, mass, radius)):
+        raise ValueError("theta, mass and radius must be finite")
+    if mass <= 0.0 or radius <= 0.0:
+        raise ValueError("mass and radius must be positive")
+    limit = 2.0 * pi / 3.0
+    if not -limit < theta < limit:
+        raise ValueError("reduced dynamics require -2pi/3 < theta < 2pi/3")
+    return theta, mass, radius
+
+
+def oloid_two_lamina_inertia_tensor(total_mass: float, radius: float) -> Mat3:
+    """Inertia of two equal-mass, uniform, zero-thickness circular laminae.
+
+    The disk planes are x-y and y-z, their centres are (0,-R/2,0) and
+    (0,+R/2,0), and their common centre of mass is the origin. This is a
+    specified thin-disk assembly model, not the inertia of a homogeneous
+    solid convex hull.
+    """
+    mass, radius = float(total_mass), float(radius)
+    if not isfinite(mass) or not isfinite(radius) or mass <= 0.0 or radius <= 0.0:
+        raise ValueError("total mass and radius must be finite and positive")
+    scale = mass * radius * radius
+    return (
+        (5.0*scale/8.0, 0.0, 0.0),
+        (0.0, scale/4.0, 0.0),
+        (0.0, 0.0, 5.0*scale/8.0),
+    )
+
+
+def oloid_reduced_mass_coefficient(theta: float, total_mass: float, radius: float) -> float:
+    """Generalized inertia A(theta) for the ideal two-contact thin-lamina model."""
+    from math import cos
+    theta, mass, radius = _validate_oloid_reduced_state(theta, total_mass, radius)
+    c = cos(theta)
+    numerator = (2.0 + 2.0*c - c*c) * (5.0*c*c + 12.0*c + 12.0)
+    denominator = 32.0 * (1.0+c)**2 * (1.0+2.0*c)
+    return mass * radius * radius * numerator / denominator
+
+
+def oloid_reduced_mass_derivative(theta: float, total_mass: float, radius: float) -> float:
+    """Analytic derivative dA/dtheta for oloid_reduced_mass_coefficient."""
+    from math import cos, sin
+    theta, mass, radius = _validate_oloid_reduced_state(theta, total_mass, radius)
+    c = cos(theta)
+    polynomial = 5*c**5 + 20*c**4 + 37*c**3 + 77*c**2 + 74*c + 24
+    denominator = 16.0 * (1.0+c)**3 * (1.0+2.0*c)**2
+    return mass * radius * radius * sin(theta) * polynomial / denominator
+
+
+def oloid_reduced_potential_energy(
+    theta: float, total_mass: float, radius: float, gravity: float = 9.81
+) -> float:
+    """Gravitational potential M g R (2+cos(theta))/2 for the reference branch."""
+    from math import cos
+    theta, mass, radius = _validate_oloid_reduced_state(theta, total_mass, radius)
+    gravity = float(gravity)
+    if not isfinite(gravity) or gravity < 0.0:
+        raise ValueError("gravity must be finite and nonnegative")
+    return 0.5 * mass * gravity * radius * (2.0 + cos(theta))
+
+
+def oloid_reduced_acceleration(
+    theta: float, theta_rate: float, total_mass: float, radius: float,
+    gravity: float = 9.81,
+) -> float:
+    """Evaluate theta_ddot from the one-degree-of-freedom Lagrange equation."""
+    from math import isfinite, sin
+    theta, mass, radius = _validate_oloid_reduced_state(theta, total_mass, radius)
+    theta_rate = float(theta_rate)
+    gravity = float(gravity)
+    if not isfinite(theta_rate) or not isfinite(gravity) or gravity < 0.0:
+        raise ValueError("theta_rate must be finite and gravity nonnegative")
+    inertia = oloid_reduced_mass_coefficient(theta, mass, radius)
+    inertia_prime = oloid_reduced_mass_derivative(theta, mass, radius)
+    potential_prime = -0.5 * mass * gravity * radius * sin(theta)
+    return -(0.5*inertia_prime*theta_rate*theta_rate + potential_prime) / inertia
