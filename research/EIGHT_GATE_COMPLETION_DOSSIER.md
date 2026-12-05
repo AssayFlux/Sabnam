@@ -226,3 +226,20 @@ Updated gate status:
 | Reviewed archival/publication release | Partial |
 
 The example parameters are illustrative numerical inputs only. They are not measured material constants or a proposed calibration for the manufactured specimen.
+
+
+## 7. Step 1 extension — adaptive integration and rigid normal impact
+
+**Adaptive implementation:** src/sabnam/integration.py  
+**Rigid impact implementation:** src/sabnam/rigid_impact.py  
+**Tests:** tests/test_integration.py; tests/test_rigid_impact.py  
+**Examples:** examples/adaptive_compliant_contact.py; examples/rigid_simultaneous_impact.py  
+**Completion note:** research/STEP_1_MECHANICS_COMPLETION.md
+
+The compliant ODE now has an RK4 step-doubling adaptive integrator and a fixed-step N/2N/4N refinement diagnostic. The tests include analytic free fall and smooth-case observed order. This does not provide event localization for rigid impacts.
+
+A separate finite-contact frictionless simultaneous Newton-impact resolver forms the Delassus matrix and solves the normal-impulse LCP by exhaustive active-set enumeration, limited to 16 contacts. Its kinetic-energy inequality is proved in the completion note. Full-row-rank contact Jacobians give a unique impulse vector; redundant contacts can admit multiple impulse vectors, and the implementation uses a documented lexicographic tie-break.
+
+**Updated mechanics gate:** partial, with compliant continuous contact, adaptive error control and frictionless instantaneous normal impacts implemented. Frictional impulses, exact set-valued static friction, persistent rigid contact, stick/slip transitions, event localization, non-Zeno analysis and scalable general impact selection remain open. Independent solver benchmarking and physical validation remain open.
+
+The software milestone must not be described as a complete rigid Coulomb hybrid solver or as specimen-validated mechanics.
