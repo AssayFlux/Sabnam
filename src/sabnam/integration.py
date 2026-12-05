@@ -1,0 +1,211 @@
+"""Adaptive and convergence-controlled integration for compliant contact.
+
+The adaptive integrator uses RK4 step doubling. It is an error-controlled
+integrator for the regularized ODE, not an event-driven rigid-impact method.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from math import isfinite, sqrt
+from typing import Iterable
+
+from .compliant_contact import (
+    ContactParameters, RigidBodyState, SolverFrame, Trajectory, _add, _combine,
+    _contact_forces, _rhs, _scale, _state_add, _energies, _validate_planes,
+)
+from .dynamics import _inverse_spd, _matrix3
+from .geometry import Vec3, _v3
+
+
+@dataclass(frozen=True)
+class AdaptiveStatistics:
+    accepted_steps: int
+    rejected_steps: int
+    smallest_step: float
+    largest_step: float
+    maximum_scaled_error: float
+
+
+@dataclass(frozen=True)
+class AdaptiveTrajectory:
+    trajectory: Trajectory
+    statistics: AdaptiveStatistics
+
+
+@dataclass(frozen=True)
+class RefinementResult:
+    steps: int
+    doubled_steps: int
+    quadrupled_steps: int
+    coarse_to_fine_error: float
+    fine_to_reference_error: float
+    estimated_order: float
+
+
+def _rk4_step(state, h, mass, inertia, inverse, points, planes, params, gravity):
+    args = (mass, inertia, inverse, points, planes, params, gravity)
+    k1 = _rhs(state, *args)
+    k2 = _rhs(_state_add(state, k1, h / 2), *args)
+    k3 = _rhs(_state_add(state, k2, h / 2), *args)
+    k4 = _rhs(_state_add(state, k3, h), *args)
+    return _combine(state, (k1, k2, k3, k4), (1/6, 1/3, 1/3, 1/6), h)
+
+
+def _scaled_error(coarse: RigidBodyState, fine: RigidBodyState,
+                  atol: float, rtol: float) -> float:
+    pairs = (
+        (coarse.position, fine.position),
+        (coarse.orientation, fine.orientation),
+        (coarse.linear_velocity, fine.linear_velocity),
+        (coarse.angular_velocity_body, fine.angular_velocity_body),
+    )
+    worst = 0.0
+    for a, b in pairs:
+        for x, y in zip(a, b):
+            scale = atol + rtol * max(abs(x), abs(y))
+            worst = max(worst, abs(x-y) / scale)
+    # Step doubling for a fourth-order method: divide the difference by 15.
+    return worst / 15.0
+
+
+def integrate_compliant_contacts_adaptive(
+    initial_state: RigidBodyState,
+    *,
+    mass: float,
+    inertia_body: Iterable[Iterable[float]],
+    body_contact_points: Iterable[Iterable[float]],
+    support_planes: Iterable[tuple[Iterable[float], float]],
+    parameters: ContactParameters,
+    duration: float,
+    absolute_tolerance: float = 1e-9,
+    relative_tolerance: float = 1e-7,
+    initial_step: float | None = None,
+    minimum_step: float = 1e-12,
+    maximum_step: float | None = None,
+    maximum_steps: int = 1_000_000,
+    gravity_world: Iterable[float] = (0.0, 0.0, -9.81),
+) -> AdaptiveTrajectory:
+    """Integrate the regularized contact ODE with RK4 step-doubling control.
+
+    Returned frames occur at accepted adaptive time nodes. Error control is
+    componentwise with absolute/relative scaling. It does not detect or resolve
+    rigid impact events because this model has no impulsive reset map.
+    """
+    mass, duration = float(mass), float(duration)
+    atol, rtol = float(absolute_tolerance), float(relative_tolerance)
+    hmin = float(minimum_step)
+    hmax = float(maximum_step) if maximum_step is not None else max(duration, hmin)
+    if not isfinite(mass) or mass <= 0 or not isfinite(duration) or duration < 0:
+        raise ValueError("mass must be positive and duration nonnegative")
+    if not isfinite(atol) or not isfinite(rtol) or atol <= 0 or rtol <= 0:
+        raise ValueError("absolute and relative tolerances must be finite and positive")
+    if not isfinite(hmin) or hmin <= 0 or not isfinite(hmax) or hmax < hmin:
+        raise ValueError("step bounds must be finite, positive and ordered")
+    if isinstance(maximum_steps, bool) or int(maximum_steps) != maximum_steps or maximum_steps < 1:
+        raise ValueError("maximum_steps must be a positive integer")
+
+    inertia = _matrix3(inertia_body)
+    inverse = _inverse_spd(inertia)
+    points = tuple(_v3(p) for p in body_contact_points)
+    if not points:
+        raise ValueError("at least one body contact sample is required")
+    planes = _validate_planes(support_planes)
+    gravity = _v3(gravity_world)
+    state = RigidBodyState(
+        _v3(initial_state.position), tuple(initial_state.orientation),
+        _v3(initial_state.linear_velocity), _v3(initial_state.angular_velocity_body),
+    )
+    # Normalize and validate the quaternion through the public model's state path.
+    from .compliant_contact import _qnormalize
+    state = RigidBodyState(state.position, _qnormalize(state.orientation),
+                           state.linear_velocity, state.angular_velocity_body)
+
+    def make_frame(t, s):
+        samples, _, _, pe = _contact_forces(s, points, planes, parameters)
+        return SolverFrame(t, s, samples, _energies(s, mass, inertia, gravity, samples, pe), pe)
+
+    frames = [make_frame(0.0, state)]
+    if duration == 0:
+        return AdaptiveTrajectory(Trajectory(tuple(frames)),
+                                  AdaptiveStatistics(0, 0, 0.0, 0.0, 0.0))
+    h = float(initial_step) if initial_step is not None else min(duration / 20.0, hmax)
+    if not isfinite(h) or h <= 0:
+        raise ValueError("initial_step must be finite and positive")
+    h = min(max(h, hmin), hmax, duration)
+    t = 0.0
+    accepted = rejected = 0
+    smallest = float("inf")
+    largest = 0.0
+    max_error = 0.0
+    while t < duration:
+        if accepted + rejected >= maximum_steps:
+            raise RuntimeError("adaptive integrator exceeded maximum_steps")
+        h = min(h, duration - t, hmax)
+        if h < hmin and duration - t > hmin:
+            raise RuntimeError("required step fell below minimum_step")
+        full = _rk4_step(state, h, mass, inertia, inverse, points, planes, parameters, gravity)
+        half = _rk4_step(state, h/2, mass, inertia, inverse, points, planes, parameters, gravity)
+        fine = _rk4_step(half, h/2, mass, inertia, inverse, points, planes, parameters, gravity)
+        error = _scaled_error(full, fine, atol, rtol)
+        max_error = max(max_error, error)
+        if error <= 1.0:
+            state = fine
+            t_next = t + h
+            t = duration if duration - t_next <= 8 * 2.220446049250313e-16 * max(1.0, duration) else t_next
+            accepted += 1
+            smallest = min(smallest, h)
+            largest = max(largest, h)
+            frames.append(make_frame(t, state))
+        else:
+            rejected += 1
+        if error == 0:
+            factor = 2.0
+        else:
+            factor = min(2.0, max(0.2, 0.9 * error ** (-0.2)))
+        h = min(hmax, max(hmin, h * factor))
+    stats = AdaptiveStatistics(accepted, rejected, smallest, largest, max_error)
+    return AdaptiveTrajectory(Trajectory(tuple(frames)), stats)
+
+
+def _final_state_error(a: RigidBodyState, b: RigidBodyState) -> float:
+    components = (
+        (a.position, b.position),
+        (a.orientation, b.orientation),
+        (a.linear_velocity, b.linear_velocity),
+        (a.angular_velocity_body, b.angular_velocity_body),
+    )
+    return sqrt(sum((x-y)**2 for aa, bb in components for x, y in zip(aa, bb)))
+
+
+def compliant_contact_refinement_study(
+    initial_state: RigidBodyState,
+    *,
+    mass: float,
+    inertia_body: Iterable[Iterable[float]],
+    body_contact_points: Iterable[Iterable[float]],
+    support_planes: Iterable[tuple[Iterable[float], float]],
+    parameters: ContactParameters,
+    duration: float,
+    steps: int,
+    gravity_world: Iterable[float] = (0.0, 0.0, -9.81),
+) -> RefinementResult:
+    """Compare N, 2N and 4N RK4 solutions at the common final time.
+
+    The reported order is log2(E_N,2N / E_2N,4N), when both errors are
+    positive. It is a diagnostic, not a proof of convergence.
+    """
+    if isinstance(steps, bool) or int(steps) != steps or steps < 1:
+        raise ValueError("steps must be a positive integer")
+    common = dict(
+        mass=mass, inertia_body=inertia_body,
+        body_contact_points=body_contact_points, support_planes=support_planes,
+        parameters=parameters, duration=duration, gravity_world=gravity_world,
+    )
+    from .compliant_contact import integrate_compliant_contacts
+    coarse = integrate_compliant_contacts(initial_state, steps=int(steps), **common)
+    fine = integrate_compliant_contacts(initial_state, steps=2*int(steps), **common)
+    reference = integrate_compliant_contacts(initial_state, steps=4*int(steps), **common)
+    e1 = _final_state_error(coarse.frames[-1].state, fine.frames[-1].state)
+    e2 = _final_state_error(fine.frames[-1].state, reference.frames[-1].state)
+    order = float("nan") if e1 == 0 or e2 == 0 else __import__("math").log(e1/e2, 2)
+    return RefinementResult(int(steps), 2*int(steps), 4*int(steps), e1, e2, order)
