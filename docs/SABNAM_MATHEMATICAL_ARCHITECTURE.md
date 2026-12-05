@@ -1,0 +1,63 @@
+# SABNAM — Mathematical Architecture and Diagrams
+
+These diagrams summarize the exact current model. They are conceptual maps, not physical simulations.
+
+## 1. Geometry-to-state dependency
+
+```mermaid
+flowchart TD
+    A["Oloid convex hull B"] --> B["Pose T = (R,p) in SE(3)"]
+    B --> C["Support function / plane gap"]
+    C --> D{"Contact face"}
+    D -->|"one point"| E["Point no-slip constraint"]
+    D -->|"segment"| F["Segment no-slip compatibility"]
+    F --> G["omega parallel to contact axis"]
+    G --> H["v fixed by endpoint contact"]
+    E --> I["Admissible spatial twist"]
+    H --> I
+    I --> J["Orientation path R(t)"]
+    J --> K["SU(2) lift U(t)"]
+    K --> L["Matrix state X(t) = U X0 U†"]
+    F --> M["Closed contact-axis path"]
+    M --> N["Winding number W in Z"]
+```
+
+## 2. What each state remembers
+
+```mermaid
+flowchart LR
+    A["Rolling history"] --> B["Endpoint orientation"]
+    A --> C["Contact-axis loop"]
+    B --> D["Matrix endpoint X(T)"]
+    C --> E["Winding W"]
+    D --> F["Standard conjugation"]
+    E --> G["Topological path descriptor"]
+    F --> H["Does not retain detailed contact history"]
+    G --> I["Defined only for closed persistent segment contact"]
+```
+
+## 3. Segment-contact twist theorem
+
+```mermaid
+flowchart TD
+    A["Two contact endpoints x0, x1"] --> B["d = x1 - x0"]
+    B --> C["No-slip at x0 and x1"]
+    C --> D["Subtract constraints"]
+    D --> E["omega × d = 0"]
+    E --> F["omega = nu d-hat"]
+    F --> G["v = -omega × x0"]
+    G --> H["omega lies in support plane"]
+    G --> I["v is parallel to plane normal"]
+```
+
+## 4. Evidence and maturity legend
+
+- **Proved for the model:** written derivation with explicit assumptions.
+- **Implemented and tested:** code path has automated numerical tests.
+- **Known prior result:** reproduced from published literature.
+- **Candidate descriptor:** mathematically defined, but physical reachability is open.
+- **Not established:** no claim should be made.
+
+## 5. Scope warning
+
+The winding-number example uses a synthetic closed planar unit-vector loop. It is not a computed oloid trajectory. The repository does not yet solve force-driven oloid dynamics, nor establish a new cryptographic primitive.
