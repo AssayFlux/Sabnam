@@ -226,7 +226,7 @@ For a nonzero support direction, the active exposed face is a point or segment. 
 \]
 The point-contact case fixes v_s from its single contact point. The resulting instantaneous pose derivative can drive the standard SU(2) matrix transport along a caller-prescribed admissible angular-velocity path.
 
-**Status:** Implemented, mathematically derived and tested as an ideal rigid-body kinematic constraint. The segment compatibility proposition is proved in `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md`. This is not a force-driven dynamics law and is not claimed as novel mathematics.
+**Status:** Implemented and tested as ideal rigid-body kinematics. A separate one-coordinate gravity-driven Lagrangian model is now implemented for two uniform thin laminae; it is not a general 3D contact-force solver and is not claimed as novel mathematics.
 
 **New software:** `src/sabnam/rolling.py` (support-face constraints, contact parameterization and published contact trajectories).  
 **Tests:** `tests/test_rolling_constraints.py`.
@@ -239,7 +239,7 @@ The point-contact case fixes v_s from its single contact point. The resulting in
 4. Investigate whether a nontrivial internal-state coupling follows from the exact contact path beyond standard co-rotation.
 5. Prove a genuinely new result or document a counterexample; obtain independent review.
 
-The new kinematic closure advances the baseline, but does not satisfy the novelty, physical-dynamics or cryptographic milestones.
+The new kinematic closure, Newton–Euler baseline and reduced thin-lamina equation advance the mechanics baseline, but do not satisfy the full 3D contact-dynamics, novelty or cryptographic milestones.
 
 
 ## 13. Step 5 — Contact-reduced geometric–algebraic theory
