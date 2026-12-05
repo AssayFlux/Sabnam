@@ -60,4 +60,4 @@ flowchart TD
 
 ## 5. Scope warning
 
-The winding-number example uses a synthetic closed planar unit-vector loop. It is not a computed oloid trajectory. The repository does not yet solve force-driven oloid dynamics, nor establish a new cryptographic primitive.
+The winding-number example uses a synthetic loop to demonstrate the API. The published Kuleshov one-cycle contact-axis branch is separately computed and proved to have zero winding because its second component remains strictly positive. The repository does not yet solve force-driven oloid dynamics, nor establish a new cryptographic primitive.
