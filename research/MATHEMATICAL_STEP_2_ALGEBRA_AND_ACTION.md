@@ -163,7 +163,7 @@ The working state space is
 \dim_{\mathbb R}=14.}
 \]
 
-The orientation action is specified. Step 3 may investigate time-dependent pose \(T(t)\), internal state \(X(t)\), the derivative of the orientation action, and whether additional coupled dynamics or nontrivial properties can be established. No new SABNAM algebra or theorem is claimed.
+The orientation action is specified. Step 3 subsequently derived the time-dependent transport identity and audited its reversibility and invariants. Those results are standard consequences of the chosen representation. No new SABNAM algebra or theorem is claimed.
 
 ## References for established mathematics
 
