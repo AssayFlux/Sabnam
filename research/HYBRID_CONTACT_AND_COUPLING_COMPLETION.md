@@ -147,7 +147,7 @@ The total world contact force and moment about the centre of mass are
 
 \[
 F_c=\int_{C(T)}dF_c,\qquad
-M_c=\int_{C(T)}(Rb+p)\times dF_c.
+M_c=\int_{C(T)}Rb\times dF_c.
 \]
 
 The body-frame contact wrench is obtained by rotating the force and moment back by \(R^T\). This integral representation makes clear why assigning two arbitrary endpoint forces is not, by itself, a complete segment-contact constitutive law: infinitely many traction distributions can produce the same resultant wrench.
@@ -299,7 +299,7 @@ The internal matrix state is \(X\in M_2(\mathbb C)\), with an SU(2) action by co
 
 ### Theorem 3 — Geometry alone does not select a unique SU(2) connection
 
-Let Q be a smooth configuration manifold and P a fixed principal SU(2) bundle over Q. If the available model data specify only Q, the rigid-body geometry, and the contact constraints, but specify no additional rule selecting a connection, then those data do not determine a unique connection on P.
+Let Q be a positive-dimensional smooth configuration manifold and P a fixed principal SU(2) bundle over Q. If the available model data specify only Q, the rigid-body geometry, and the contact constraints, but specify no additional rule selecting a connection, then those data do not determine a unique connection on P.
 
 **Proof.** The set of connections on a fixed principal bundle is an affine space modelled on the vector space of adjoint-bundle-valued one-forms \(\Omega^1(Q;\operatorname{ad}P)\). If A is a connection and \(\alpha\) is any such one-form, then \(A+\alpha\) is another connection. Whenever this vector space contains a nonzero element, there are distinct connections compatible with the same underlying bundle and base manifold. The base geometry and contact constraints determine neither the choice of A nor the choice of \(\alpha\). Therefore an additional constitutive, variational, symmetry, calibration, or other selection principle is required to single out one connection. \(\square\)
 
