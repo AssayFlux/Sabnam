@@ -232,7 +232,7 @@ is its integer degree. The integer and homotopy invariance are standard facts ab
 
 ### 12.4 Related geometric-mechanics literature
 
-Marsden and Koon's work on the geometric structure of nonholonomic mechanics develops the distribution/constraint and reduction viewpoint for rolling systems. This is directly relevant to any future claim that the oloid's admissible twists define a novel distribution, connection or holonomy. See J. E. Marsden and W. S. Koon, “The Geometric Structure of Nonholonomic Mechanics,” *Proceedings of the 36th IEEE Conference on Decision and Control* (1997), pp. 4856–4862: https://www.cds.caltech.edu/~koon/papers/pdf/1997b.pdf.
+Marsden and Koon's work on the geometric structure of nonholonomic mechanics develops the distribution/constraint and reduction viewpoint for rolling systems. This is directly relevant to any future claim that the oloid's admissible twists define a novel distribution, connection or holonomy. See J. E. Marsden and W. S. Koon, “The Geometric Structure of Nonholonomic Mechanics,” *Proceedings of the 36th IEEE Conference on Decision and Control* (1997), pp. 4856–4862: https://www.cds.caltech.edu/~koon/papers/cdc_97.pdf.
 
 Kuleshov et al. (2011) explicitly report that the oloid's no-slip constraints are integrable and the horizontal-plane system is essentially holonomic. Any reachability or winding analysis must start by reconciling with their reduction and analytic contact trajectories: https://nd.ics.org.ru/nd1104006/.
 
