@@ -153,3 +153,14 @@ See research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md. Tests verify the algebraic deri
 ## 12. Theory maturity
 
 The current model is a closed reference construction for ideal segment-contact kinematics and standard matrix transport, with a separate topological descriptor. It is not a complete force-driven mechanical theory. The homogeneous solid convex-hull inertia is implemented from Huisman (2026), and instantaneous two-contact reactions/minimum friction demand are now computed for both mass models. The finite endpoint-regularized chart is now implemented for both mass models. Remaining work is to independently validate the contact-force reconstruction, compare generalized-speed profiles against the ENOC 2011 qualitative observations, and derive the post-boundary contact-mode matching law with its unilateral/friction conditions. Fixed-step RK4 remains a baseline; energy drift and convergence must be quantified.
+
+
+## 13. Validation plan correction — published data limits
+
+The journal article and ENOC conference paper must be treated as different evidence sources. The journal article provides the analytic contact kinematics and contact traces. The ENOC paper adds a qualitative generalized-speed waveform observation in Figure 3: lower and higher initial speeds begin with opposite speed trends, and the waveform changes from two large minima to four smaller minima. The public paper does not provide machine-readable data, a complete parameter table, or enough detail to reconstruct the simulation's mass/inertia and initial conditions unambiguously.
+
+The two-equal-mass-disk geometry is published, but the thin-lamina inertia in SABNAM remains an explicit idealization rather than a verified match to the ENOC simulation. The current one-branch integrator stops at the theta-domain boundary, so it cannot yet be used to claim full-cycle waveform reproduction.
+
+New validation checks cover the published A/B contact geometry, the contact segment, both contact no-slip residuals, support-plane gaps, quaternion normalization and 3D pose integration refinement. These raise internal verification quality but do not complete independent dynamic validation.
+
+See research/VALIDATION_AND_MILESTONE_GATES.md for the formal evidence ladder and exit gates. The open blockers are source parameter recovery, post-boundary contact-mode matching, unilateral contact/friction/impact dynamics, independent numerical data or physical measurements, and independent mathematical review.
