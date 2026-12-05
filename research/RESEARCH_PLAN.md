@@ -131,7 +131,7 @@ Tasks:
 
 A standard rigid-body mechanics layer has been added in `src/sabnam/dynamics.py`. It accepts body-frame inertia and world-frame applied force/torque, rotates inertia into the world frame, and evaluates translational and angular acceleration. Contact-wrench aggregation and a sticking-point velocity residual are also implemented.
 
-This is not yet a closed oloid dynamics model. The contact force distribution, friction feasibility, unilateral gap complementarity, body mass distribution and hybrid contact transitions remain unresolved. The new derivation and exact conventions are documented in `research/SABNAM_NEWTON_EULER_BASELINE.md`; the two reduced Lagrangians and mass-model distinctions are in `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md`.
+This is not yet a closed oloid dynamics model. The contact reaction split and minimum Coulomb coefficient are now evaluated instantaneously for the two-contact reduced branch. Unilateral gap complementarity, impacts, finite contact patches, contact-mode transitions and full trajectory validation remain unresolved. The new derivation and exact conventions are documented in `research/SABNAM_NEWTON_EULER_BASELINE.md`; the two reduced Lagrangians and mass-model distinctions are in `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md`.
 
 ## 10. Reduced one-coordinate model
 
@@ -152,4 +152,4 @@ See research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md. Tests verify the algebraic deri
 
 ## 12. Theory maturity
 
-The current model is a closed reference construction for ideal segment-contact kinematics and standard matrix transport, with a separate topological descriptor. It is not a complete force-driven mechanical theory. The homogeneous solid convex-hull inertia is now implemented from Huisman (2026), in addition to the thin-lamina reference model. The next step is quantitative comparison against published rolling simulations and independent measurements, then a regularized endpoint chart and explicit contact-mode transitions. The fixed-step RK4 solver is a baseline only; energy drift and convergence must be quantified.
+The current model is a closed reference construction for ideal segment-contact kinematics and standard matrix transport, with a separate topological descriptor. It is not a complete force-driven mechanical theory. The homogeneous solid convex-hull inertia is implemented from Huisman (2026), and instantaneous two-contact reactions/minimum friction demand are now computed for both mass models. The next step is to independently validate the contact-force reconstruction, compare generalized-speed profiles against the ENOC 2011 qualitative observations, then implement a regularized endpoint chart and explicit contact-mode transitions. Fixed-step RK4 remains a baseline; energy drift and convergence must be quantified.
