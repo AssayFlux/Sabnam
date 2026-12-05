@@ -19,7 +19,11 @@ This checklist is deliberately stricter than a software release checklist. Passi
 - [x] Distinguish the two thin-lamina and homogeneous-solid mass models.
 - [ ] Independently verify every displayed algebraic simplification and sign convention.
 - [ ] Have an independent mathematician check every proof line by line.
-- [ ] Check the endpoint chart and its physical interpretation against a derived contact-mode transition; do not infer continuation from coordinate regularity alone.
+- [x] Derive and implement the signed two-sheet continuation of the same segment-contact support face.
+- [x] Verify contact-point/support-face continuity and constant segment length across both chart boundaries.
+- [x] Verify extended reduced energy and 3D pose/no-slip residuals for both declared mass models.
+- [ ] Derive and validate normal-reaction and Coulomb-friction feasibility across the extended signed branch.
+- [ ] Derive any distinct point-contact or impact mode transition; do not conflate it with the same-segment signed continuation.
 
 ## B. Novelty and prior art
 
@@ -41,8 +45,9 @@ This checklist is deliberately stricter than a software release checklist. Passi
 - [x] Test both-contact no-slip and support-plane residuals on the implemented open branch.
 - [x] Test quaternion normalization and pose refinement.
 - [x] Compare the scalar friction self-stress minimizer with an independent dense grid.
-- [ ] Derive and validate a hybrid unilateral contact/impact/stick-slip model.
-- [ ] Establish a mechanically justified transition/reset map at the branch boundary.
+- [x] Extend the reduced two-segment branch through its square-root chart edge using a signed support coordinate; test both contact gaps and no-slip constraints.
+- [ ] Establish reaction/friction feasibility across the full signed branch.
+- [ ] Derive and validate any distinct hybrid unilateral contact/impact/stick-slip modes and reset maps.
 - [ ] Recover the exact mass/inertia and initial-condition metadata for a quantitative ENOC comparison, or explicitly document why it cannot be recovered.
 - [ ] Obtain independent numerical benchmark data and report uncertainty-bounded errors.
 - [ ] Obtain measured specimen properties, friction data and calibrated motion-capture trajectories for experimental validation.
