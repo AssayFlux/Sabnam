@@ -1,217 +1,145 @@
 # SABNAM — Worked Examples, Operation and Intended Use
 
-**Document ID:** SABNAM-GUIDE-01  
+**Document ID:** SABNAM-GUIDE-02  
 **Date:** 2026-12-05  
-**Status:** Explanatory guide to the current reference construction  
+**Status:** Guide to the contact-reduced reference theory on Alpha  
 **Author:** Md Safarujjaman
 
-## 1. What problem is SABNAM trying to study?
+## 1. What SABNAM models
 
-SABNAM asks whether spatial motion and an internal algebraic state can be described together in a precise mathematical model.
+SABNAM places a rigid oloid pose and an internal matrix state in one research framework. It then asks what the exact contact geometry permits, what the standard matrix transport records, and whether contact history supplies additional mathematically meaningful information.
 
-The geometric part describes where a rigid body is and how it is oriented. The internal part stores mathematical data associated with that body. A transformation rule specifies how that data changes when the body moves.
+The current formal model is collected in `research/SABNAM_CONTACT_REDUCED_THEORY.md`. Its ingredients are established mathematics; no theorem-level novelty or cryptographic security is claimed.
 
-The oloid is the chosen geometric reference because its shape and rolling contact are richer than those of a sphere or a cylinder. The project is not trying to rediscover the oloid. It is investigating whether the oloid's contact geometry can motivate a useful coupling to an internal state.
+## 2. The model at a glance
 
-The current equations form a reference model. They make the question precise enough to test, but they do not yet constitute a new mathematical theory.
+- Pose: (T=(R,p)\in SE(3)).
+- Body: convex hull of two perpendicular generating circles.
+- Support plane: (P=\{x:n\cdot x=0\}).
+- Contact mode: point or segment.
+- Internal state: (X\in M_2(\mathbb C)).
+- Matrix transport: (\dot X=[-\frac i2\omega_s\cdot\sigma,X]).
+- Segment contact: the admissible angular velocity is parallel to the contact segment.
+- Closed contact-axis path: a winding number can be computed as a separate topological descriptor.
 
-## 2. The three layers
+See `docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md` for diagrams.
 
-### Layer A — Spatial configuration
+## 3. Worked example A — Complex scalar rotation
 
-A pose is \(T=(R,p)\), where \(R\in SO(3)\) is orientation and \(p\in\mathbb R^3\) is translation. A body point \(b\) appears in world coordinates at
-
+The scalar reference flow is
 \[
-x=Rb+p.
+\dot z=i\omega z,\qquad z(t)=z(0)e^{i\omega t}.
 \]
-
-The reference oloid is a fixed rigid shape. Its pose changes, but its shape does not deform.
-
-### Layer B — Internal algebra
-
-The reference internal state is a complex \(2\times2\) matrix:
-
-\[
-X=\begin{pmatrix}a&b\\c&d\end{pmatrix}.
-\]
-
-It can also be expressed in the Pauli basis:
-
-\[
-X=a_0I_2+w_1\sigma_1+w_2\sigma_2+w_3\sigma_3.
-\]
-
-The four complex coefficients provide the same information as the four complex entries. This is a coordinate description of the standard matrix algebra, not a new algebra.
-
-### Layer C — Transformation
-
-A rotation of the body is lifted to a unitary matrix \(U\in SU(2)\). The internal state transforms by
-
-\[
-X_{\mathrm{new}}=UX_{\mathrm{old}}U^\dagger.
-\]
-
-This rule is called unitary conjugation. It is compatible with matrix addition and multiplication and preserves the spectrum. In the Pauli coordinates, it rotates the vector \(w\).
-
-## 3. Worked example A — The complex-plane reference flow
-
-The implemented Python baseline uses
-
-\[
-\dot z=i\omega z,
-\qquad
-z(t)=z(0)e^{i\omega t}.
-\]
-
-Choose the initial complex value
-
-\[
-z(0)=3+4i,
-\]
-
-angular velocity \(\omega=2\) radians per second, and elapsed time \(t=0.25\) seconds.
-
-The rotation angle is
-
-\[
-\theta=\omega t=0.5\text{ radians}.
-\]
-
-Therefore
-
+For (z(0)=3+4i), (omega=2) rad/s and (t=0.25) s, the angle is (0.5) rad and
 \[
 z(t)=(3+4i)(\cos0.5+i\sin0.5)
+\approx0.7150+4.9486i.
 \]
+The magnitude remains (5). Applying the inverse angle returns the initial value. This is standard complex rotation, implemented in `complex_flow.py`.
 
-and numerically
+Run:
+```bash
+python -m pytest tests/test_complex_flow.py
+```
 
+## 4. Worked example B — Matrix transport
+
+For a rotation through angle (	heta) about the (z)-axis,
 \[
-z(t)\approx0.7150+4.9486i.
+U=\begin{pmatrix}e^{-i\theta/2}&0\\0&e^{i\theta/2}\end{pmatrix}.
 \]
-
-The initial magnitude is
-
-\[
-|z(0)|=\sqrt{3^2+4^2}=5.
-\]
-
-The evolved magnitude is also 5, up to floating-point rounding. Applying the inverse rotation, which uses angle \(-0.5\), returns approximately \(3+4i\).
-
-**What this example demonstrates:** a continuous transformation can be computed in closed form, preserve a known quantity, and be reversed when its parameters are known.
-
-**What it does not demonstrate:** a new equation, a difficult inverse problem, a physical oloid simulation, or a cryptographic security property. This is standard complex rotation and is included as a software reference test.
-
-## 4. Worked example B — Matrix transport under a prescribed rotation
-
-Consider a body whose orientation rotates about the vertical axis at constant angular speed \(\omega=2\) radians per second. Over \(0.25\) seconds, its orientation changes by \(\theta=0.5\) radians.
-
-With the standard Pauli convention, the SU(2) lift is
-
-\[
-U=
-\begin{pmatrix}
-e^{-i\theta/2}&0\\
-0&e^{i\theta/2}
-\end{pmatrix}.
-\]
-
-Choose the initial internal matrix
-
-\[
-X_0=\sigma_1=
-\begin{pmatrix}0&1\\1&0\end{pmatrix}.
-\]
-
-The transported matrix is
-
+With (X_0=\sigma_x),
 \[
 X_1=UX_0U^\dagger
-=\cos\theta\,\sigma_1+\sin\theta\,\sigma_2.
+=\cos\theta\,\sigma_x+\sin\theta\,\sigma_y.
 \]
+At (	heta=0.5), the off-diagonal entries are (e^{\mp i0.5}). The eigenvalues remain (+1,-1). This is the standard SU(2) adjoint action, not a new algebra.
 
-For \(\theta=0.5\),
+The API is in `transport.py`; tests are in `tests/test_algebra_transport.py`.
 
+## 5. Worked example C — Segment-contact twist
+
+For a horizontal support plane, choose the reference orientation (R_y(-\pi/4)), and translate the body vertically until the support gap is zero. The support face is a segment with endpoints (x_0,x_1). Let
 \[
-X_1\approx
-\begin{pmatrix}
-0&0.8776-0.4794i\\
-0.8776+0.4794i&0
-\end{pmatrix}.
+\hat d=\frac{x_1-x_0}{\|x_1-x_0\|},\qquad \omega_s=\hat d.
 \]
-
-Applying \(U^\dagger\) on the left and \(U\) on the right recovers \(X_0\).
-
-The trace, determinant and eigenvalues are unchanged. In this example, the eigenvalues remain \(+1\) and \(-1\).
-
-**What this example demonstrates:** the internal matrix co-rotates with a prescribed spatial orientation, and the transformation has an explicit inverse.
-
-**What it does not demonstrate:** that the oloid itself follows this constant-speed path. A physical rolling path must be obtained from the body's contact geometry and mechanical assumptions. The equation is a standard unitary-conjugation flow, also a special case of an isospectral commutator flow.
-
-## 5. Worked example C — What no-slip means for a rolling body
-
-Let the supporting plane be fixed, with unit normal \(n\). A body point \(b\) has world position
-
+Then
 \[
-x_b(t)=R(t)b+p(t).
+v_s=-\omega_s\times x_0.
 \]
+The complete segment is instantaneously no-slip. Because both endpoints lie in the horizontal plane, (omega_s) is horizontal and (v_s) is vertical.
 
-Under the spatial-twist convention, its instantaneous velocity is
+Run the reproducible implementation:
+```bash
+python examples/segment_contact_twist.py
+```
+This is an instantaneous kinematic example, not a force-driven simulation. The proof is Proposition 1 in `research/SABNAM_CONTACT_REDUCED_THEORY.md`.
 
+## 6. Worked example D — Contact-axis winding
+
+For a closed planar unit-vector loop (hat d(t)), define
 \[
-\dot x_b=\omega_s\times x_b+v_s.
+W=\frac1{2\pi}\int n\cdot(\hat d\times\dot{\hat d})\,dt\in\mathbb Z.
 \]
+A counterclockwise unit circle has (W=+1); the reversed loop has (W=-1); a contractible loop has (W=0).
 
-For ideal no-slip rolling, every material point that is instantaneously in contact with the plane must have zero velocity relative to the plane:
+Run:
+```bash
+python examples/contact_axis_winding.py
+```
 
+This example uses a synthetic circle in the support plane to demonstrate the API. It is **not** claimed to be a physically realized oloid rolling path. Whether nonzero winding is reachable under the full oloid constraints is an open theorem/experiment.
+
+The sampled implementation rejects open curves, nonplanar axes, zero vectors and antipodal adjacent samples. Sampling must be sufficiently dense to avoid aliasing.
+
+## 7. What the internal matrix remembers — and what it cannot remember
+
+The matrix state evolves only through orientation:
 \[
-v_s+\omega_s\times(Rb+p)=0,
-\qquad b\in C_t.
+X(T)=U(T)X(0)U(T)^\dagger.
 \]
+Consequently, if the orientation returns to its initial value, then (X) returns to its initial value. Translation and the detailed contact-axis path are not stored in (X). This endpoint-factorization result is proved in the contact-reduced theory.
 
-Here \(C_t\) is the actual contact set in body coordinates. Non-penetration and contact determine that set from the shape and pose.
+The winding number is a separate path descriptor. It does not modify (X), and it is not a cryptographic key or hardness measure.
 
-This equation is a general rigid-body kinematic condition. It is not enough on its own to determine the motion. A complete physical prediction also requires the correct contact geometry, initial conditions, mass distribution, forces, gravity, and a consistent mechanical model.
+## 8. Current software map
 
-For the oloid, published work already analyzes horizontal-plane rolling and its no-slip constraints. SABNAM must reproduce that known model before attempting a new coupling.
+| Module | Functionality |
+|---|---|
+| `complex_flow.py` | Complex scalar rotation and inverse |
+| `algebra.py` | Complex 2×2 matrix operations and Pauli coordinates |
+| `transport.py` | SU(2) lifts, conjugation, inverse and constant-rate transport |
+| `geometry.py` | Oloid support geometry, gap and instantaneous no-slip kinematics |
+| `rolling.py` | Contact-face classification, no-slip twist, published trajectory formulas and contact-axis winding |
+| `examples/segment_contact_twist.py` | Instantaneous segment-contact worked example |
+| `examples/contact_axis_winding.py` | Synthetic planar winding example |
 
-## 6. What the current model is useful for
+Run the complete suite:
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest
+```
 
-At this stage, the reference construction can support:
+## 9. Scientific status
 
-- learning and checking how rigid-body pose and internal matrix data can be represented together;
-- deriving and testing coordinate conventions for rotations;
-- verifying inverse transport along a known path;
-- checking standard invariants under unitary conjugation;
-- building a future numerical framework once the physical rolling path is properly specified;
-- identifying limitations that a future model would need to address.
+**Proved for the stated model:** segment-contact twist reduction; endpoint factorization of orientation-only conjugation; integer and homotopy invariance of the winding number for closed planar axis loops.
 
-These are research and educational uses, not claims of a validated new application.
+**Reproduced from prior literature:** oloid contact-point separation and published contact trajectories.
 
-## 7. What is not implemented yet
+**Implemented and tested:** reference algebra, transport, contact geometry, instantaneous constraints and sampled winding diagnostic.
 
-The current Python package implements only the scalar complex-rotation reference flow. It does not yet implement the matrix example, the \(SE(3)\) pose evolution, the oloid contact set, or a rolling solver.
+**Still open:** reachability of nonzero winding by a physical oloid; force-driven dynamics; contact transitions; a genuinely novel law or theorem; independent review.
 
-The equations for matrix transport are documented mathematically but are not yet exposed as tested software APIs. The worked matrix example above is an analytic derivation, not a report of a package execution.
+## 10. Intended use and prohibited inference
 
-## 8. The next meaningful research question
+The package is useful for mathematical education, reproducible kinematic experiments and research into contact geometry. It is not a validated cryptographic primitive. Reversibility, matrix invariants and winding numbers do not imply computational hardness or post-quantum security. Do not use SABNAM to protect real data.
 
-The reference matrix action depends only on orientation. It does not use the oloid's actual contact curve, contact point, translation, or no-slip geometry to drive the internal state. Its closed-loop matrix transport is trivial because the two possible SU(2) lifts differ only by a sign, which disappears under conjugation.
+## 11. Reading order
 
-The next research question is therefore:
-
-**Can the oloid's exact contact geometry define a principled internal-state transport that has a mathematically meaningful property not reducible to standard rigid-body kinematics, group representations, or known matrix flows?**
-
-A candidate must be derived from explicit geometric or physical assumptions, compared with prior work, and proved or refuted. No arbitrary coupling term should be introduced merely to make the equation look new.
-
-## 9. Reading order
-
-1. Read the repository README for the project overview and status.
-2. Read Step 1 for the reference body and state space.
-3. Read Step 2 for the matrix algebra and rotation action.
-4. Read Step 3 for the time-dependent transport and invariant proof.
-5. Read the literature and novelty audit before proposing a new law.
-6. Use the research notebook to record assumptions, failed ideas, experiments and proofs.
-
-## 10. Final interpretation
-
-SABNAM currently provides a structured way to ask a research question. It has a precise reference state, a standard internal algebra, and a reversible transport rule for prescribed orientation paths. The value of the project will depend on whether the next phase discovers and proves something that the established theories do not already provide.
+1. `README.md`
+2. `research/MATHEMATICAL_STEP_1_STATE_SPACE.md`
+3. `research/MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md`
+4. `research/MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md`
+5. `research/SABNAM_CONTACT_REDUCED_THEORY.md`
+6. `docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md`
+7. `research/LITERATURE_AND_NOVELTY_AUDIT.md`
