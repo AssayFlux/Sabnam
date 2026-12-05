@@ -213,3 +213,10 @@ The repository includes `CITATION.cff` and `.zenodo.json`. Do not invent a DOI. 
 ## License and authorship
 
 MIT License. SABNAM is authored by **Md Safarujjaman** and maintained in the AssayFlux repository namespace. Third-party mathematical results remain attributable to their original sources.
+
+
+## M1–M5 mathematical resolution
+
+The coordinated M1–M5 analysis is documented in [SABNAM M1–M5 Mathematical Resolution](research/SABNAM_M1_M5_MATHEMATICAL_RESOLUTION.md). It classifies established mathematics, proves the endpoint-factorization limitation of the current transport, derives a conditional connection/curvature framework for path-dependent transport, and establishes conditional existence, uniqueness, stability and invariant results.
+
+**Important:** the connection framework is not yet a physical oloid coupling. The current assumptions do not select a unique connection, so no arbitrary contact term has been added to the implementation. The mathematical resolution is complete for the stated reference model; physical derivation, full hybrid contact dynamics and independent validation remain open.
