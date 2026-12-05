@@ -6,10 +6,11 @@
 - `PUBLICATION_READINESS_CHECKLIST.md` — proof, novelty, mechanics, reproducibility and submission gates.
 - `references.bib` — BibTeX records for the principal oloid, geometric-mechanics and rigid-body references.
 - `../research/EIGHT_GATE_COMPLETION_DOSSIER.md` — consolidated status and proof obligations for the eight outstanding research gates.
+- `../research/REGULARIZED_CONTACT_MODEL_AND_WELLPOSEDNESS.md` — equations, implementation scope, dissipation identity and global well-posedness proof for the compliant finite-site model.
 
 ## Manuscript status
 
-This is a research draft, not a journal-ready original-theory submission. It includes proofs for the stated support-face and no-slip propositions, a signed two-contact continuation, a branch-specific full-cycle zero-winding result, conditional contact-energy propositions, and reproducible computational checks. The novelty of these results has not been established against the full geometric-mechanics and rolling literature.
+This is a research draft, not a journal-ready original-theory submission. It includes proofs for the stated support-face and no-slip propositions, a signed two-contact continuation, a branch-specific full-cycle zero-winding result, conditional contact-energy propositions, and a global existence-and-uniqueness theorem for the selected regularized compliant finite-site ODE. The latter does not establish well-posedness for rigid set-valued Coulomb impacts. The novelty of these results has not been established against the full geometric-mechanics and rolling literature.
 
 The repository README is maintained as a Vancouver-style scientific paper summary. The manuscript and README must use consistent definitions, frame conventions, assumptions, reference numbering and research-status claims.
 
