@@ -95,6 +95,11 @@ def test_extended_pose_integrator_crosses_endpoint_with_both_contacts_sticking(m
         for residual in pair
     ) < 2e-8
     assert max(abs(value-trajectory.energy[0]) for value in trajectory.energy) < 2e-9
+    assert len(trajectory.normal_reactions) == len(trajectory.time)
+    assert len(trajectory.minimum_friction_coefficient) == len(trajectory.time)
+    assert min(min(pair) for pair in trajectory.normal_reactions) > 0.0
+    assert all(math.isfinite(value) and value >= 0.0
+               for value in trajectory.minimum_friction_coefficient)
     for quat in trajectory.orientation_body_to_world:
         assert sum(value*value for value in quat) == pytest.approx(1.0, abs=2e-14)
 
