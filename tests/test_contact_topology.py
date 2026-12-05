@@ -1,7 +1,7 @@
 import math
 import pytest
 
-from sabnam import contact_axis_winding_number
+from sabnam import contact_axis_winding_number, oloid_contact_axis_direction
 
 
 def _circle_samples(turns=1, count=64, reverse=False):
@@ -58,3 +58,26 @@ def test_contact_axis_winding_number_accepts_rotated_support_plane():
                for k in range(64)]
     samples.append(samples[0])
     assert contact_axis_winding_number(samples, plane_normal=(1.0,0.0,0.0)) == 1
+
+
+@pytest.mark.parametrize("theta", [
+    -2*math.pi/3, -2.0, -1.0, -0.25, 0.0, 0.25, 1.0, 2.0, 2*math.pi/3
+])
+def test_published_oloid_contact_axis_has_positive_second_component(theta):
+    axis = oloid_contact_axis_direction(theta)
+    assert math.sqrt(sum(v*v for v in axis)) == pytest.approx(1.0)
+    assert axis[1] > 0.0
+    assert axis[2] == pytest.approx(0.0)
+
+def test_published_oloid_contact_axis_full_parameter_cycle_has_zero_winding():
+    count = 256
+    axes = [oloid_contact_axis_direction(
+        -2*math.pi/3 + (4*math.pi/3)*k/count
+    ) for k in range(count+1)]
+    assert axes[0] == pytest.approx(axes[-1], abs=1e-12)
+    assert contact_axis_winding_number(axes) == 0
+
+def test_published_oloid_contact_axis_scales_independently_of_radius():
+    a = oloid_contact_axis_direction(0.8, radius=1.0)
+    b = oloid_contact_axis_direction(0.8, radius=7.0)
+    assert a == pytest.approx(b)
