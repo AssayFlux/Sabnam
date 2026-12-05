@@ -102,3 +102,19 @@ def test_published_ground_contact_trajectories_reject_endpoints_and_out_of_range
         oloid_contact_trajectories(2*math.pi/3)
     with pytest.raises(ValueError):
         oloid_contact_trajectories(-math.pi)
+
+
+def test_segment_twist_is_tangent_angular_and_normal_linear():
+    rotation = _ry(-math.pi/4)
+    translation = _contact_translation(rotation)
+    face = classify_oloid_contact_face(rotation, translation)
+    b0, b1 = face.body_generators
+    world0 = tuple(mat_vec(rotation, b0)[i] + translation[i] for i in range(3))
+    world1 = tuple(mat_vec(rotation, b1)[i] + translation[i] for i in range(3))
+    d = tuple(world1[i]-world0[i] for i in range(3))
+    omega = tuple(v/norm(d) for v in d)
+    result = oloid_rolling_constraint(omega, rotation, translation)
+    # For the horizontal support plane, omega is horizontal and v is vertical.
+    assert omega[2] == pytest.approx(0.0, abs=1e-8)
+    assert result.spatial_linear_velocity[0] == pytest.approx(0.0, abs=1e-8)
+    assert result.spatial_linear_velocity[1] == pytest.approx(0.0, abs=1e-8)
