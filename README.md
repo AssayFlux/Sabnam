@@ -22,7 +22,7 @@ The working `Alpha` branch currently contains:
 - an endpoint-factorization result showing what the matrix state cannot remember;
 - a sampled contact-axis winding-number diagnostic for closed planar loops;
 - a general Newton–Euler acceleration layer driven by supplied external wrenches;
-- a one-coordinate Lagrangian model for two uniform thin disks, with an explicit mass tensor, reduced acceleration and fixed-step RK4 integration.
+- one-coordinate Lagrangian models for both a two-uniform-thin-lamina assembly and a uniform-density solid convex-hull oloid, with analytic reduced inertia and fixed-step RK4 integration.
 
 The components are established mathematics assembled into a reproducible research baseline. No new algebra, novel physical law, cryptographic hardness result or post-quantum security claim is made.
 
@@ -131,7 +131,7 @@ This is the standard degree of a circle map applied to the contact axis, not a n
 | `transport.py` | SU(2) rotation lifts, conjugation, inverse and constant-angular-velocity transport |
 | `geometry.py` | Oloid support minimum, contact gap, no-slip residual and instantaneous pose kinematics |
 | `rolling.py` | Contact-face classification, no-slip twist, published contact benchmarks, contact-axis direction and winding diagnostics |
-| `dynamics.py` | Newton–Euler acceleration, contact-wrench aggregation, sticking residuals, thin-lamina inertia, reduced one-coordinate Lagrangian and RK4 integrator |
+| `dynamics.py` | Newton–Euler baseline, contact-wrench aggregation, thin-lamina and homogeneous-solid inertia, reduced Lagrangians and RK4 integrators |
 
 ## Install and test
 
@@ -182,7 +182,7 @@ Reversibility does not imply computational hardness. SABNAM must not be used to 
 - `research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md` — support-face theorem and no-slip proof.
 - `research/SABNAM_CONTACT_REDUCED_THEORY.md` — consolidated definitions, segment-twist proposition, matrix endpoint theorem and contact-axis winding result.
 - `research/SABNAM_NEWTON_EULER_BASELINE.md` — force/torque balance, inertia-frame conventions and contact-solver limitations.
-- `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md` — derived one-coordinate ideal-rolling model under a two-uniform-thin-lamina mass assumption.
+- `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md` — reduced one-coordinate models for thin laminae and the homogeneous solid convex hull, with explicit prior-art attribution.
 - `docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md` — Mermaid diagrams of the model and dependencies.
 - `research/IMPLEMENTATION_TRACEABILITY.md` — equations-to-code-to-tests map.
 - `research/LITERATURE_AND_NOVELTY_AUDIT.md` — preliminary prior-work comparison.
