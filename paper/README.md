@@ -25,3 +25,6 @@ The repository README is maintained as a Vancouver-style scientific paper summar
 7. Keep the eight-gate dossier synchronized with any change in solver scope, physical model, theorem status or security claim.
 
 The manuscript intentionally avoids claiming experimental validation, a new general mathematical invariant, cryptographic hardness or post-quantum security.
+
+
+- [Step 1 mechanics and numerical engine completion record](../research/STEP_1_MECHANICS_COMPLETION.md)
