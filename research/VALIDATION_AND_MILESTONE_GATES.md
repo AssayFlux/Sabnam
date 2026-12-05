@@ -64,10 +64,10 @@ The current package contains:
 - fixed-step RK4 integration on the original open branch and on an extended signed two-contact chart;
 - quaternion and centre-of-mass pose reconstruction through the signed chart endpoints;
 - recorded two-contact support gaps and no-slip residuals on the extended pose trajectory;
-- instantaneous two-contact reaction reconstruction on the original open branch, with a one-parameter self-stress split and a minimum Coulomb-friction demand diagnostic;
-- a finite positive reduced metric and signed support-normal/contact-point continuation across the square-root chart endpoints.
+- instantaneous two-contact reaction reconstruction on both the original theta branch and the signed chi branch, with analytic angular acceleration, a one-parameter self-stress split and a minimum Coulomb-friction demand diagnostic;
+- a finite positive reduced metric, its analytic derivative and signed support-normal/contact-point continuation across the square-root chart endpoints.
 
-These are not a general force-driven 3D contact solver. The extended chart continues the same two-segment support face onto its signed sheet; it does not switch to point contact. The code does not yet integrate a complementarity problem with unilateral gaps, contact activation/deactivation, impacts, slip/stick switching, or a distributed segment traction law. The continuation is now explicit and tested at the kinematic/reduced-Lagrangian level, but force feasibility across the extended path has not yet been established.
+These are not a general force-driven 3D contact solver. The extended chart continues the same two-segment support face onto its signed sheet; it does not switch to point contact. The code does not yet integrate a complementarity problem with unilateral gaps, contact activation/deactivation, impacts, slip/stick switching, or a distributed segment traction law. The continuation is explicit and tested at the kinematic/reduced-Lagrangian level. A regular instantaneous reaction/friction diagnostic now evaluates selected states on the signed branch; tests check analytic metric derivatives, force/moment closure and its scalar friction minimizer against an independent 1001-point grid. This does not prove continuous contact persistence or establish feasibility over every extended trajectory.
 
 ## 6. Current automated validation
 
@@ -104,7 +104,7 @@ The CI result and exact test count must be read from the latest workflow run for
 ### M4 — Close unilateral contact and friction transitions
 **Exit gate:** a mathematically specified hybrid/contact-complementarity model handles positive gap, positive normal force, complementarity, Coulomb friction, impacts and transition reset maps; independent convergence tests pass.
 
-**Status:** partially advanced. The square-root endpoint has been resolved as a signed continuation of the same two-contact segment branch. The extended reduced Lagrangian and reconstructed pose now pass tests for support-face equality, contact gaps, both no-slip residuals, energy and refinement. This is not a point-contact mode switch. The instantaneous minimum-friction diagnostic remains limited to the original open theta chart, and there is still no time-dependent complementarity, impact or stick-slip solver.
+**Status:** partially advanced. The square-root endpoint has been resolved as a signed continuation of the same two-contact segment branch. The extended reduced Lagrangian and reconstructed pose pass tests for support-face equality, contact gaps, both no-slip residuals, energy and refinement. A regular instantaneous reaction/friction diagnostic now evaluates selected states on the signed branch; tests check analytic metric derivatives, force/moment closure and its scalar friction minimizer against an independent 1001-point grid. This is not a point-contact mode switch. There is still no time-dependent complementarity, impact or stick-slip solver, and pointwise positive reactions do not prove contact persistence over an entire trajectory.
 
 ### M5 — Independent numerical/experimental validation
 **Exit gate:** a reproducible independent simulation or measured trajectory with known mass properties, contact/friction parameters and uncertainty; report position, orientation, speed, force and energy errors.
