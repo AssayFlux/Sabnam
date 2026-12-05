@@ -206,33 +206,47 @@ The next research phase should reproduce known oloid rolling results, formulate 
 
 ## 12. Contact-reduced propositions and winding descriptor (2026-12-05 update)
 
-The current Alpha theory adds three precise results, with an explicit distinction between derivation for this model and mathematical novelty.
+The current Alpha theory adds several precise results. Each is classified below by its proof status and its relation to prior mathematics.
 
 ### 12.1 Segment-contact twist reduction
 
-For a straight contact segment (x(s)=x_0+sd) in a plane with normal (n), pointwise no-slip is equivalent to
-[
-omega_s=
-uhat d,qquad v_s=-
-uhat d	imes x_0.
-]
-It follows that (omega_scdot n=0) and (v_sparallel n). The proof is elementary subtraction of endpoint constraints plus affine interpolation along the segment. The oloid literature already describes two-point contact and angular-velocity alignment with the contact line. The present statement is a compact twist-space formulation, not a priority claim.
+Let \(x(s)=x_0+s d\), \(0\le s\le1\), be a nondegenerate contact segment in a plane with unit normal \(n\). The spatial no-slip condition is
+\[
+v_s+\omega_s\times x(s)=0.
+\]
+Subtracting the endpoint equations gives \(\omega_s\times d=0\), so
+\[
+\omega_s=\nu\hat d,\qquad
+v_s=-\nu\hat d\times x_0,\qquad
+\hat d=d/\|d\|.
+\]
+Because \(x_0,d\) lie in the support plane, \(\omega_s\cdot n=0\) and \(v_s\) is parallel to \(n\). This is an exact formulation of standard rigid-body kinematics for the known two-point contact mode; no priority claim is made.
 
 ### 12.2 Endpoint factorization of matrix transport
 
-The existing (SU(2)) conjugation state depends only on the endpoint relative orientation; the lift sign is removed by conjugation. Therefore it cannot encode the detailed contact path. This is a standard representation-theoretic consequence, not a new holonomy result.
+The existing \(SU(2)\) conjugation state depends only on the endpoint relative orientation; the lift sign is removed by conjugation. Therefore it cannot encode the detailed contact path. This is a standard representation-theoretic consequence, not a new holonomy result.
 
 ### 12.3 Contact-axis winding
 
-For a closed nondegenerate contact-axis curve in a fixed support plane, the unit axis defines a map (S^1	o S^1). The integral
-[
-W=rac{1}{2pi}int ncdot(hat d	imesdot{hat d}),dt
-]
-is its integer degree. The integer and homotopy invariance are standard facts about the degree of circle maps. SABNAM applies this descriptor to the oloid contact axis and implements a sampled estimator. The published Kuleshov horizontal-plane contact-axis branch is proved in the current theory note to have zero winding for every closed path within its image, because its second component remains strictly positive. Whether other initial conditions, contact-mode transitions or different rolling branches can realize nonzero winding is not established.
+For a closed nondegenerate contact-axis curve in a fixed support plane, the unit axis defines a map \(S^1\to S^1\). Its winding number is
+\[
+W=\frac{1}{2\pi}\int_0^T
+n\cdot(\hat d\times\dot{\hat d})\,dt\in\mathbb Z.
+\]
+The integer and homotopy invariance are standard facts about the degree of circle maps. SABNAM applies this descriptor to the oloid contact axis and implements a sampled estimator.
+
+The published Kuleshov horizontal-plane branch has zero winding for every closed path within its image, because the second component of its contact-axis vector remains strictly positive. The current signed two-contact continuation has a separate full-cycle zero-winding calculation in Section 18 below. Neither result classifies all possible initial conditions, contact-mode transitions, arbitrary support surfaces or perturbed/slipping trajectories.
 
 ### 12.4 Related geometric-mechanics literature
 
-Marsden and Koon's work on the geometric structure of nonholonomic mechanics develops the distribution/constraint and reduction viewpoint for rolling systems. This is directly relevant to any future claim that the oloid's admissible twists define a novel distribution, connection or holonomy. See J. E. Marsden and W. S. Koon, “The Geometric Structure of Nonholonomic Mechanics,” *Proceedings of the 36th IEEE Conference on Decision and Control* (1997), pp. 4856–4862: https://www.cds.caltech.edu/~koon/papers/cdc_97.pdf.
+Geometric phase and nonholonomic reconstruction are established frameworks for constrained locomotion and rigid-body motion. Kelly and Murray formulate robotic locomotion using the geometric phase associated with a connection on a principal bundle [1]. Montgomery derives a geometric-plus-dynamic phase formula for the spatial rotation of a free rigid body over a closed body-angular-momentum cycle [2]. Koon and Marsden develop the geometric structure of nonholonomic mechanics [3].
+
+These sources are directly relevant to any future claim that the oloid's admissible twists define a novel distribution, connection or holonomy. Any new result must be expressed in the appropriate configuration bundle and compared with the standard reconstruction equation.
+
+References:
+1. S. D. Kelly and R. M. Murray, “Geometric phases and robotic locomotion,” *Journal of Robotic Systems* 12(6), 417–431 (1995), DOI: 10.1002/rob.4620120607. https://doi.org/10.1002/rob.4620120607.
+2. R. Montgomery, “How much does the rigid body rotate? A Berry’s phase from the 18th century,” *American Journal of Physics* 59(5), 394–398 (1991), DOI: 10.1119/1.16514. https://doi.org/10.1119/1.16514.
+3. J. E. Marsden and W. S. Koon, “The Geometric Structure of Nonholonomic Mechanics,” *Proceedings of the 36th IEEE Conference on Decision and Control* (1997), pp. 4856–4862. https://www.cds.caltech.edu/~koon/papers/cdc_97.pdf.
 
 Kuleshov et al. (2011) explicitly report that the oloid's no-slip constraints are integrable and the horizontal-plane system is essentially holonomic. Any reachability or winding analysis must start by reconciling with their reduction and analytic contact trajectories: https://nd.ics.org.ru/nd1104006/.
 
@@ -242,36 +256,27 @@ Kuleshov et al. (2011) explicitly report that the oloid's no-slip constraints ar
 |---|---|---|
 | Segment twist reduction | Proved for stated contact model | Direct consequence of known kinematics; not claimed novel |
 | Angular/linear twist plane decomposition | Proved corollary | Not claimed novel |
-| Matrix endpoint factorization | Proved consequence of SU(2) conjugation | Standard |
-| Contact-axis winding number | Standard degree of (S^1	o S^1) | Application to this contact axis; no new topology claimed |
-| Reachable winding classes for physical oloid rolling | Open | Potential research contribution if a new classification is proved |
+| Matrix endpoint factorization | Proved consequence of \(SU(2)\) conjugation | Standard |
+| Contact-axis winding number | Standard degree of \(S^1\to S^1\) | Application to this contact axis; no new topology claimed |
+| Published-branch zero winding | Derived from Kuleshov contact formulas | Branch-specific corollary; no priority claim |
+| Full signed-cycle zero winding | Derived from signed contact frame and no-slip lift | Branch-specific corollary; compare with geometric phase/holonomy theory |
+| Reachable winding classes for physical oloid rolling | Open | Potential contribution only if a new classification is proved |
 
-The next genuine novelty gate is a rigorous reachability theorem or counterexample for contact-axis winding under the complete oloid rolling equations, with exact frame conventions and comparison to Kuleshov et al. (2011). Until that is complete, the project must be described as a formal reference theory built from established mathematics.
-
-
-## 13. Zero-winding corollary from the published contact trajectories
-
-The published Kuleshov contact coordinates (A(\theta),B(\theta)) define a planar contact-axis vector (D=B-A) over the complete one-cycle parameter interval. Direct subtraction gives
-[
-D_y=\frac{R\sqrt3}{9}\left(7+2\sec^2\frac\theta2-8\sin^2\frac\theta2\right).
-]
-Writing (u=\sin^2(\theta/2)\in[0,3/4]), the bracket is (f(u)=7+2/(1-u)-8u), whose minimum is 7 at (u=1/2). Thus (D_y\ge7R\sqrt3/9>0). The endpoints coincide in direction, so the complete contact-axis loop lies in an open semicircle and has winding zero.
-
-This is a derivation from Kuleshov et al.'s published equations, not a new trajectory law. The paper already provides the trajectory formulas and the constant (AB=R\sqrt3); the current repository adds a compact positivity-bound and degree argument. No priority claim is made. See Kuleshov et al. (2011), pp. 831–834: https://doi.org/10.20537/nd1104006.
-
-The result is limited to that one-cycle parameter branch. It does not classify all possible initial conditions, contact-mode transitions, arbitrary support surfaces or perturbed/slipping trajectories. A broader reachability theorem remains a research target.
-
+The next genuine novelty gate is a rigorous reachability theorem or counterexample for contact-axis winding under the complete oloid rolling equations, with exact frame conventions and comparison to Kuleshov et al. (2011), Kelly–Murray geometric phases, and nonholonomic reconstruction theory.
 
 ## 13. Reduced one-coordinate dynamics and prior simulation
 
-Kuleshov, Hubbard, Peterson and Gede's ENOC 2011 paper, “Motion of the Oloid-toy,” reports a one-degree-of-freedom rolling model with conserved energy and a generalized-speed waveform that changes qualitatively with initial speed. This is prior art relevant to any reduced Lagrangian or speed-profile claim. The new SABNAM thin-lamina calculation derives a candidate generalized inertia under an explicitly declared two-uniform-lamina mass distribution, but has not yet been fitted to or compared quantitatively with the published speed plot. It is not claimed to reproduce or improve the authors' dynamics.
+Kuleshov, Hubbard, Peterson and Gede's ENOC 2011 paper, “Motion of the Oloid-toy,” reports a one-degree-of-freedom rolling model with conserved energy and a generalized-speed waveform that changes qualitatively with initial speed. This is prior art relevant to any reduced Lagrangian or speed-profile claim.
 
-The ENOC source states the two-contact angular-velocity alignment and the one-degree-of-freedom rolling setup, and its dynamics section reports the qualitative speed-waveform observation. The journal article separately provides the analytic contact parameterization and support-plane geometry. References:
-- Kuleshov et al., “Motion of the Oloid-toy,” ENOC 2011 proceedings: https://istina.fnkcrr.ru/download/9649068/1uYAqh%3AwJXo4KRDp1SghqmJAA6senpAi1HbTWGC91raWUhBqMo/
-- Kuleshov et al., “Motion of the oloid on the horizontal plane,” *Russian Journal of Nonlinear Dynamics*, 7(4), 825–835 (2011), DOI: https://doi.org/10.20537/nd1104006
+The SABNAM thin-lamina calculation derives a candidate generalized inertia under an explicitly declared two-uniform-lamina mass distribution. The homogeneous-solid model uses the previously published inertia tensor of Huisman (2026). Neither mass model is claimed as a new oloid rolling law. The new signed coordinate continues the same two-contact support segment through its former square-root chart edge, but its unilateral feasibility is state-dependent: a low-speed gravity-driven sample has positive normal reactions, while a zero-gravity nonzero-speed sample requires a negative normal reaction.
 
-**Novelty consequence:** a one-coordinate energy equation for oloid rolling is not itself a novelty claim. The exact mass distribution, derivation, endpoint treatment, comparison against prior simulation, and any independently proved result must be made explicit.
+The ENOC Figure 3 observation is a qualitative prior-art benchmark. Its public PDF does not provide a machine-readable trajectory series, a full initial-condition table, or a complete parameter file for unambiguous quantitative reproduction. Therefore SABNAM does not claim a numerical reproduction of those waveforms.
 
+References:
+- Kuleshov et al., “Motion of the Oloid-toy,” ENOC 2011 proceedings, Figure 3: https://istina.fnkcrr.ru/download/9649068/1uYAqh%3AwJXo4KRDp1SghqmJAA6senpAi1HbTWGC91raWUhBqMo/
+- Kuleshov et al., “Motion of the oloid on the horizontal plane,” *Russian Journal of Nonlinear Dynamics*, 7(4), 825–835 (2011), DOI: https://doi.org/10.20537/nd1104006.
+
+**Novelty consequence:** a one-coordinate energy equation for oloid rolling is not itself a novelty claim. The exact mass distribution, derivation, endpoint treatment, unilateral feasibility, comparison against prior simulation, and any independently proved result must be made explicit.
 
 ## 14. Exact homogeneous-solid oloid inertia: prior art found
 
