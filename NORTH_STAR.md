@@ -116,7 +116,7 @@ As of 5 December 2026, the three-step reference model is documented:
 - Step 2 selects the established algebra \(M_2(\mathbb C)\) and its standard SU(2)-based rotation action.
 - Step 3 derives the prescribed-path unitary-conjugation transport and audits its inverse and standard invariants.
 
-The current Alpha package implements complex and matrix algebra, SU(2) transport, analytic oloid support geometry, point/segment no-slip kinematics, a Newton–Euler acceleration evaluator for supplied external wrenches, and a reduced one-coordinate gravity-driven model for two uniform thin disks. It does not yet solve general 3D contact reactions, friction or contact-mode transitions, and it contains no validated novel internal-state law.
+The current Alpha package implements complex and matrix algebra, SU(2) transport, analytic oloid support geometry, point/segment no-slip kinematics, a Newton–Euler acceleration evaluator for supplied external wrenches, and reduced one-coordinate gravity-driven models for both two uniform thin disks and the homogeneous solid convex-hull oloid (using the published 2026 inertia tensor). It does not yet solve general 3D contact reactions, friction or contact-mode transitions, and it contains no validated novel internal-state law.
 
 A targeted literature audit has identified prior work on oloid geometry and rolling, the SU(2)-SO(3) representation, rigid-body twists and isospectral matrix flows. The reference equations are not claimed as original mathematical discoveries.
 
