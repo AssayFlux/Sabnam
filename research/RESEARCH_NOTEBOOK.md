@@ -266,3 +266,72 @@ For a fixed plane with unit normal \(n\), non-penetration requires \(n·(Rb+p)\g
 The three-step reference construction is now specified. Its dynamics and invariants are standard mathematics. No original SABNAM theorem, new invariant, or cryptographic hardness result has been established. The next research phase is to reproduce known oloid rolling kinematics and investigate whether a rigorously motivated contact-dependent coupling yields a genuinely new result.
 
 See [Step 3 specification](MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md) for the full derivation, proof, assumptions, limitations, verification plan and references.
+
+
+---
+
+## Entry 004 — Repository, documentation and literature audit
+
+**Date:** 2026-12-05  
+**Branch:** main  
+**Author:** Md Safarujjaman  
+**Status:** Targeted audit completed; broader literature review remains open
+
+### 1. Purpose
+
+Audit the public repository for mathematical consistency, documentation accuracy, software/documentation alignment, reproducibility and novelty boundaries. Improve the front page so a new reader can understand what SABNAM studies, how the reference model works, what the current software implements and what remains research.
+
+### 2. Repository findings
+
+- Package metadata identifies the project as sabnam-math, import package sabnam, version 0.1.0, Python 3.10+ and MIT licensed.
+- The current public API exports the scalar complex-rotation function and its inverse.
+- The observed test module contains five tests for the closed form, magnitude preservation, inverse recovery, negative-time evolution and non-finite parameters.
+- The GitHub Actions workflow is configured for Python 3.10–3.13 and distribution building on Python 3.12.
+- The workflow run associated with the audited main-branch commit completed successfully.
+- Matrix transport, oloid geometry and physical rolling are documented mathematically but are not implemented in the Python package.
+
+### 3. Literature findings
+
+The targeted source review identified prior work on:
+- oloid geometry and explicit rolling development (Dirnböck and Stachel, 1997);
+- horizontal-plane oloid motion and integrable no-slip constraints (Kuleshov, Hubbard, Peterson and Gede, 2011);
+- designed rolling bodies and prescribed pathways (Sobolev et al., 2023);
+- the SU(2)-SO(3) adjoint representation;
+- SE(3) spatial twists and rigid-body point velocities;
+- commutator/Lax equations and isospectral matrix flows.
+
+The Step 3 commutator evolution is a standard unitary-conjugation/isospectral flow. Its inverse and spectral invariants are established consequences, not original SABNAM discoveries.
+
+This search is preliminary, not exhaustive. No claim of comprehensive prior-art clearance is made.
+
+### 4. Documentation decisions
+
+The README was rewritten to:
+- explain the research question and three-step construction;
+- distinguish author-led research framing from established mathematics;
+- explain the current software scope;
+- state non-goals and novelty boundaries;
+- provide a repository map without embedded hyperlinks or code examples.
+
+New documents:
+- WORKED_EXAMPLES_AND_PURPOSE.md
+- LITERATURE_AND_NOVELTY_AUDIT.md
+- REPOSITORY_AUDIT_2026-12-05.md
+
+The research plan and preliminary note were reconciled with the current three-step reference construction.
+
+### 5. Worked examples
+
+A scalar example uses \(z_0=3+4i\), \(\omega=2\) rad/s and \(t=0.25\) s, giving \(z(t)\approx0.7150+4.9486i\), with magnitude 5 and inverse recovery.
+
+A matrix example rotates \(X_0=\sigma_1\) by a prescribed 0.5-radian rotation, giving \(X_1=\cos(0.5)\sigma_1+\sin(0.5)\sigma_2\). This is a standard analytic transport example, not a physical oloid trajectory or package execution.
+
+A contact example records the standard no-slip velocity condition for material points in the actual contact set. It does not determine the mechanical path.
+
+### 6. Current conclusion
+
+The repository now explains the three-step reference model and its limits more clearly. The current work is a coherent research formulation using established mathematics. An original oloid-dependent coupling or theorem has not yet been established.
+
+### 7. Next research action
+
+Reproduce the published oloid contact geometry and no-slip kinematics, with consistent frame conventions and numerical checks. Only then formulate a candidate contact-dependent internal transport law and compare it with known mechanics, connection/holonomy theory and matrix flows.
