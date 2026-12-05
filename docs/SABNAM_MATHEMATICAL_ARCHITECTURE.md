@@ -20,6 +20,7 @@ flowchart TD
     K --> L["Matrix state X(t) = U X0 U†"]
     F --> M["Closed contact-axis path"]
     M --> N["Winding number W in Z"]
+    N --> Z["Published one-cycle branch: W = 0"]
 ```
 
 ## 2. What each state remembers
@@ -50,7 +51,11 @@ flowchart TD
     G --> I["v is parallel to plane normal"]
 ```
 
-## 4. Evidence and maturity legend
+## 4. Published one-cycle winding result
+
+For the published Kuleshov parameter interval, the contact-axis vector has a strictly positive second coordinate, with lower bound (7R\sqrt3/9). The loop remains in an open semicircle and is therefore contractible; its winding number is zero. See Proposition 4 in the contact-reduced theory document. This result is specific to that one-cycle parameterization.
+
+## 5. Evidence and maturity legend
 
 - **Proved for the model:** written derivation with explicit assumptions.
 - **Implemented and tested:** code path has automated numerical tests.
@@ -58,6 +63,6 @@ flowchart TD
 - **Candidate descriptor:** mathematically defined, but physical reachability is open.
 - **Not established:** no claim should be made.
 
-## 5. Scope warning
+## 6. Scope warning
 
 The winding-number example uses a synthetic loop to demonstrate the API. The published Kuleshov one-cycle contact-axis branch is separately computed and proved to have zero winding because its second component remains strictly positive. The repository does not yet solve force-driven oloid dynamics, nor establish a new cryptographic primitive.
