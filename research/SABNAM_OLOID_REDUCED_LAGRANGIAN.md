@@ -182,7 +182,7 @@ The implementation evaluates A, A-prime, V and theta-double-dot, and integrates 
 
 ## 6. Singular endpoints and limitations
 
-As \(\theta\to\pm2\pi/3\), \(1+2\cos\theta\to0\), and both \(\kappa\) and \(A\) diverge in this coordinate chart. The implementation therefore rejects the endpoints rather than extrapolating through them. This is a coordinate/contact-branch boundary requiring a separate transition chart or a physically justified endpoint treatment.
+As \(\theta\to\pm2\pi/3\), \(1+2\cos\theta\to0\), and both \(\kappa\) and \(A\) diverge in the \(\theta\)-chart. This is not by itself a physical infinite-energy or infinite-angular-speed result: for finite conserved energy, \(\dot\theta=O(\sqrt{1+2\cos\theta})\), so the product \(\kappa\dot\theta\) can remain finite. The current integrators reject the endpoints rather than crossing a contact-branch boundary. A regularized coordinate or explicit contact-mode transition law is still required.
 
 The model still does not establish:
 - whether the thin-lamina model matches the mass distribution used in every published simulation;
@@ -263,3 +263,14 @@ P(c)={}&(4j_p-4j_\parallel+1)c^4
 Its derivative is implemented analytically. Substituting the thin-lamina coefficients recovers exactly the expression in Section 4; substituting the homogeneous-solid coefficients gives the solid-convex-hull reduced model. Both use the same published kinematic branch and gravitational potential, but have different generalized inertia and trajectories.
 
 **Prior-art boundary:** the homogeneous solid inertia tensor is not a SABNAM discovery. The reduced one-coordinate Lagrangian is a direct application of classical rigid-body kinetic energy and the published oloid kinematics. No novelty claim is made for either expression. The remaining scientific task is a reproducible quantitative comparison against an independently specified rolling simulation or experiment, including contact feasibility.
+
+
+### Endpoint asymptotic
+
+For a diagonal principal tensor \(MR^2\operatorname{diag}(j_p,j_\parallel,j_p)\), the generalized inertia has the leading asymptotic
+\[
+A(\theta)\sim MR^2\frac{3(4j_p+12j_\parallel+9)}
+{64(1+2\cos\theta)}
+\quad\text{as }\theta\to\pm2\pi/3.
+\]
+The coefficient is positive for both implemented mass models. The divergence belongs to the chosen generalized coordinate: finite energy implies the generalized rate tends to zero at the boundary while the physical spin magnitude \(\kappa|\dot\theta|\) may remain bounded. This asymptotic is now covered by a numerical regression test. It does not determine what contact mode follows the boundary.
