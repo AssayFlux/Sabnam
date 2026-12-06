@@ -394,3 +394,47 @@ The targeted review remains non-exhaustive. The oloid rolling/contact developmen
 The connection underdetermination result is an application of the standard affine-space theorem for connections: if A is a connection, then A+a is a connection for any ad(P)-valued one-form a. It prevents the current geometric data from selecting a unique coupling. It is not a new theorem in differential geometry.
 
 **Novelty verdict:** no original theorem is presently cleared. This audit is not exhaustive and does not replace independent peer review. The correct publication posture is a reproducible mathematical/computational study using established ingredients, with open questions stated explicitly.
+
+
+## 11. Equation-level overlap and publication positioning
+
+The source comparison should be read as a claim-boundary audit, not as a systematic review.
+
+### Oloid rolling equations
+
+Kuleshov, Hubbard, Peterson and Gede (2011) provide a one-parameter contact description, the fixed \\(R\\sqrt3\\) distance between the two ground-contact points, the collinearity of the angular-velocity vector with their joining segment, and explicit ground-plane contact trajectories. The SABNAM parameterization and trajectory functions are intended as reproductions of those published expressions. Their presence is useful for regression and reproducibility, but it prevents presenting the constant segment length, two-point contact, angular-axis alignment or those trajectories as original discoveries. The implementation still requires an independent equation-by-equation and convention-by-convention comparison against the primary article before a formal reproduction claim is upgraded.
+
+### Convex support derivation
+
+The formula for the minimum support value follows directly by minimizing a linear functional over each of the two generating circles and taking the lesser value. The point/segment exposed-face result is a short consequence of unique circle minimizers and the fact that a zero projected direction cannot be globally active for nonzero q. It is a clean coordinate derivation for this chosen body, not an identified new convex-geometric theorem. The constant segment length is explicitly prior art.
+
+### Mechanics and ODE theory
+
+The spatial point-velocity formula, endpoint no-slip condition, Euler–Lagrange equations, Newton–Euler equations, locally Lipschitz ODE existence/uniqueness and Gronwall continuation are standard. The compliant-contact theorem is a model-specific application of these tools. It should be presented as a scoped well-posedness result for a declared regularization, not as a general contact mechanics theorem. The finite LCP active-set method is a computational method for a bounded contact count; the current evidence does not establish a new complementarity algorithm.
+
+### Matrix transport and topology
+
+The Pauli decomposition, SU(2) double cover, adjoint action, unitary conjugation, isospectral invariants and degree of a circle map are established. The endpoint-factorized transport intentionally has no additional memory of the intermediate contact path. A path-sensitive connection would need a selection principle; on a fixed principal bundle, connections form an affine space, so the current geometry and no-slip constraints do not uniquely select one.
+
+### Defensible contribution statement
+
+The most defensible contribution is a reproducible research-software reference that assembles:
+1. a fully specified oloid convex-support calculation and its exposed-face classification;
+2. exact instantaneous point/segment no-slip compatibility;
+3. distinct reduced mechanical idealizations;
+4. standard SU(2) transport with an explicit information boundary;
+5. a scoped regularized finite-site contact ODE and a finite frictionless impact implementation;
+6. regression tests, a deterministic benchmark harness and a transparent limitations record.
+
+This is an organized mathematical/computational synthesis and implementation contribution. It is not evidence of a new mathematical discipline, a new cryptographic primitive or a novel theorem. An independent reviewer may narrow, revise or reject even this contribution framing.
+
+## 12. Additional standard references to include in the manuscript
+
+- B. C. Hall, *Lie Groups, Lie Algebras, and Representations: An Elementary Introduction*, 2nd ed., Springer, 2015 — SU(2), Lie groups and representations.
+- K. M. Lynch and F. C. Park, *Modern Robotics: Mechanics, Planning, and Control*, Cambridge University Press, 2017 — rigid-body motions and twists.
+- J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2012 — smooth maps and differential geometry.
+- E. Hairer, S. P. Nørsett and G. Wanner, *Solving Ordinary Differential Equations I: Nonstiff Problems*, 2nd revised ed., Springer, 1993 — RK methods and convergence theory.
+- R. W. Cottle, J.-S. Pang and R. E. Stone, *The Linear Complementarity Problem*, Academic Press, 1992 — LCP theory.
+- R. T. Rockafellar, *Convex Analysis*, Princeton University Press, 1970 — convex hulls and support functions.
+
+These are standard background references, not evidence that SABNAM's particular exposition is novel. Bibliographic metadata must be checked against publisher records before journal submission.
