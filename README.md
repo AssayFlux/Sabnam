@@ -8,9 +8,9 @@
 **Research group / repository namespace:** AssayFlux  
 **Repository:** https://github.com/AssayFlux/Sabnam  
 **Working branch:** Alpha  
-**Software version:** 0.1.0 (pre-alpha research development)  
+**Software version:** 0.2.0.dev0 (unreleased Alpha development snapshot)  
 **Document type:** Scientific project paper and software reference  
-**Research status:** Mathematical baseline established; a regularized compliant 3-D multi-contact ODE, adaptive integration/refinement diagnostics, and a scoped frictionless simultaneous-impact resolver are implemented; frictional rigid contact, specimen calibration, physical coupling, experimental validation, novelty review and cryptographic security remain open.
+**Research status:** Mathematical and computational reference framework; numerical remediation is in progress; physical specimen validation is explicitly out of scope; mathematical novelty and cryptographic security are not established.
 
 **Canonical execution plan:** [Three-Stage Research and Development Roadmap](ROADMAP.md)  
 **Active stage:** Stage 2 — Original Theory and Physical Validation (blocked pending specimen data and independent review).
@@ -34,7 +34,7 @@ The current reference model establishes an explicit support-gap formula and a po
 
 ### Conclusion
 
-SABNAM currently provides a reproducible mathematical and computational reference framework, not a completed general theory of oloid dynamics or a new cryptographic system. A general hybrid impact solver, a global well-posedness theorem for a specified friction law, measured specimen traction parameters, a uniquely derived physical SU(2) connection, independent experiment, a novelty-cleared theorem and a cryptographic hardness reduction remain open. These limitations are explicit research requirements, not results that can be inferred from software tests.
+SABNAM currently provides a reproducible mathematical and computational reference framework, not a completed general theory of oloid dynamics or a new cryptographic system. A general rigid Coulomb hybrid solver, independent general multi-contact benchmarking, independent proof/novelty review, and a cryptographic hardness reduction remain open. Physical specimen validation is out of scope. These boundaries cannot be inferred away from software tests.
 
 **Keywords:** oloid; convex geometry; support function; rigid-body mechanics; rolling contact; SE(3); SU(2); Pauli matrices; matrix transport; nonlinear dynamics; hybrid systems; reproducible research.
 
@@ -285,32 +285,32 @@ SABNAM maintains a separate cryptographic research programme. The current mechan
 
 ## 5. Limitations and remaining research gates
 
-The following goals remain open or only partially closed:
+The following computational and mathematical goals remain open or partially closed:
 
-1. A complete rigid hybrid contact/impact solver remains open. A finite-contact frictionless simultaneous normal-impact resolver is implemented for up to 16 contacts; frictional impulses, exact set-valued sticking, persistent rigid contact, event localization and general stick/slip transitions remain open. The compliant finite-site solver is a distinct continuous-time model.
-2. Global existence and uniqueness for the implemented regularized compliant ODE is proved in research/REGULARIZED_CONTACT_MODEL_AND_WELLPOSEDNESS.md. A theorem for rigid set-valued multi-contact friction and impacts remains open.
-3. A physically justified distributed traction law for the actual manufactured oloid specimen, supported by specimen and contact measurements.
-4. A uniquely derived physical SU(2) connection, or a proof that the physical data determine only a gauge-equivalence class.
-5. Independent physical validation using calibrated motion/force data and held-out runs.
-6. A genuinely new theorem that survives independent literature and proof review.
-7. A finite cryptographic problem with a formal classical/quantum hardness argument, reduction or explicit assumption, concrete parameters and independent cryptanalysis.
-8. A reviewed release snapshot with accurate archival metadata and publication claims.
+1. A general rigid hybrid contact/impact solver is not implemented. The finite-contact frictionless simultaneous normal-impact resolver supports up to 16 contacts; frictional impulses, exact set-valued sticking, persistent rigid contact, event localization and general stick/slip transitions remain outside the implementation.
+2. The global existence-and-uniqueness result applies only to the specified regularized compliant finite-site ODE. It does not establish well-posedness for rigid set-valued multi-contact friction and impacts.
+3. Independent multi-contact solver benchmarking, near-singular active-set conditioning analysis, and stiff-ODE reference comparisons remain to be completed.
+4. The current SU(2) transport and connection framework use established mathematics. A genuinely new theorem has not passed independent novelty and proof review.
+5. No cryptographic primitive, hardness reduction or post-quantum security result is established.
+6. A final release snapshot must synchronize source version, citation metadata, manuscript and reproducibility evidence.
 
-These goals are not interchangeable. A compliant regularization can yield a tractable ODE but is not the same model as rigid Coulomb impact. A proof for the regularized model cannot be transferred to a set-valued dry-friction law without a separate argument. A geometric connection is not physically unique merely because it can be written down. Reversibility and complex-valued state variables do not imply one-wayness or post-quantum security.
+Physical specimen characterization, traction calibration, measured trajectories and experimental validation are explicitly **out of scope**. The oloid is a mathematical reference geometry; numerical experiments are simulations, not measurements.
 
-The compliant model equations, implementation, dissipation identity and global well-posedness proof are maintained in [the Regularized Contact Model and Well-Posedness Note](research/REGULARIZED_CONTACT_MODEL_AND_WELLPOSEDNESS.md). The adaptive integrator, refinement diagnostic, finite frictionless impact LCP and their exact scope are documented in [the Step 1 Mechanics Completion Record](research/STEP_1_MECHANICS_COMPLETION.md). The complete proof obligations, model distinctions and exit evidence for all eight goals are maintained in [the Eight-Gate Completion Dossier](research/EIGHT_GATE_COMPLETION_DOSSIER.md).
+A compliant regularization is not the same model as rigid Coulomb impact. A proof for the regularized ODE cannot be transferred to a set-valued dry-friction law without a separate argument. A geometric connection is not uniquely selected by the present assumptions. Reversibility and complex-valued state variables do not imply one-wayness or post-quantum security.
+
+The compliant model equations, implementation, dissipation identity and global well-posedness proof are maintained in [the Regularized Contact Model and Well-Posedness Note](research/REGULARIZED_CONTACT_MODEL_AND_WELLPOSEDNESS.md). The adaptive integrator, refinement diagnostic, finite frictionless impact LCP and their exact scope are documented in [the Step 1 Mechanics Completion Record](research/STEP_1_MECHANICS_COMPLETION.md). Numerical corrections and remaining independent verification obligations are tracked in [the Numerical Reliability Remediation Record](research/NUMERICAL_RELIABILITY_REMEDIATION.md).
 
 ## 6. Research and publication integrity
 
-SABNAM uses an evidence hierarchy that distinguishes analytic reproduction, numerical consistency, independent benchmarking and physical experiment. Published oloid geometry and rolling relations are attributed to the relevant literature [1,2]. The homogeneous-solid inertia result is attributed to Huisman [3]. Standard Lie-group and geometric-mechanics structures are not claimed as original discoveries [4,5].
+SABNAM distinguishes analytic derivation, numerical consistency, independent computational benchmarking and independent specialist review. Published oloid geometry and rolling relations are attributed to the relevant literature [1,2]. The homogeneous-solid inertia result is attributed to Huisman [3]. Standard Lie-group and geometric-mechanics structures are not claimed as original discoveries [4,5].
 
-The manuscript in paper/ is a draft. The literature audit is preliminary, not an exhaustive novelty search. No independent novelty review has been completed. No experimental dataset is currently included. No cryptographic primitive or post-quantum security claim is made.
+The manuscript in paper/ is a draft. The literature audit is preliminary, not an exhaustive novelty search. No independent novelty review has been completed. Physical specimen validation is explicitly out of scope. No cryptographic primitive or post-quantum security claim is made.
 
 The historical v0.1.0 tag predates parts of the current Alpha implementation. It must not be cited as if it contains later work. Any future release must be created from the exact reviewed source snapshot. A DOI must only be added after an actual archive deposit assigns it.
 
 ## 7. Conclusion
 
-SABNAM provides a structured reference model connecting oloid support geometry, exact instantaneous no-slip kinematics, reduced mechanics and standard matrix transport. Its value at this stage is the explicit separation of assumptions, derivations, software behaviour and open research questions. The central open problem remains the derivation of a physically justified coupling that is not reducible to established rigid-body mechanics and standard geometric transport. The project will advance by closing the mechanical, experimental, mathematical and security gates with reproducible evidence rather than by treating the requested outcomes as established in advance.
+SABNAM provides a structured reference model connecting oloid support geometry, exact instantaneous no-slip kinematics, reduced mechanics and standard matrix transport. Its value at this stage is the explicit separation of assumptions, derivations, software behaviour and open research questions. The central open mathematical question is whether a precisely stated result can be established that is distinguishable from standard rigid-body mechanics and geometric transport. The project will advance through proofs, counterexamples, independent computational benchmarks and reproducible evidence.
 
 ## References
 
