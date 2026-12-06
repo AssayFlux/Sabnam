@@ -1,30 +1,32 @@
 # SABNAM paper workspace
 
-## Files
+## Canonical research documents
 
-- `SABNAM_mathematical_manuscript_draft.md` — current mathematical and computational manuscript draft.
-- `PUBLICATION_READINESS_CHECKLIST.md` — proof, novelty, mechanics, reproducibility and submission gates.
-- `references.bib` — BibTeX records for the principal oloid, geometric-mechanics and rigid-body references.
-- `../research/EIGHT_GATE_COMPLETION_DOSSIER.md` — consolidated status and proof obligations for the eight outstanding research gates.
-- `../research/REGULARIZED_CONTACT_MODEL_AND_WELLPOSEDNESS.md` — equations, implementation scope, dissipation identity and global well-posedness proof for the compliant finite-site model.
+- `SABNAM_mathematical_manuscript_draft.md` — manuscript draft.
+- `../research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md` — controlling definitions, equations, propositions, proofs and model boundaries.
+- `../docs/SABNAM_RESEARCH_ARCHITECTURE.md` — diagrams of the geometry, state, dynamics and evidence dependencies.
+- `../research/COMPUTATIONAL_REPRODUCIBILITY.md` — environment, commands, configuration and reporting protocol.
+- `../research/STEP_1_AND_2_IMPLEMENTATION_RECORD.md` — implementation closeout before the separately requested verification phase.
+- `PUBLICATION_READINESS_CHECKLIST.md` — proof, novelty, reproducibility and submission gates.
+- `references.bib` — BibTeX records for principal oloid and geometric-mechanics sources.
 
 ## Manuscript status
 
-This is a research draft, not a journal-ready original-theory submission. It includes proofs for the stated support-face and no-slip propositions, a signed two-contact continuation, a branch-specific full-cycle zero-winding result, conditional contact-energy propositions, and a global existence-and-uniqueness theorem for the selected regularized compliant finite-site ODE. The latter does not establish well-posedness for rigid set-valued Coulomb impacts. The novelty of these results has not been established against the full geometric-mechanics and rolling literature.
+This is a research draft, not a journal-ready original-theory submission. The mathematical ingredients and model-specific propositions are consolidated in the canonical mathematical reference. Novelty has not been independently established. The standard SU(2) action, Pauli algebra, contact-axis degree and rigid-body kinematics must be attributed as established mathematics.
 
-The repository README is maintained as a Vancouver-style scientific paper summary. The manuscript and README must use consistent definitions, frame conventions, assumptions, reference numbering and research-status claims.
+The implementation of Steps 1 and 2 is documented. Tests, examples, package build, numerical benchmarks and final assessment are intentionally reserved for the next phase requested by the author. This is not a statement that these checks have passed on the latest commit.
 
-## Before typesetting
+Physical specimen validation is out of scope. No experimental or specimen-specific claim is made.
 
-1. Reconcile every numeric reference in the Markdown manuscript with its BibTeX key.
-2. Check source equations, page numbers, DOI/arXiv metadata and all cited claims against primary sources.
-3. Obtain independent proof review and an explicit novelty assessment.
-4. Generate every figure and numerical table from versioned source scripts.
-5. Choose the target journal's LaTeX class and bibliography style.
-6. Archive the exact manuscript and software commit together; do not invent a DOI.
-7. Keep the eight-gate dossier synchronized with any change in solver scope, physical model, theorem status or security claim.
+## Before typesetting or release
 
-The manuscript intentionally avoids claiming experimental validation, a new general mathematical invariant, cryptographic hardness or post-quantum security.
+1. Run the reproducibility protocol against one exact commit.
+2. Inspect all test, example, build, benchmark and metadata results.
+3. Check every equation, sign, domain, boundary and model assumption independently.
+4. Reconcile all numbered citations with the bibliography and primary sources.
+5. Obtain independent mathematical proof review and a written novelty assessment.
+6. Generate final figures/tables from versioned scripts.
+7. Freeze manuscript and software to the same source snapshot.
+8. Archive only after the assessment authorizes a release.
 
-
-- [Step 1 mechanics and numerical engine completion record](../research/STEP_1_MECHANICS_COMPLETION.md)
+No DOI is assigned or implied by this workspace.
