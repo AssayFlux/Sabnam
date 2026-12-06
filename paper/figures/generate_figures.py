@@ -70,7 +70,7 @@ def convergence(benchmark):
     ymax = max(v for _, v in logs) + 0.5
     def px(n): return 100 + (n-xmin)/(xmax-xmin)*480
     def py(v): return 240 - (v-ymin)/(ymax-ymin)*170
-    p1, p2 = (px(n), py(v)) for n, v in logs
+    p1, p2 = [(px(n), py(v)) for n, v in logs]
     body = f'''
 <text x="30" y="35" font-size="21" font-weight="bold">Compliant ODE step-refinement diagnostic</text>
 <path d="M100 70 L100 240 L600 240" class="line"/>
