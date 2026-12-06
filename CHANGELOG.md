@@ -13,7 +13,7 @@ All notable changes to SABNAM are recorded here. This project uses research-soft
 - Supplied-wrench Newton–Euler baseline.
 - Regularized finite-site compliant-contact ODE with adaptive integration.
 - Finite-contact frictionless instantaneous Newton-restitution LCP.
-- Deterministic benchmark campaign for transport, inertia conditioning/scale covariance, compliant ODE refinement and impact checks.
+- Deterministic benchmark campaign for transport, inertia conditioning/scale covariance, analytic three-stiffness compliant ODE refinement and impact checks.
 - Automated SVG figure generation and machine-readable benchmark artifact in CI.
 - Mathematical proof audit, literature/novelty audit, reproducibility reports and publication-readiness documentation.
 
