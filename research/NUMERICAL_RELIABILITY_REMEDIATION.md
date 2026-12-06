@@ -84,3 +84,29 @@ The following code corrections and regressions have been committed on Alpha:
 These changes address the identified code defects; they do not establish arbitrary-scale stability. The remaining numerical evidence gates are independent multi-contact solver comparison, near-singular active-set tests, stiff-ODE reference comparisons, broader property tests and external review.
 
 Physical specimen validation is out of scope under the 2026-12-06 computational-only research decision.
+
+
+### Additional independent-oracle and scope reconciliation — 2026-12-06
+
+Further corrections and tests committed on Alpha:
+
+- Impact feasibility speed tolerance now scales with the maximum approaching normal speed, so a large separating speed cannot mask a small approaching contact.
+- The inertia inverse now rejects results that overflow binary64 rather than returning non-finite matrix entries.
+- Added a randomized two-contact nonorthogonal closed-form LCP oracle. For two centre-of-mass contacts with unit normals at cosine c and the symmetric approach vector, the Delassus matrix is (1/m)[[1,c],[c,1]] and the exact impulses are both m(1+e)s.
+- Added a mixed separating/approaching speed-scale regression.
+- Added a nearly redundant-contact deterministic-feasibility regression.
+- Added a stiff linear spring-contact trajectory comparison against its closed-form harmonic-oscillator solution, within the interval where the contact remains engaged.
+
+The following scope and metadata updates were also committed:
+- The canonical roadmap is now two-step and computational-only.
+- The masterplan, research plan, validation gates, Stage 2 dossier, README and manuscript no longer treat physical specimen validation as an active requirement.
+- The former experiment protocol and templates are marked archived.
+- The package and citation/archive metadata now identify the current working tree as unreleased `0.2.0.dev0`; no release has been created.
+
+CI evidence:
+- The source/import correction commit `0a9db4c83d1ed161334b6729da01f23442b795ef` passed the complete test workflow.
+- The impact oracle commit `2b9e808db9706d0bd0e26a38c0ee55c5e85783d3` passed.
+- The stiff-contact reference test commit `afe858c9e6897e68d7566e142511bf9008b24bc3` passed.
+- The final documentation head still requires its exact-commit workflow result.
+
+Remaining obligations are not hidden: a separately maintained general-purpose multi-contact LCP reference solver, broader property/conditioning tests, wider stiff-ODE studies and independent specialist review remain open. These are computational research tasks; physical validation is out of scope.
