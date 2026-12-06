@@ -6,3 +6,7 @@
 6. Cottle RW, Pang JS, Stone RE. The linear complementarity problem. Boston: Academic Press; 1992.
 7. Stewart DE, Trinkle JC. An implicit time-stepping scheme for rigid body dynamics with inelastic collisions and Coulomb friction. Int J Numer Methods Eng. 1996;39(15):2673-2691. doi:10.1002/(SICI)1097-0207(19960815)39:15<2673::AID-NME972>3.0.CO;2-I.
 8. Lee JM. Introduction to smooth manifolds. 2nd ed. New York: Springer; 2012.
+9. Huisman SG. The moment of inertia tensor of an oloid. arXiv [Preprint]. 2026 Mar 17. arXiv:2603.15145.
+10. Hairer E, Nørsett SP, Wanner G. Solving ordinary differential equations I: nonstiff problems. 2nd rev ed. Berlin: Springer; 1993.
+11. Rockafellar RT. Convex analysis. Princeton: Princeton University Press; 1970.
+12. Sobolev YI, Dong R, Tlusty T, Eckmann JP, Granick S, Grzybowski BA. Solid-body trajectoids shaped to roll along desired pathways. Nature. 2023;620(7973):310-315. doi:10.1038/s41586-023-06306-y.
