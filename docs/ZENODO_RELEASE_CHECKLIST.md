@@ -24,7 +24,7 @@ A historical Git tag `v0.1.0` already points to an earlier source snapshot and d
 
 ## Required before release
 
-- [ ] Run the full Python 3.10–3.13 CI matrix on the exact final documentation/source commit after freeze.
+- [x] Run the full Python 3.10–3.13 CI matrix on exact Alpha head 1a0c6f761fafc4c3057a4395cc39982d549bb23d (run 47604803950); rerun if further changes are made.
 - [x] Run every worked example in the clean GitHub Actions matrix (Python 3.10–3.13).
 - [x] Build the v0.1.0 source distribution and wheel on Python 3.12.
 - [x] Validate both v0.1.0 distributions with Twine.
@@ -55,6 +55,6 @@ A successful archive preserves a reproducible snapshot. It does not certify math
 
 ## Candidate evidence snapshot
 
-The implementation snapshot b44fa332cb845136e91bb081ca255430361e4256 passed run 47604057636 on Python 3.10–3.13, with 196 tests and all 14 examples passing on the matrix. Python 3.12 generated the benchmark JSON and three SVG figures, built the 0.1.0 source distribution and wheel, and passed Twine checks. The report and artifact links are recorded in research/TEST_EXECUTION_REPORT.md.
+The implementation snapshot 1a0c6f761fafc4c3057a4395cc39982d549bb23d passed run 47604803950 on Python 3.10–3.13, with 196 tests and all 14 examples passing on the matrix. Python 3.12 generated the benchmark JSON and three SVG figures, built the 0.1.0 source distribution and wheel, and passed Twine checks. The report and artifact links are recorded in research/TEST_EXECUTION_REPORT.md.
 
 The current branch has continued to receive manuscript and release-documentation updates after that tested snapshot. Do not freeze or tag until the current exact Alpha head passes CI. The historical v0.1.0 tag collision also remains unresolved.
