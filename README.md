@@ -351,7 +351,7 @@ SABNAM is named in honour of **Sabnam Sultana**; I began this work with your nam
 
 **Author:** Md Safarujjaman  
 **Project:** AssayFlux / SABNAM  
-**License:** MIT  
+**License:** All Rights Reserved — public reading only; reuse requires prior written permission.  
 **Development branch:** Alpha
 
 
@@ -373,3 +373,8 @@ Publication-branch CI run `47608136308` passed all four jobs on commit `475a5e23
 
 
 **Latest exact-head CI:** commit `c814603d670fd50b26451609935e9e3366b1fb05`, run [47608410089](https://github.com/AssayFlux/Sabnam/actions/runs/47608410089), all four Python jobs passed; 196 tests, 14 examples, benchmark/figures, build and Twine checks passed. The final annotated tag operation, Zenodo deposit and independent review remain outstanding.
+
+
+## Copyright and permissions
+
+Copyright © 2026 Md Safarujjaman. All rights reserved. Public visibility permits reading and inspection only; copying, modification, redistribution, derivative publication and commercial exploitation of protected project material require prior written permission, subject to applicable statutory exceptions. See [LICENSE](LICENSE). This is source-available, not open-source software.
