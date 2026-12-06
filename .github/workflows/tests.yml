@@ -24,6 +24,8 @@ jobs:
         run: python -m pip install -e ".[dev]" build twine
       - name: Run tests
         run: python -m pytest
+      - name: Check manuscript bibliography mapping
+        run: python scripts/check_manuscript_bibliography.py
       - name: Run worked examples
         run: |
           python examples/segment_contact_twist.py
