@@ -33,7 +33,7 @@ v0.1.0 is a Mathematics Foundation software/research snapshot. It is not a peer-
 - [x] Expand the manuscript from a positioning note into a structured mathematical/computational manuscript with explicit scoped proofs and limitations.
 - [ ] Reconcile README, paper index, reproducibility statement, results tables and all remaining stale provenance.
 - [ ] Correct the tag workflow so it refuses to overwrite an existing tag.
-- [ ] Run exact-head CI on the final revision-branch commit.
+- [x] Revision-branch CI passed on commit `1be93e8d6fac4743a1d45c9c34d841c4fff21a34` (run `47610111201`). A documentation-only provenance update followed; run exact-head CI again on the final synchronized head.
 - [ ] Inspect generated artifacts, package metadata and repository archive.
 - [ ] Obtain independent mathematical and novelty review before presenting the work as independently validated.
 
