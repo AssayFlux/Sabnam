@@ -105,13 +105,13 @@ This update does not elevate internal tests to independent review. Physical spec
 - Python 3.12 source distribution and wheel for package 0.1.0 built and passed Twine.
 - The deterministic benchmark campaign ran and emitted a JSON result.
 - Three SVG figures and a figure manifest were generated and archived.
-- The benchmark shows a smooth-case RK4 diagnostic order of approximately 4.005, but only for the selected active-contact trajectory.
+- The benchmark shows a smooth-case RK4 diagnostic order of approximately 4.005 and a separate exact linear-spring sweep over k=1e2,1e3,1e4 with observed orders approximately 4.000 at N=8,16,32. Both are restricted to smooth active-contact cases.
 - The rotated SPD inertia experiment shows relative error approximately 4.63% at condition number 1e8; this is a documented limitation.
 - The one-/three-candidate-contact impact examples are finite frictionless LCP checks; the three-contact candidate case activates one impulse under the deterministic selection convention.
 
 ### Updated gate decisions
 
-- N1 implementation/tests and one smooth refinement campaign: **PASS for tested cases**; broad tolerance/stiffness sweeps remain open.
+- N1 implementation/tests, one N=32,64,128 refinement and an exact three-stiffness N=8,16,32 sweep: **PASS for tested smooth cases**; nonsmooth contact-onset, damping-activation and broader tolerance sweeps remain open.
 - N2 finite diagonal/rotated SPD and scale-covariance families: **PARTIAL**; high-condition rotated accuracy loss is recorded.
 - N3 test-only randomized LCP oracle and selected impact campaign: **PASS for tested cases**; external solver comparison and broader degeneracy sweeps remain open.
 - N4 implementation snapshot CI, worked examples, build, Twine, benchmark and figure generation: **PASS for b44fa...**; final documentation/source head must still pass before release.
