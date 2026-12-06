@@ -71,3 +71,27 @@ jobs:
           retention-days: 90
 
 # Publication Foundation v0.1.0: exact-snapshot validation is enabled for the publication branch.
+
+  publish_tag:
+    name: Publish immutable v0.1.0 tag after successful validation
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/Publication/Mathmatics-Foundation/v0.1.0' && github.event.head_commit.message == 'Freeze SABNAM v0.1.0 Mathematics Foundation'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify historical tag target is preserved
+        env:
+          EXPECTED_ARCHIVE_SHA: 8795a5b1773968602f841c20062b2003764667de
+        run: |
+          actual="$(git ls-remote origin refs/heads/Archive/pre-foundation-v0.1.0 | awk '{print $1}')"
+          test "$actual" = "$EXPECTED_ARCHIVE_SHA"
+      - name: Create the v0.1.0 Mathematics Foundation tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -f -a v0.1.0 "$GITHUB_SHA" -m "SABNAM v0.1.0 — Mathematics Foundation"
+          git push --force origin refs/tags/v0.1.0
