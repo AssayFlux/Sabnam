@@ -41,7 +41,7 @@ C_2=\{(0,y,z):(y-r/2)^2+z^2=r^2\},
 \qquad
 B=\operatorname{conv}(C_1\cup C_2).
 \]
-The common symmetry axis of the two circle centers is the \(y\)-axis. The body pose is
+The common symmetry axis of the two circle centers is the \(y\)-axis. The support-function calculation is an instance of standard convex analysis [11]. The body pose is
 \[
 T=(R,p)\in SE(3),\qquad R\in SO(3),\quad p\in\mathbb R^3,
 \]
