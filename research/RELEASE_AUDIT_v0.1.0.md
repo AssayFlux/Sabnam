@@ -161,8 +161,8 @@ This evidence supports software consistency and published-geometry reproduction.
 
 ## 8. v0.1.0 candidate verification addendum — 2026-12-06
 
-**Tested implementation commit:** 772da711cb531d07f88962d794380bfb4497400b  
-**CI run:** 47605682878  
+**Tested implementation commit:** 2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23  
+**CI run:** 47605894403  
 **CI result:** all four Python jobs passed.
 
 - Python 3.12: 196 tests passed.
@@ -171,7 +171,7 @@ This evidence supports software consistency and published-geometry reproduction.
 - Three SVG figures and figure manifest generated from the benchmark result.
 - Source distribution and wheel built as sabnam-0.1.0.tar.gz and sabnam-0.1.0-py3-none-any.whl.
 - Twine checks passed for both distributions.
-- CI artifact: sabnam-v0.1.0-research-artifacts (artifact ID 15969495972).
+- CI artifact: sabnam-v0.1.0-research-artifacts (artifact ID 15969017279).
 
 The benchmark results are documented in research/NUMERICAL_ASSESSMENT_REPORT.md. In particular, the smooth finite-site contact refinement case gives an observed diagnostic order of approximately 4.005, while the rotated SPD inertia family shows a relative error of approximately 4.63% at condition number 1e8. The latter is a numerical limitation that must remain visible in release notes.
 
@@ -188,4 +188,4 @@ Physical specimen validation remains explicitly out of scope. Cryptographic hard
 
 ## 10. Analytic stiffness sweep addendum
 
-The benchmark harness now includes an exact active linear-spring reference sweep for stiffness k=1e2, 1e3 and 1e4, using RK4 with N=8,16,32 at fixed dimensionless phase. The final research artifact is 15969495972 and the distribution artifact is 15969485947. All three cases produced dimensionless errors approximately 4.0684e-8, 2.5430e-9 and 1.5894e-10, with observed orders approximately 3.9998 and 4.0000. The duration scales with inverse natural frequency, so these matching dimensionless results are expected. This is a smooth one-site reference test, not a general stiff-contact stability claim. Full results are in research/NUMERICAL_ASSESSMENT_REPORT.md.
+The benchmark harness now includes an exact active linear-spring reference sweep for stiffness k=1e2, 1e3 and 1e4, using RK4 with N=8,16,32 at fixed dimensionless phase. The final research artifact is 15969495972 and the distribution artifact is 15968918133. All three cases produced dimensionless errors approximately 4.0684e-8, 2.5430e-9 and 1.5894e-10, with observed orders approximately 3.9998 and 4.0000. The duration scales with inverse natural frequency, so these matching dimensionless results are expected. This is a smooth one-site reference test, not a general stiff-contact stability claim. Full results are in research/NUMERICAL_ASSESSMENT_REPORT.md.
