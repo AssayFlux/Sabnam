@@ -15,10 +15,10 @@ Physical specimen validation is explicitly out of scope. This checklist supersed
 - [x] Keep thin-lamina and homogeneous-solid mass models separate.
 - [x] Distinguish standard SU(2)/SO(3) transport from any proposed contribution.
 - [x] State the connection-under-determination limitation.
-- [ ] Independently verify every displayed algebraic simplification and sign convention.
+- [x] Complete internal equation-level proof audit of the support-face, segment-twist and regularized ODE arguments; independent verification remains external.
 - [ ] Obtain independent line-by-line mathematical proof review.
 - [ ] Complete exact theorem/formula comparison with primary sources.
-- [ ] Record counterexamples and equivalences to established mathematics.
+- [x] Record established equivalences, model boundaries and numerical counterexamples/limitations in the internal audit.
 
 ## B. Computational correctness
 
@@ -32,8 +32,8 @@ Physical specimen validation is explicitly out of scope. This checklist supersed
 - [x] Add a near-rank-deficiency classification regression; broad conditioning sweeps remain open.
 - [x] Add deterministic randomized small-LCP feasibility, complementarity and energy checks; broader property coverage remains open.
 - [x] Add smooth and stiff analytic reference tests; broad stiffness/tolerance sweeps remain open.
-- [ ] Expand dimensional scale-family and conditioning studies.
-- [ ] Record reproducible benchmark configurations and generated outputs.
+- [x] Add finite diagonal/rotated SPD condition families and inertia scale-covariance experiments; broader parameter coverage remains open.
+- [x] Record deterministic benchmark configurations and archive machine-readable output.
 
 ## C. Software quality and reproducibility
 
@@ -41,7 +41,7 @@ Physical specimen validation is explicitly out of scope. This checklist supersed
 - [x] Run CI on Python 3.10–3.13.
 - [x] Verify the consolidated source snapshot passes the complete CI matrix (2026-12-06; exact SHA recorded in the test report).
 - [x] Record the observed CI Python/pytest/build environment and exact source SHA; broader environment pinning remains open.
-- [ ] Generate final publication figures/tables from versioned scripts.
+- [x] Generate three version-controlled SVG figures and a provenance manifest; four additional figures remain planned.
 - [ ] Freeze an exact source snapshot and archive manuscript source together.
 - [ ] Synchronize package, citation, archive and release metadata before creating a new release.
 
@@ -59,7 +59,7 @@ Physical specimen validation is explicitly out of scope. This checklist supersed
 - [ ] Finalize title, abstract and contribution statement after novelty assessment.
 - [ ] Complete references, identifiers and bibliography checks.
 - [ ] Include software version, reproducibility instructions and code availability.
-- [ ] Include an explicit limitations and independent-review statement.
+- [x] Include explicit model limitations and state that independent review has not occurred.
 - [ ] Verify package build, metadata and exact-commit CI before archive/release.
 
 ## Explicitly out of scope
@@ -91,3 +91,20 @@ The repository contains a substantial mathematical and computational reference f
 - [ ] Complete publication venue formatting and final reference verification.
 
 The passing CI snapshot above is the tested implementation commit. Documentation commits made after that snapshot require their own exact-head CI result before they can be treated as a tested publication snapshot. No external reviewer has been engaged or represented as approving the work.
+
+
+## v0.1.0 candidate evidence update — 2026-12-06
+
+- [x] 196 tests passed on Python 3.12; complete CI matrix passed on Python 3.10–3.13 for implementation snapshot b44fa332cb845136e91bb081ca255430361e4256.
+- [x] All 14 standalone worked examples passed in CI.
+- [x] Package 0.1.0 source distribution and wheel built; both passed Twine checks.
+- [x] Deterministic numerical benchmark JSON generated and archived.
+- [x] Three SVG figures generated from source-controlled script; source and copies committed.
+- [x] Mathematical proof/claim audit and expanded literature/novelty audit recorded.
+- [ ] Run CI on the final documentation/source head before freezing the publication snapshot.
+- [ ] Obtain independent specialist proof review and written novelty assessment.
+- [ ] Complete primary-source bibliography verification and final journal formatting.
+- [ ] Resolve the historical v0.1.0 tag collision without silently moving or overwriting the old tag.
+- [ ] Inspect final source archive for secrets/temporary files and create a reproducible archive.
+
+This checklist distinguishes completed internal work from external review. The v0.1.0 package metadata does not mean a release has been published.
