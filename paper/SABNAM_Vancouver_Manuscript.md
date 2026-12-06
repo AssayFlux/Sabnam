@@ -24,7 +24,7 @@
 
 ## 1. Introduction
 
-The oloid is the convex hull of two congruent circles in perpendicular planes, each passing through the centre of the other. Its development and rolling geometry have been studied in the mathematical literature [1]. Explicit horizontal-plane rolling kinematics and contact trajectories have also been published [2]. The present work therefore does not claim to discover the oloid, its classical rolling motion, or its constant contact-segment length.
+The oloid is the convex hull of two congruent circles in perpendicular planes, each passing through the centre of the other. Its development and rolling geometry have been studied in the mathematical literature [1]. Explicit horizontal-plane rolling kinematics and contact trajectories have also been published [2]. Later work on solid-body trajectoids provides broader context for designed rolling paths [3]. The present work therefore does not claim to discover the oloid, its classical rolling motion, or its constant contact-segment length.
 
 SABNAM is an author-developed research-software and mathematical-reference project. Its objective is to place a declared oloid construction, its support geometry, instantaneous contact constraints, selected mechanics idealizations, standard matrix transport, and numerical evidence in one reproducible repository. The acronym means **Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics**.
 
@@ -64,7 +64,7 @@ A fixed body point b has world position x = Qb + p and velocity
 
     ẋ = ω_s × x + v_s.
 
-This is a spatial twist, not a body twist. Conversion to body coordinates requires the SE(3) adjoint [3]. All frame and sign conventions are part of the model.
+This is a spatial twist, not a body twist. Conversion to body coordinates requires the SE(3) adjoint [4]. All frame and sign conventions are part of the model.
 
 ## 3. Oloid convex geometry
 
@@ -85,7 +85,7 @@ The minimum of q · b on C₁ and C₂ is respectively
     m₁(q) = -(R/2)qᵧ - Rρ₁,
     m₂(q) = +(R/2)qᵧ - Rρ₂.
 
-A linear functional has the same minimum on a set and its convex hull. Therefore the minimum support function is
+A linear functional has the same minimum on a set and its convex hull [5]. Therefore the minimum support function is
 
     h⁻_B(q) = min{m₁(q), m₂(q)}.                         (1)
 
@@ -223,7 +223,7 @@ The conserved ideal-branch energy is E = 1/2 A_L θ̇² + V. These formulae appl
 
 ### 5.2 Homogeneous solid convex-hull model
 
-A separate model treats the body as a uniform-density solid convex hull. Its inertia tensor is attributed to Huisman [9], not claimed as a SABNAM discovery. For unit radius and unit density, the volume and principal moments are expressed using complete elliptic integrals K and E with parameter 3/4:
+A separate model treats the body as a uniform-density solid convex hull. Its inertia tensor is attributed to Huisman [6], not claimed as a SABNAM discovery. For unit radius and unit density, the volume and principal moments are expressed using complete elliptic integrals K and E with parameter 3/4:
 
     V₁ = (2/3)K(3/4) + (4/3)E(3/4),
     I_parallel,1 = (32/45)E(3/4) - (2/45)K(3/4),
@@ -351,7 +351,7 @@ The instantaneous Newton-restitution model uses a finite candidate contact set. 
 
     0 ≤ λ ⟂ Wλ + (1+e)u⁻ ≥ 0.                            (28)
 
-This is a finite-dimensional linear complementarity problem [6]. The implementation uses a declared finite contact limit and deterministic active-set selection. It is frictionless and instantaneous. It is not a persistent-contact integrator, not a general rigid Coulomb solver, and not a proof of uniqueness for every redundant contact configuration [7].
+This is a finite-dimensional linear complementarity problem [8]. The implementation uses a declared finite contact limit and deterministic active-set selection. It is frictionless and instantaneous. It is not a persistent-contact integrator, not a general rigid Coulomb solver, and not a proof of uniqueness for every redundant contact configuration [9].
 
 ## 9. Pauli algebra and SU(2) matrix transport
 
@@ -360,7 +360,7 @@ Every X∈M₂(C) has a unique decomposition
     X = aI₂ + w₁σ₁ + w₂σ₂ + w₃σ₃,
     a∈C, w∈C³.                                           (29)
 
-The Pauli matrices satisfy the standard multiplication rules. The double cover SU(2)→SO(3) induces the adjoint action X↦UXU† [4]. For a prescribed spatial angular velocity define
+The Pauli matrices satisfy the standard multiplication rules. The double cover SU(2)→SO(3) induces the adjoint action X↦UXU† [10]. For a prescribed spatial angular velocity define
 
     Ω_s = -(i/2)ω_s·σ,       U̇=Ω_sU,
     Ẋ=[Ω_s,X].                                            (30)
@@ -394,7 +394,7 @@ Its degree is
     W = (1/2π)∫₀ᵀ (x ẏ-y ẋ)/(x²+y²) dt
       = [φ(T)-φ(0)]/(2π) ∈ Z.                              (33)
 
-This is the standard degree of a circle map [8]. It is homotopy invariant while closure, planarity, and nondegeneracy are maintained. It is undefined for an open curve, a zero axis, or an unqualified discontinuous mode transition. The published one-cycle branch in the repository has a branch-specific zero-winding proof; this must not be generalized to arbitrary initial conditions or other rolling bodies.
+This is the standard degree of a circle map [11]. Geometric phases in locomotion provide related context but do not establish novelty for this descriptor [12]. It is homotopy invariant while closure, planarity, and nondegeneracy are maintained. It is undefined for an open curve, a zero axis, or an unqualified discontinuous mode transition. The published one-cycle branch in the repository has a branch-specific zero-winding proof; this must not be generalized to arbitrary initial conditions or other rolling bodies.
 
 The winding number is stored as a separate path descriptor. It does not modify the matrix state X and is not a key, cryptographic invariant, or hardness measure.
 
@@ -484,7 +484,7 @@ For every numerical result, record the source commit, Python/platform versions, 
 
 ## 13. Prior-art and novelty boundary
 
-The oloid construction and its rolling development are established [1]. Horizontal-plane rolling, contact parameterization, and related trajectories have been studied [2]. The homogeneous-solid inertia tensor used by one model is attributed to Huisman [9]. Spatial twists and rigid-body kinematics are standard [3]; Pauli matrices and SU(2) representation theory are standard [4]; the degree of a circle map is standard topology [8]; Euler–Lagrange and Newton–Euler mechanics are standard; complementarity theory is established [6]; and numerical integration is standard [10].
+The oloid construction and its rolling development are established [1]. Horizontal-plane rolling, contact parameterization, and related trajectories have been studied [2]. The homogeneous-solid inertia tensor used by one model is attributed to Huisman [6]. Spatial twists and rigid-body kinematics are standard [4]; Pauli matrices and SU(2) representation theory are standard [10]; the degree of a circle map is standard topology [11]; Euler–Lagrange and Newton–Euler mechanics are standard; complementarity theory is established [8]; and numerical integration is standard [7].
 
 The project-specific contribution is the consolidated, explicit reference implementation and its declared model boundaries, proofs, tests, examples, and reproducibility artefacts. No generally new theorem has passed independent novelty review. The segment compatibility proposition and the finite-site ODE well-posedness theorem are proved for their stated assumptions, but no priority claim is made.
 
