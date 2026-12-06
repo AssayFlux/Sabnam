@@ -361,26 +361,9 @@ SABNAM is named in honour of **Sabnam Sultana**; I began this work with your nam
 Version 0.1.0 is the SABNAM Mathematics Foundation. It is intentionally separated from the later cryptography/post-quantum research phase. The dossier, proof register, bibliography audit, manuscript and reproducibility records define what is established, what is standard prior art, what is conditional, and what remains open.
 
 
-## Exact-head verification boundary — 2026-12-06
+## Current synchronization verification — 2026-12-06
 
-Publication-branch CI run `47608136308` passed all four jobs on commit `475a5e2301aadcb02e8be816e9442233c300f20c`. The Python 3.12 log confirms 196 tests passed, all 14 worked examples, benchmark and figure generation, package build and Twine validation; artifacts: research `15970191386`, distributions `15970450843`. Subsequent documentation-only commits advanced the branch to `4136a0b2852b6a9ff4b61150a11fdbcf12f132c2`. Therefore run 47608136308 does **not** verify the current final branch head. A fresh exact-head run is still required before freezing/tagging. Do not report the current head as CI-passed until that run exists.
-
-
-## Final publication-head verification — 2026-12-06
-
-**Exact tested publication commit:** `9b55e7407ecbeb062b93d7e89d791a2198e819a5`  
-**GitHub Actions run:** [47608309571](https://github.com/AssayFlux/Sabnam/actions/runs/47608309571)  
-**Result:** all four Python jobs (3.10, 3.11, 3.12, 3.13) succeeded. Python 3.12 recorded **196 tests passed**, all 14 standalone examples, deterministic benchmark execution, three SVG figure generation, source distribution/wheel build and Twine validation. Research artifact ID `15970546256`; distribution artifact ID `15970101898`. These results are tied to this exact SHA and do not constitute external mathematical review.
-
-
-**Latest exact-head CI:** commit `c814603d670fd50b26451609935e9e3366b1fb05`, run [47608410089](https://github.com/AssayFlux/Sabnam/actions/runs/47608410089), all four Python jobs passed; 196 tests, 14 examples, benchmark/figures, build and Twine checks passed. The annotated v0.1.0 tag exists for the frozen publication commit. Zenodo deposit and independent mathematical/novelty review remain outstanding.
-
-
-## Citation and persistent identifiers
-
-- **Software archive DOI:** to be minted by Zenodo for the exact deposited snapshot; no DOI is asserted here.
-- **Author ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X)
-- Cite the deposited version using the version-specific DOI minted by Zenodo. The `v0.1.0` tag must peel to the exact commit used for the source archive.
+The pre-synchronization publication head `a211f23756d4494c8668d0750d0c67fe4b3314c7` passed exact-head CI run [47615898725](https://github.com/AssayFlux/Sabnam/actions/runs/47615898725), and the pre-synchronization Alpha head `37f8247278d6f88ce107ab48126c6a81202cc2cc` passed run [47615950163](https://github.com/AssayFlux/Sabnam/actions/runs/47615950163); all four Python matrix jobs succeeded on each. The subsequent README and research-document synchronization commits are new source snapshots and require their own exact-head CI runs before the tag is moved. Python 3.12 performs numerical benchmarks, figure generation, distribution build and Twine validation.
 
 
 ## Research scope clarification — mathematical and computational only
