@@ -1,0 +1,57 @@
+# SABNAM — Test Execution Report
+
+**Execution date:** 2026-12-06  
+**Branch:** `Alpha`  
+**Commit tested:** `602493a990fefe96f3d88361da48e6f7a4410df3`  
+**Workflow:** GitHub Actions `Tests`, run [47602178922](https://github.com/AssayFlux/Sabnam/actions/runs/47602178922)  
+**Result:** PASS for all configured jobs and steps
+
+## 1. Test matrix
+
+The workflow completed successfully on all four configured Python versions:
+
+| Python | Job result | pytest | Worked examples | Build / Twine |
+|---|---|---|---|---|
+| 3.10 | success | success | success | not run (3.12-only) |
+| 3.11 | success | success | success | not run (3.12-only) |
+| 3.12 | success | success | success | success |
+| 3.13 | success | success | success | not run (3.12-only) |
+
+The Python 3.12 job log identifies Python 3.12.16 and pytest 9.2.0. It collected **195 tests**, all of which passed in **1.30 seconds**. No test failures were recorded.
+
+## 2. Worked examples
+
+All 14 standalone example commands in `.github/workflows/tests.yml` completed successfully in the Python 3.10–3.13 matrix. The Python 3.12 log includes numerical diagnostics from the examples. Example process success is execution evidence, not an independent accuracy proof.
+
+The repository also contains `scripts/reproduce_examples.py`, which runs the same 14 examples as separate subprocesses. The CI workflow invokes the commands directly; it does not currently invoke that wrapper script.
+
+## 3. Distribution checks
+
+On Python 3.12:
+- `python -m build` successfully produced `sabnam-0.2.0.dev0.tar.gz` and `sabnam-0.2.0.dev0-py3-none-any.whl`.
+- `python -m twine check dist/*` passed for both distributions.
+
+These are build and metadata checks. They are not a publication or PyPI release.
+
+## 4. Evidence and limitations
+
+- The exact tested commit is recorded above; this report must not be applied to later commits without rerunning CI.
+- The test suite includes the stiff linear reference case, scaled inertia checks, randomized impact-oracle cases and near-rank-deficiency classification tests.
+- Passing tests establishes only the tested code properties and parameter cases.
+- The workflow does not run a broad parameter-sweep benchmark campaign, independent external solver comparison for every subsystem, proof review, or novelty review.
+- No physical specimen data or physical validation is involved or required.
+
+## 5. Gate decision
+
+**Step 1 — baseline CI/test execution: PASS.**  
+**Step 1 — independent numerical benchmarking and research assessment: NOT PASSED by this report.**
+
+Reproduce with:
+
+```bash
+python -m pip install -e ".[dev]" build twine
+python -m pytest
+python scripts/reproduce_examples.py
+python -m build
+python -m twine check dist/*
+```
