@@ -91,3 +91,33 @@ See [TEST_EXECUTION_REPORT.md](TEST_EXECUTION_REPORT.md) for the exact evidence 
 - Publication snapshot: documentation/manuscript updates have been committed after the tested implementation snapshot and must be re-run as one exact final head before release.
 
 This update does not elevate internal tests to independent review. Physical specimen validation remains out of scope.
+
+
+
+## 8. v0.1.0 candidate verification update — 2026-12-06
+
+**Implementation snapshot:** b44fa332cb845136e91bb081ca255430361e4256  
+**CI run:** 47604057636  
+**CI status:** success on Python 3.10, 3.11, 3.12 and 3.13.
+
+- Python 3.12: 196 tests passed.
+- All 14 worked examples passed.
+- Python 3.12 source distribution and wheel for package 0.1.0 built and passed Twine.
+- The deterministic benchmark campaign ran and emitted a JSON result.
+- Three SVG figures and a figure manifest were generated and archived.
+- The benchmark shows a smooth-case RK4 diagnostic order of approximately 4.005, but only for the selected active-contact trajectory.
+- The rotated SPD inertia experiment shows relative error approximately 4.63% at condition number 1e8; this is a documented limitation.
+- The one-/three-candidate-contact impact examples are finite frictionless LCP checks; the three-contact candidate case activates one impulse under the deterministic selection convention.
+
+### Updated gate decisions
+
+- N1 implementation/tests and one smooth refinement campaign: **PASS for tested cases**; broad tolerance/stiffness sweeps remain open.
+- N2 finite diagonal/rotated SPD and scale-covariance families: **PARTIAL**; high-condition rotated accuracy loss is recorded.
+- N3 test-only randomized LCP oracle and selected impact campaign: **PASS for tested cases**; external solver comparison and broader degeneracy sweeps remain open.
+- N4 implementation snapshot CI, worked examples, build, Twine, benchmark and figure generation: **PASS for b44fa...**; final documentation/source head must still pass before release.
+- Mathematical proof audit: **internal audit complete**; independent proof review remains open.
+- Literature/novelty audit: **expanded preliminary comparison complete**; independent novelty opinion and exhaustive primary-source verification remain open.
+- Manuscript: **v0.1.0 software-research candidate prepared**; final editorial and venue review remain open.
+- Release: **not published**; historical v0.1.0 tag collision must be resolved without silently rewriting history.
+
+Physical specimen validation remains explicitly out of scope. No cryptographic hardness or post-quantum security claim is made.
