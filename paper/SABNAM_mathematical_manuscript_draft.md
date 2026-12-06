@@ -353,14 +353,13 @@ At the current Alpha head, GitHub Actions run on Python 3.10–3.13, execute the
 
 ### Evidence levels
 
-We distinguish four evidence levels:
+We distinguish three evidence levels for this computational project:
 
-- **E1 — analytic reproduction:** agreement with explicitly cited published formulae;
-- **E2 — numerical consistency:** internal constraint, convergence and implementation checks;
-- **E3 — independent benchmark:** quantitative agreement with independent numerical data under matched parameters;
-- **E4 — experiment:** agreement with measured trajectories and independently characterized physical parameters.
+- **E1 — analytic derivation/reproduction:** a formula follows from explicit hypotheses or agrees with a cited published result;
+- **E2 — implementation consistency:** internal identities, constraints, regression tests and convergence checks agree;
+- **E3 — independent computational benchmark:** results agree quantitatively with a separately derived or implemented numerical reference under matched assumptions.
 
-The current evidence reaches E1 for selected published contact geometry and E2 for internal numerical checks, including the signed two-contact chart continuation. The extended branch has not been validated against an independent benchmark or experiment. E3 and E4 have not been achieved. The ENOC 2011 generalized-speed figure is a qualitative comparison target, but the public source does not provide a machine-readable data set and complete mass/inertia and initial-condition metadata needed for a defensible quantitative reproduction [4].
+The current repository has E1 evidence for selected published contact geometry and E2 evidence for implemented identities and regression cases. The independent multi-contact benchmark and broader stiff-system reference studies remain incomplete. Physical experiment is not an evidence level in the active project because physical specimen validation is explicitly out of scope.
 
 ## 9. Limitations and open problems
 
@@ -370,11 +369,11 @@ The present work does not provide:
 2. a general distributed traction law for segment contact;
 3. a full three-dimensional force-driven rolling initial-value problem validated over a complete cycle;
 4. a quantitative reproduction of the ENOC generalized-speed waveforms;
-5. independent physical measurements of a specimen's mass properties, friction and trajectory;
+5. independent numerical benchmarks for multi-contact and stiff-dynamics cases;
 6. a new algebra, a theorem shown to be independent of established mathematics, or an independently reviewed novelty claim;
 7. a cryptographic primitive, computational hardness assumption, security reduction, constant-time implementation or post-quantum security proof.
 
-A complete contact-dynamics model requires declared mass distribution, inertia, gravity, applied forces and torques, contact reactions, friction law, initial conditions and a mathematically consistent transition model. Experimental validation additionally requires specimen dimensions, mass and inertia characterization, surface and friction measurements, calibrated motion capture, uncertainty estimates and raw trajectories. These data cannot be inferred from the source code.
+A complete computational contact-dynamics model requires declared mass distribution, inertia, gravity, applied forces and torques, contact reactions, friction law, initial conditions and a mathematically consistent transition model. The present project evaluates mathematical and numerical consistency against analytical and computational references; it makes no physical-validation claim.
 
 
 
@@ -561,4 +560,4 @@ A path-sensitive candidate can be written using an su(2)-valued connection A on 
 
 The targeted literature audit identifies prior work on oloid rolling, no-slip contact, SU(2)/SO(3), geometric phases and connection-based reconstruction. The current branch-specific zero-winding result is exact within its stated published branch, but its novelty is not established. No new theorem is claimed as independently reviewed or publication-cleared.
 
-No specimen-specific traction law or physical coupling is reported. The repository contains no measured specimen parameters, raw motion-capture data, calibration files or held-out physical runs. The experimental protocol and empty data schemas are maintained in `research/EXPERIMENTAL_VALIDATION_PROTOCOL.md` and `experiments/stage2/`. The present manuscript is therefore a mathematical/computational research draft, not an experimentally validated physical theory.
+Physical specimen validation, specimen-specific traction calibration and experimental coupling identification are explicitly out of scope under the project decision dated 2026-12-06. The oloid is a mathematical reference geometry. The present manuscript is a mathematical/computational research draft; it does not claim physical validation, an independently reviewed novel theorem or cryptographic security.
