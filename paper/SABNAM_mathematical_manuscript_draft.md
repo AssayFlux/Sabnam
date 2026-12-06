@@ -618,6 +618,8 @@ For diagonal SPD inertia matrices, the aligned-axis test reproduced the expected
 
 A smooth always-active compliant spring-contact trajectory refined at N=32,64,128 gave state differences 4.60e-13 and 2.87e-14, corresponding to a diagnostic order of approximately 4.005. This is a single smooth finite-site ODE case, not a global convergence theorem.
 
+A separate analytic stiffness sweep uses an always-active linear spring with stiffnesses 10^2, 10^3 and 10^4, with the integration interval scaled to keep the dimensionless phase equal to one. For each stiffness, RK4 with N=8,16,32 gives dimensionless final-state errors approximately 4.0684e-8, 2.5430e-9 and 1.5894e-10, with observed orders approximately 3.9998 and 4.0000. The near-identical errors follow from the dimensionless rescaling. This validates the implementation against this smooth linear reference only; it does not cover nonsmooth contact onset, damping activation or arbitrary stiff contact networks.
+
 The single-contact frictionless impact case reduced kinetic energy from 0.5 to zero. A three-candidate-contact case with restitution e=0.2 had maximum complementarity product approximately 6.66e-17 and energy reduction from 0.5 to 0.02. The deterministic active-set convention selected one impulse; the other candidate contacts were separating. These examples do not validate general rigid Coulomb contact.
 
 ## Appendix C — Limitations and publication status
