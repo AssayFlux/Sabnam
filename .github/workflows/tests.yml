@@ -40,6 +40,17 @@ jobs:
           python examples/compliant_contact_3d.py
           python examples/adaptive_compliant_contact.py
           python examples/rigid_simultaneous_impact.py
+      - name: Run reproducible numerical benchmarks
+        if: matrix.python-version == '3.12'
+        run: python benchmarks/run_benchmarks.py --output benchmark-results/results.json
+      - name: Upload numerical benchmark results
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sabnam-v0.1.0-benchmark-results
+          path: benchmark-results/results.json
+          if-no-files-found: error
+          retention-days: 90
       - name: Build distributions
         if: matrix.python-version == '3.12'
         run: python -m build
