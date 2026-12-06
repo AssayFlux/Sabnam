@@ -162,6 +162,19 @@
         "kinetic-energy change"
       ],
       "limitations": "Finite-contact frictionless model; active-set tie-break can choose a strict subset; not persistent Coulomb contact."
+    },
+    {
+      "id": "compliant_stiffness_sweep",
+      "model": "Regularized single-site active linear spring ODE",
+      "source": "benchmarks/run_benchmarks.py",
+      "tests": [
+        "tests/test_benchmark_campaign.py"
+      ],
+      "metrics": [
+        "exact final-state error for stiffness 1e2, 1e3, 1e4",
+        "observed order under N, 2N, 4N refinement"
+      ],
+      "limitations": "Smooth always-active spring regime only; not nonsmooth contact onset, damping activation or arbitrary stiff contact networks."
     }
   ]
 }
