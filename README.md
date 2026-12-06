@@ -298,11 +298,11 @@ For the full environment, CI and traceability protocol, see [Computational Repro
 | Cryptographic primitive / hardness proof | Not established. |
 | Post-quantum security | Not established. |
 | Physical specimen validation | Explicitly out of scope. |
-| Public v0.1.0 release / Zenodo DOI | Not completed for the current source snapshot. |
+| Git release tag | `v0.1.0` is created and pushed on the canonical publication commit `5f99c4fde54292debf42baa95db0642ea2066617`; it does not tag `Alpha`. |
 
 ### Important release note
 
-The existing `v0.1.0` tag is an obsolete earlier snapshot and is scheduled for deletion by the repository owner before the new release. Do not create a tag on Alpha. After the canonical publication branch has passed exact-head CI and the owner has removed old tags, create `v0.1.0` on the exact publication commit. No Zenodo DOI is claimed for the current snapshot.
+The annotated `v0.1.0` tag has been created and pushed to the canonical publication commit `5f99c4fde54292debf42baa95db0642ea2066617` on `Publication/Mathmatics-Foundation/v0.1.0`. The tag's peeled commit was verified against that SHA. `Alpha` is not tagged. This tag identifies the publication snapshot; later branch-only documentation commits do not silently move it. Zenodo deposit completion and a Zenodo-minted DOI are separate steps and are not claimed here.
 
 ## 9. Research documents
 
