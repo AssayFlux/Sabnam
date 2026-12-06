@@ -381,3 +381,12 @@ Publication-branch CI run `47608136308` passed all four jobs on commit `475a5e23
 - **Software archive DOI:** [10.5281/zenodo.24885770](https://doi.org/10.5281/zenodo.24885770)
 - **Author ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X)
 - Cite the archived version using the DOI above. The frozen Git tag `v0.1.0` and the revised release-candidate branch are distinct source snapshots; do not attribute later revision commits to the frozen tag.
+
+
+## Research scope clarification — mathematical and computational only
+
+Physical-object testing, laboratory experiments, specimen characterization, material measurement, traction calibration and experimental validation are explicitly outside the declared scope of SABNAM's current mathematical/computational research. They are not unfinished milestones or prerequisites for publication. The evidence standard is mathematical definitions, derivations, proofs under stated assumptions, software tests, numerical simulations, numerical-error analysis and reproducibility records. Simulations must not be described as physical measurements. See [Research Scope and Evidence Policy](research/RESEARCH_SCOPE_AND_EVIDENCE_POLICY.md) and the [Vancouver-style manuscript](paper/SABNAM_Vancouver_Manuscript.md).
+
+## Revised manuscript status
+
+The Vancouver-numbered manuscript, numbered bibliography, dedication/authorship note and upload checklist are maintained on the revision branch. This revision is not part of the historical v0.1.0 tag. It must pass exact-head CI and editorial review before being frozen as a new immutable publication snapshot. The author-supplied DOI must be verified against the actual Zenodo record before attributing this revised manuscript to it.
