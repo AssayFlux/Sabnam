@@ -1,0 +1,11 @@
+{
+  "benchmark_case": "compliant_contact_step_refinement",
+  "figures": [
+    "figure_01_support_face_modes.svg",
+    "figure_02_segment_twist.svg",
+    "figure_03_compliant_refinement.svg"
+  ],
+  "package_version": "0.1.0",
+  "schematics_are_physical_measurements": false,
+  "source_commit": "b44fa332cb845136e91bb081ca255430361e4256"
+}
