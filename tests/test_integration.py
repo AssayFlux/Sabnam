@@ -83,3 +83,19 @@ def test_scaled_error_treats_quaternion_antipodes_as_identical():
     a = RigidBodyState((0, 0, 0), (1, 0, 0, 0), (0, 0, 0), (0, 0, 0))
     b = RigidBodyState((0, 0, 0), (-1, 0, 0, 0), (0, 0, 0), (0, 0, 0))
     assert _scaled_error(a, b, 1e-9, 1e-7) == pytest.approx(0.0)
+
+
+def test_adaptive_integrator_fails_fast_at_minimum_step(monkeypatch):
+    import sabnam.integration as integration
+
+    initial = RigidBodyState((0, 0, 1), Q, (0, 0, 0), (0, 0, 0))
+    monkeypatch.setattr(integration, "_scaled_error", lambda *args: 2.0)
+    with pytest.raises(RuntimeError, match="cannot be met at minimum_step"):
+        integrate_compliant_contacts_adaptive(
+            initial, mass=1, inertia_body=I3,
+            body_contact_points=[(0, 0, 0)],
+            support_planes=[((0, 0, 1), 0)], parameters=P,
+            duration=0.01, initial_step=0.01, minimum_step=0.01,
+            maximum_step=0.01, absolute_tolerance=1e-12,
+            relative_tolerance=1e-12,
+        )
