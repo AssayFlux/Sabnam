@@ -1,11 +1,12 @@
 """Smoke tests for the deterministic numerical benchmark campaign."""
 from benchmarks.run_benchmarks import run_campaign
+from sabnam import __version__
 
 
 def test_benchmark_campaign_has_required_cases_and_finite_json_values():
     result = run_campaign()
     assert result["schema_version"] == 1
-    assert result["package_version"] == "0.1.0"
+    assert result["package_version"] == __version__
     cases = {item["case"]: item for item in result["campaigns"]}
     assert {
         "su2_transport_roundtrip",
