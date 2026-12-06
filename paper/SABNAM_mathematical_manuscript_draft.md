@@ -632,3 +632,8 @@ The internal proof audit is not an independent specialist review. A written exte
 
 Physical specimen validation is explicitly out of scope. No experimental validation is claimed.
 
+
+
+## Dedication
+
+This work is dedicated to **Sabnam Sultana**. Her name is the personal inspiration behind the name SABNAM. This dedication expresses gratitude and affection; it does not imply authorship, research contribution, endorsement, or affiliation.
