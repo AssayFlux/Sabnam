@@ -3,3 +3,8 @@
 ## 10. Publication branch baseline and pending exact-head verification
 
 The publication branch was created from Alpha commit `fdd5e9a50e793948733964de7e21a8198d00d87f`. That Alpha head's README workflow run `47607212789` completed successfully on all four configured Python jobs. The preceding full implementation/benchmark run `47607126725` on `8d07baa347fd9950038d30e2a6ef406a90149e32` recorded 196 passing tests, 14 worked examples, benchmark execution, figure generation, package build and Twine validation. These results apply to those exact commits. The publication branch contains additional documentation consolidation and must receive its own exact-head CI before its source snapshot is frozen.
+
+
+## Exact-head verification boundary — 2026-12-06
+
+Publication-branch CI run `47608136308` passed all four jobs on commit `475a5e2301aadcb02e8be816e9442233c300f20c`. The Python 3.12 log confirms 196 tests passed, all 14 worked examples, benchmark and figure generation, package build and Twine validation; artifacts: research `15970191386`, distributions `15970450843`. Subsequent documentation-only commits advanced the branch to `4136a0b2852b6a9ff4b61150a11fdbcf12f132c2`. Therefore run 47608136308 does **not** verify the current final branch head. A fresh exact-head run is still required before freezing/tagging. Do not report the current head as CI-passed until that run exists.
