@@ -142,3 +142,28 @@ uhat d	imes x_0);
 The first two statements are consequences of rigid-body no-slip kinematics and the established oloid two-point contact mode. The endpoint result is standard representation theory. The winding number is the standard degree of a circle map. These are formalized and tested where computationally applicable, but no theorem-level novelty is claimed.
 
 The synthetic winding estimator example does not establish physical reachability. The published Kuleshov horizontal-plane contact-axis branch is now proved to have zero winding for every closed path within its image. Reachability across point-contact transitions, other geometries and non-ideal rolling remains open. The new theory, examples and diagrams are on Alpha and are not part of the historical v0.1.0 tag. This document is an addendum to the older software note, not a replacement release artifact.
+
+
+
+## 12. v0.1.0 candidate implementation and verification update
+
+The package metadata, runtime version, citation metadata and Zenodo metadata are now aligned to 0.1.0. The current Alpha candidate extends the initial matrix/geometry reference with separate reduced mechanics, a regularized finite-site compliant ODE, adaptive integration, a finite-contact frictionless impact LCP, a deterministic numerical benchmark harness and generated SVG figures.
+
+The implementation snapshot b44fa332cb845136e91bb081ca255430361e4256 passed GitHub Actions run 47604057636 on Python 3.10–3.13. The Python 3.12 job passed 196 tests and all 14 examples, ran the benchmark and figure-generation scripts, built the source distribution and wheel, and passed Twine checks. The benchmark JSON and three SVG figures are archived in the CI artifact sabnam-v0.1.0-research-artifacts.
+
+The numerical campaign includes:
+- SU(2) round-trip errors near 1.51e-15 for the tested deterministic samples;
+- diagonal and rotated SPD inertia conditioning families, with a 4.63% relative error at condition number 1e8 in the rotated case;
+- diagonal inertia scale covariance with absolute error below 5.56e-17;
+- one smooth compliant-contact RK4 refinement scenario with diagnostic order approximately 4.005;
+- one- and three-candidate-contact frictionless impact checks.
+
+These are selected deterministic software experiments. They do not establish global numerical accuracy or a general contact solver. The rotated high-condition-number result is a documented limitation.
+
+## 13. Current publication and tag status
+
+This document describes the v0.1.0 package candidate, not a published release. The historical Git tag v0.1.0 points to an earlier source snapshot and does not contain the current Alpha implementation. It must not be silently moved or overwritten. The current candidate has not received a new immutable release tag, GitHub Release, PyPI upload or Zenodo DOI.
+
+The internal mathematical audit is not independent peer review. No generally new theorem has been established, and no independent novelty clearance is claimed. The strongest defensible publication position is a mathematical/computational software note with transparent prior-art attribution and model limitations.
+
+Physical specimen validation remains explicitly out of scope. No cryptographic primitive, hardness proof or post-quantum security claim is made.
