@@ -1,8 +1,8 @@
 # Reproducibility Statement
 
-The v0.1.0 candidate implementation snapshot assessed for this manuscript is SABNAM commit `772da711cb531d07f88962d794380bfb4497400b` on branch `Alpha`. The GitHub Actions run is [47605682878](https://github.com/AssayFlux/Sabnam/actions/runs/47604057636).
+The v0.1.0 candidate implementation snapshot assessed for this manuscript is SABNAM commit `2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23` on branch `Alpha`. The GitHub Actions run is [47605894403](https://github.com/AssayFlux/Sabnam/actions/runs/47604057636).
 
-The workflow passed on Python 3.10, 3.11, 3.12 and 3.13. On Python 3.12.16 with pytest 9.2.0, 196 tests passed. All 14 configured standalone examples passed in the matrix. The Python 3.12 job ran the deterministic benchmark campaign, generated three SVG figures and a manifest, built the 0.1.0 source distribution and wheel, and passed `twine check` for both distributions. The benchmark and figures are preserved in CI artifact `sabnam-v0.1.0-research-artifacts (artifact ID 15969495972); distributions artifact 15969485947`. Full details are in `../research/TEST_EXECUTION_REPORT.md` and `../research/NUMERICAL_ASSESSMENT_REPORT.md`.
+The workflow passed on Python 3.10, 3.11, 3.12 and 3.13. On Python 3.12.16 with pytest 9.2.0, 196 tests passed. All 14 configured standalone examples passed in the matrix. The Python 3.12 job ran the deterministic benchmark campaign, generated three SVG figures and a manifest, built the 0.1.0 source distribution and wheel, and passed `twine check` for both distributions. The benchmark and figures are preserved in CI artifact `sabnam-v0.1.0-research-artifacts (artifact ID 15969017279); distributions artifact 15968918133`. Full details are in `../research/TEST_EXECUTION_REPORT.md` and `../research/NUMERICAL_ASSESSMENT_REPORT.md`.
 
 Reproduction from a clean checkout:
 
