@@ -75,9 +75,9 @@ The implementation record is [STEP_1_AND_2_IMPLEMENTATION_RECORD.md](research/ST
 ## 6. Current limitations
 
 - No general rigid frictional hybrid contact solver.
-- No independent general-purpose multi-contact LCP reference implementation yet.
-- Near-singular contact sets require further conditioning diagnostics and broader tests.
-- Stiff compliant-contact cases require independent high-accuracy reference comparisons.
+- A test-only independent three-contact LCP oracle and closed-form two-contact oracle have been added; execution on the final consolidated head and broader independent benchmarking remain pending.
+- Near-singular contact sets have targeted regressions; wider conditioning diagnostics and property studies remain pending.
+- A stiff linear-contact reference case has been added; broader stiff-system comparisons and convergence studies remain pending.
 - No independent mathematical proof or novelty review has been completed.
 - No cryptographic primitive or hardness proof exists.
 
