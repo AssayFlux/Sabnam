@@ -71,3 +71,16 @@ Additional regression tests compare randomized one-contact impacts against the i
 for approaching contacts. A mass/inertia covariance family tests factors from \(10^{-9}\) through \(10^9\). These are analytic-oracle regression tests, not a separately maintained general-purpose LCP implementation and not evidence for arbitrary redundant multi-contact conditioning.
 
 Remaining numerical evidence gaps: external independent multi-contact solver comparison, near-singular active-set conditioning, stiff-ODE reference comparisons and independent review.
+
+
+## Remediation update — 2026-12-06
+
+The following code corrections and regressions have been committed on Alpha:
+
+1. **Adaptive minimum-step termination:** when a trial still violates the error tolerance at the minimum permitted step (including a non-reducible final remainder), the integrator now raises a diagnostic RuntimeError rather than repeatedly retrying the same step. A regression test forces this condition.
+2. **Inertia positive-definiteness:** the 3x3 inertia inverse now uses a scale-normalized Cholesky factorization. Symmetry remains checked relative to matrix scale; positive pivots are tested against zero rather than a fixed absolute threshold. This accepts highly anisotropic positive-definite matrices when binary64 can resolve them, while documenting that extreme conditioning can still be lost to floating-point rounding. Tests cover valid and invalid anisotropic tensors.
+3. **Impact tolerance scaling:** velocity and impulse feasibility tolerances use the actual pre-impact speed and Delassus diagonal effective-mass scales. The kinetic-energy guard is relative to the computed before/after energy scale, with no unit-sized floor. Tests cover tiny-speed impacts and verify that a relative energy increase is rejected at tiny energy scales.
+
+These changes address the identified code defects; they do not establish arbitrary-scale stability. The remaining numerical evidence gates are independent multi-contact solver comparison, near-singular active-set tests, stiff-ODE reference comparisons, broader property tests and external review.
+
+Physical specimen validation is out of scope under the 2026-12-06 computational-only research decision.
