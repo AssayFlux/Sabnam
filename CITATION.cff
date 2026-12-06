@@ -5,14 +5,13 @@ type: software
 authors:
   - family-names: Safarujjaman
     given-names: Md
-date-released: "2026-12-05"
-version: 0.1.0
+version: 0.2.0.dev0
 abstract: >-
   SABNAM is exploratory research software investigating an oloid-inspired
-  geometric and algebraic reference model. Version 0.1.0 implements complex
+  geometric and algebraic reference model. The unreleased 0.2.0.dev0 development snapshot includes complex
   2x2 matrix operations and Pauli-coordinate conversion, standard SU(2)
   rotation lifts and unitary-conjugation transport, and analytic support
-  geometry and finite-generator no-slip kinematics for an oloid model.
+  geometry and finite-generator no-slip kinematics for an oloid reference model. Physical specimen validation is out of scope.
   The implementation is a floating-point reference layer, not a complete
   force-driven rolling simulator or a cryptographic system. The mathematical
   ingredients are established; no new theorem, cryptographic hardness result,
