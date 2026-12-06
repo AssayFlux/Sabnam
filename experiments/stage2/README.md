@@ -1,11 +1,7 @@
-# Stage 2 experiment intake
+# Archived experiment templates
 
-This folder contains empty intake templates, not experimental observations.
+These templates are retained for historical traceability only. As of 2026-12-06, SABNAM is a mathematical and computational research project and physical specimen validation is explicitly out of scope.
 
-1. Copy specimen_metadata_template.yaml to a new specimen-specific metadata file and fill every known field. Do not guess missing values; use null and explain why.
-2. Copy trajectory_template.csv to a run-specific data file. Preserve the original instrument output separately and immutably.
-3. Add camera calibration, marker tracks, plane survey, friction-test files and processing scripts in a run-specific subfolder.
-4. Record uncertainty, units, provenance, instrument calibration date, operator, software version and the exact SABNAM commit.
-5. Mark at least one complete run as held-out before fitting any model parameters.
+Do not treat these templates as active requirements or as evidence. No specimen data, physical measurements, traction calibration or experiments are needed to complete the current roadmap.
 
-No values in these templates are measurements. Do not use synthetic or placeholder data as physical evidence.
+The controlling scope is [COMPUTATIONAL_ONLY_SCOPE.md](../../research/COMPUTATIONAL_ONLY_SCOPE.md).
