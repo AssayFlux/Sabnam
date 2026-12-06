@@ -545,10 +545,22 @@ The source code, tests, worked examples, equations-to-code traceability and vali
 
 [6] R. Montgomery, “How much does the rigid body rotate? A Berry’s phase from the 18th century,” *American Journal of Physics* 59(5), 394–398 (1991). https://doi.org/10.1119/1.16514.
 
+[7] B. C. Hall, *Lie Groups, Lie Algebras, and Representations: An Elementary Introduction*, 2nd ed., Springer (2015).
+
+[8] K. M. Lynch and F. C. Park, *Modern Robotics: Mechanics, Planning, and Control*, Cambridge University Press (2017).
+
+[9] E. Hairer, S. P. Nørsett and G. Wanner, *Solving Ordinary Differential Equations I: Nonstiff Problems*, 2nd revised ed., Springer (1993).
+
+[10] R. W. Cottle, J.-S. Pang and R. E. Stone, *The Linear Complementarity Problem*, Academic Press (1992).
+
+[11] R. T. Rockafellar, *Convex Analysis*, Princeton University Press (1970).
+
+[12] J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2012).
+
 
 ---
 
-## Stage 2 research assessment: connection identifiability and validation boundary
+## Appendix D — Connection identifiability and validation boundary
 
 The current internal state equation is standard unitary-conjugation transport,
 \[
@@ -618,16 +630,3 @@ The internal proof audit is not an independent specialist review. A written exte
 
 Physical specimen validation is explicitly out of scope. No experimental validation is claimed.
 
-
-
-[7] B. C. Hall, *Lie Groups, Lie Algebras, and Representations: An Elementary Introduction*, 2nd ed., Springer (2015).
-
-[8] K. M. Lynch and F. C. Park, *Modern Robotics: Mechanics, Planning, and Control*, Cambridge University Press (2017).
-
-[9] E. Hairer, S. P. Nørsett and G. Wanner, *Solving Ordinary Differential Equations I: Nonstiff Problems*, 2nd revised ed., Springer (1993).
-
-[10] R. W. Cottle, J.-S. Pang and R. E. Stone, *The Linear Complementarity Problem*, Academic Press (1992).
-
-[11] R. T. Rockafellar, *Convex Analysis*, Princeton University Press (1970).
-
-[12] J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2012).
