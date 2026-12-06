@@ -63,3 +63,38 @@ An independent reviewer should:
 7. provide a written novelty opinion.
 
 This document is an internal audit record, not the requested independent review. No reviewer identity or approval is implied.
+
+
+## 6. Equation-level internal proof checks
+
+### 6.1 Support minimization and exposed face
+
+For a linear functional, minimization over \\(B=\\operatorname{conv}(C_1\\cup C_2)\\) reduces to the smaller of the two circle minima. Each circle minimum is unique when its projected direction is nonzero. If one projected direction vanishes, the corresponding circle functional is constant, but the other circle has strictly smaller value for every nonzero full direction. Thus the active exposed face is a point or the segment between the two unique minimizers. This proof is valid for the stated equal-radius, perpendicular-circle construction and the stated nonzero support direction; it is not a classification for arbitrary convex hulls.
+
+### 6.2 Constant segment length
+
+On a tie, \\(\\rho_2-\\rho_1=q_y\\). The endpoint difference for unit radius is
+\\[
+d=\\left(\\frac{q_x}{\\rho_1},1+\\frac{q_y}{\\rho_1}-\\frac{q_y}{\\rho_2},-\\frac{q_z}{\\rho_2}\\right).
+\\]
+Using \\(q_x^2=\\rho_1^2-q_y^2\\), \\(q_z^2=\\rho_2^2-q_y^2\\), and \\(\\rho_2-\\rho_1=q_y\\), direct expansion gives \\(\\|d\\|^2=3\\). The cancellation uses \\( (1/\\rho_1-1/\\rho_2)^2=q_y^2/(\\rho_1^2\\rho_2^2)\\). This is an established oloid identity and is explicitly not a novelty claim.
+
+### 6.3 Segment no-slip condition
+
+Subtracting the two endpoint no-slip equations gives \\(\\omega_s\\times d=0\\). Conversely, with \\(v_s=-\\omega_s\\times x_0\\), the residual at \\(x_0+sd\\) is identically zero for all \\(s\\in[0,1]\\). This is a complete necessary-and-sufficient instantaneous kinematic statement for a straight, nondegenerate segment and a single spatial twist. It is not a dynamical equation for \\(\\omega_s(t)\\).
+
+### 6.4 SU(2) transport
+
+For anti-Hermitian traceless \\(\\Omega(t)\\), the propagator equation \\(\\dot U=\\Omega U\\) preserves \\(U^\\dagger U=I\\) and \\(\\det U=1\\) when \\(U(0)\\in SU(2)\\). Hence \\(X(t)=U(t)X(0)U(t)^\\dagger\\) is invertible by the inverse conjugation. The invariants are consequences of similarity. The current code implements the closed-form constant-angular-velocity map and composition of supplied lifts; it does not implement a general path-ordered integrator for arbitrary time-varying \\(\\Omega(t)\\).
+
+### 6.5 Regularized ODE global well-posedness
+
+The proof in \`research/REGULARIZED_CONTACT_MODEL_AND_WELLPOSEDNESS.md\` is internally coherent under its stated assumptions: finite fixed contact samples and planes, positive mass and SPD inertia, finite regularization parameters with \\(\\ell,v_s>0\\), and constant gravity. The positive-part and regularized sliding maps are locally Lipschitz. The finite sample set gives a linear-growth bound in position, translational velocity and angular velocity; rotational kinetic energy and SPD inertia control angular speed. Quaternion norm is preserved. Gronwall therefore excludes finite-time escape. This is a theorem for this particular finite-site penalty ODE only; it does not imply well-posedness of exact set-valued rigid Coulomb contact or impact switching.
+
+### 6.6 Winding and impact solver boundaries
+
+The winding integral is an integer degree only when the normalized axis defines a continuous, closed, nondegenerate loop in a fixed oriented plane. Discrete angular unwrapping is a numerical estimator and requires sampling fine enough to avoid unresolved jumps. The impact implementation solves a finite frictionless LCP by active-set enumeration with a finite contact cap and deterministic selection; this audit does not establish a universal existence theorem or a general physical selection principle for every redundant contact configuration.
+
+## 7. Internal audit verdict
+
+The stated support, segment-twist and regularized-ODE propositions are defensible under their explicit hypotheses. The matrix, winding and classical mechanics components are standard. The implementation evidence is consistent with the selected tests and examples, but finite tests do not prove the whole software correct. No generally new theorem is identified. Independent proof review and equation-level novelty review by external specialists remain mandatory for an original-theory claim.
