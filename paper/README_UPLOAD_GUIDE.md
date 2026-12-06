@@ -1,7 +1,7 @@
-# Zenodo upload guide — SABNAM v0.1.1
+# Zenodo upload guide — SABNAM v0.1.0
 
-**Canonical candidate branch:** `Publication/Mathmatics-Foundation/v0.1.1`  
-**Version:** 0.1.1  
+**Canonical candidate branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
+**Version:** 0.1.0  
 **Author:** Md Safarujjaman  
 **ORCID:** 0009-0003-0132-332X  
 **Rights:** Copyright © 2026 Md Safarujjaman. All rights reserved.  
@@ -9,7 +9,7 @@
 
 ## 1. Preserve version provenance
 
-The existing `v0.1.0` tag is an immutable earlier snapshot at commit `5f99c4fde54292debf42baa95db0642ea2066617`. Do not move or overwrite it. This revision updates package metadata and the manuscript to 0.1.1. The new `v0.1.1` tag must be created only after the current branch head passes its own CI. Do not cite the v0.1.0 tag as the source of v0.1.1 files.
+The final annotated `v0.1.0` tag has not yet been created for this audited snapshot. Create it only after the final publication branch head passes exact-head CI. The tag must identify the exact commit used to generate the source archive and checksums. Do not tag Alpha.
 
 ## 2. Recommended Zenodo records
 
@@ -22,7 +22,7 @@ If you prefer a single record, use the software record and include the PDF as a 
 
 ## 3. Software archive contents
 
-Upload a source ZIP created from the exact `v0.1.1` tag, not from a moving branch. The archive should include:
+Upload a source ZIP created from the exact `v0.1.0` tag, not from a moving branch. The archive should include:
 
 - `src/`, `tests/`, `examples/`, `benchmarks/`, `scripts/`
 - `research/`, `docs/`, `paper/`
@@ -63,14 +63,14 @@ Do not invent or prefill a DOI. Zenodo will mint a DOI for the exact record when
 
 ## 7. Final pre-publication checklist
 
-- [ ] Current v0.1.1 branch head is recorded.
+- [ ] Current v0.1.0 branch head is recorded.
 - [ ] Exact-head CI passes all configured Python versions.
 - [ ] Package source distribution and wheel build.
 - [ ] Twine metadata check passes.
 - [ ] Fourteen examples and benchmark campaign complete.
 - [ ] Vancouver citations are sequential and every in-text number maps to one reference.
 - [ ] PDF has been visually inspected.
-- [ ] Source ZIP is generated from the exact v0.1.1 tag.
+- [ ] Source ZIP is generated from the exact v0.1.0 tag.
 - [ ] SHA-256 checksums are recorded.
 - [ ] Rights field says `SABNAM — All Rights Reserved`.
 - [ ] No unverified DOI is present.
