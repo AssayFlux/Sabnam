@@ -149,7 +149,7 @@ def compliant_stiffness_sweep_campaign():
     rows = []
     for stiffness in (1e2, 1e3, 1e4):
         frequency = math.sqrt(stiffness)
-        duration = 0.05 / frequency
+        duration = 1.0 / frequency
         initial = RigidBodyState((0.0, 0.0, -0.02),
                                  (1.0, 0.0, 0.0, 0.0),
                                  (0.0, 0.0, 0.0),
@@ -159,7 +159,7 @@ def compliant_stiffness_sweep_campaign():
             friction_coefficient=0.0, slip_regularization_speed=0.01,
             penetration_regularization_length=0.001)
         errors = []
-        for steps in (32, 64, 128):
+        for steps in (8, 16, 32):
             trajectory = integrate_compliant_contacts(
                 initial, mass=1.0,
                 inertia_body=((1.0, 0.0, 0.0), (0.0, 1.0, 0.0),
@@ -178,7 +178,7 @@ def compliant_stiffness_sweep_campaign():
         order_64_128 = math.log(errors[1] / errors[2], 2)
         rows.append({
             "stiffness": stiffness, "frequency": frequency,
-            "duration": duration, "steps": [32, 64, 128],
+            "duration": duration, "steps": [8, 16, 32],
             "dimensionless_final_state_errors": errors,
             "observed_orders": [order_32_64, order_64_128],
         })
