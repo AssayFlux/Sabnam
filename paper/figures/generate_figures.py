@@ -59,7 +59,7 @@ def segment_twist():
 def convergence(benchmark):
     case = next(x for x in benchmark["campaigns"]
                 if x["case"] == "compliant_contact_step_refinement")
-    values = [(case["steps"], case["coarse_to_fine_state_error"]),
+    values = [(case["base_steps"], case["coarse_to_fine_state_error"]),
               (case["doubled_steps"], case["fine_to_reference_state_error"])]
     positive = [(n, e) for n, e in values if e > 0]
     if len(positive) != 2:
