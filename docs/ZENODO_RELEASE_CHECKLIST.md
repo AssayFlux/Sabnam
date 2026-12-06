@@ -17,7 +17,7 @@ v0.1.0 is the **Mathematics Foundation**: a reproducible mathematical/computatio
 - Existing annotated tag `v0.1.0`: tag object `91cd41bf39271949dfbe66d91d5ac94da51993ba`; target commit `8795a5b1773968602f841c20062b2003764667de`.
 - Old target preserved on `Archive/pre-foundation-v0.1.0`.
 - New branch: `Publication/Mathmatics-Foundation/v0.1.0`. Git ref names cannot contain spaces; the branch uses a hyphen in “Mathmatics-Foundation”.
-- Existing tag has not been retargeted. The connected GitHub tools used for this preparation support branch/commit writes but not annotated-tag mutation or GitHub Release publication. Do not treat the old tag as the new snapshot.
+- Existing tag initially pointed to the historical snapshot; its commit is preserved on `Archive/pre-foundation-v0.1.0`. The publication workflow is being equipped with a guarded tag job that runs only for the designated freeze commit, after all test-matrix jobs pass, and verifies the archival branch before replacing the annotated tag. Do not treat the old tag as the new snapshot until the new ref is verified.
 
 ## Internal preparation gates
 
