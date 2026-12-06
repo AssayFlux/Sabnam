@@ -21,7 +21,7 @@
 - [x] Add approved “A Dedication Beyond Equations” passage; retain sole-author clarification.
 - [x] Correct Zenodo guidance, provenance, CI branch coverage and artifact naming.
 - [x] Bump package, runtime, CFF and Zenodo metadata to candidate version 0.1.1.
-- [ ] Exact-head CI passes on the final candidate SHA.
+- [x] Exact-head CI passed on candidate commit `5486e995865a86fce71e13e81f2b7803ec0a4247` ([workflow 47629430706](https://github.com/AssayFlux/Sabnam/actions/runs/47629430706)).
 - [ ] Review the complete candidate diff before merging or tagging.
 
 ## C. Manuscript and bibliography gates
@@ -37,7 +37,7 @@
 
 ## D. Release and archive gates
 
-- [ ] Exact-head CI passes on the final v0.1.1 SHA, including tests, examples, benchmarks, figures, sdist/wheel and Twine.
+- [x] Exact-head CI passed on `5486e995865a86fce71e13e81f2b7803ec0a4247`: Python 3.10–3.13 tests/examples; Python 3.12 benchmarks, figures, sdist/wheel and Twine ([run 47629430706](https://github.com/AssayFlux/Sabnam/actions/runs/47629430706)).
 - [ ] Generate PDF/DOCX and checksums from the final source.
 - [ ] Generate source archive from the exact v0.1.1 tag; exclude caches and machine-specific files.
 - [ ] Inspect Zenodo metadata, access and custom All Rights Reserved rights preview.
@@ -54,4 +54,4 @@
 
 ## Current decision
 
-The v0.1.0 tag passed its dedicated configured validation workflow and remains immutable. The v0.1.1 candidate contains the citation, dedication, bibliography and metadata corrections, but it is not yet released. Exact-head CI, typeset PDF/DOCX generation and inspection, full equation/source review, and independent external mathematical review remain outstanding. Physical-object testing is not a publication gate.
+The v0.1.0 tag passed its dedicated configured validation workflow and remains immutable. The v0.1.1 candidate contains the citation, dedication, bibliography and metadata corrections, but it is not yet released. The exact-head CI now passes. Typeset PDF/DOCX generation and inspection, full equation/source review, and independent external mathematical review remain outstanding. Physical-object testing is not a publication gate.
