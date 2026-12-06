@@ -10,10 +10,14 @@
 **Working branch:** Alpha  
 **Software version:** 0.2.0.dev0 (unreleased Alpha development snapshot)  
 **Document type:** Scientific project paper and software reference  
-**Research status:** Mathematical and computational reference framework; numerical remediation is in progress; physical specimen validation is explicitly out of scope; mathematical novelty and cryptographic security are not established.
+**Research status:** Mathematical and computational reference framework; Steps 1 and 2 implementation artifacts consolidated for the subsequent test and assessment phase; physical specimen validation is explicitly out of scope; mathematical novelty and cryptographic security are not established.
 
 **Canonical execution plan:** [Two-Step Computational Research Roadmap](ROADMAP.md)  
-**Active scope:** Mathematical and computational research only.
+**Active scope:** Mathematical and computational research only.  
+**Consolidated mathematics:** [Complete Mathematical Reference](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md)  
+**Architecture diagrams:** [Research Architecture](docs/SABNAM_RESEARCH_ARCHITECTURE.md)  
+**Implementation record:** [Step 1 and 2 Record](research/STEP_1_AND_2_IMPLEMENTATION_RECORD.md)  
+**Reproducibility:** [Computational Reproducibility Protocol](research/COMPUTATIONAL_REPRODUCIBILITY.md)
 
 
 ---
