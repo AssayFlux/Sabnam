@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    branches: [Alpha, 'Publication/Mathmatics-Foundation/v0.1.0', 'Publication/Mathmatics-Foundation/v0.1.1']
+    branches: [Alpha, 'Publication/Mathmatics-Foundation/v0.1.0', 'Publication/Mathmatics-Foundation/v0.1.0']
   pull_request:
   workflow_dispatch:
 
