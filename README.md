@@ -330,16 +330,15 @@ SABNAM provides a structured reference model connecting oloid support geometry, 
 **Research contact:** See the repository issue tracker.
 
 
-## Three-stage roadmap
+## Current research scope and roadmap
 
-The three-stage roadmap is the canonical execution plan for SABNAM: **Stage 1 — Mathematical and Computational Foundation; Stage 2 — Original Theory and Physical Validation; Stage 3 — Security Research and Release (conditional)**. Each stage has explicit work packages and evidence-based exit criteria. Stage 1 internal reference-foundation scope is closed; Stage 2 is next. External solver review and physical validation remain open, and later stages must not be described as complete before their evidence gates are met. See [ROADMAP.md](ROADMAP.md).
+SABNAM is a **mathematical and computational research project**. Physical specimen validation is explicitly out of scope. The oloid is a mathematical reference geometry; no specimen measurements, traction calibration or physical experiments are required.
 
+The active plan has two steps:
 
-## Stage 1 close-out status
+1. **Mathematical and computational foundation:** resolve numerical defects, strengthen analytical benchmarks, convergence and stability checks, verify assumptions and proofs, and maintain equation-to-code-to-test traceability.
+2. **Research consolidation and release preparation:** consolidate the mathematical manuscript, literature comparisons, diagrams, examples, reproducible benchmarks, citation metadata and exact source snapshot.
 
-The internal Stage 1 reference-foundation scope is closed: the repository now includes adaptive SO(3)-aware error control, randomized single-contact analytic impact-oracle tests, mass/inertia covariance regressions and explicit model boundaries. This is not a claim of a general rigid Coulomb hybrid solver or independent physical validation. See [ROADMAP.md](ROADMAP.md), [the completion record](research/STEP_1_MECHANICS_COMPLETION.md) and [the validation gates](research/VALIDATION_AND_MILESTONE_GATES.md).
+See [the controlling computational-only scope](research/COMPUTATIONAL_ONLY_SCOPE.md) and [the current roadmap](ROADMAP.md). Older specimen/experiment templates and protocols are archived historical artefacts, not active requirements.
 
-
-## Stage 2 research status
-
-The theoretical assessment and evidence gate are recorded in [the Stage 2 dossier](research/STAGE_2_COMPLETION_DOSSIER.md). The current geometry does not identify a unique physical SU(2) connection, and no new theorem has passed independent novelty review. No specimen measurements or held-out physical trajectories are in the repository, so Stage 2 is not complete. Empty data-intake templates are available in [experiments/stage2](experiments/stage2/README.md). Do not interpret templates or CI results as physical evidence.
+The current software remains a reference implementation with explicit model boundaries. The compliant finite-site ODE and frictionless instantaneous impact map are distinct models; neither is a general rigid Coulomb hybrid solver. Standard SU(2)/SO(3) transport is established mathematics. No new theorem, cryptographic hardness result, post-quantum security claim or physical validation is asserted.
