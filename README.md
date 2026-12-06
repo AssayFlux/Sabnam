@@ -302,7 +302,7 @@ For the full environment, CI and traceability protocol, see [Computational Repro
 
 ### Important release note
 
-The repository already contains a historical Git tag named v0.1.0, and it points to an earlier source snapshot. The current Alpha candidate must not silently move or overwrite that tag. The package metadata is 0.1.0, but a matching immutable release for the current source requires a deliberate version/tag decision. No current-source GitHub Release, PyPI publication or Zenodo DOI is claimed.
+The existing annotated `v0.1.0` tag currently points to an earlier snapshot. The owner has directed that it be retargeted to the canonical publication branch commit after that exact commit passes CI. Do not retarget it to Alpha. Until the tag's peeled SHA is verified against the publication branch head, do not describe the current source as tagged or archived. No Zenodo DOI is claimed for the current snapshot.
 
 ## 9. Research documents
 
@@ -351,7 +351,7 @@ SABNAM is named in honour of **Sabnam Sultana**; I began this work with your nam
 
 ## Copyright and reuse
 
-**Copyright © 2026 Md Safarujjaman. All rights reserved.** SABNAM is proprietary, source-available research material. Public repository visibility permits reading and evaluation only; it does not grant permission to copy, modify, redistribute, publish, or commercially exploit the work. Prior written permission is required, subject to applicable statutory exceptions and third-party licenses. See [LICENSE](LICENSE) and [RIGHTS_AND_REUSE.md](RIGHTS_AND_REUSE.md). SABNAM is not MIT-licensed or OSI-approved open-source software. The Zenodo deposit must use the closed/other license option and include the rights notice. A new DOI should be minted by Zenodo for the exact uploaded snapshot; the previously supplied DOI must be verified before reuse.
+**Copyright © 2026 Md Safarujjaman. All rights reserved.** SABNAM is proprietary, source-available research material. Public repository visibility permits reading and evaluation only; it does not grant permission to copy, modify, redistribute, publish, or commercially exploit the work. Prior written permission is required, subject to applicable statutory exceptions and third-party licenses. See [LICENSE](LICENSE) and [RIGHTS_AND_REUSE.md](RIGHTS_AND_REUSE.md). SABNAM is not MIT-licensed or OSI-approved open-source software. The Zenodo deposit must use the closed/other license option and include the rights notice. A new DOI should be minted by Zenodo for the exact uploaded snapshot. The previously supplied DOI remains unverified and is not asserted as the identifier for this snapshot.
 
 
 ## Shared research dossiers recovered from deleted branches
