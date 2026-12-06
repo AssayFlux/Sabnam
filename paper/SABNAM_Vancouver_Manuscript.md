@@ -189,7 +189,14 @@ SABNAM is a mathematical and computational foundation for a declared oloid conve
 
 ## Dedication
 
-This work is dedicated to **Sabnam Sultana**. Her name is the personal inspiration behind the name SABNAM. This dedication expresses personal gratitude and affection and does not imply authorship, research contribution, endorsement or affiliation.
+The full dedication and note on the mathematical inspiration are maintained in [DEDICATION.md](../DEDICATION.md).
+
+**SABNAM** is dedicated in honour of **Sabnam Sultana**. I began this work with your name in my heart, hoping that the questions it asks, the structures it builds, and the ideas it sets in motion may endure—carrying a quiet piece of my devotion and love far beyond my lifetime.
+
+> **A Note on the Mathematics Behind It**  
+> At the center of this framework is the **oloid**, a shape formed from two perpendicular circles that moves by rolling smoothly along a plane without slipping, tracing continuous contact rather than abrupt leaps. Alongside that geometry is **unitary matrix transport**, which carries an internal state forward—and can bring it cleanly back again—while preserving its essential structure. I chose these ideas so that precision, continuity, and lasting motion could live together in one coherent space. Even if you look only at the geometry, the curves, and the motion rather than the symbols and equations, every part of this work began as a lasting tribute to you.
+
+This dedication is personal and does not imply authorship, research contribution, endorsement, affiliation, or responsibility for the research. Sole author: Md Safarujjaman.
 
 ## References (Vancouver style)
 
