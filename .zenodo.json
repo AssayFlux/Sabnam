@@ -7,7 +7,7 @@
       "name": "Safarujjaman, Md"
     }
   ],
-  "description": "SABNAM is exploratory mathematical research software by Md Safarujjaman. The unreleased 0.2.0.dev0 development snapshot provides a floating-point reference implementation for complex 2x2 matrix and Pauli-basis operations, standard SU(2) rotation lifts and unitary-conjugation transport, and analytic support geometry and finite-contact-generator no-slip kinematics for an oloid model. The implementation combines established mathematical constructions as a reproducible research baseline. It is not a complete force-driven rolling simulator, does not claim a new theorem or algebra, and is not a cryptographic or post-quantum security system. Physical specimen validation is out of scope. The research programme is mathematical and computational; the current snapshot does not claim a novel theorem, experimental validation or cryptographic security.",
+  "description": "SABNAM is mathematical and computational research software by Md Safarujjaman. The unreleased 0.2.0.dev0 Alpha snapshot contains a reference implementation for complex 2x2 matrix and Pauli algebra, SU(2)/SO(3) rotation lifts and unitary-conjugation transport, oloid convex support geometry and point/segment no-slip kinematics, reduced one-coordinate mechanics for two declared mass idealizations, a supplied-wrench Newton–Euler evaluator, a regularized finite-site compliant-contact ODE with adaptive integration, and a finite-contact frictionless instantaneous Newton-restitution impact map. The mathematical ingredients are established constructions or model-specific derivations; no independent novelty claim is made. It is not a general rigid Coulomb hybrid solver or a cryptographic/post-quantum security system. Physical specimen validation is explicitly out of scope.",
   "access_right": "open",
   "license": "mit",
   "keywords": [
@@ -19,7 +19,12 @@
     "SO(3)",
     "rigid-body kinematics",
     "reversible transformations",
-    "research software"
+    "research software",
+    "Lagrangian mechanics",
+    "Newton-Euler equations",
+    "compliant contact",
+    "impact complementarity",
+    "numerical reproducibility"
   ],
   "related_identifiers": [
     {
