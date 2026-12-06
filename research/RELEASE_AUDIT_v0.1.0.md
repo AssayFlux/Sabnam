@@ -184,3 +184,8 @@ The benchmark results are documented in research/NUMERICAL_ASSESSMENT_REPORT.md.
 5. No PyPI publication, GitHub Release or Zenodo DOI has been created.
 
 Physical specimen validation remains explicitly out of scope. Cryptographic hardness and post-quantum security are not established.
+
+
+## 10. Analytic stiffness sweep addendum
+
+The benchmark harness now includes an exact active linear-spring reference sweep for stiffness k=1e2, 1e3 and 1e4, using RK4 with N=8,16,32 at fixed dimensionless phase. All three cases produced dimensionless errors approximately 4.0684e-8, 2.5430e-9 and 1.5894e-10, with observed orders approximately 3.9998 and 4.0000. The duration scales with inverse natural frequency, so these matching dimensionless results are expected. This is a smooth one-site reference test, not a general stiff-contact stability claim. Full results are in research/NUMERICAL_ASSESSMENT_REPORT.md.
