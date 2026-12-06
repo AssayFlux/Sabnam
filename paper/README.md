@@ -1,32 +1,24 @@
 # SABNAM paper workspace
 
-## Canonical research documents
+## Main manuscript and source documents
 
-- `SABNAM_mathematical_manuscript_draft.md` — manuscript draft.
-- `../research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md` — controlling definitions, equations, propositions, proofs and model boundaries.
-- `../docs/SABNAM_RESEARCH_ARCHITECTURE.md` — diagrams of the geometry, state, dynamics and evidence dependencies.
-- `../research/COMPUTATIONAL_REPRODUCIBILITY.md` — environment, commands, configuration and reporting protocol.
-- `../research/STEP_1_AND_2_IMPLEMENTATION_RECORD.md` — implementation closeout before the separately requested verification phase.
-- `PUBLICATION_READINESS_CHECKLIST.md` — proof, novelty, reproducibility and submission gates.
-- `references.bib` — BibTeX records for principal oloid and geometric-mechanics sources.
+- `SABNAM_mathematical_manuscript_draft.md` — integrated research manuscript draft; not peer reviewed.
+- `RESULTS_AND_TABLES.md` — exact-head test and numerical evidence summary.
+- `REPRODUCIBILITY_STATEMENT.md` — source snapshot, environment and reproduction commands.
+- `FIGURE_CATALOG.md` — planned figures and their required source scripts.
+- `PUBLICATION_READINESS_CHECKLIST.md` — publication gates and current evidence.
+- `references.bib` — bibliography records; primary-source verification remains required.
+- `../research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md` — controlling mathematical definitions and model boundaries.
+- `../research/TEST_EXECUTION_REPORT.md` — exact-head CI/test/build report.
+- `../research/NUMERICAL_ASSESSMENT_REPORT.md` — selected quantitative diagnostics and remaining benchmark gaps.
+- `../research/MATHEMATICAL_PROOF_AUDIT.md` — internal proof/claim classification, not external review.
 
-## Manuscript status
+## Current assessment
 
-This is a research draft, not a journal-ready original-theory submission. The mathematical ingredients and model-specific propositions are consolidated in the canonical mathematical reference. Novelty has not been independently established. The standard SU(2) action, Pauli algebra, contact-axis degree and rigid-body kinematics must be attributed as established mathematics.
+The implementation snapshot `602493a990fefe96f3d88361da48e6f7a4410df3` passed 195 tests on Python 3.12 and all configured CI jobs on Python 3.10–3.13. All 14 standalone examples passed. The Python 3.12 wheel and source distribution built and passed Twine checks.
 
-The implementation of Steps 1 and 2 is documented. Tests, examples, package build, numerical benchmarks and final assessment are intentionally reserved for the next phase requested by the author. This is not a statement that these checks have passed on the latest commit.
+The manuscript is a computational/mathematical research draft, not a journal-ready original-theory paper. Broad numerical parameter/convergence studies, complete primary-source comparison, independent proof review, independent novelty assessment, final generated figures/tables and final source/manuscript freeze remain open.
 
-Physical specimen validation is out of scope. No experimental or specimen-specific claim is made.
+The standard SU(2)/Pauli/adjoint action, spatial twists and contact-axis degree are attributed as established mathematics. No new theorem or cryptographic security claim is asserted. Physical specimen validation is explicitly out of scope.
 
-## Before typesetting or release
-
-1. Run the reproducibility protocol against one exact commit.
-2. Inspect all test, example, build, benchmark and metadata results.
-3. Check every equation, sign, domain, boundary and model assumption independently.
-4. Reconcile all numbered citations with the bibliography and primary sources.
-5. Obtain independent mathematical proof review and a written novelty assessment.
-6. Generate final figures/tables from versioned scripts.
-7. Freeze manuscript and software to the same source snapshot.
-8. Archive only after the assessment authorizes a release.
-
-No DOI is assigned or implied by this workspace.
+No release, DOI or journal submission has been created.
