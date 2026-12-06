@@ -211,7 +211,7 @@ The following table is the compact equation index for the repository. Full defin
 
 ### 6.1 Verified candidate snapshot
 
-The latest pre-README exact-head verification was performed on commit 2a068d569f5b57d5e62a40116cd8a51eecc1ab14 by GitHub Actions run 47606124937.
+The refreshed README and project checks were verified by GitHub Actions run 47607126725 on commit 8d07baa347fd9950038d30e2a6ef406a90149e32.
 
 | Check | Result |
 |---|---|
@@ -226,7 +226,7 @@ The latest pre-README exact-head verification was performed on commit 2a068d569f
 | Figure generation | Three SVG figures generated |
 | Research artifacts | Benchmark JSON and SVGs archived by CI |
 
-These results apply to the cited commit. The README update itself will receive a new commit and should be checked by the subsequent CI run.
+That exact-head run passed after the README redesign: 196 tests, all 14 worked examples, the Python 3.10–3.13 matrix, benchmark execution, SVG generation, distribution build and Twine validation all succeeded.
 
 ### 6.2 Selected benchmark findings
 
