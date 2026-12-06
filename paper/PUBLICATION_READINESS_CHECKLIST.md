@@ -28,10 +28,10 @@ Physical specimen validation is explicitly out of scope. This checklist supersed
 - [x] Add fail-fast behaviour when adaptive error cannot be met at minimum step.
 - [x] Replace fixed principal-minor thresholds with scaled Cholesky SPD validation.
 - [x] Scale impact velocity, impulse and energy tolerances to the problem.
-- [ ] Compare multi-contact impacts with an independently implemented reference solver.
-- [ ] Add near-singular/rank-deficient active-set diagnostic and benchmark coverage.
-- [ ] Add property tests for impulse feasibility, complementarity, momentum balance and energy.
-- [ ] Compare adaptive integration against independent smooth and stiff reference solutions.
+- [x] Add a test-only independently assembled three-contact LCP oracle and randomized comparison cases (internal test oracle, not an external solver).
+- [x] Add a near-rank-deficiency classification regression; broad conditioning sweeps remain open.
+- [x] Add deterministic randomized small-LCP feasibility, complementarity and energy checks; broader property coverage remains open.
+- [x] Add smooth and stiff analytic reference tests; broad stiffness/tolerance sweeps remain open.
 - [ ] Expand dimensional scale-family and conditioning studies.
 - [ ] Record reproducible benchmark configurations and generated outputs.
 
@@ -39,9 +39,9 @@ Physical specimen validation is explicitly out of scope. This checklist supersed
 
 - [x] Maintain source, tests and worked examples.
 - [x] Run CI on Python 3.10–3.13.
-- [ ] Verify all new remediation commits pass the complete CI matrix.
-- [ ] Record exact dependency/environment versions for manuscript results.
-- [ ] Generate figures and tables from versioned scripts.
+- [x] Verify the consolidated source snapshot passes the complete CI matrix (2026-12-06; exact SHA recorded in the test report).
+- [x] Record the observed CI Python/pytest/build environment and exact source SHA; broader environment pinning remains open.
+- [ ] Generate final publication figures/tables from versioned scripts.
 - [ ] Freeze an exact source snapshot and archive manuscript source together.
 - [ ] Synchronize package, citation, archive and release metadata before creating a new release.
 
@@ -73,3 +73,21 @@ Physical specimen validation is explicitly out of scope. This checklist supersed
 ## Current decision
 
 The repository contains a substantial mathematical and computational reference framework. It is not yet established as an original mathematical theory or a cryptographic construction. The main remaining gates are numerical independent benchmarking, proof/novelty review, manuscript consolidation and reproducible release preparation.
+
+
+## Exact-head execution addendum — 2026-12-06
+
+- [x] Exact-head GitHub Actions matrix passed on Python 3.10–3.13.
+- [x] 195 tests passed on the Python 3.12 job.
+- [x] All 14 configured worked examples passed in the matrix.
+- [x] Source distribution and wheel built; both passed Twine checks on Python 3.12.
+- [x] Exact source SHA, workflow run and environment are recorded in `../research/TEST_EXECUTION_REPORT.md`.
+- [x] Preliminary quantitative diagnostics are recorded with explicit limitations in `../research/NUMERICAL_ASSESSMENT_REPORT.md`.
+- [x] Internal mathematical claim audit recorded in `../research/MATHEMATICAL_PROOF_AUDIT.md`.
+- [ ] Complete parameter sweeps, tolerance/convergence studies and conditioning benchmarks.
+- [ ] Complete primary-source theorem/equation comparison.
+- [ ] Obtain independent external mathematical proof review and novelty assessment.
+- [ ] Generate final figures/tables from versioned scripts and freeze the manuscript/source snapshot.
+- [ ] Complete publication venue formatting and final reference verification.
+
+The passing CI snapshot above is the tested implementation commit. Documentation commits made after that snapshot require their own exact-head CI result before they can be treated as a tested publication snapshot. No external reviewer has been engaged or represented as approving the work.
