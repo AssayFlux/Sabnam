@@ -81,3 +81,6 @@ Publication-branch CI run `47608136308` passed all four jobs on commit `475a5e23
 - [ ] Replace the historical annotated tag `v0.1.0` with an annotated tag on the final frozen publication SHA (manual Git operation required).
 - [ ] Zenodo deposit and DOI assignment after tag/release.
 - [ ] Independent external proof and novelty review.
+
+
+**Latest exact-head CI:** commit `c814603d670fd50b26451609935e9e3366b1fb05`, run [47608410089](https://github.com/AssayFlux/Sabnam/actions/runs/47608410089), all four Python jobs passed; 196 tests, 14 examples, benchmark/figures, build and Twine checks passed. The final annotated tag operation, Zenodo deposit and independent review remain outstanding.
