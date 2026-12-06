@@ -77,7 +77,10 @@ def _inverse_spd(a: Mat3, tol: float = 1e-12) -> Mat3:
         x0 = (y[0] - lower[1][0]*x1 - lower[2][0]*x2) / lower[0][0]
         columns.append((x0, x1, x2))
     inverse_scaled = tuple(tuple(columns[j][i] for j in range(3)) for i in range(3))
-    return tuple(tuple(value / scale for value in row) for row in inverse_scaled)  # type: ignore[return-value]
+    result = tuple(tuple(value / scale for value in row) for row in inverse_scaled)
+    if not all(isfinite(value) for row in result for value in row):
+        raise ValueError("inertia inverse is not representable at binary64 precision")
+    return result  # type: ignore[return-value]
 
 @dataclass(frozen=True)
 class NewtonEulerAcceleration:
