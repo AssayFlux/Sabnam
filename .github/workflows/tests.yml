@@ -31,21 +31,16 @@ jobs:
           import json
           import re
           from pathlib import Path
-
           pyproject_text = Path("pyproject.toml").read_text()
-          version_match = re.search(r'^version = "([^"]+)"          init_text = Path("src/sabnam/__init__.py").read_text()
+          version_line = next(line for line in pyproject_text.splitlines() if line.startswith("version = "))
+          version = version_line.split('"')[1]
+          init_text = Path("src/sabnam/__init__.py").read_text()
           cff_text = Path("CITATION.cff").read_text()
           zenodo = json.loads(Path(".zenodo.json").read_text())
           paper = json.loads(Path("paper/zenodo-paper-metadata.json").read_text())
-          init_match = re.search(r'^__version__ = "([^"]+)"$', init_text, re.MULTILINE)
-          cff_match = re.search(r"^version: ([^ ]+)$", cff_text, re.MULTILINE)
-          versions = {
-              "pyproject": version,
-              "runtime": init_match.group(1) if init_match else None,
-              "CITATION.cff": cff_match.group(1) if cff_match else None,
-              ".zenodo.json": zenodo.get("version"),
-              "paper metadata": paper.get("version"),
-          }
+          init_match = re.search(r'^__version__ = "([^"]+)"', init_text, re.MULTILINE)
+          cff_match = re.search(r'^version: ([^ ]+)', cff_text, re.MULTILINE)
+          versions = {"pyproject": version, "runtime": init_match.group(1) if init_match else None, "CITATION.cff": cff_match.group(1) if cff_match else None, ".zenodo.json": zenodo.get("version"), "paper metadata": paper.get("version")}
           if any(value != version for value in versions.values()):
               raise SystemExit(f"Version metadata mismatch: {versions}")
           print(f"Version metadata aligned: {versions}")
