@@ -12,7 +12,9 @@
 **Document type:** Scientific project paper and software reference  
 **Research status:** Mathematical and computational reference framework; test matrix and benchmark campaign executed; internal proof and novelty audit completed; external independent review remains outstanding; physical specimen validation is explicitly out of scope; mathematical novelty and cryptographic security are not established.
 
-**Canonical execution plan:** [Two-Step Computational Research Roadmap](ROADMAP.md)  
+**Canonical execution plan:** [Computational Research Roadmap](ROADMAP.md)  
+**Release notes:** [v0.1.0 candidate changelog](CHANGELOG.md)  
+**Publication status:** [Readiness assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)  
 **Active scope:** Mathematical and computational research only.  
 **Consolidated mathematics:** [Complete Mathematical Reference](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md)  
 **Architecture diagrams:** [Research Architecture](docs/SABNAM_RESEARCH_ARCHITECTURE.md)  
