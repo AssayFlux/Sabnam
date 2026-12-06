@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "project": "SABNAM",
+  "branch": "Alpha",
+  "purpose": "Reproducible computational research; this file declares benchmark cases but contains no fabricated results.",
+  "physical_validation": "out_of_scope",
+  "cases": [
+    {
+      "id": "matrix_transport_roundtrip",
+      "model": "SU(2) unitary conjugation",
+      "source": "src/sabnam/transport.py",
+      "tests": ["tests/test_algebra_transport.py"],
+      "metrics": ["unitarity residual", "inverse round-trip residual", "trace", "determinant", "Frobenius norm"],
+      "limitations": "Standard representation-theoretic action; not a cryptographic primitive."
+    },
+    {
+      "id": "oloid_support_geometry",
+      "model": "Convex hull of two perpendicular generating circles",
+      "source": "src/sabnam/geometry.py",
+      "tests": ["tests/test_oloid_geometry.py"],
+      "metrics": ["support-gap residual", "active minimizer consistency", "support-face classification"],
+      "limitations": "Mathematical reference body, not a measured specimen."
+    },
+    {
+      "id": "segment_no_slip",
+      "model": "Instantaneous ideal rigid-body segment contact",
+      "source": "src/sabnam/rolling.py",
+      "tests": ["tests/test_rolling_constraints.py"],
+      "metrics": ["endpoint velocity residual", "segment interior residual", "angular-axis alignment"],
+      "limitations": "Kinematic compatibility only; does not determine forces or time evolution."
+    },
+    {
+      "id": "reduced_lagrangian",
+      "model": "Declared one-coordinate thin-lamina and homogeneous-solid idealizations",
+      "source": "src/sabnam/dynamics.py",
+      "tests": ["tests/test_oloid_reduced_dynamics.py"],
+      "metrics": ["energy drift under step refinement", "equation residual", "finite-difference derivative discrepancy"],
+      "limitations": "Separate mass models and a declared contact branch; not a general 3-D contact solver."
+    },
+    {
+      "id": "compliant_contact_reference",
+      "model": "Regularized finite-site penalty ODE",
+      "source": "src/sabnam/compliant_contact.py",
+      "tests": ["tests/test_compliant_contact.py", "tests/test_integration.py"],
+      "metrics": ["energy balance", "penetration", "adaptive error estimate", "step refinement"],
+      "limitations": "Not rigid unilateral contact or exact set-valued Coulomb friction."
+    },
+    {
+      "id": "frictionless_impact_lcp",
+      "model": "Finite-contact instantaneous Newton restitution LCP",
+      "source": "src/sabnam/rigid_impact.py",
+      "tests": ["tests/test_rigid_impact.py"],
+      "metrics": ["impulse agreement", "non-negativity", "complementarity residual", "kinetic-energy change"],
+      "limitations": "Frictionless instantaneous impact only; deterministic active-set selection; not persistent rigid contact."
+    },
+    {
+      "id": "contact_axis_degree",
+      "model": "Winding degree of a closed planar nondegenerate contact-axis loop",
+      "source": "src/sabnam/rolling.py",
+      "tests": ["tests/test_contact_topology.py"],
+      "metrics": ["loop closure residual", "planarity residual", "winding integer", "sampling ambiguity"],
+      "limitations": "Standard circle-map degree; published one-cycle branch is zero-winding."
+    }
+  ]
+}
