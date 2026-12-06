@@ -99,3 +99,28 @@ def test_adaptive_integrator_fails_fast_at_minimum_step(monkeypatch):
             maximum_step=0.01, absolute_tolerance=1e-12,
             relative_tolerance=1e-12,
         )
+
+
+def test_adaptive_contact_matches_stiff_linear_spring_reference():
+    from sabnam.compliant_contact import ContactParameters
+
+    mass = 1.0
+    stiffness = 1e6
+    duration = 1e-4
+    omega = math.sqrt(stiffness/mass)
+    z0 = -1e-3
+    initial = RigidBodyState((0, 0, z0), Q, (0, 0, 0), (0, 0, 0))
+    parameters = ContactParameters(stiffness, 0.0, 0.0, 1e-2, 1e-3)
+    result = integrate_compliant_contacts_adaptive(
+        initial, mass=mass, inertia_body=I3,
+        body_contact_points=[(0, 0, 0)],
+        support_planes=[((0, 0, 1), 0)], parameters=parameters,
+        duration=duration, initial_step=1e-6, minimum_step=1e-12,
+        maximum_step=1e-5, absolute_tolerance=1e-11,
+        relative_tolerance=1e-9, gravity_world=(0, 0, 0),
+    )
+    final = result.trajectory.frames[-1].state
+    exact_z = z0*math.cos(omega*duration)
+    exact_vz = -z0*omega*math.sin(omega*duration)
+    assert final.position[2] == pytest.approx(exact_z, abs=2e-10)
+    assert final.linear_velocity[2] == pytest.approx(exact_vz, abs=2e-8)
