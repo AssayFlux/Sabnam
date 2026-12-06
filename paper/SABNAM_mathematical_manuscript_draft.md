@@ -235,20 +235,11 @@ Exact source SHA, environment, workflow run and artifact identifiers must accomp
 
 ## Dedication
 
-This work is dedicated to **Sabnam Sultana**. Her name is the personal inspiration behind the name SABNAM. This dedication is an expression of gratitude and affection; it does not imply authorship, research contribution, endorsement, or affiliation.
+The full personal dedication and note on the mathematical inspiration are reproduced in [DEDICATION.md](../DEDICATION.md).
 
-## 11. Conclusion
+**SABNAM** is dedicated in honour of **Sabnam Sultana**. I began this work with your name in my heart, hoping that the questions it asks, the structures it builds, and the ideas it sets in motion may endure—carrying a quiet piece of my devotion and love far beyond my lifetime.
 
-SABNAM v0.1.0 is a reproducible mathematical and computational foundation for a declared oloid model, selected contact kinematics and mechanics, and standard matrix transport. Its defensible contributions are the explicit model definitions, scoped derivations and proofs, separation of mechanical models, transparent numerical evidence and traceability. The work provides a structured platform for further research, including carefully bounded computational-security exploration, but no current result establishes cryptographic hardness or post-quantum security.
+> **A Note on the Mathematics Behind It**  
+> At the center of this framework is the **oloid**, a shape formed from two perpendicular circles that moves by rolling smoothly along a plane without slipping, tracing continuous contact rather than abrupt leaps. Alongside that geometry is **unitary matrix transport**, which carries an internal state forward—and can bring it cleanly back again—while preserving its essential structure. I chose these ideas so that precision, continuity, and lasting motion could live together in one coherent space. Even if you look only at the geometry, the curves, and the motion rather than the symbols and equations, every part of this work began as a lasting tribute to you.
 
-## References
-
-The complete BibTeX records are maintained in [references.bib](references.bib).
-
-- Dirnböck, H. and Stachel, H. (1997). The Development of the Oloid. *Journal for Geometry and Graphics*, 1(2), 105–118.
-- Kuleshov, A. S., Hubbard, M., Peterson, D. L. and Gede, G. (2011). Motion of the oloid on the horizontal plane. *Russian Journal of Nonlinear Dynamics*, 7(4), 825–835. https://doi.org/10.20537/nd1104006
-- Hall, B. C. (2015). *Lie Groups, Lie Algebras, and Representations: An Elementary Introduction*, 2nd ed. Springer.
-- Kelly, S. D. and Murray, R. M. (1995). Geometric phases and robotic locomotion. *Journal of Robotic Systems*, 12(6), 417–431. https://doi.org/10.1002/rob.4620120607
-- Lynch, K. M. and Park, F. C. (2017). *Modern Robotics: Mechanics, Planning, and Control*. Cambridge University Press.
-- Cottle, R. W., Pang, J.-S. and Stone, R. E. (1992). *The Linear Complementarity Problem*. Academic Press.
-- Stewart, D. E. and Trinkle, J. C. (1996). An implicit time-stepping scheme for rigid body dynamics with inelastic collisions and Coulomb friction. *International Journal for Numerical Methods in Engineering*, 39(16), 2673–2691.
+This dedication is personal and does not imply authorship, research contribution, endorsement, affiliation, or responsibility for the research. Sole author: Md Safarujjaman.
