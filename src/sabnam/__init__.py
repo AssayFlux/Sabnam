@@ -37,4 +37,4 @@ __all__ = [
     "ContactGeometry", "OloidSupport", "contact_geometry", "no_slip_residual",
     "oloid_support_minimum", "no_slip_linear_velocity", "oloid_no_slip_linear_velocity", "oloid_rolling_kinematics", "world_contact_generators", "RollingKinematics",
 ]
-__version__ = "0.1.1"
+__version__ = "0.1.0"
