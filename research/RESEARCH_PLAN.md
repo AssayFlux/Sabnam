@@ -78,11 +78,9 @@ Maintain traceability from equations to modules, tests, examples, diagrams and m
 
 ## 7. Two-step execution
 
-The current completion programme has two steps:
-- Step 1: mathematical and computational foundation, including numerical remediation, proof audit and independent benchmarks.
-- Step 2: research consolidation, manuscript completion, metadata synchronization and release preparation.
+The Step 1 mathematical/computational reference and Step 2 manuscript/diagram/reproducibility/metadata artifacts are consolidated. See [STEP_1_AND_2_IMPLEMENTATION_RECORD.md](STEP_1_AND_2_IMPLEMENTATION_RECORD.md) for the implementation inventory and [ROADMAP.md](../ROADMAP.md) for the authoritative sequence.
 
-See [ROADMAP.md](../ROADMAP.md) for authoritative exit criteria.
+The author requested that tests and assessment follow implementation of both steps. Accordingly, no latest-head test, example, build or benchmark pass is claimed by this section. The next phase must execute the reproducibility protocol, repair failures and then issue an evidence-based assessment.
 
 ## 8. Security research boundary
 
