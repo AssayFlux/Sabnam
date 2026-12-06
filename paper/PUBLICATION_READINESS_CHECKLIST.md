@@ -147,3 +147,18 @@ Physical specimen testing, laboratory experiments, material/friction measurement
 ## Release source and tag policy — 2026-12-06
 
 Only `Publication/Mathmatics-Foundation/v0.1.0` is the release source; `Alpha` is development only. Delete all existing tags before release, then create one fresh `v0.1.0` tag at the exact publication commit after exact-head CI. A separate paper deposit requires a visually inspected typeset PDF. Physical specimen testing and laboratory experiments are explicitly out of scope and are not required.
+
+
+## Consolidation audit update — 2026-12-06
+
+- [x] Recover expanded manuscript, reference list, BibTeX, package metadata and Zenodo upload templates from the temporary v0.1.1 branch into the canonical v0.1.0 branch.
+- [x] Normalize package/runtime/CFF/Zenodo version fields to 0.1.0.
+- [x] Reconcile standalone Vancouver bibliography numbering with the manuscript's twelve numbered references; all manuscript citation numbers are within 1–12 and every bibliography entry is cited (automated text-level check).
+- [x] Remove stale v0.1.1 branch/version references from the principal release metadata and upload guides.
+- [ ] Re-run exact-head CI after all consolidation commits.
+- [ ] Generate and visually inspect the final PDF; no verified typeset PDF is committed.
+- [ ] Generate exact-source archive and SHA-256 manifest.
+- [ ] Inspect Zenodo metadata and custom rights preview.
+- [ ] Obtain independent mathematical proof/novelty review (external; not represented as complete).
+
+The v0.1.1 branch must not be deleted until the recovered content is confirmed on the canonical publication branch. Physical specimen testing remains explicitly out of scope.
