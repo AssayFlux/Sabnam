@@ -2,85 +2,56 @@
 
 **Version:** 0.1.0  
 **Development branch:** `Alpha`  
-**Publication branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
+**Frozen publication branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
+**Revision branch:** `Publication/Mathmatics-Foundation/v0.1.0-Revision`  
 **Author:** Md Safarujjaman  
 **Scope:** mathematical and computational research software  
-**Status:** snapshot prepared; exact-head CI, tag replacement, external review and archive deposit remain gates.
+**Assessment date:** 2026-12-06
 
 ## Release meaning
 
-v0.1.0 is the **Mathematics Foundation**: a reproducible mathematical/computational reference project. It is not a completed new mathematical discipline, experimentally validated specimen model, cryptographic primitive or post-quantum security product. Physical specimen validation is explicitly out of scope.
+v0.1.0 is a Mathematics Foundation software/research snapshot. It is not a peer-reviewed original-theory paper, physical specimen validation, a general rigid Coulomb solver, a cryptographic primitive or a post-quantum security product.
 
-## Snapshot and tag history
+## Tag and branch integrity
 
-- Publication branch created from Alpha commit `fdd5e9a50e793948733964de7e21a8198d00d87f`.
-- Existing annotated tag `v0.1.0`: tag object `91cd41bf39271949dfbe66d91d5ac94da51993ba`; target commit `8795a5b1773968602f841c20062b2003764667de`.
-- Old target preserved on `Archive/pre-foundation-v0.1.0`.
-- New branch: `Publication/Mathmatics-Foundation/v0.1.0`. Git ref names cannot contain spaces; the branch uses a hyphen in “Mathmatics-Foundation”.
-- Existing tag initially pointed to the historical snapshot; its commit is preserved on `Archive/pre-foundation-v0.1.0`. The publication workflow is being equipped with a guarded tag job that runs only for the designated freeze commit, after all test-matrix jobs pass, and verifies the archival branch before replacing the annotated tag. Do not treat the old tag as the new snapshot until the new ref is verified.
+- Frozen publication snapshot commit: `59a2e07c6b22a02a5d55f60936d33aa5e56b5143`.
+- The publication freeze workflow completed and created the annotated `v0.1.0` tag at that snapshot (workflow run 47608596769).
+- The historical pre-foundation target `8795a5b1773968602f841c20062b2003764667de` is preserved on `Archive/pre-foundation-v0.1.0`.
+- The tag must remain immutable. Never use `git push --force`, delete/recreate the tag, or move it to the revision branch.
+- The new `Publication/Mathmatics-Foundation/v0.1.0-Revision` branch contains post-freeze manuscript and documentation corrections. Those commits are not part of the frozen v0.1.0 tag until separately released.
+- A tag points to a commit; it is not a branch label. The v0.1.0 tag is on the publication branch's frozen commit, and remains reachable from that branch even after later commits are added.
 
-## Internal preparation gates
+## Evidence already recorded for the frozen snapshot
 
-- [x] Create publication branch from current Alpha source.
-- [x] Preserve historical tag target on archival branch.
-- [x] Create consolidated mathematics foundation dossier.
-- [x] Create proof/claim register with assumptions and evidence classes.
-- [x] Create bibliography/source verification map.
-- [x] Retain adverse numerical evidence and explicit model boundaries.
-- [x] Separate future security/post-quantum work from v0.1.0.
-- [ ] Run exact-head CI after publication-branch documentation commit.
-- [ ] Reconcile all remaining stale status statements and manuscript citations.
-- [ ] Inspect final sdist/wheel and repository archive for secrets, credentials and temporary files.
-- [ ] Freeze final publication SHA.
+- CI run 47608596769 completed successfully for the freeze operation after the test job.
+- The preceding exact source verification recorded 196 tests, 14 worked examples, Python 3.10–3.13, benchmark/figure generation, package build and Twine checks.
+- These results are tied to their exact tested commit and are not independent proof review or cryptographic validation.
 
-## Exact release/tag operation (repository owner)
+## Revision-branch work
 
-Only after publication-branch CI passes and the final SHA is frozen, inspect the archival branch and then replace the stale tag with an annotated tag on the exact publication SHA:
+- [x] Add a dedicated cryptographic-potential assessment with formal boundaries and falsification gates.
+- [x] Expand the manuscript from a positioning note into a structured mathematical/computational manuscript with explicit scoped proofs and limitations.
+- [ ] Reconcile README, paper index, reproducibility statement, results tables and all remaining stale provenance.
+- [ ] Correct the tag workflow so it refuses to overwrite an existing tag.
+- [ ] Run exact-head CI on the final revision-branch commit.
+- [ ] Inspect generated artifacts, package metadata and repository archive.
+- [ ] Obtain independent mathematical and novelty review before presenting the work as independently validated.
 
-```bash
-git fetch origin --tags
-git switch --detach <FINAL_PUBLICATION_SHA>
-git tag -d v0.1.0
-git tag -a v0.1.0 <FINAL_PUBLICATION_SHA> -m "SABNAM v0.1.0 — Mathematics Foundation"
-git push origin :refs/tags/v0.1.0
-git push origin refs/tags/v0.1.0
-```
+## Cryptographic claims
 
-Do not execute before the final commit is frozen. Verify that `Archive/pre-foundation-v0.1.0` still points to the old target before deleting the old tag.
+The existing SU(2) conjugation map (X\mapsto QXQ^\dagger) is efficiently invertible when (Q) is known. It is not a one-way function. Geometry, nonlinearity, numerical sensitivity and runtime do not prove hardness. The companion document `research/CRYPTOGRAPHIC_POTENTIAL_ASSESSMENT.md` specifies what must be defined and tested before any candidate primitive can be considered.
 
-## Zenodo deposit
+No cryptographic primitive, hardness reduction, classical or quantum security bound, or post-quantum claim is established by v0.1.0.
 
-1. Connect the repository to Zenodo and enable GitHub release archiving.
-2. Publish the GitHub Release from the exact new annotated tag.
-3. Review imported title, author, abstract, license, version, keywords and related identifiers.
-4. Publish the Zenodo record and record the DOI actually assigned.
-5. Add that DOI to citation metadata in a separate follow-up commit; never invent one.
-6. Journal or other publication-house submission and peer review are separate external processes.
+## Zenodo
 
-Zenodo provides archive persistence and DOI assignment; deposit does not certify peer review or novelty.
+1. Verify the exact tagged commit and repository archive.
+2. Connect the GitHub repository to Zenodo and publish the GitHub Release from the existing annotated `v0.1.0` tag.
+3. Review title, author, abstract, license, version and keywords.
+4. Record the DOI actually assigned; never invent one.
+5. If metadata changes are required, make a follow-up commit without altering the tag.
+6. Peer review and journal submission are separate processes; Zenodo is an archive/DOI service, not a peer-review authority.
 
-## External scholarly gates
+## Termux tag verification
 
-- [ ] Independent proof review of registered statements and ODE hypotheses.
-- [ ] Independent prior-art/novelty assessment.
-- [ ] Exact equation-by-equation comparison with primary oloid sources.
-- [ ] Independent numerical reproduction or solver comparison where feasible.
-- [ ] Reviewer comments and author responses recorded.
-
-## Explicit non-claims
-
-No physical specimen validation; no unique physical SU(2) connection; no general rigid Coulomb hybrid solver; no cryptographic hardness proof; no quantum-resistance claim.
-
-
-## Exact-head verification boundary — 2026-12-06
-
-Publication-branch CI run `47608136308` passed all four jobs on commit `475a5e2301aadcb02e8be816e9442233c300f20c`. The Python 3.12 log confirms 196 tests passed, all 14 worked examples, benchmark and figure generation, package build and Twine validation; artifacts: research `15970191386`, distributions `15970450843`. Subsequent documentation-only commits advanced the branch to `4136a0b2852b6a9ff4b61150a11fdbcf12f132c2`. Therefore run 47608136308 does **not** verify the current final branch head. A fresh exact-head run is still required before freezing/tagging. Do not report the current head as CI-passed until that run exists.
-
-
-- [x] Final publication snapshot CI passed on commit `9b55e7407ecbeb062b93d7e89d791a2198e819a5`, run [47608309571](https://github.com/AssayFlux/Sabnam/actions/runs/47608309571), all Python 3.10–3.13 jobs; 196 tests, 14 examples, benchmark/figures, package build and Twine checks passed.
-- [ ] Replace the historical annotated tag `v0.1.0` with an annotated tag on the final frozen publication SHA (manual Git operation required).
-- [ ] Zenodo deposit and DOI assignment after tag/release.
-- [ ] Independent external proof and novelty review.
-
-
-**Latest exact-head CI:** commit `c814603d670fd50b26451609935e9e3366b1fb05`, run [47608410089](https://github.com/AssayFlux/Sabnam/actions/runs/47608410089), all four Python jobs passed; 196 tests, 14 examples, benchmark/figures, build and Twine checks passed. The final annotated tag operation, Zenodo deposit and independent review remain outstanding.
+Run the guarded, idempotent command sequence in the project handoff instructions. It must confirm that the remote tag resolves to the frozen publication commit and that the tag commit is reachable from the publication branch. If the tag already exists at the correct commit, it must make no change. If the tag is missing, create it only after checking the archival branch and exact CI evidence. If the tag exists at another commit, stop and investigate; never force it.
