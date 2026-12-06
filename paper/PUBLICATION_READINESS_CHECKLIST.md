@@ -162,3 +162,20 @@ Only `Publication/Mathmatics-Foundation/v0.1.0` is the release source; `Alpha` i
 - [ ] Obtain independent mathematical proof/novelty review (external; not represented as complete).
 
 The v0.1.1 branch must not be deleted until the recovered content is confirmed on the canonical publication branch. Physical specimen testing remains explicitly out of scope.
+
+
+## Re-audit and remediation addendum — 2026-12-06
+
+- [x] Confirm the annotated `v0.1.0` tag peels to `f734591ff0de3c76d14bc4722942fd8c4d241d22`.
+- [x] Confirm dedicated tag workflow [47623433860](https://github.com/AssayFlux/Sabnam/actions/runs/47623433860) passed the configured version, test, build and Twine steps on that exact SHA.
+- [x] Identify and correct the semantic mismatch between several in-text Vancouver citation numbers and the bibliography records on remediation branch `Publication/Mathmatics-Foundation/v0.1.1`.
+- [x] Reorder Vancouver references by first citation and reorder BibTeX records while retaining stable keys.
+- [x] Add the agreed “A Dedication Beyond Equations” passage to the root dedication and manuscript on the remediation branch.
+- [ ] Run exact-head CI on the completed remediation branch.
+- [ ] Generate and visually inspect PDF and DOCX; they are not verified committed artifacts in the v0.1.0 tag.
+- [ ] Verify every reference against primary publisher/author records and resolve every DOI/identifier.
+- [ ] Review all manuscript equations against implementation and primary sources.
+- [ ] Decide whether to issue a v0.1.1 release; only then update package/CFF/Zenodo version metadata consistently and tag the exact CI-passed commit.
+- [ ] Independent external mathematical proof and novelty review remain outstanding; no approval is implied.
+
+The v0.1.0 tag remains immutable. The remediation branch is a candidate only. Its passing CI must not be inferred from the v0.1.0 tag workflow. Physical-object testing remains explicitly out of scope.
