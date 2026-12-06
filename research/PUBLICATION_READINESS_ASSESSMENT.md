@@ -9,7 +9,7 @@
 
 ## Current decision
 
-The v0.1.0 publication candidate consolidates updated package metadata, Zenodo software metadata, Citation File Format metadata, a Vancouver-style thesis-format research preprint, and a manual Zenodo preprint metadata template. The final `v0.1.0` tag must point to the exact audited publication commit after exact-head CI. The v0.1.0 candidate must not be tagged or deposited as a frozen source snapshot until its own exact-head CI, distribution build, Twine check, PDF inspection, and checksum generation are complete.
+The v0.1.0 publication candidate consolidates updated package metadata, Zenodo software metadata, Citation File Format metadata, a Vancouver-style thesis-format research preprint, and a manual Zenodo preprint metadata template. Zenodo assigned deposit DOI [10.5281/zenodo.24889743](https://doi.org/10.5281/zenodo.24889743) during upload; the record's publication state and DOI landing-page resolution must be confirmed separately. The final `v0.1.0` tag must point to the exact audited publication commit after exact-head CI. The v0.1.0 candidate must not be tagged or deposited as a frozen source snapshot until its own exact-head CI, distribution build, Twine check, PDF inspection, and checksum generation are complete.
 
 The manuscript is a research preprint. It is not a peer-reviewed thesis, journal article, or independently reviewed mathematical work. Zenodo is an archive and DOI service, not a peer-review process.
 
@@ -43,8 +43,13 @@ The proprietary/source-available All Rights Reserved notice remains authoritativ
 4. Create a source archive from the exact v0.1.0 tag only after the tag is created on the verified head.
 5. Generate SHA-256 checksums and retain CI/artifact provenance.
 6. Inspect Zenodo metadata, files, access and custom rights preview before publishing.
-7. Allow Zenodo to mint the DOI; do not invent or prepopulate an unverified DOI.
+7. Confirm that DOI 10.5281/zenodo.24889743 is the version-specific DOI for this exact deposit (not merely a concept DOI), and verify the public landing page after publication.
 
 ## Existing v0.1.0 record
 
 The previously verified annotated `v0.1.0` tag points to commit `the earlier pre-synchronization commit`. The v0.1.0 candidate is a subsequent revision and must receive its own tag and exact-head CI. Never move the v0.1.0 tag to represent these new files.
+
+
+## Zenodo DOI assignment — 2026-12-06
+
+The maintainer supplied the version DOI **10.5281/zenodo.24889743** as the identifier assigned by Zenodo during upload. This DOI is recorded in the repository README, Citation File Format metadata and manuscript front matter. The DOI was not independently resolved by the available lookup at the time of this edit; therefore, do not claim the record is publicly published until its Zenodo landing page is confirmed. If Zenodo also displays a concept DOI, keep it distinct from this version-specific DOI.
