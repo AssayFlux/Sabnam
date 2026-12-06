@@ -17,7 +17,7 @@ The publication branch is the canonical software-archive source. Exact-head CI i
 Exactly two branches are maintained:
 
 - `Alpha` — ongoing development, code, tests, examples, benchmarks and shared research dossiers.
-- `Publication/Mathmatics-Foundation/v0.1.0` — canonical software release, Vancouver manuscript, numbered bibliography, dedication/authorship note, upload guide and publication evidence.
+- `Publication/Mathmatics-Foundation/v0.1.0` — canonical software release, Vancouver manuscript, numbered bibliography, canonical dedication (`DEDICATION.md`) and authorship note, upload guide and publication evidence.
 
 Deleted-branch recovery was checked against PR history: PR #2 merged geometry/contact implementation; PR #3 and #4 recovered the expanded mathematical manuscript and security boundaries; PR #5 merged Vancouver manuscript and publication documents; PR #6 merged the research-scope/evidence policy into Alpha. The cryptographic-potential assessment and proof/claim register are retained as shared research records on both maintained branches. Publication-only manuscript and upload documents remain publication-specific. No third branch is required or created.
 
