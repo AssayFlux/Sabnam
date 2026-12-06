@@ -73,3 +73,14 @@ The exact commit's full matrix passed on Python 3.10, 3.11, 3.12 and 3.13. Pytho
 The benchmark artifact includes the source commit and Python/platform metadata. Its numerical results and interpretation are documented in `research/NUMERICAL_ASSESSMENT_REPORT.md`.
 
 **Important:** this report records the tested code snapshot. Documentation commits made after this SHA require a final exact-head workflow run before a source archive or tag is frozen. The historical Git tag `v0.1.0` is documented as pointing to an earlier snapshot; this candidate has not been tagged, released or published.
+
+
+## 7. Final documentation-snapshot CI verification
+
+**Exact Alpha head tested:** 1a0c6f761fafc4c3057a4395cc39982d549bb23d  
+**GitHub Actions run:** [47604803950](https://github.com/AssayFlux/Sabnam/actions/runs/47604803950)  
+**Conclusion:** success on all Python 3.10, 3.11, 3.12 and 3.13 jobs.
+
+The Python 3.12 job collected 196 tests and reported 196 passed. All 14 worked examples passed. The benchmark script and SVG figure generator ran successfully; the results and figures were uploaded as artifact sabnam-v0.1.0-research-artifacts (ID 15968965635). The v0.1.0 source distribution and wheel built and both passed Twine checks.
+
+This run covers the repository state at the SHA above. Any subsequent source or documentation commit should receive its own exact-head CI run before freezing an archive.
