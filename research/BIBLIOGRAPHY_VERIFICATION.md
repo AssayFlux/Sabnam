@@ -63,3 +63,25 @@ Each source must support a specific mathematical claim, prior-art boundary or co
 - Sobolev et al. PubMed: https://pubmed.ncbi.nlm.nih.gov/37558849/
 - Kelly & Murray DOI: https://doi.org/10.1002/rob.4620120607
 - Montgomery DOI: https://doi.org/10.1119/1.16514
+
+
+## Vancouver citation-order remediation — revision branch 2026-12-06
+
+A semantic audit of the tagged manuscript found that the earlier automated 1–12 sequence check was insufficient: several numbers referred to the wrong bibliography records. The manuscript and standalone Vancouver list have now been corrected on `Publication/Mathmatics-Foundation/v0.1.1` using order of first citation:
+
+| Number | Source | Manuscript use |
+|---:|---|---|
+| 1 | Dirnböck & Stachel (1997) | Oloid development and rolling background |
+| 2 | Kuleshov et al. (2011) | Horizontal-plane rolling, contact parameterization and segment length |
+| 3 | Sobolev et al. (2023) | Solid-body trajectoid context |
+| 4 | Lynch & Park (2017) | SE(3), spatial twists and rigid-body kinematics |
+| 5 | Rockafellar (1970) | Convex hull/support-function argument |
+| 6 | Huisman (2026) | Homogeneous-solid oloid inertia attribution |
+| 7 | Cottle, Pang & Stone (1992) | Finite-dimensional LCP framework |
+| 8 | Stewart & Trinkle (1996) | Related rigid-body impact/friction formulation; not a proof of SABNAM solver properties |
+| 9 | Hall (2015) | Lie groups, SU(2) and representation theory |
+| 10 | Lee (2012) | Degree/winding background |
+| 11 | Kelly & Murray (1995) | Geometric phase and locomotion context |
+| 12 | Hairer, Nørsett & Wanner (1993) | ODE integration and numerical convergence background |
+
+The BibTeX source records are retained with their stable keys but reordered to match the Vancouver citation sequence. This is a semantic mapping correction, not an independent verification of every formula against its primary source. Publisher/primary-record verification, DOI resolution, and equation-by-equation prior-art comparison remain editorial gates. The revised manuscript uses every reference in the stated role; re-run automated citation extraction and manual review before deposit.
