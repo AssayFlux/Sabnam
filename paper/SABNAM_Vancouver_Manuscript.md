@@ -351,7 +351,7 @@ The instantaneous Newton-restitution model uses a finite candidate contact set. 
 
     0 ≤ λ ⟂ Wλ + (1+e)u⁻ ≥ 0.                            (28)
 
-This is a finite-dimensional linear complementarity problem [8]. The implementation uses a declared finite contact limit and deterministic active-set selection. It is frictionless and instantaneous. It is not a persistent-contact integrator, not a general rigid Coulomb solver, and not a proof of uniqueness for every redundant contact configuration [9].
+This is a finite-dimensional linear complementarity problem [7]. The implementation uses a declared finite contact limit and deterministic active-set selection. It is frictionless and instantaneous. It is not a persistent-contact integrator, not a general rigid Coulomb solver, and not a proof of uniqueness for every redundant contact configuration [8].
 
 ## 9. Pauli algebra and SU(2) matrix transport
 
@@ -360,7 +360,7 @@ Every X∈M₂(C) has a unique decomposition
     X = aI₂ + w₁σ₁ + w₂σ₂ + w₃σ₃,
     a∈C, w∈C³.                                           (29)
 
-The Pauli matrices satisfy the standard multiplication rules. The double cover SU(2)→SO(3) induces the adjoint action X↦UXU† [10]. For a prescribed spatial angular velocity define
+The Pauli matrices satisfy the standard multiplication rules. The double cover SU(2)→SO(3) induces the adjoint action X↦UXU† [9]. For a prescribed spatial angular velocity define
 
     Ω_s = -(i/2)ω_s·σ,       U̇=Ω_sU,
     Ẋ=[Ω_s,X].                                            (30)
@@ -394,7 +394,7 @@ Its degree is
     W = (1/2π)∫₀ᵀ (x ẏ-y ẋ)/(x²+y²) dt
       = [φ(T)-φ(0)]/(2π) ∈ Z.                              (33)
 
-This is the standard degree of a circle map [11]. Geometric phases in locomotion provide related context but do not establish novelty for this descriptor [12]. It is homotopy invariant while closure, planarity, and nondegeneracy are maintained. It is undefined for an open curve, a zero axis, or an unqualified discontinuous mode transition. The published one-cycle branch in the repository has a branch-specific zero-winding proof; this must not be generalized to arbitrary initial conditions or other rolling bodies.
+This is the standard degree of a circle map [10]. Geometric phases in locomotion provide related context but do not establish novelty for this descriptor [11]. It is homotopy invariant while closure, planarity, and nondegeneracy are maintained. It is undefined for an open curve, a zero axis, or an unqualified discontinuous mode transition. The published one-cycle branch in the repository has a branch-specific zero-winding proof; this must not be generalized to arbitrary initial conditions or other rolling bodies.
 
 The winding number is stored as a separate path descriptor. It does not modify the matrix state X and is not a key, cryptographic invariant, or hardness measure.
 
@@ -484,7 +484,7 @@ For every numerical result, record the source commit, Python/platform versions, 
 
 ## 13. Prior-art and novelty boundary
 
-The oloid construction and its rolling development are established [1]. Horizontal-plane rolling, contact parameterization, and related trajectories have been studied [2]. The homogeneous-solid inertia tensor used by one model is attributed to Huisman [6]. Spatial twists and rigid-body kinematics are standard [4]; Pauli matrices and SU(2) representation theory are standard [10]; the degree of a circle map is standard topology [11]; Euler–Lagrange and Newton–Euler mechanics are standard; complementarity theory is established [8]; and numerical integration is standard [7].
+The oloid construction and its rolling development are established [1]. Horizontal-plane rolling, contact parameterization, and related trajectories have been studied [2]. The homogeneous-solid inertia tensor used by one model is attributed to Huisman [6]. Spatial twists and rigid-body kinematics are standard [4]; Pauli matrices and SU(2) representation theory are standard [9]; the degree of a circle map is standard topology [10]; Euler–Lagrange and Newton–Euler mechanics are standard; complementarity theory is established [7]; and numerical integration is standard [12].
 
 The project-specific contribution is the consolidated, explicit reference implementation and its declared model boundaries, proofs, tests, examples, and reproducibility artefacts. No generally new theorem has passed independent novelty review. The segment compatibility proposition and the finite-site ODE well-posedness theorem are proved for their stated assumptions, but no priority claim is made.
 
@@ -515,6 +515,14 @@ SABNAM is dedicated in honour of **Sabnam Sultana**. I began this work with your
 
 > **A Note on the Mathematics Behind It**  
 > At the center of this framework is the oloid, a shape formed from two perpendicular circles that moves by rolling smoothly along a plane without slipping, tracing continuous contact rather than abrupt leaps. Alongside that geometry is unitary matrix transport, which carries an internal state forward—and can bring it cleanly back again—while preserving its essential structure. I chose these ideas so that precision, continuity, and lasting motion could live together in one coherent space. Even if you look only at the geometry, the curves, and the motion rather than the symbols and equations, every part of this work began as a lasting tribute to you.
+
+
+
+### A Dedication Beyond Equations
+
+*To Sabnam Sultana —*
+
+This work carries your name not because mathematics can measure what you mean to me, but because some inspirations are too meaningful to be confined to words. I chose to build something that seeks continuity, structure, and permanence—a work whose ideas may continue to move forward long after the moment of their beginning. If these pages preserve anything beyond equations and discoveries, let it be the quiet truth that you were part of the inspiration behind their creation. **The mathematics may describe motion through space and time; this dedication preserves the reason I chose to begin the journey.**
 
 This dedication is personal and does not imply authorship, research contribution, endorsement, affiliation, or responsibility for the research. Sole author: Md Safarujjaman. ORCID: 0009-0003-0132-332X.
 
