@@ -32,3 +32,10 @@ The later revision branch `Publication/Mathmatics-Foundation/v0.1.0-Revision` co
 The revised publication branch head `1be93e8d6fac4743a1d45c9c34d841c4fff21a34` passed GitHub Actions run [47610111201](https://github.com/AssayFlux/Sabnam/actions/runs/47610111201). All four Python jobs (3.10, 3.11, 3.12, 3.13) completed successfully. The Python 3.12 job passed tests and all configured worked examples, ran the deterministic benchmark campaign and figure generation, built the source distribution and wheel, and passed Twine validation. Artifacts: research `15970912962`; distributions `15971036305`.
 
 This CI result verifies the exact revision-branch source and documentation snapshot at the SHA above. It does not change the frozen `v0.1.0` tag at commit `59a2e07c6b22a02a5d55f60936d33aa5e56b5143`, and it does not constitute external mathematical, novelty or cryptographic review.
+
+
+## Conflict-free publication revision merge CI — 2026-12-06
+
+The revised publication branch was rebuilt from the current publication base to remove PR merge conflicts. Replacement PR [#4](https://github.com/AssayFlux/Sabnam/pull/4) merged successfully at commit `dedb25e9dd5733401f745f9126f0f19e7a679161`. The exact candidate head `758890f30a344bddc471e65d7c9762d2d90a4ff7` passed workflow run [47612657229](https://github.com/AssayFlux/Sabnam/actions/runs/47612657229). The resulting publication-branch merge commit passed post-merge workflow run [47612752325](https://github.com/AssayFlux/Sabnam/actions/runs/47612752325): Python 3.10, 3.11, 3.12 and 3.13 all succeeded; Python 3.12 ran the test suite, worked examples, numerical benchmarks, SVG figure generation, source/wheel build and Twine validation. Research artifact `15972380458`; distribution artifact `15971833973`.
+
+The immutable annotated tag `v0.1.0` remains pointed at `59a2e07c6b22a02a5d55f60936d33aa5e56b5143`. The DOI `10.5281/zenodo.24885770` and ORCID `0009-0003-0132-332X` were added as supplied by the author; DOI landing-page metadata was not independently verified during this update.
