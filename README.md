@@ -10,7 +10,7 @@
 
 *An animated project identity asset. The mathematical diagrams and equations below define the actual research models.*
 
-**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Research namespace:** AssayFlux · **Development branch:** `Alpha` · **Publication branch:** `Publication/Mathmatics-Foundation/v0.1.0` · **Release tag:** `v0.1.0` (create afresh on the final publication commit after exact-head CI)
+**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Research namespace:** AssayFlux · **Development branch:** `Alpha` · **Publication branch:** `Publication/Mathmatics-Foundation/v0.1.0` · **Release tag:** `v0.1.0` (created; points to `5f99c4fde54292debf42baa95db0642ea2066617`)
 
 [Repository](https://github.com/AssayFlux/Sabnam) · [Roadmap](ROADMAP.md) · [Mathematical reference](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md) · [Research paper draft](paper/SABNAM_mathematical_manuscript_draft.md) · [Publication assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)
 
@@ -33,7 +33,7 @@ The project deliberately separates mathematical definitions, derivations, comput
 | Repository | AssayFlux/Sabnam |
 | Development branch | Alpha (ongoing research) |
 | Publication snapshot branch | `Publication/Mathmatics-Foundation/v0.1.0` |
-| Release tag | `v0.1.0` — to identify the verified publication-branch snapshot after final CI and tag retarget |
+| Release tag | `v0.1.0` — created and verified against the publication snapshot SHA shown above |
 | Publication source | `Publication/Mathmatics-Foundation/v0.1.0` — canonical software and manuscript snapshot for v0.1.0 |
 | Software candidate | 0.1.0 |
 | Main language | Python |
@@ -214,7 +214,7 @@ The following table is the compact equation index for the repository. Full defin
 
 ### 6.1 Verified candidate snapshot
 
-The numerical evidence in this section belongs to its recorded benchmark snapshot. CI results are SHA-specific: before creating the release tag, verify that the latest successful Actions run is attached to the exact current publication-branch commit. Historical run IDs in this README are not substitutes for that check.
+The numerical evidence in this section belongs to its recorded benchmark snapshot. The pre-README publication commit `5f99c4fde54292debf42baa95db0642ea2066617` passed exact-head CI (run `47619898845`). The README synchronization commits are newer and have their own CI runs; check those runs before treating the updated branch heads as verified. Historical run IDs apply only to their named commits.
 
 | Check | Result |
 |---|---|
