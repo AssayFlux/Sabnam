@@ -69,3 +69,5 @@ jobs:
           path: dist/*
           if-no-files-found: error
           retention-days: 90
+
+# Publication Foundation v0.1.0: exact-snapshot validation is enabled for the publication branch.
