@@ -20,7 +20,7 @@
 
 ## 1. Project at a glance
 
-**Publication revision note:** `v0.1.0` remains an immutable tag for its earlier snapshot. The canonical publication candidate is maintained on `Publication/Mathmatics-Foundation/v0.1.0`; create its final annotated tag only after exact-head CI passes. The Vancouver manuscript is a research preprint, not a peer-reviewed thesis or journal article.
+**Publication status:** The final `v0.1.0` tag is pending; the owner will create it only after final exact-head CI passes. The canonical publication candidate is maintained on `Publication/Mathmatics-Foundation/v0.1.0`; create its final annotated tag only after exact-head CI passes. The Vancouver manuscript is a research preprint, not a peer-reviewed thesis or journal article.
 
 SABNAM is a mathematical and computational research project built around a precise geometric model: an **oloid**, represented as the convex hull of two congruent circles in perpendicular planes. It uses that geometry to study support faces, rigid-body kinematics, no-slip compatibility, reduced mechanical models, compliant contact, frictionless impact and the transport of a complex matrix state.
 
