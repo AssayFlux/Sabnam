@@ -1,0 +1,32 @@
+{
+  "version": "0.1.1",
+  "candidate_branch": "Publication/Mathmatics-Foundation/v0.1.1",
+  "status": "candidate_not_frozen",
+  "software_metadata": ".zenodo.json",
+  "paper_metadata": "paper/zenodo-paper-metadata.json",
+  "manuscript_markdown": "paper/SABNAM_Vancouver_Manuscript.md",
+  "expected_paper_files": [
+    "SABNAM_Vancouver_Manuscript.pdf",
+    "SABNAM_Vancouver_Manuscript.docx",
+    "SABNAM_Vancouver_Manuscript.md",
+    "Vancouver_References.txt",
+    "references.bib"
+  ],
+  "source_archive": "Generate from exact v0.1.1 tag after exact-head CI; do not use a moving branch archive.",
+  "rights": "SABNAM — All Rights Reserved",
+  "access_right": "open",
+  "doi": "Minted by Zenodo after publication; do not prepopulate.",
+  "author": "Md Safarujjaman",
+  "orcid": "0009-0003-0132-332X",
+  "checks": [
+    "exact-head CI",
+    "build sdist and wheel",
+    "twine check",
+    "run 14 examples",
+    "run benchmarks",
+    "generate and inspect PDF",
+    "check Vancouver citation sequence",
+    "generate SHA-256 checksums",
+    "verify Zenodo rights preview"
+  ]
+}
