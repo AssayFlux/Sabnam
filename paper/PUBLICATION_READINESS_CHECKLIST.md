@@ -114,7 +114,7 @@ This checklist distinguishes completed internal work from external review. The v
 
 Publication branch: `Publication/Mathmatics-Foundation/v0.1.0`. Exact-head CI run 47608136308 passed all four Python jobs; Python 3.12 recorded 196 tests passed, 14 examples, benchmark/figure generation, package build and Twine checks. The exact tested publication commit and artifact IDs are recorded in `research/TEST_EXECUTION_REPORT.md`.
 
-The release is a mathematics/computational foundation. Internal proof/claim and bibliography audits are documented; independent specialist proof review and novelty review remain open. No generally novel theorem or post-quantum security result is claimed. The old annotated `v0.1.0` tag target is preserved on `Archive/pre-foundation-v0.1.0`; the replacement tag must point to the final frozen publication SHA. Zenodo deposit and DOI assignment remain owner actions after tagging.
+The release is a mathematics/computational foundation. Internal proof/claim and bibliography audits are documented; independent specialist proof review and novelty review remain open. No generally novel theorem or post-quantum security result is claimed. The obsolete existing tag will be deleted by the owner. The new `v0.1.0` tag must be created only after final publication-branch CI and must point to the exact publication commit. Zenodo deposit and DOI assignment remain owner actions.
 
 
 ## Exact-head verification boundary — 2026-12-06
@@ -133,11 +133,16 @@ Publication-branch CI run `47608136308` passed all four jobs on commit `475a5e23
 - [x] All Rights Reserved copyright notice is the governing project notice; MIT/OSI license metadata must not appear.
 - [x] Zenodo software metadata uses the closed/other license identifier and open access for public reading.
 - [x] Current publication branch and Alpha are the only intended branches; no revision branch is required.
-- [ ] Fresh exact-head CI after the final consistency commit.
+- [x] Latest pre-synchronization Alpha head passed exact-head CI run 47616764008; rerun CI after this documentation synchronization commit.
 - [ ] Generate and visually inspect the final typeset PDF; no verified PDF is currently committed.
 - [ ] Confirm Vancouver in-text citation numbering matches the standalone bibliography.
-- [ ] Verify the author-supplied DOI `10.5281/zenodo.24885770` against its Zenodo landing page before citing it; let Zenodo mint the DOI for this new deposit.
+- [x] No unverified DOI is embedded as the identifier for this release; Zenodo must mint a DOI for the exact new deposit.
 - [ ] Upload exact commit source archive, rights notice, metadata, manuscript PDF and figures with checksums/provenance.
 - [ ] Independent mathematical proof and novelty review remains external and outstanding; do not claim it has occurred.
 
 Physical specimen testing, laboratory experiments, material/friction measurement and experimental validation are explicitly outside the scope and are not required for this mathematical/computational deposit.
+
+
+## Branch and tag release policy — 2026-12-06
+
+`Alpha` is development only. `Publication/Mathmatics-Foundation/v0.1.0` is the sole release source. Delete all old tags before release using the owner-run Termux commands; after final publication-branch CI, create one fresh `v0.1.0` tag on the publication SHA. Do not tag Alpha. Physical-object tests, specimen validation and laboratory work are explicitly out of scope and are not checklist items.

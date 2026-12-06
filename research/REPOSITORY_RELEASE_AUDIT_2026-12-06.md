@@ -30,7 +30,7 @@ SABNAM is a mathematical and computational research project. Physical specimen t
 
 ## Existing evidence
 
-The prior publication head had a recorded GitHub Actions run [47614493508](https://github.com/AssayFlux/Sabnam/actions/runs/47614493508), with four Python matrix jobs passing. The current consistency commit is a different commit and must receive its own workflow run. Historical numerical values and test counts remain attributed only to their recorded source commits; this documentation update does not recompute them.
+The latest pre-synchronization Alpha head `172fa842eeff76d87cf9112591cb8c85973c987e` passed run [47616764008](https://github.com/AssayFlux/Sabnam/actions/runs/47616764008), all four Python matrix jobs. The publication branch pre-synchronization head `e3baf47667d3e5cc8cfa4fbffc2c9d2865941316` passed run [47616860739](https://github.com/AssayFlux/Sabnam/actions/runs/47616860739), all four Python matrix jobs. The final documentation synchronization commits require new exact-head runs. Historical numerical values remain attributed only to their recorded source commits.
 
 ## Zenodo package requirements
 

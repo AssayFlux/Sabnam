@@ -212,7 +212,7 @@ The following table is the compact equation index for the repository. Full defin
 
 ### 6.1 Verified candidate snapshot
 
-The refreshed README and project checks were verified by GitHub Actions run 47607126725 on commit 8d07baa347fd9950038d30e2a6ef406a90149e32.
+The numerical evidence in this section belongs to its recorded benchmark snapshot. The latest pre-synchronization Alpha head `172fa842eeff76d87cf9112591cb8c85973c987e` passed GitHub Actions run [47616764008](https://github.com/AssayFlux/Sabnam/actions/runs/47616764008), with all four Python matrix jobs succeeding. The final documentation synchronization commit must receive its own exact-head run before release.
 
 | Check | Result |
 |---|---|
@@ -302,7 +302,7 @@ For the full environment, CI and traceability protocol, see [Computational Repro
 
 ### Important release note
 
-The existing annotated `v0.1.0` tag currently points to an earlier snapshot. The owner has directed that it be retargeted to the canonical publication branch commit after that exact commit passes CI. Do not retarget it to Alpha. Until the tag's peeled SHA is verified against the publication branch head, do not describe the current source as tagged or archived. No Zenodo DOI is claimed for the current snapshot.
+The existing `v0.1.0` tag is an obsolete earlier snapshot and is scheduled for deletion by the repository owner before the new release. Do not create a tag on Alpha. After the canonical publication branch has passed exact-head CI and the owner has removed old tags, create `v0.1.0` on the exact publication commit. No Zenodo DOI is claimed for the current snapshot.
 
 ## 9. Research documents
 

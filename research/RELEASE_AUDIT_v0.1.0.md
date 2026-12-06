@@ -1,6 +1,7 @@
-# SABNAM v0.1.0 — Release Audit
+# SABNAM v0.1.0 — Historical Release Audit (Superseded)
 
-**Date:** 2026-12-05  
+**Historical date:** 2026-12-05  
+**Current status:** historical implementation audit; superseded for licensing, branch and release decisions by the 2026-12-06 release audit  
 **Author:** Md Safarujjaman  
 **Target branch:** Alpha  
 **Purpose:** Reconcile mathematical documentation with the current reference implementation and prepare a reproducible Zenodo software archive.
@@ -189,3 +190,8 @@ Physical specimen validation remains explicitly out of scope. Cryptographic hard
 ## 10. Analytic stiffness sweep addendum
 
 The benchmark harness now includes an exact active linear-spring reference sweep for stiffness k=1e2, 1e3 and 1e4, using RK4 with N=8,16,32 at fixed dimensionless phase. The final research artifact is 15969495972 and the distribution artifact is 15968918133. All three cases produced dimensionless errors approximately 4.0684e-8, 2.5430e-9 and 1.5894e-10, with observed orders approximately 3.9998 and 4.0000. The duration scales with inverse natural frequency, so these matching dimensionless results are expected. This is a smooth one-site reference test, not a general stiff-contact stability claim. Full results are in research/NUMERICAL_ASSESSMENT_REPORT.md.
+
+
+## Supersession notice — 2026-12-06
+
+This document preserves the historical findings from the 2026-12-05 audit. Its provisional MIT-license entry and any earlier Alpha release recommendation are obsolete. The final project-wide rights policy is Copyright © 2026 Md Safarujjaman. All rights reserved, as stated in the current root `LICENSE` and `RIGHTS_AND_REUSE.md`. The only maintained branches are `Alpha` (development) and `Publication/Mathmatics-Foundation/v0.1.0` (release source). The existing tags are to be removed by the owner before the new release; create `v0.1.0` only after exact-head CI on the publication branch. No DOI is preassigned; Zenodo mints one for the exact deposit. Physical-object testing remains explicitly out of scope.

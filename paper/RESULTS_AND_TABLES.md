@@ -38,9 +38,9 @@ All values are numerical simulations or software diagnostics, not physical measu
 
 ## Revision provenance
 
-The expanded manuscript and cryptographic-potential assessment were added on `Publication/Mathmatics-Foundation/v0.1.0-Revision` after the frozen v0.1.0 commit. Their results must not be attributed to the frozen tag. A new exact-head CI run is required for the revision branch.
+The expanded manuscript and cryptographic-potential assessment originated on a deleted revision branch and were subsequently merged into the canonical publication branch through the reviewed publication PR history. The historical frozen snapshot did not include those later documents; the current publication source is tested independently.
 
 
 ## Current revision and provenance boundary — 2026-12-06
 
-The publication branch currently contains a revised Vancouver manuscript and supporting documentation beyond the historical annotated `v0.1.0` tag. The previous exact-head CI run recorded for the pre-consistency branch head is [47614493508](https://github.com/AssayFlux/Sabnam/actions/runs/47614493508); it does not validate the consistency commit now being prepared. A fresh CI run on the resulting commit is required before deposit. Numerical values above remain historical results for their recorded tested configurations and must not be represented as newly recomputed by the consistency update. Physical tests are explicitly out of scope.
+The current publication source is the `Publication/Mathmatics-Foundation/v0.1.0` branch. The latest pre-synchronization Alpha head passed run 47616764008; the publication branch's latest pre-synchronization head and CI are recorded in its release audit. New synchronization commits require their own exact-head CI. Numerical values above remain historical results for their recorded tested configurations and must not be represented as newly recomputed by the consistency update. Physical tests are explicitly out of scope.
