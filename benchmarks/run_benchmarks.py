@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 from sabnam import (
-    I2, constant_angular_velocity_transport, inverse_transport_matrix,
+    __version__, I2, constant_angular_velocity_transport, inverse_transport_matrix,
     matrix2, newton_euler_acceleration, transport_matrix,
     resolve_frictionless_simultaneous_impact,
 )
@@ -135,7 +135,7 @@ def run_campaign():
     return {
         "schema_version": 1,
         "project": "SABNAM",
-        "package_version": "0.1.0",
+        "package_version": __version__,
         "source_commit": os.environ.get("GITHUB_SHA", "not-provided"),
         "python": sys.version,
         "platform": platform.platform(),
