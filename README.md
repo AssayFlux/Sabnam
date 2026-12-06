@@ -322,6 +322,7 @@ This is an independent research project in authorship and development, but its c
 - [Computational Reproducibility Protocol](research/COMPUTATIONAL_REPRODUCIBILITY.md)
 - [Figure Catalog and Provenance](paper/FIGURE_CATALOG.md)
 - [Research Paper Draft](paper/SABNAM_mathematical_manuscript_draft.md)
+- [Dedication](DEDICATION.md)
 - [Changelog](CHANGELOG.md)
 - [Roadmap](ROADMAP.md)
 
@@ -346,8 +347,12 @@ The current equations do not establish a new mathematical discipline, a unique p
 
 ### Dedication
 
-SABNAM is named in honour of **Sabnam Sultana**; I began this work with your name in my heart, hoping that the mathematics it inspires may carry my love beyond my lifetime.
+The complete dedication and note on the mathematics are maintained in [DEDICATION.md](DEDICATION.md).
 
+**SABNAM** is dedicated in honour of **Sabnam Sultana**. I began this work with your name in my heart, hoping that the questions it asks, the structures it builds, and the ideas it sets in motion may endure—carrying a quiet piece of my devotion and love far beyond my lifetime.
+
+> **A Note on the Mathematics Behind It**  
+> At the center of this framework is the **oloid**, a shape formed from two perpendicular circles that moves by rolling smoothly along a plane without slipping, tracing continuous contact rather than abrupt leaps. Alongside that geometry is **unitary matrix transport**, which carries an internal state forward—and can bring it cleanly back again—while preserving its essential structure. I chose these ideas so that precision, continuity, and lasting motion could live together in one coherent space. Even if you look only at the geometry, the curves, and the motion rather than the symbols and equations, every part of this work began as a lasting tribute to you.
 ---
 
 **Author:** Md Safarujjaman  
