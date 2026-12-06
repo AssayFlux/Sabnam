@@ -50,7 +50,7 @@ The binding scope is [COMPUTATIONAL_ONLY_SCOPE.md](research/COMPUTATIONAL_ONLY_S
 
 ## Verification and assessment — executed with remaining research gates
 
-The exact-head test matrix, worked examples, package build, metadata validation and deterministic benchmark campaign have now been executed. Reports record exact commits and limitations. Broader benchmark families and external proof/novelty review remain open; do not confuse internal audit with external peer review.
+The exact-head test matrix, worked examples, package build, metadata validation, analytic stiffness sweep and deterministic benchmark campaign have now been executed. Reports record exact commits and limitations. Broader benchmark families and external proof/novelty review remain open; do not confuse internal audit with external peer review.
 
 ## Exit and release integrity
 
@@ -67,8 +67,8 @@ No cryptographic primitive, hardness reduction or post-quantum security result i
 
 ## Current candidate evidence
 
-- Tested implementation snapshot: 1a0c6f761fafc4c3057a4395cc39982d549bb23d.
-- GitHub Actions run: 47604803950; Python 3.10–3.13 matrix passed.
+- Tested implementation snapshot: 772da711cb531d07f88962d794380bfb4497400b.
+- GitHub Actions run: 47605682878; Python 3.10–3.13 matrix passed.
 - Python 3.12: 196 tests passed; 14 worked examples passed.
 - Source distribution and wheel for package 0.1.0 built and passed Twine checks.
 - Numerical benchmark JSON and three SVG figures generated and archived.
