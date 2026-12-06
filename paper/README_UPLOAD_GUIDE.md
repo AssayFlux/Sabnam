@@ -4,7 +4,8 @@
 **ORCID:** 0009-0003-0132-332X  
 **Publication branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
 **Development branch:** `Alpha`  
-**Release:** 0.1.0 Mathematics Foundation (candidate until fresh exact-head CI passes)
+**Release:** 0.1.0 Mathematics Foundation  
+**Tag target:** final exact-head-verified commit of the canonical publication branch
 
 ## Choose the record type
 

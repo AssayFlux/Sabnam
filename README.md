@@ -10,7 +10,7 @@
 
 *An animated project identity asset. The mathematical diagrams and equations below define the actual research models.*
 
-**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Research namespace:** AssayFlux · **Development branch:** Alpha · **Frozen snapshot:** `v0.1.0` · **Revision candidate:** `Publication/Mathmatics-Foundation/v0.1.0`
+**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Research namespace:** AssayFlux · **Development branch:** `Alpha` · **Publication branch:** `Publication/Mathmatics-Foundation/v0.1.0` · **Release tag:** `v0.1.0` (retarget to the verified publication commit after final CI)
 
 [Repository](https://github.com/AssayFlux/Sabnam) · [Roadmap](ROADMAP.md) · [Mathematical reference](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md) · [Research paper draft](paper/SABNAM_mathematical_manuscript_draft.md) · [Publication assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)
 
@@ -33,8 +33,8 @@ The project deliberately separates mathematical definitions, derivations, comput
 | Repository | AssayFlux/Sabnam |
 | Development branch | Alpha (ongoing research) |
 | Publication snapshot branch | `Publication/Mathmatics-Foundation/v0.1.0` |
-| Frozen release | `v0.1.0` — immutable Mathematics Foundation snapshot at `59a2e07c6b22a02a5d55f60936d33aa5e56b5143` |
-| Revised candidate | `Publication/Mathmatics-Foundation/v0.1.0` — post-freeze documentation/manuscript revision; requires its own CI and release tag |
+| Release tag | `v0.1.0` — to identify the verified publication-branch snapshot after final CI and tag retarget |
+| Publication source | `Publication/Mathmatics-Foundation/v0.1.0` — canonical software and manuscript snapshot for v0.1.0 |
 | Software candidate | 0.1.0 |
 | Main language | Python |
 | Supported Python versions | 3.10–3.13 |
@@ -304,7 +304,7 @@ For the full environment, CI and traceability protocol, see [Computational Repro
 
 ### Important release note
 
-The frozen publication branch is `Publication/Mathmatics-Foundation/v0.1.0` (Git ref names cannot contain spaces; the hyphen preserves the requested wording). The annotated `v0.1.0` tag was created by successful publication freeze workflow run [47608596769](https://github.com/AssayFlux/Sabnam/actions/runs/47608596769) for commit `59a2e07c6b22a02a5d55f60936d33aa5e56b5143`. The historical pre-foundation commit `8795a5b1773968602f841c20062b2003764667de` remains preserved on `Archive/pre-foundation-v0.1.0`. The revision branch `Publication/Mathmatics-Foundation/v0.1.0-Revision` contains post-freeze manuscript and documentation work and is not covered by the v0.1.0 tag or its earlier CI. The tag is immutable; verify its remote peeled target before using it for a release archive.
+The canonical publication branch is `Publication/Mathmatics-Foundation/v0.1.0`; `Alpha` remains the development branch. The `v0.1.0` tag is intended to identify the canonical publication branch snapshot. The existing tag currently peels to an earlier commit; it must be retargeted to the final publication commit only after the latest exact-head CI succeeds. Do not use the old tag target as the current publication snapshot.
 
 This is an independent research project in authorship and development, but its current mathematical contribution is an auditable synthesis, model-specific derivations, scoped propositions, reference implementation and reproducibility evidence. A generally novel theorem, independent novelty clearance, cryptographic hardness result and post-quantum security are not claimed. Zenodo is an archive/DOI service, not a substitute for peer review.
 
@@ -378,9 +378,9 @@ Publication-branch CI run `47608136308` passed all four jobs on commit `475a5e23
 
 ## Citation and persistent identifiers
 
-- **Software archive DOI:** [10.5281/zenodo.24885770](https://doi.org/10.5281/zenodo.24885770)
+- **Software archive DOI:** to be minted by Zenodo for the exact deposited snapshot; no DOI is asserted here.
 - **Author ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X)
-- Cite the archived version using the DOI above. The frozen Git tag `v0.1.0` and the revised release-candidate branch are distinct source snapshots; do not attribute later revision commits to the frozen tag.
+- Cite the deposited version using the version-specific DOI minted by Zenodo. The `v0.1.0` tag must peel to the exact commit used for the source archive.
 
 
 ## Research scope clarification — mathematical and computational only
@@ -389,9 +389,18 @@ Physical-object testing, laboratory experiments, specimen characterization, mate
 
 ## Revised manuscript status
 
-The Vancouver-numbered manuscript, numbered bibliography, dedication/authorship note and upload checklist are maintained on the revision branch. This revision is not part of the historical v0.1.0 tag. It must pass exact-head CI and editorial review before being frozen as a new immutable publication snapshot. The author-supplied DOI must be verified against the actual Zenodo record before attributing this revised manuscript to it.
+The Vancouver-numbered manuscript, numbered bibliography, dedication/authorship note and upload checklist are maintained directly on the canonical publication branch. The release tag is to be aligned with this branch's final CI-verified commit. No Zenodo DOI is assigned to this revised snapshot yet; Zenodo should mint the identifier for the actual deposit.
 
 
 ## Copyright and reuse
 
 **Copyright © 2026 Md Safarujjaman. All rights reserved.** SABNAM is proprietary, source-available research material. Public repository visibility permits reading and evaluation only; it does not grant permission to copy, modify, redistribute, publish, or commercially exploit the work. Prior written permission is required, subject to applicable statutory exceptions and third-party licenses. See [LICENSE](LICENSE) and [RIGHTS_AND_REUSE.md](RIGHTS_AND_REUSE.md). SABNAM is not MIT-licensed or OSI-approved open-source software. The Zenodo deposit must use the closed/other license option and include the rights notice. A new DOI should be minted by Zenodo for the exact uploaded snapshot; the previously supplied DOI must be verified before reuse.
+
+
+## Canonical branch and release policy — 2026-12-06
+
+- `Alpha` is the ongoing development branch.
+- `Publication/Mathmatics-Foundation/v0.1.0` is the canonical v0.1.0 publication snapshot branch.
+- The `v0.1.0` tag must point to the exact final commit on the publication branch after exact-head CI succeeds. Until retargeting is verified, use the branch commit SHA—not the old tag—for archive preparation.
+- The only maintained branches are these two. Deleted revision/release-candidate branches are historical; their required work has been recovered into the two maintained branches.
+- Copyright © 2026 Md Safarujjaman. All rights reserved. See `LICENSE` and `RIGHTS_AND_REUSE.md`.

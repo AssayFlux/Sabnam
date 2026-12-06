@@ -2,9 +2,9 @@
 
 **Author:** Md Safarujjaman  
 **ORCID:** https://orcid.org/0009-0003-0132-332X  
-**Software archive DOI:** https://doi.org/10.5281/zenodo.24885770  
 **Research namespace:** AssayFlux  
 **Version:** 0.1.0 Mathematics Foundation  
+**Publication branch:** Publication/Mathmatics-Foundation/v0.1.0  
 **Manuscript status:** research-software and mathematical reference; not peer reviewed  
 **Scope:** mathematical and computational; physical specimen validation is out of scope
 

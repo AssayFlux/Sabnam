@@ -3,9 +3,9 @@
 **Author:** Md Safarujjaman  
 **ORCID:** 0009-0003-0132-332X  
 **Publication branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
-**Pre-update source head:** `650e12d57d2a2dea89c19728c731f2d830b1b441`  
-**Previously recorded exact-head CI:** run [47614493508](https://github.com/AssayFlux/Sabnam/actions/runs/47614493508).  
-**Status:** a fresh exact-head run is required after the present metadata/documentation consistency commit.
+**Prior verified publication head:** `a211f23756d4494c8668d0750d0c67fe4b3314c7`  
+**Prior exact-head CI:** run [47615898725](https://github.com/AssayFlux/Sabnam/actions/runs/47615898725), all four Python matrix jobs passed.  
+**Status:** branch synchronization and README corrections are being committed; run exact-head CI again on the resulting final commit before retagging or depositing.
 
 ## Reproduction commands
 
@@ -39,3 +39,8 @@ Tests establish selected software behaviours on the tested commit; they do not p
 ## Snapshot and artifact integrity
 
 Every deposited archive, figure set, benchmark artifact and manuscript must be tied to one exact commit. Do not combine artifacts from earlier runs without an explicit provenance table. Store the commit SHA, workflow run ID, artifact names and SHA-256 checksums in the Zenodo description or accompanying manifest. The old annotated `v0.1.0` tag is historical and must not be moved to include later revisions.
+
+
+## Current branch synchronization and tag target
+
+Deleted-branch content has been reviewed through the closed pull requests and relevant commit trees. The geometry/contact implementation is present on Alpha from merged PR #2; the publication manuscript and Vancouver support documents are present on the canonical publication branch from merged PR #5; the security assessment and proof/claim register were recovered from the deleted publication revision and are also copied to Alpha for ongoing development. The `v0.1.0` tag is to be retargeted to the final publication-branch commit after exact-head CI. Do not cite the old peeled target as this synchronized snapshot.

@@ -4,7 +4,9 @@
 **ORCID:** https://orcid.org/0009-0003-0132-332X  
 **Version:** 0.1.0  
 **Publication source:** `Publication/Mathmatics-Foundation/v0.1.0`  
-**Current source head before this consistency update:** `650e12d57d2a2dea89c19728c731f2d830b1b441`
+**Prior verified source head:** `a211f23756d4494c8668d0750d0c67fe4b3314c7`  
+**Prior exact-head CI:** [47615898725](https://github.com/AssayFlux/Sabnam/actions/runs/47615898725) — all four Python matrix jobs passed  
+**Current synchronization:** new exact-head CI required after this commit
 
 ## Release decision
 
@@ -50,7 +52,7 @@ Let Zenodo mint the DOI for this new deposit. The identifier `10.5281/zenodo.248
 
 ## Tag and branch safety
 
-Only two branches are intended to remain: `Alpha` and `Publication/Mathmatics-Foundation/v0.1.0`. No branch is to be created. The existing annotated `v0.1.0` tag points to an older commit and must not be moved, force-updated, deleted or silently reused for the revised manuscript. Publish a distinct new version/tag only after exact-head CI and explicit versioning review.
+Only two branches are maintained: `Alpha` and `Publication/Mathmatics-Foundation/v0.1.0`. No additional branch is to be created. Work from deleted branches has been reviewed and recovered into these two branches. The user has directed that `v0.1.0` must identify the canonical publication branch. After the final publication commit passes exact-head CI, retarget the existing tag to that exact commit and verify its peeled target. Do not use the current old tag target as the source archive. Preserve the tag name `v0.1.0`; do not create another branch.
 
 ## Scientific claim boundaries
 

@@ -3,9 +3,10 @@
 **Author:** Md Safarujjaman  
 **ORCID:** https://orcid.org/0009-0003-0132-332X  
 **Project:** SABNAM — Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
-**Research software DOI supplied by author:** https://doi.org/10.5281/zenodo.24885770  
+**Version:** SABNAM v0.1.0 Mathematics Foundation  
 **Article type:** mathematical and computational research paper  
-**Review status:** not peer reviewed
+**Review status:** not peer reviewed  
+**Archive DOI:** to be assigned by Zenodo after deposit
 
 ## Abstract
 

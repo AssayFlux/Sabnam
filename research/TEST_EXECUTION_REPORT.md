@@ -39,3 +39,13 @@ This CI result verifies the exact revision-branch source and documentation snaps
 The revised publication branch was rebuilt from the current publication base to remove PR merge conflicts. Replacement PR [#4](https://github.com/AssayFlux/Sabnam/pull/4) merged successfully at commit `dedb25e9dd5733401f745f9126f0f19e7a679161`. The exact candidate head `758890f30a344bddc471e65d7c9762d2d90a4ff7` passed workflow run [47612657229](https://github.com/AssayFlux/Sabnam/actions/runs/47612657229). The resulting publication-branch merge commit passed post-merge workflow run [47612752325](https://github.com/AssayFlux/Sabnam/actions/runs/47612752325): Python 3.10, 3.11, 3.12 and 3.13 all succeeded; Python 3.12 ran the test suite, worked examples, numerical benchmarks, SVG figure generation, source/wheel build and Twine validation. Research artifact `15972380458`; distribution artifact `15971833973`.
 
 The immutable annotated tag `v0.1.0` remains pointed at `59a2e07c6b22a02a5d55f60936d33aa5e56b5143`. The DOI `10.5281/zenodo.24885770` and ORCID `0009-0003-0132-332X` were added as supplied by the author; DOI landing-page metadata was not independently verified during this update.
+
+
+## Current verified branch heads before synchronization — 2026-12-06
+
+- Publication branch commit `a211f23756d4494c8668d0750d0c67fe4b3314c7`: workflow run [47615898725](https://github.com/AssayFlux/Sabnam/actions/runs/47615898725), all four Python matrix jobs passed.
+- Alpha commit `37f8247278d6f88ce107ab48126c6a81202cc2cc`: workflow run [47615950163](https://github.com/AssayFlux/Sabnam/actions/runs/47615950163), all four Python matrix jobs passed.
+
+These runs do not verify the synchronization commits that update the README, recover shared research dossiers into Alpha and align publication metadata. Trigger and inspect fresh exact-head runs before retargeting `v0.1.0`.
+
+The user requires the existing `v0.1.0` tag to point to the canonical publication branch. At audit time, the annotated tag still peels to `59a2e07c6b22a02a5d55f60936d33aa5e56b5143`; after final CI, move the tag to the exact publication head and verify its remote peeled target.
