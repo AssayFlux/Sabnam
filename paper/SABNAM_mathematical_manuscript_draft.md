@@ -579,7 +579,7 @@ Physical specimen validation, specimen-specific traction calibration and experim
 
 The canonical mathematical specification now consolidates the support geometry, frame convention, support-face classification, segment compatibility proof, matrix action, prescribed-path reversibility, contact-axis degree, reduced mass-model separation and the exact boundaries of the compliant and impact solvers [see the repository's complete mathematical reference]. A separate architecture document contains the model-dependency diagrams, while the computational reproducibility protocol fixes environment setup, canonical commands, run-configuration fields and required numerical reports.
 
-The v0.1.0 candidate now has a deterministic benchmark harness, equation-level internal proof audit, expanded literature/novelty audit, executable SVG figure generator and a complete Python CI matrix. The tested implementation snapshot is `772da711cb531d07f88962d794380bfb4497400b`; run 47605682878 passed on Python 3.10–3.13, with 196 tests passing on Python 3.12, all 14 worked examples, benchmark execution, figure generation, package build and Twine validation. These results and their limits are recorded in the research reports.
+The v0.1.0 candidate now has a deterministic benchmark harness, equation-level internal proof audit, expanded literature/novelty audit, executable SVG figure generator and a complete Python CI matrix. The tested implementation snapshot is `2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23`; run 47605894403 passed on Python 3.10–3.13, with 196 tests passing on Python 3.12, all 14 worked examples, benchmark execution, figure generation, package build and Twine validation. These results and their limits are recorded in the research reports.
 
 The package metadata is aligned to version `0.1.0`. A historical Git tag `v0.1.0` points to an earlier source snapshot and does not contain the current Alpha work. The current candidate has not been tagged or published; a matching immutable tag requires resolving that historical tag collision.
 
@@ -608,7 +608,7 @@ Physical specimen validation is explicitly out of scope. No experimental validat
 
 The v0.1.0 candidate implementation snapshot b44fa332cb845136e91bb081ca255430361e4256 passed GitHub Actions run 47604057636 on Python 3.10, 3.11, 3.12 and 3.13. The Python 3.12 job collected 196 tests and reported 196 passed. All 14 standalone examples passed. The same job ran the deterministic benchmark harness, generated three SVG figures and a figure manifest, built sabnam-0.1.0.tar.gz and sabnam-0.1.0-py3-none-any.whl, and passed Twine checks for both distributions.
 
-The machine-readable benchmark and generated figures are archived in the CI artifact sabnam-v0.1.0-research-artifacts (artifact ID 15969495972). Full logs and numerical interpretation are provided in research/TEST_EXECUTION_REPORT.md and research/NUMERICAL_ASSESSMENT_REPORT.md.
+The machine-readable benchmark and generated figures are archived in the CI artifact sabnam-v0.1.0-research-artifacts (artifact ID 15969017279). Full logs and numerical interpretation are provided in research/TEST_EXECUTION_REPORT.md and research/NUMERICAL_ASSESSMENT_REPORT.md.
 
 ## Appendix B — Selected numerical results
 
