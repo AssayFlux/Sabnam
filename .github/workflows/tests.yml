@@ -30,10 +30,78 @@ jobs:
           python - <<'PY'
           import json
           import re
-          import tomllib
           from pathlib import Path
 
-          version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
+          pyproject_text = Path("pyproject.toml").read_text()
+          version_match = re.search(r'^version = "([^"]+)"          init_text = Path("src/sabnam/__init__.py").read_text()
+          cff_text = Path("CITATION.cff").read_text()
+          zenodo = json.loads(Path(".zenodo.json").read_text())
+          paper = json.loads(Path("paper/zenodo-paper-metadata.json").read_text())
+          init_match = re.search(r'^__version__ = "([^"]+)"$', init_text, re.MULTILINE)
+          cff_match = re.search(r"^version: ([^ ]+)$", cff_text, re.MULTILINE)
+          versions = {
+              "pyproject": version,
+              "runtime": init_match.group(1) if init_match else None,
+              "CITATION.cff": cff_match.group(1) if cff_match else None,
+              ".zenodo.json": zenodo.get("version"),
+              "paper metadata": paper.get("version"),
+          }
+          if any(value != version for value in versions.values()):
+              raise SystemExit(f"Version metadata mismatch: {versions}")
+          print(f"Version metadata aligned: {versions}")
+          PY
+      - name: Run tests
+        run: python -m pytest
+      - name: Check manuscript bibliography mapping
+        run: python scripts/check_manuscript_bibliography.py
+      - name: Run worked examples
+        run: |
+          python examples/segment_contact_twist.py
+          python examples/contact_axis_winding.py
+          python examples/published_contact_axis.py
+          python examples/rigid_body_dynamics.py
+          python examples/oloid_reduced_dynamics.py
+          python examples/oloid_solid_dynamics.py
+          python examples/oloid_contact_reactions.py
+          python examples/oloid_3d_pose.py
+          python examples/published_kinematics_validation.py
+          python examples/extended_contact_branch.py
+          python examples/extended_contact_axis_winding.py
+          python examples/compliant_contact_3d.py
+          python examples/adaptive_compliant_contact.py
+          python examples/rigid_simultaneous_impact.py
+      - name: Run reproducible numerical benchmarks
+        if: matrix.python-version == '3.12'
+        run: python benchmarks/run_benchmarks.py --output benchmark-results/results.json
+      - name: Generate manuscript SVG figures
+        if: matrix.python-version == '3.12'
+        run: python paper/figures/generate_figures.py --benchmark-json benchmark-results/results.json --output-dir benchmark-results/figures
+      - name: Upload numerical benchmark results and manuscript figures
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sabnam-research-${{ github.run_id }}
+          path: benchmark-results/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Build distributions
+        if: matrix.python-version == '3.12'
+        run: python -m build
+      - name: Validate distributions
+        if: matrix.python-version == '3.12'
+        run: python -m twine check dist/*
+      - name: Upload built distributions
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sabnam-distributions-${{ github.run_id }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 90
+, pyproject_text, re.MULTILINE)
+          if not version_match:
+              raise SystemExit("Cannot read project version from pyproject.toml")
+          version = version_match.group(1)
           init_text = Path("src/sabnam/__init__.py").read_text()
           cff_text = Path("CITATION.cff").read_text()
           zenodo = json.loads(Path(".zenodo.json").read_text())
