@@ -35,3 +35,10 @@ All notable changes to SABNAM are recorded here. This project uses research-soft
 
 ### Release status
 This is a candidate package version only. A historical Git tag v0.1.0 points to an earlier source snapshot; the current Alpha candidate has not been tagged, published to PyPI, released on GitHub or deposited on Zenodo. The tag collision must be resolved without silently rewriting history. Independent external mathematical review remains outstanding.
+
+
+## v0.1.0 Mathematics Foundation publication update — 2026-12-06
+
+The publication snapshot is maintained on `Publication/Mathmatics-Foundation/v0.1.0`; ongoing development remains on `Alpha`. The historical annotated `v0.1.0` tag targets commit `8795a5b1773968602f841c20062b2003764667de`, preserved on `Archive/pre-foundation-v0.1.0`. The new tag must be created on the final frozen publication commit after exact-head CI; the current connected GitHub tools cannot retarget annotated tags. The branch's full CI run 47608136308 passed on Python 3.10–3.13; Python 3.12 recorded 196 passing tests, all 14 examples, benchmark and figure generation, distribution build and Twine validation. See `research/TEST_EXECUTION_REPORT.md` for exact provenance.
+
+v0.1.0 is the Mathematics Foundation, not a cryptographic product. The work is independent in authorship and development, while its mathematical ingredients are classified honestly as established theory, model-specific derivations, numerical evidence or open questions. No generally novel theorem, independent peer-review approval, hardness proof or post-quantum security claim is asserted. External proof and novelty review remain requested future gates; Zenodo is archival DOI infrastructure, not peer review.
