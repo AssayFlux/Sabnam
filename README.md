@@ -10,7 +10,7 @@
 
 *An animated project identity asset. The mathematical diagrams and equations below define the actual research models.*
 
-**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Research namespace:** AssayFlux · **Development branch:** `Alpha` · **Publication branch:** `Publication/Mathmatics-Foundation/v0.1.1` · **Release tag:** `v0.1.1` (to be tagged only after exact-head CI)
+**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Research namespace:** AssayFlux · **Development branch:** `Alpha` · **Publication branch:** `Publication/Mathmatics-Foundation/v0.1.0` · **Release tag:** `v0.1.0` (to be tagged only after exact-head CI)
 
 [Repository](https://github.com/AssayFlux/Sabnam) · [Roadmap](ROADMAP.md) · [Mathematical reference](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md) · [Vancouver thesis-style manuscript](paper/SABNAM_Vancouver_Manuscript.md) · [Publication assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)
 
@@ -20,7 +20,7 @@
 
 ## 1. Project at a glance
 
-**Publication revision note:** `v0.1.0` remains an immutable tag for its earlier snapshot. The `v0.1.1` publication candidate is maintained on `Publication/Mathmatics-Foundation/v0.1.1`; its tag must be created only after its own exact-head CI succeeds. The Vancouver manuscript is a research preprint, not a peer-reviewed thesis or journal article.
+**Publication revision note:** `v0.1.0` remains an immutable tag for its earlier snapshot. The canonical publication candidate is maintained on `Publication/Mathmatics-Foundation/v0.1.0`; create its final annotated tag only after exact-head CI passes. The Vancouver manuscript is a research preprint, not a peer-reviewed thesis or journal article.
 
 SABNAM is a mathematical and computational research project built around a precise geometric model: an **oloid**, represented as the convex hull of two congruent circles in perpendicular planes. It uses that geometry to study support faces, rigid-body kinematics, no-slip compatibility, reduced mechanical models, compliant contact, frictionless impact and the transport of a complex matrix state.
 
@@ -34,10 +34,10 @@ The project deliberately separates mathematical definitions, derivations, comput
 | Project namespace | AssayFlux |
 | Repository | AssayFlux/Sabnam |
 | Development branch | Alpha (ongoing research) |
-| Publication snapshot branch | `Publication/Mathmatics-Foundation/v0.1.1` |
-| Release tag | `v0.1.1` — to identify the verified publication-branch snapshot after exact-head CI |
-| Publication source | `Publication/Mathmatics-Foundation/v0.1.1` — canonical software and manuscript snapshot for v0.1.1 |
-| Software candidate | 0.1.1 |
+| Publication snapshot branch | `Publication/Mathmatics-Foundation/v0.1.0` |
+| Release tag | `v0.1.0` — to identify the verified publication-branch snapshot after exact-head CI |
+| Publication source | `Publication/Mathmatics-Foundation/v0.1.0` — canonical software and manuscript snapshot for v0.1.0 |
+| Software candidate | 0.1.0 |
 | Main language | Python |
 | Supported Python versions | 3.10–3.13 |
 | Primary mathematical setting | Convex geometry, SE(3), mechanics, SU(2), complex matrices |
@@ -221,7 +221,7 @@ The numerical evidence in this section belongs to its recorded benchmark snapsho
 | Check | Result |
 |---|---|
 | Active branch | Alpha |
-| Maintained branches | `Alpha` and `Publication/Mathmatics-Foundation/v0.1.1` |
+| Maintained branches | `Alpha` and `Publication/Mathmatics-Foundation/v0.1.0` |
 | Automated test suite | 196 passed |
 | Python CI matrix | 3.10, 3.11, 3.12 and 3.13 passed |
 | Worked examples | 14 passed |
@@ -302,11 +302,11 @@ For the full environment, CI and traceability protocol, see [Computational Repro
 | Cryptographic primitive / hardness proof | Not established. |
 | Post-quantum security | Not established. |
 | Physical specimen validation | Explicitly out of scope. |
-| `v0.1.1` tag | Old tag will be deleted; owner creates a fresh tag on the final CI-verified publication commit. |
+| `v0.1.0` tag | Old tag will be deleted; owner creates a fresh tag on the final CI-verified publication commit. |
 
 ### Important release note
 
-The canonical publication branch is `Publication/Mathmatics-Foundation/v0.1.1`; `Alpha` remains the development branch. The existing annotated `v0.1.1` tag is an obsolete earlier snapshot. The owner will delete all existing tags locally and remotely after the final branch verification. After the final publication commit passes exact-head CI, create a fresh `v0.1.1` tag on that exact commit and verify its peeled SHA. Use the publication branch SHA for source-archive preparation; do not tag Alpha.
+The canonical publication branch is `Publication/Mathmatics-Foundation/v0.1.0`; `Alpha` remains the development branch. The final annotated `v0.1.0` tag is pending and must identify the exact audited publication commit. The owner will delete all existing tags locally and remotely after the final branch verification. After the final publication commit passes exact-head CI, create a fresh `v0.1.0` tag on that exact commit and verify its peeled SHA. Use the publication branch SHA for source-archive preparation; do not tag Alpha.
 
 This is an independent research project in authorship and development, but its current mathematical contribution is an auditable synthesis, model-specific derivations, scoped propositions, reference implementation and reproducibility evidence. A generally novel theorem, independent novelty clearance, cryptographic hardness result and post-quantum security are not claimed. Zenodo is an archive/DOI service, not a substitute for peer review.
 
@@ -318,8 +318,8 @@ This is an independent research project in authorship and development, but its c
 - [Literature and Novelty Audit](research/LITERATURE_AND_NOVELTY_AUDIT.md)
 - [Numerical Assessment Report](research/NUMERICAL_ASSESSMENT_REPORT.md)
 - [Publication Readiness Assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)
-- [v0.1.1 Mathematics Foundation Dossier](research/PUBLICATION_FOUNDATION_v0.1.1.md)
-- [Proof and Claim Register](research/PROOF_AND_CLAIM_REGISTER_v0.1.1.md)
+- [v0.1.0 Mathematics Foundation Dossier](research/PUBLICATION_FOUNDATION_v0.1.0.md)
+- [Proof and Claim Register](research/PROOF_AND_CLAIM_REGISTER_v0.1.0.md)
 - [Bibliography Verification Audit](research/BIBLIOGRAPHY_VERIFICATION.md)
 - [Computational Reproducibility Protocol](research/COMPUTATIONAL_REPRODUCIBILITY.md)
 - [Figure Catalog and Provenance](paper/FIGURE_CATALOG.md)
@@ -363,7 +363,7 @@ The complete dedication and note on the mathematics are maintained in [DEDICATIO
 **Development branch:** Alpha
 
 
-## v0.1.1 publication package
+## v0.1.0 publication package
 
 Version 0.1.0 is the SABNAM Mathematics Foundation. It is intentionally separated from the later cryptography/post-quantum research phase. The dossier, proof register, bibliography audit, manuscript and reproducibility records define what is established, what is standard prior art, what is conditional, and what remains open.
 
@@ -390,7 +390,7 @@ The Vancouver-numbered manuscript, numbered bibliography, dedication/authorship 
 ## Canonical branch and release policy — 2026-12-06
 
 - `Alpha` is the ongoing development branch.
-- `Publication/Mathmatics-Foundation/v0.1.1` is the canonical v0.1.1 publication snapshot branch.
-- The owner will delete all existing tags locally and remotely. After final exact-head CI, create a fresh `v0.1.1` tag on the exact publication branch commit. Until that owner action is complete, use the publication branch commit SHA for archive preparation.
+- `Publication/Mathmatics-Foundation/v0.1.0` is the canonical v0.1.0 publication snapshot branch.
+- The owner will delete all existing tags locally and remotely. After final exact-head CI, create a fresh `v0.1.0` tag on the exact publication branch commit. Until that owner action is complete, use the publication branch commit SHA for archive preparation.
 - The only maintained branches are these two. Deleted revision/release-candidate branches are historical; their required work has been recovered into the two maintained branches.
 - Copyright © 2026 Md Safarujjaman. All rights reserved. See `LICENSE` and `RIGHTS_AND_REUSE.md`.
