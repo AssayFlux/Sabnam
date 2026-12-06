@@ -1,24 +1,37 @@
 # SABNAM paper workspace
 
+**Target software version:** 0.1.0 candidate  
+**Branch:** Alpha  
+**Publication status:** research-software manuscript draft; not peer reviewed
+
 ## Main manuscript and source documents
 
-- `SABNAM_mathematical_manuscript_draft.md` — integrated research manuscript draft; not peer reviewed.
-- `RESULTS_AND_TABLES.md` — exact-head test and numerical evidence summary.
-- `REPRODUCIBILITY_STATEMENT.md` — source snapshot, environment and reproduction commands.
-- `FIGURE_CATALOG.md` — planned figures and their required source scripts.
-- `PUBLICATION_READINESS_CHECKLIST.md` — publication gates and current evidence.
-- `references.bib` — bibliography records; primary-source verification remains required.
-- `../research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md` — controlling mathematical definitions and model boundaries.
-- `../research/TEST_EXECUTION_REPORT.md` — exact-head CI/test/build report.
-- `../research/NUMERICAL_ASSESSMENT_REPORT.md` — selected quantitative diagnostics and remaining benchmark gaps.
-- `../research/MATHEMATICAL_PROOF_AUDIT.md` — internal proof/claim classification, not external review.
+- [SABNAM mathematical manuscript draft](SABNAM_mathematical_manuscript_draft.md)
+- [v0.1.0 software research note](SABNAM_v0.1.0_software_note.md)
+- [Results and tables](RESULTS_AND_TABLES.md)
+- [Reproducibility statement](REPRODUCIBILITY_STATEMENT.md)
+- [Figure catalog](FIGURE_CATALOG.md)
+- [Publication readiness checklist](PUBLICATION_READINESS_CHECKLIST.md)
+- [Bibliography](references.bib)
+- [Generated support-face figure](figures/generated/figure_01_support_face_modes.svg)
+- [Generated segment-twist figure](figures/generated/figure_02_segment_twist.svg)
+- [Generated compliant-refinement figure](figures/generated/figure_03_compliant_refinement.svg)
+- [Figure provenance manifest](figures/generated/figure_manifest.json)
+- [Complete mathematical reference](../research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md)
+- [Test execution report](../research/TEST_EXECUTION_REPORT.md)
+- [Numerical assessment report](../research/NUMERICAL_ASSESSMENT_REPORT.md)
+- [Mathematical proof audit](../research/MATHEMATICAL_PROOF_AUDIT.md)
+- [Literature and novelty audit](../research/LITERATURE_AND_NOVELTY_AUDIT.md)
+- [Publication readiness assessment](../research/PUBLICATION_READINESS_ASSESSMENT.md)
 
-## Current assessment
+## Current evidence
 
-The implementation snapshot `602493a990fefe96f3d88361da48e6f7a4410df3` passed 195 tests on Python 3.12 and all configured CI jobs on Python 3.10–3.13. All 14 standalone examples passed. The Python 3.12 wheel and source distribution built and passed Twine checks.
+The v0.1.0 candidate implementation snapshot b44fa332cb845136e91bb081ca255430361e4256 passed GitHub Actions run 47604057636 on Python 3.10–3.13. Python 3.12 passed 196 tests, all 14 worked examples, the numerical benchmark campaign, SVG generation, source/wheel builds and Twine validation. The benchmark JSON and generated figures are archived in the CI artifact sabnam-v0.1.0-research-artifacts.
 
-The manuscript is a computational/mathematical research draft, not a journal-ready original-theory paper. Broad numerical parameter/convergence studies, complete primary-source comparison, independent proof review, independent novelty assessment, final generated figures/tables and final source/manuscript freeze remain open.
+The numerical study includes a fourth-order diagnostic for one smooth compliant-contact trajectory and documents a rotated high-condition-number inertia accuracy loss. The paper explicitly limits these results to the tested parameter families.
 
-The standard SU(2)/Pauli/adjoint action, spatial twists and contact-axis degree are attributed as established mathematics. No new theorem or cryptographic security claim is asserted. Physical specimen validation is explicitly out of scope.
+## Publication boundary
 
-No release, DOI or journal submission has been created.
+The manuscript is a mathematical/computational research-software study, not a peer-reviewed original-theory paper. No generally new theorem has been established. SU(2)/Pauli/adjoint action, spatial twists and circle-map degree are established mathematics. The compliant ODE theorem is model-specific; the impact solver is finite-contact and frictionless. No cryptographic security claim is asserted. Physical specimen validation is explicitly out of scope.
+
+A historical Git tag v0.1.0 points to an earlier source snapshot. The current candidate has not been tagged or published; no DOI or journal submission exists. Independent mathematical proof review and novelty assessment remain external requirements.
