@@ -572,3 +572,20 @@ The implementation has been organized into two completion steps. Step 1 consolid
 The software version in the current working tree is an unreleased development version, `0.2.0.dev0`. No release tag, DOI or archival publication is asserted. The historical `v0.1.0` tag must not be treated as containing later Alpha work.
 
 The research architecture diagrams make explicit that the reduced Lagrangian, supplied-wrench Newton–Euler evaluator, regularized compliant-contact ODE and frictionless instantaneous impact LCP are distinct mathematical models. In particular, the current software does not constitute a general rigid Coulomb hybrid solver. Physical specimen validation is explicitly out of scope. Independent mathematical review and novelty assessment remain external evidence tasks.
+
+
+## 10. Computational verification status (exact source snapshot)
+
+The software snapshot identified as `602493a990fefe96f3d88361da48e6f7a4410df3` passed the repository's GitHub Actions test workflow on Python 3.10, 3.11, 3.12 and 3.13. The Python 3.12 job collected 195 tests and reported 195 passed. All 14 standalone worked examples completed successfully in the matrix. On Python 3.12, the source distribution and wheel built successfully and both passed `twine check`. The execution record is maintained in `research/TEST_EXECUTION_REPORT.md`.
+
+Selected example diagnostics include energy-drift and contact-constraint residuals near floating-point roundoff for the specific displayed trajectories. The complete set of reported values and their restricted interpretation is in `research/NUMERICAL_ASSESSMENT_REPORT.md`. These are not a broad convergence or conditioning study. In particular, they do not establish global solver accuracy, robustness over all parameters, or independent external validation.
+
+## 11. Limitations and publication status
+
+The current evidence supports a tested research-software snapshot and selected mathematical/computational reference cases. It does not establish a novel mathematical discipline, a generally new theorem, a specimen-specific physical law, a general rigid Coulomb hybrid solver, or cryptographic/post-quantum security.
+
+The support-face and segment-twist propositions are presented as model-specific derivations or elementary consequences of their assumptions. Oloid rolling results have prior literature. SU(2), Pauli, adjoint action, unitary conjugation, circle-map degree and spatial rigid-body kinematics are established mathematics. The compliant-contact existence/uniqueness result is scoped to the declared regularized finite-site ODE. The frictionless impact LCP is an instantaneous finite-contact model.
+
+The internal proof and claim audit is recorded in `research/MATHEMATICAL_PROOF_AUDIT.md`. It is not an independent specialist review. A written external proof review and novelty assessment remain required before any original-theory publication claim. If no distinct original theorem survives that process, the manuscript should be positioned as an expository, computational or software study.
+
+Physical specimen validation is explicitly out of scope. No experimental validation is claimed.
