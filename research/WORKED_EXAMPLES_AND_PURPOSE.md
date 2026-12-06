@@ -2,14 +2,14 @@
 
 **Document ID:** SABNAM-GUIDE-02  
 **Date:** 2026-12-05  
-**Status:** Guide to the contact-reduced reference theory on Alpha  
+**Status:** Guide to the consolidated mathematical/computational reference on Alpha  
 **Author:** Md Safarujjaman
 
 ## 1. What SABNAM models
 
 SABNAM places a rigid oloid pose and an internal matrix state in one research framework. It then asks what the exact contact geometry permits, what the standard matrix transport records, and whether contact history supplies additional mathematically meaningful information.
 
-The current formal model is collected in `research/SABNAM_CONTACT_REDUCED_THEORY.md`. Its ingredients are established mathematics; no theorem-level novelty or cryptographic security is claimed.
+The controlling formal model is collected in `research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md`; the detailed contact-reduced derivations remain in `research/SABNAM_CONTACT_REDUCED_THEORY.md`. Its ingredients are established mathematics; no theorem-level novelty or cryptographic security is claimed.
 
 ## 2. The model at a glance
 
@@ -22,7 +22,7 @@ The current formal model is collected in `research/SABNAM_CONTACT_REDUCED_THEORY
 - Segment contact: the admissible angular velocity is parallel to the contact segment.
 - Closed contact-axis path: a winding number can be computed as a separate topological descriptor.
 
-See `docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md` for diagrams.
+See `docs/SABNAM_RESEARCH_ARCHITECTURE.md` for the consolidated dependency diagrams and `research/COMPUTATIONAL_REPRODUCIBILITY.md` for the complete run protocol.
 
 ## 3. Worked example A — Complex scalar rotation
 
@@ -118,6 +118,10 @@ The winding number is a separate path descriptor. It does not modify (X), and it
 | `rolling.py` | Contact-face classification, no-slip twist, published trajectory formulas and contact-axis winding |
 | `examples/segment_contact_twist.py` | Instantaneous segment-contact worked example |
 | `examples/contact_axis_winding.py` | Synthetic planar winding example |
+| `dynamics.py` | Newton–Euler supplied-wrench and reduced Lagrangian mechanics |
+| `compliant_contact.py` | Regularized finite-site compliant ODE |
+| `integration.py` | Adaptive RK4 step-doubling for the compliant ODE |
+| `rigid_impact.py` | Finite-contact frictionless instantaneous impact LCP |
 
 Run the complete suite:
 ```bash
@@ -133,7 +137,7 @@ python -m pytest
 
 **Implemented and tested:** reference algebra, transport, contact geometry, instantaneous constraints and sampled winding diagnostic.
 
-**Still open:** winding reachability beyond the published one-cycle branch; a full 3D contact-reaction/friction dynamics solver; point/segment transitions; validation of the thin-lamina reduced model against published simulation data; a genuinely novel law or theorem; independent review.
+**Still open:** winding reachability beyond the published one-cycle branch; a general rigid Coulomb hybrid solver; point/segment transition dynamics; broader independent numerical benchmarking; a genuinely novel law or theorem; independent review. Physical specimen validation is explicitly out of scope.
 
 ## 10. Intended use and prohibited inference
 
@@ -142,7 +146,8 @@ The package is useful for mathematical education, reproducible kinematic experim
 ## 11. Reading order
 
 1. `README.md`
-2. `research/MATHEMATICAL_STEP_1_STATE_SPACE.md`
+2. `research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md`
+3. `research/MATHEMATICAL_STEP_1_STATE_SPACE.md`
 3. `research/MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md`
 4. `research/MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md`
 5. `research/SABNAM_CONTACT_REDUCED_THEORY.md`
@@ -172,4 +177,4 @@ Run python examples/oloid_contact_reactions.py. This reconstructs the two point-
 
 Run python examples/oloid_3d_pose.py. This integrates the quaternion orientation and centre-of-mass position along the reduced one-coordinate branch. The test suite checks that both contact points remain on the plane and have zero instantaneous material-point velocity. The trajectory remains conditional on the ideal two-contact branch and does not cross contact-mode transitions.
 
-**Still open:** quantitative reproduction of the ENOC 2011 speed-waveform plot with recoverable initial conditions; regularized endpoint continuation; unilateral contact transitions and impacts; experimental validation; thin-shell mass model; a genuinely novel law or theorem; independent review.
+**Still open:** quantitative reproduction of the ENOC 2011 speed-waveform plot with recoverable initial conditions; unilateral contact transitions and impacts; thin-shell mass model; a genuinely novel law or theorem; independent review. Physical specimen validation is out of scope.
