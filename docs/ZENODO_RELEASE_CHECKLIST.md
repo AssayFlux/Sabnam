@@ -1,57 +1,80 @@
-# SABNAM — Zenodo Release Checklist
+# Zenodo upload guide — SABNAM v0.1.1
 
+**Canonical candidate branch:** `Publication/Mathmatics-Foundation/v0.1.1`  
+**Version:** 0.1.1  
 **Author:** Md Safarujjaman  
-**ORCID:** https://orcid.org/0009-0003-0132-332X  
-**Version:** 0.1.0  
-**Publication source:** `Publication/Mathmatics-Foundation/v0.1.0`  
-**CI rule:** verify the latest successful Actions run against the exact publication commit before tagging or archiving.
+**ORCID:** 0009-0003-0132-332X  
+**Rights:** Copyright © 2026 Md Safarujjaman. All rights reserved.  
+**Status:** publication candidate; do not publish until exact-head CI and final PDF inspection pass.
 
-## Release decision
+## 1. Preserve version provenance
 
-This is the canonical publication branch and the sole Zenodo source. CI evidence is SHA-specific; inspect the latest successful run for the exact commit being archived, including all Python matrix jobs and the Python 3.12 benchmark/build/Twine artifacts.
+The existing `v0.1.0` tag is an immutable earlier snapshot at commit `5f99c4fde54292debf42baa95db0642ea2066617`. Do not move or overwrite it. This revision updates package metadata and the manuscript to 0.1.1. The new `v0.1.1` tag must be created only after the current branch head passes its own CI. Do not cite the v0.1.0 tag as the source of v0.1.1 files.
 
-## License and copyright
+## 2. Recommended Zenodo records
 
-Copyright © 2026 Md Safarujjaman. All rights reserved. SABNAM is proprietary, source-available material. Public access is for reading and evaluation only; reuse requires prior written permission, subject to statutory exceptions and separate third-party licenses. It is not MIT licensed and is not OSI-approved open source. Set Zenodo's license to the closed/other option (`other-closed`) and include `LICENSE` plus `RIGHTS_AND_REUSE.md` in the deposit. Do not select MIT, CC-BY, CC0, Apache, BSD or another reuse-granting license.
+Use two records if both the software and the paper are to be independently citable:
 
-## Files to deposit
+1. **Software record:** use repository-root `.zenodo.json` (upload type `software`). Upload the exact tagged source archive, the paper PDF, editable manuscript, bibliography, license/rights files, citation metadata, figures and reproducibility records.
+2. **Preprint record:** use `paper/zenodo-paper-metadata.json` as the manual metadata template (upload type `publication`, subtype `preprint`). Upload the final PDF as the primary file, plus the editable Markdown/DOCX and supplementary figures if desired. Link the software record after its DOI exists.
 
-For the **software record**, upload the exact source archive generated from the verified publication commit, together with `LICENSE`, `RIGHTS_AND_REUSE.md`, `CITATION.cff`, `.zenodo.json`, README, and the reproducibility/evidence documents. Prefer a GitHub source archive or a locally generated archive tied to the exact commit SHA. Do not mix CI artifacts from different commits.
+If you prefer a single record, use the software record and include the PDF as a companion file; do not label the software record as a peer-reviewed journal article.
 
-For the **research-paper record**, upload a final inspected PDF of `paper/SABNAM_Vancouver_Manuscript.md`, `paper/Vancouver_References.txt`, the three SVG figures (or verified PDF/PNG exports embedded in the article), and the rights notice. The repository currently stores the editable manuscript and SVGs; a verified typeset PDF must be generated before a paper-only upload. Do not upload Markdown renamed as PDF.
+## 3. Software archive contents
 
-## Metadata
+Upload a source ZIP created from the exact `v0.1.1` tag, not from a moving branch. The archive should include:
 
-- Title: SABNAM v0.1.0: Mathematics Foundation — Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics
-- Upload type: software for the code archive; publication for a separate paper record
-- Creator: Md Safarujjaman
-- ORCID: 0009-0003-0132-332X
-- Version: 0.1.0 only if the uploaded files exactly match that versioned snapshot
-- Access: open access to read/download; reuse restricted by the included All Rights Reserved notice
-- License: other/closed; verify the displayed Zenodo selection before publishing
-- Peer-review status: not peer reviewed
-- Physical specimen tests: explicitly out of scope, not a publication blocker
+- `src/`, `tests/`, `examples/`, `benchmarks/`, `scripts/`
+- `research/`, `docs/`, `paper/`
+- `README.md`, `CHANGELOG.md`, `LICENSE`, `RIGHTS_AND_REUSE.md`, `DEDICATION.md`
+- `pyproject.toml`, `CITATION.cff`, `.zenodo.json`
 
-## DOI handling
+Do not include caches, virtual environments, local build folders, or untracked machine-specific files. Preserve the full source tree, tests, examples, benchmark scripts, and figures.
 
-Let Zenodo mint the DOI for this new deposit. The identifier `10.5281/zenodo.24885770` was supplied by the author but has not been independently verified against a Zenodo landing page in this audit. Do not place it in the new record as an existing DOI or cite it as this version's DOI until its title, creator, version and files are confirmed. Do not overwrite or repurpose a DOI.
+## 4. Paper files
 
-## Mandatory pre-publication gates
+The paper package should contain:
 
-- [ ] Verify the latest successful exact-head CI run matches the final publication SHA and inspect its Python 3.12 artifacts.
-- [ ] Inspect source archive contents and SHA-256 manifest.
-- [ ] Generate and inspect a real PDF; verify equations, fonts, figure placement, references and page breaks.
-- [ ] Ensure manuscript references and Vancouver bibliography match exactly.
-- [ ] Verify `.zenodo.json` parses and the Zenodo form reflects its intended metadata.
-- [ ] Confirm the selected Zenodo license is closed/other and the rights notice is included.
-- [ ] Verify author and ORCID.
-- [ ] Upload only artifacts tied to the exact commit; record commit SHA and CI run in the record description.
-- [ ] Preview the Zenodo landing page and files before publishing.
+- `SABNAM_Vancouver_Manuscript.pdf` — final inspected PDF;
+- `SABNAM_Vancouver_Manuscript.docx` — editable document;
+- `SABNAM_Vancouver_Manuscript.md` — source;
+- `Vancouver_References.txt` and `references.bib`;
+- figure files and the figure-generation script;
+- this guide and the paper metadata JSON.
 
-## Tag and branch safety
+The PDF must be generated from the manuscript source, visually inspected page by page, and checked for missing glyphs, broken equations, clipped tables, incorrect page numbering, and citation/reference mismatches. A Markdown file is not a substitute for the PDF.
 
-Only two branches are maintained: `Alpha` and `Publication/Mathmatics-Foundation/v0.1.0`. No additional branch is to be created. Work from deleted branches has been reviewed and recovered into these two branches. The owner will delete all existing tags locally and remotely. After the final publication commit passes exact-head CI, create one fresh `v0.1.0` tag at that exact commit and verify its peeled target. Do not tag Alpha. Do not create another branch.
+## 5. Zenodo rights settings
 
-## Scientific claim boundaries
+Set access to **Open** for reading. For the rights field choose the platform's **Other / Closed** custom-rights option, if available, and enter the exact name:
 
-The work is mathematical and computational. The current SU(2) conjugation map is reversible when its propagator is known; no cryptographic primitive, hardness reduction or post-quantum security result is established. The impact model is finite-contact and frictionless; the compliant ODE is regularized and finite-site. No generally novel theorem or independent novelty clearance is claimed. Independent specialist review remains outstanding.
+`SABNAM — All Rights Reserved`
+
+Include both `LICENSE` and `RIGHTS_AND_REUSE.md` in the archive. Do not choose MIT, Apache-2.0, BSD, CC0, or a Creative Commons license that grants reuse rights. Public access does not itself grant permission to reproduce or adapt the protected work. Preserve statutory exceptions and third-party licenses. Inspect the final Zenodo preview before publishing; the JSON alone does not guarantee the platform's displayed rights wording.
+
+## 6. DOI and citation
+
+Do not invent or prefill a DOI. Zenodo will mint a DOI for the exact record when it is published. After publication:
+
+1. Open the record and verify title, author, ORCID, version, files, license and access.
+2. Copy the version-specific DOI and concept DOI separately.
+3. Update repository citation instructions only after the DOI landing page resolves and matches the record.
+4. Cite the exact version DOI in papers and software references.
+
+## 7. Final pre-publication checklist
+
+- [ ] Current v0.1.1 branch head is recorded.
+- [ ] Exact-head CI passes all configured Python versions.
+- [ ] Package source distribution and wheel build.
+- [ ] Twine metadata check passes.
+- [ ] Fourteen examples and benchmark campaign complete.
+- [ ] Vancouver citations are sequential and every in-text number maps to one reference.
+- [ ] PDF has been visually inspected.
+- [ ] Source ZIP is generated from the exact v0.1.1 tag.
+- [ ] SHA-256 checksums are recorded.
+- [ ] Rights field says `SABNAM — All Rights Reserved`.
+- [ ] No unverified DOI is present.
+- [ ] The record description says the manuscript is not peer reviewed.
+- [ ] No physical validation, novelty, or cryptographic claim is overstated.
+
+Zenodo is an archival DOI service, not peer review. Do not describe the deposit as peer-reviewed publication.
