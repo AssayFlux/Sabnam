@@ -34,7 +34,7 @@ The README and research plan contained stale statements that Step 2 was the next
 | Package version | 0.1.0 |
 | Python requirement | 3.10 or newer |
 | Build backend | Hatchling |
-| Software license | MIT |
+| Software license (as observed 2026-12-05) | MIT (historical finding; superseded 2026-12-06) |
 | Test framework | pytest |
 | CI matrix | Python 3.10, 3.11, 3.12 and 3.13 |
 | Distribution build | Configured on Python 3.12 |
@@ -324,3 +324,8 @@ The interval is exact for the stated reduced Newton–Euler model but remains po
 Code/test and documentation snapshot \`dbe03ab51ea6e477bff4c20476e4368e04ca81f1\` passed GitHub Actions run 47535777238. The run completed all four Python versions, with **163 tests passing**, every worked example succeeding, and the Python 3.12 source/wheel build plus Twine checks passing. The example prints the pointwise \(\chi=\pi/2\), \(G=0.5\), \(M=1\), \(R=0.8\) normal-feasible speed limits: \(0.5277276\) for the homogeneous solid and \(0.5033866\) for the thin-lamina model.
 
 This validates the implementation and documentation state at that commit. The pointwise interval remains a local unilateral-normal condition, not a continuous hybrid contact solution or measured friction guarantee.
+
+
+## Supersession notice — 2026-12-06
+
+This is a historical repository audit. Its provisional MIT-license finding is obsolete. The governing first-party rights are All Rights Reserved, copyright 2026 Md Safarujjaman, as stated in the current LICENSE and RIGHTS_AND_REUSE.md. The canonical release source is Publication/Mathmatics-Foundation/v0.1.0; Alpha is development only. Old tags will be deleted by the owner, and a fresh v0.1.0 tag will be created only after exact-head CI on the publication branch.

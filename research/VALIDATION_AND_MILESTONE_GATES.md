@@ -118,6 +118,6 @@ This update does not elevate internal tests to independent review. Physical spec
 - Mathematical proof audit: **internal audit complete**; independent proof review remains open.
 - Literature/novelty audit: **expanded preliminary comparison complete**; independent novelty opinion and exhaustive primary-source verification remain open.
 - Manuscript: **v0.1.0 software-research candidate prepared**; final editorial and venue review remain open.
-- Release: **not published**; historical v0.1.0 tag collision must be resolved without silently rewriting history.
+- Release: **not yet deposited**; owner deletes old tags and creates a fresh v0.1.0 tag on the exact publication-branch commit after final CI. Alpha is not a release target.
 
 Physical specimen validation remains explicitly out of scope. No cryptographic hardness or post-quantum security claim is made.
