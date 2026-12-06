@@ -10,7 +10,7 @@
 
 ## Decision
 
-The publication branch is the canonical software-archive source. The latest pre-synchronization publication head `e3baf47667d3e5cc8cfa4fbffc2c9d2865941316` passed exact-head GitHub Actions run [47616860739](https://github.com/AssayFlux/Sabnam/actions/runs/47616860739), all four Python matrix jobs. The final documentation synchronization commit must pass its own exact-head CI before the source archive is frozen. The software record can be deposited once the final source archive, checksums, metadata and Zenodo rights preview are verified. A separate paper record is not ready until a real typeset PDF is generated and visually inspected. The manuscript is not peer reviewed.
+The publication branch is the canonical software-archive source. Exact-head CI is SHA-specific. Before creating the tag or source archive, verify that the latest successful Actions run belongs to the exact current publication-branch commit and inspect its artifacts. The software record can be deposited once the final source archive, checksums, metadata and Zenodo rights preview are verified. A separate paper record is not ready until a real typeset PDF is generated and visually inspected. The manuscript is not peer reviewed.
 
 ## Branch recovery and responsibilities
 

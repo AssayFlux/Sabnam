@@ -214,7 +214,7 @@ The following table is the compact equation index for the repository. Full defin
 
 ### 6.1 Verified candidate snapshot
 
-The numerical evidence in this section belongs to its recorded benchmark snapshot. The latest pre-synchronization publication head `e3baf47667d3e5cc8cfa4fbffc2c9d2865941316` passed GitHub Actions run [47616860739](https://github.com/AssayFlux/Sabnam/actions/runs/47616860739), with all four Python matrix jobs succeeding. The final publication documentation synchronization commit must receive its own exact-head run before release.
+The numerical evidence in this section belongs to its recorded benchmark snapshot. CI results are SHA-specific: before creating the release tag, verify that the latest successful Actions run is attached to the exact current publication-branch commit. Historical run IDs in this README are not substitutes for that check.
 
 | Check | Result |
 |---|---|

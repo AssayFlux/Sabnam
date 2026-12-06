@@ -27,7 +27,7 @@
 
 ## Branch and release provenance
 
-The canonical source branch is `Publication/Mathmatics-Foundation/v0.1.0`; the active development branch is `Alpha`. The latest pre-synchronization publication head `e3baf47667d3e5cc8cfa4fbffc2c9d2865941316` passed exact-head Actions run [47616860739](https://github.com/AssayFlux/Sabnam/actions/runs/47616860739), all four Python matrix jobs. The final synchronization commit requires a new exact-head run. The obsolete existing tag will be deleted by the owner; a fresh `v0.1.0` tag is to be created only on the final CI-verified publication commit.
+The canonical source branch is `Publication/Mathmatics-Foundation/v0.1.0`; the active development branch is `Alpha`. Exact-head CI is SHA-specific. Before tagging, confirm that the latest successful Actions run belongs to the exact publication commit being tagged. The obsolete existing tag will be deleted by the owner; a fresh `v0.1.0` tag is to be created only on that final CI-verified publication commit.
 
 ## Scholarly and security boundary
 
