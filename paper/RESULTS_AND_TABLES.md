@@ -52,3 +52,22 @@ These are internal test oracles committed with the package. They are not a third
 The data demonstrate that the committed tests and selected example trajectories execute and satisfy their configured residual checks. The very small residuals are specific to the displayed parameter sets and should not be presented as universal error bounds.
 
 No broad convergence-order estimate, stiffness sweep, condition-number sweep, performance benchmark or external numerical review is reported. The numerical assessment remains preliminary. See `../research/NUMERICAL_ASSESSMENT_REPORT.md`.
+
+
+## 4. v0.1.0 candidate benchmark campaign
+
+The deterministic campaign ran on Python 3.12.16 at source commit `b44fa332cb845136e91bb081ca255430361e4256` (GitHub Actions run 47604057636). The JSON result and generated SVG figures are archived in the workflow artifact `sabnam-v0.1.0-research-artifacts`.
+
+| Experiment | Observed result | Scope |
+|---|---:|---|
+| SU(2) round-trip, 40 cases at each of three angular-velocity scales | worst Frobenius error (1.5101\times10^{-15}) | standard unitary conjugation inverse consistency |
+| Diagonal inertia, condition numbers (1)–(10^{12}) | zero observed relative error in aligned-axis checks | finite diagonal SPD family |
+| Rotated SPD, condition number (10^8) | (4.6313\times10^{-2}) relative error | illustrates conditioning sensitivity |
+| Inertia scale covariance, scales (10^{-12},1,10^{12}) | maximum absolute error (5.56\times10^{-17}) | finite diagonal scale family |
+| Smooth compliant RK4 refinement, (N=32,64,128) | diagnostic order (4.0051) | one smooth active-contact scenario |
+| One-contact inelastic impact | energy (0.5\to0), complementarity product 0 | one frictionless contact |
+| Three-candidate-contact impact, (e=0.2) | complementarity product max (6.66\times10^{-17}), energy (0.5\to0.02) | selected finite frictionless LCP; one impulse active |
+
+The rotated SPD result at condition number (10^8) shows a meaningful loss of accuracy and must be discussed as a limitation. The compliant order estimate applies only to the smooth selected scenario. The three-contact LCP example has three candidate contacts but the lexicographic solution activates one impulse; the other contacts are separating afterward. These data do not validate general rigid Coulomb contact or all contact configurations.
+
+See `../research/NUMERICAL_ASSESSMENT_REPORT.md` for full rows, equations and limitations.
