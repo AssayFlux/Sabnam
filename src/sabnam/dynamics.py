@@ -29,34 +29,55 @@ def _matrix3(value: Iterable[Iterable[float]]) -> Mat3:
 
 
 def _inverse_spd(a: Mat3, tol: float = 1e-12) -> Mat3:
-    """Invert a symmetric positive-definite 3x3 matrix with scale-aware checks."""
+    """Invert an SPD 3x3 matrix by scaled Cholesky factorization.
+
+    Symmetry is checked relative to the matrix scale. Positive Cholesky pivots
+    are tested against zero, not an arbitrary absolute conditioning threshold:
+    valid anisotropic tensors are accepted whenever their positive definiteness
+    is resolvable in binary64. Extremely ill-conditioned inputs can still lose
+    positive definiteness to floating-point rounding and are rejected.
+    """
     scale = max(abs(value) for row in a for value in row)
-    if scale == 0.0:
-        raise ValueError("inertia tensor must be positive definite")
-    if any(abs(a[i][j] - a[j][i])/scale > tol
+    if not isfinite(scale) or scale == 0.0:
+        raise ValueError("inertia tensor must be finite and positive definite")
+    if any(abs(a[i][j] - a[j][i]) / scale > tol
            for i in range(3) for j in range(3)):
         raise ValueError("inertia tensor must be symmetric")
-    b = tuple(tuple(value/scale for value in row) for row in a)
-    a00, a01, a02 = b[0]
-    a10, a11, a12 = b[1]
-    a20, a21, a22 = b[2]
-    c00 = a11*a22 - a12*a21
-    c01 = a12*a20 - a10*a22
-    c02 = a10*a21 - a11*a20
-    c10 = a02*a21 - a01*a22
-    c11 = a00*a22 - a02*a20
-    c12 = a01*a20 - a00*a21
-    c20 = a01*a12 - a02*a11
-    c21 = a02*a10 - a00*a12
-    c22 = a00*a11 - a01*a10
-    det = a00*c00 + a01*c01 + a02*c02
-    minor2 = a00*a11 - a01*a10
-    if a00 <= tol or minor2 <= tol or det <= tol:
+    b = tuple(tuple(value / scale for value in row) for row in a)
+
+    # Lower-triangular Cholesky factor L with b = L L^T.
+    l00_sq = b[0][0]
+    if not isfinite(l00_sq) or l00_sq <= 0.0:
         raise ValueError("inertia tensor must be positive definite")
-    inverse_scaled = tuple(tuple(x/det for x in row) for row in (
-        (c00, c10, c20), (c01, c11, c21), (c02, c12, c22)
-    ))
-    return tuple(tuple(x/scale for x in row) for row in inverse_scaled)  # type: ignore[return-value]
+    l00 = sqrt(l00_sq)
+    l10, l20 = b[1][0] / l00, b[2][0] / l00
+    l11_sq = b[1][1] - l10*l10
+    if not isfinite(l11_sq) or l11_sq <= 0.0:
+        raise ValueError("inertia tensor must be positive definite")
+    l11 = sqrt(l11_sq)
+    l21 = (b[2][1] - l20*l10) / l11
+    l22_sq = b[2][2] - l20*l20 - l21*l21
+    if not isfinite(l22_sq) or l22_sq <= 0.0:
+        raise ValueError("inertia tensor must be positive definite")
+    l22 = sqrt(l22_sq)
+    lower = ((l00, 0.0, 0.0), (l10, l11, 0.0), (l20, l21, l22))
+
+    # Solve L y = e_j and L^T x = y for each inverse column.
+    columns = []
+    for j in range(3):
+        rhs = tuple(1.0 if i == j else 0.0 for i in range(3))
+        y = (
+            rhs[0] / lower[0][0],
+            (rhs[1] - lower[1][0]*(rhs[0]/lower[0][0])) / lower[1][1],
+            (rhs[2] - lower[2][0]*(rhs[0]/lower[0][0])
+             - lower[2][1]*((rhs[1] - lower[1][0]*(rhs[0]/lower[0][0])) / lower[1][1])) / lower[2][2],
+        )
+        x2 = y[2] / lower[2][2]
+        x1 = (y[1] - lower[2][1]*x2) / lower[1][1]
+        x0 = (y[0] - lower[1][0]*x1 - lower[2][0]*x2) / lower[0][0]
+        columns.append((x0, x1, x2))
+    inverse_scaled = tuple(tuple(columns[j][i] for j in range(3)) for i in range(3))
+    return tuple(tuple(value / scale for value in row) for row in inverse_scaled)  # type: ignore[return-value]
 
 @dataclass(frozen=True)
 class NewtonEulerAcceleration:
