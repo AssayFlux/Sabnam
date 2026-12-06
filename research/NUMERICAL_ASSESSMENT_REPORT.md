@@ -76,10 +76,10 @@ Physical specimen validation is explicitly out of scope.
 
 ## 7. Deterministic benchmark campaign — exact artifact
 
-**Workflow run:** 47604057636  
-**Benchmark source commit:** `b44fa332cb845136e91bb081ca255430361e4256`  
+**Workflow run:** 47604803950  
+**Benchmark source commit:** `1a0c6f761fafc4c3057a4395cc39982d549bb23d`  
 **Python:** 3.12.16  
-**Artifact:** `sabnam-v0.1.0-research-artifacts` (JSON plus generated SVG figures)
+**Artifact:** `sabnam-v0.1.0-research-artifacts` (artifact ID 15968965635; JSON plus generated SVG figures)
 
 ### 7.1 SU(2) round-trip campaign
 
