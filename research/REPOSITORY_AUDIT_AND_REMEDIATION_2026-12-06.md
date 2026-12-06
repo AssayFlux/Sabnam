@@ -23,7 +23,8 @@ The existing tag was independently read through GitHub's Git tag API. It points 
 - Corrected semantic citation numbering and reordered the Vancouver list by first citation.
 - Reordered BibTeX records to the same reference sequence while preserving keys.
 - Added the agreed dedication passage to root dedication and paper.
-- Rewrote the upload guide to distinguish frozen v0.1.0 from untagged v0.1.1 candidate and to identify absent PDF/DOCX files.
+- Rewrote the upload guide to distinguish frozen v0.1.0 from the v0.1.1 candidate and to identify absent PDF/DOCX files.
+- Bumped pyproject, runtime __version__, CFF, Zenodo software metadata and preprint metadata together to 0.1.1; updated README, changelog, paper README, release checklist and documentation URLs. The v0.1.1 tag has not been created.
 - Updated the Zenodo manifest, reproducibility statement, bibliography verification, publication checklist and test execution report with exact tag provenance and outstanding gates.
 
 ## Remaining release gates
@@ -31,7 +32,7 @@ The existing tag was independently read through GitHub's Git tag API. It points 
 - Exact-head CI for this remediation branch.
 - Generate PDF and DOCX from the canonical Markdown source and inspect every PDF page.
 - Verify each bibliographic record and DOI at primary publisher/author records; perform equation-by-equation source comparison.
-- Reconcile package version, CFF, Zenodo metadata, changelog, release notes and tag only if the owner elects to issue v0.1.1.
+- Run exact-head CI on the aligned v0.1.1 candidate; create the v0.1.1 tag only after all release gates pass.
 - Generate source archive and SHA-256 checksums from the exact final tag.
 - Obtain independent mathematical proof and novelty review; do not claim it has occurred.
 - Zenodo deposit and DOI minting remain user actions.
