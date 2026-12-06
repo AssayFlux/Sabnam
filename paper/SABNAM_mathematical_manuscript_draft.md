@@ -166,7 +166,7 @@ W=\frac1{2\pi}\int_0^T
 \frac{x\dot y-y\dot x}{x^2+y^2}\,dt
 =\frac{\phi(T)-\phi(0)}{2\pi}\in\mathbb Z.
 \]
-This is the standard degree of a circle map and is invariant under homotopies that preserve loop closure and nondegeneracy. The integer is not defined for arbitrary open paths, degenerate axes or discontinuous mode transitions. The repository's branch-specific result must not be generalized beyond its hypotheses.
+This is the standard degree of a circle map and is invariant under homotopies that preserve loop closure and nondegeneracy. Related geometric-phase treatments in mechanical systems provide broader context, although they do not establish this particular contact-axis descriptor [@KellyMurray1995GeometricPhase]. The integer is not defined for arbitrary open paths, degenerate axes or discontinuous mode transitions. The repository's branch-specific result must not be generalized beyond its hypotheses.
 
 ## 6. Distinct mechanical models
 
