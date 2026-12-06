@@ -55,3 +55,21 @@ python scripts/reproduce_examples.py
 python -m build
 python -m twine check dist/*
 ```
+
+
+## 6. v0.1.0 candidate verification and benchmark artifacts
+
+**Exact tested commit:** `b44fa332cb845136e91bb081ca255430361e4256`  
+**GitHub Actions run:** [47604057636](https://github.com/AssayFlux/Sabnam/actions/runs/47604057636)  
+**Python 3.12:** 3.12.16; pytest 9.2.0
+
+The exact commit's full matrix passed on Python 3.10, 3.11, 3.12 and 3.13. Python 3.12 collected **196 tests**, all passed. All 14 worked examples passed. The Python 3.12 job also:
+- ran `benchmarks/run_benchmarks.py`;
+- generated three SVG figures and a figure manifest using `paper/figures/generate_figures.py`;
+- uploaded the results and figures as artifact `sabnam-v0.1.0-research-artifacts` (artifact ID 15967774472);
+- built `sabnam-0.1.0.tar.gz` and `sabnam-0.1.0-py3-none-any.whl`;
+- passed Twine validation for both distributions.
+
+The benchmark artifact includes the source commit and Python/platform metadata. Its numerical results and interpretation are documented in `research/NUMERICAL_ASSESSMENT_REPORT.md`.
+
+**Important:** this report records the tested code snapshot. Documentation commits made after this SHA require a final exact-head workflow run before a source archive or tag is frozen. The historical Git tag `v0.1.0` is documented as pointing to an earlier snapshot; this candidate has not been tagged, released or published.
