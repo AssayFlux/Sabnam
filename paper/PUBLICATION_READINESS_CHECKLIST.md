@@ -133,7 +133,7 @@ Publication-branch CI run `47608136308` passed all four jobs on commit `475a5e23
 - [x] All Rights Reserved copyright notice is the governing project notice; MIT/OSI license metadata must not appear.
 - [x] Zenodo software metadata uses the closed/other license identifier and open access for public reading.
 - [x] Current publication branch and Alpha are the only intended branches; no revision branch is required.
-- [x] Latest pre-synchronization Alpha head passed exact-head CI run 47616764008; rerun CI after this documentation synchronization commit.
+- [ ] Before tagging, verify a successful exact-head CI run for the final publication-branch SHA. Alpha CI is development evidence only.
 - [ ] Generate and visually inspect the final typeset PDF; no verified PDF is currently committed.
 - [ ] Confirm Vancouver in-text citation numbering matches the standalone bibliography.
 - [x] No unverified DOI is embedded as the identifier for this release; Zenodo must mint a DOI for the exact new deposit.

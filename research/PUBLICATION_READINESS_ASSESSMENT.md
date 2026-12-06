@@ -9,7 +9,7 @@
 
 ## Decision
 
-The mathematical/computational implementation and shared research records are maintained on Alpha. Alpha is not the Zenodo release source. The publication branch alone is the v0.1.0 source for software archiving. The latest pre-synchronization Alpha commit `172fa842eeff76d87cf9112591cb8c85973c987e` passed exact-head Actions run [47616764008](https://github.com/AssayFlux/Sabnam/actions/runs/47616764008), all four Python matrix jobs. The documentation synchronization commit recorded after that run requires its own CI result.
+The mathematical/computational implementation and shared research records are maintained on Alpha. Alpha is not the Zenodo release source. The publication branch alone is the v0.1.0 source for software archiving. The Alpha CI run is development verification only. Before release, verify a successful exact-head Actions run against the final publication-branch SHA; do not substitute a passing Alpha run.
 
 ## Branch responsibilities and recovered material
 

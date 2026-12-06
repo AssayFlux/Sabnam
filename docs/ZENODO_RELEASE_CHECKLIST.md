@@ -8,7 +8,7 @@
 
 ## Release decision
 
-This checklist is maintained on Alpha for visibility; the actual Zenodo source is the canonical publication branch. The latest pre-synchronization Alpha head passed run 47616764008 (all four Python jobs). The final Alpha documentation commit must receive its own exact-head CI. Publication deposit readiness is assessed against the publication branch only.
+This checklist is maintained on Alpha for visibility; the actual Zenodo source is the canonical publication branch. Alpha CI is for development verification only. Before release, check the latest successful run against the exact current publication-branch SHA; never use an Alpha run as publication evidence.
 
 ## License and copyright
 
