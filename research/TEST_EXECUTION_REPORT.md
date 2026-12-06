@@ -84,3 +84,13 @@ The tag object is annotated but unsigned; GitHub reports `verification.verified=
 ## Post-tag remediation boundary
 
 The branch `Publication/Mathmatics-Foundation/v0.1.1` was created from the verified tag target for citation and dedication corrections. It requires its own exact-head workflow result. No CI claim for that branch is made in this report until the run is observed.
+
+
+## v0.1.1 candidate exact-head CI — 2026-12-06
+
+**Candidate branch:** `Publication/Mathmatics-Foundation/v0.1.1`  
+**Exact tested commit:** `5486e995865a86fce71e13e81f2b7803ec0a4247`  
+**Workflow run:** [47629430706](https://github.com/AssayFlux/Sabnam/actions/runs/47629430706)  
+**Overall result:** success.
+
+The four-version matrix (Python 3.10, 3.11, 3.12 and 3.13) completed successfully. All matrix jobs passed the version-metadata consistency check, Python test suite, manuscript bibliography consistency check, and all fourteen configured worked examples. The Python 3.12 job additionally passed the reproducible benchmark run, manuscript SVG figure generation, artifact upload, source/wheel build, Twine validation and distribution artifact upload. This run validates the exact candidate commit above; it does not generate the thesis PDF or DOCX, provide independent mathematical review, or constitute a release/tag/Zenodo deposit.
