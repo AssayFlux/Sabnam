@@ -1,21 +1,44 @@
-MIT License
+SABNAM — ALL RIGHTS RESERVED
 
-Copyright (c) 2026 Md Safarujjaman
+Copyright © 2026 Md Safarujjaman. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+SABNAM, including its source code, documentation, mathematical manuscripts,
+figures, examples, datasets, and other original project materials, is
+proprietary copyrighted work unless a particular third-party component is
+identified as being governed by a separate license.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+NO LICENSE GRANT
+No permission or license is granted by making this repository publicly
+accessible. Except for rights that cannot lawfully be excluded under
+applicable law, you may not, without prior express written permission from
+the copyright holder:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+- copy, reproduce, or redistribute the project or substantial portions of it;
+- modify, adapt, translate, or create derivative works;
+- publish, sublicense, sell, rent, or commercially exploit it;
+- incorporate it into another product, service, dataset, or publication in a
+  manner requiring reproduction or adaptation of protected project material.
+
+LIMITED ACCESS
+Public visibility is provided for reading, inspection, citation, and evaluation.
+This notice does not restrict independent work that does not copy protected
+expression, nor does it override statutory exceptions, fair dealing/fair use,
+or other non-waivable rights under applicable law.
+
+THIRD-PARTY MATERIAL
+Third-party assets and dependencies remain subject to their own licenses.
+This notice does not claim ownership of third-party material.
+
+PERMISSION REQUESTS
+For written permission, contact the copyright holder through the contact
+channel published by the AssayFlux/SABNAM project. Permission is valid only
+when expressly granted in writing by the copyright holder.
+
+DISCLAIMER
+The project is provided for research and educational inspection. To the
+maximum extent permitted by applicable law, it is provided without warranty.
+Nothing in this notice transfers ownership or guarantees that a proposed use
+is lawful in every jurisdiction.
+
+This is a proprietary, source-available notice. It is not an OSI-approved
+open-source license.
