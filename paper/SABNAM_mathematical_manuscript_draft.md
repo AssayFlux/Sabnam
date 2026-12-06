@@ -230,6 +230,11 @@ python -m twine check dist/*
 
 Exact source SHA, environment, workflow run and artifact identifiers must accompany any reported result. A documentation-only change after the tested source commit still requires a new exact-head CI run before the revised snapshot is frozen.
 
+
+## Dedication
+
+This work is dedicated to **Sabnam Sultana**. Her name is the personal inspiration behind the name SABNAM. This dedication is an expression of gratitude and affection; it does not imply authorship, research contribution, endorsement, or affiliation.
+
 ## 11. Conclusion
 
 SABNAM v0.1.0 is a reproducible mathematical and computational foundation for a declared oloid model, selected contact kinematics and mechanics, and standard matrix transport. Its defensible contributions are the explicit model definitions, scoped derivations and proofs, separation of mechanical models, transparent numerical evidence and traceability. The work provides a structured platform for further research, including carefully bounded computational-security exploration, but no current result establishes cryptographic hardness or post-quantum security.
