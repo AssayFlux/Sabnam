@@ -171,6 +171,13 @@ def integrate_compliant_contacts_adaptive(
             frames.append(make_frame(t, state))
         else:
             rejected += 1
+            # Do not retry an unresolved trial forever at the minimum step.
+            # A final remainder shorter than hmin is also non-reducible.
+            if h <= hmin * (1.0 + 8.0 * 2.220446049250313e-16):
+                raise RuntimeError(
+                    "adaptive error tolerance cannot be met at minimum_step "
+                    f"(scaled error={error:.6g}, minimum_step={hmin:.6g})"
+                )
         if error == 0:
             factor = 2.0
         else:
