@@ -6,7 +6,7 @@
 **Author:** Md Safarujjaman  
 **ORCID:** 0009-0003-0132-332X  
 **Rights:** Copyright © 2026 Md Safarujjaman. All rights reserved.  
-**Status:** v0.1.0 tag is frozen and CI-validated; v0.1.1 metadata and manuscript corrections are implemented on a candidate branch. Exact-head CI, final PDF/DOCX and inspection are still required.
+**Status:** v0.1.0 tag is frozen and CI-validated; v0.1.1 metadata and manuscript corrections are implemented on a candidate branch. Exact-head CI passed on commit `5486e995865a86fce71e13e81f2b7803ec0a4247` ([run 47629430706](https://github.com/AssayFlux/Sabnam/actions/runs/47629430706)). Final PDF/DOCX generation and inspection, full equation/source review and the release tag remain outstanding.
 
 ## 1. Preserve release provenance
 
@@ -42,7 +42,7 @@ Do not invent or prefill a DOI. Zenodo mints the DOI for the actual deposited re
 
 ## 6. Final deposit gates
 
-- [ ] Exact-head CI passes on the final v0.1.1 SHA.
+- [x] Exact-head CI passed on candidate SHA `5486e995865a86fce71e13e81f2b7803ec0a4247` ([run 47629430706](https://github.com/AssayFlux/Sabnam/actions/runs/47629430706)).
 - [ ] Tests, all configured examples, benchmarks, figures, sdist/wheel and Twine checks pass.
 - [x] Python package, runtime, CFF and Zenodo version metadata are aligned to 0.1.1 candidate.
 - [x] Vancouver citation numbers are semantically mapped and first-citation order is 1–12.
