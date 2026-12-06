@@ -10,7 +10,7 @@
 
 *An animated project identity asset. The mathematical diagrams and equations below define the actual research models.*
 
-**Author:** Md Safarujjaman · **Research namespace:** AssayFlux · **Development branch:** Alpha · **Publication snapshot:** `Publication/Mathmatics-Foundation/v0.1.0` · **Version:** 0.1.0
+**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Software archive DOI:** [10.5281/zenodo.24885770](https://doi.org/10.5281/zenodo.24885770) · **Research namespace:** AssayFlux · **Development branch:** Alpha · **Frozen snapshot:** `v0.1.0` · **Revision candidate:** `Publication/Mathmatics-Foundation/v0.1.0-Release-Candidate`
 
 [Repository](https://github.com/AssayFlux/Sabnam) · [Roadmap](ROADMAP.md) · [Mathematical reference](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md) · [Research paper draft](paper/SABNAM_mathematical_manuscript_draft.md) · [Publication assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)
 
@@ -33,7 +33,8 @@ The project deliberately separates mathematical definitions, derivations, comput
 | Repository | AssayFlux/Sabnam |
 | Development branch | Alpha (ongoing research) |
 | Publication snapshot branch | `Publication/Mathmatics-Foundation/v0.1.0` |
-| Release version | `v0.1.0` — frozen Mathematics Foundation snapshot; annotated tag created on commit `59a2e07c6b22a02a5d55f60936d33aa5e56b5143` |
+| Frozen release | `v0.1.0` — immutable Mathematics Foundation snapshot at `59a2e07c6b22a02a5d55f60936d33aa5e56b5143` |
+| Revised candidate | `Publication/Mathmatics-Foundation/v0.1.0-Release-Candidate` — post-freeze documentation/manuscript revision; requires its own CI and release tag |
 | Software candidate | 0.1.0 |
 | Main language | Python |
 | Supported Python versions | 3.10–3.13 |
@@ -373,3 +374,10 @@ Publication-branch CI run `47608136308` passed all four jobs on commit `475a5e23
 
 
 **Latest exact-head CI:** commit `c814603d670fd50b26451609935e9e3366b1fb05`, run [47608410089](https://github.com/AssayFlux/Sabnam/actions/runs/47608410089), all four Python jobs passed; 196 tests, 14 examples, benchmark/figures, build and Twine checks passed. The annotated v0.1.0 tag exists for the frozen publication commit. Zenodo deposit and independent mathematical/novelty review remain outstanding.
+
+
+## Citation and persistent identifiers
+
+- **Software archive DOI:** [10.5281/zenodo.24885770](https://doi.org/10.5281/zenodo.24885770)
+- **Author ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X)
+- Cite the archived version using the DOI above. The frozen Git tag `v0.1.0` and the revised release-candidate branch are distinct source snapshots; do not attribute later revision commits to the frozen tag.
