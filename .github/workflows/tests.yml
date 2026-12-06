@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    branches: [Alpha, 'Publication/Mathmatics-Foundation/v0.1.0']
+    branches: [Alpha, 'Publication/Mathmatics-Foundation/v0.1.0', 'Publication/Mathmatics-Foundation/v0.1.1']
   pull_request:
   workflow_dispatch:
 
@@ -50,7 +50,7 @@ jobs:
         if: matrix.python-version == '3.12'
         uses: actions/upload-artifact@v4
         with:
-          name: sabnam-v0.1.0-research-artifacts
+          name: sabnam-${{ github.ref_name }}-research-artifacts
           path: benchmark-results/
           if-no-files-found: error
           retention-days: 90
@@ -65,7 +65,7 @@ jobs:
         if: matrix.python-version == '3.12'
         uses: actions/upload-artifact@v4
         with:
-          name: sabnam-v0.1.0-distributions
+          name: sabnam-${{ github.ref_name }}-distributions
           path: dist/*
           if-no-files-found: error
           retention-days: 90
