@@ -61,7 +61,7 @@ jobs:
         if: matrix.python-version == '3.12'
         run: python -m twine check dist/*
 
-      - name: Upload v0.1.0 distributions
+      - name: Upload built distributions
         if: matrix.python-version == '3.12'
         uses: actions/upload-artifact@v4
         with:
