@@ -1,53 +1,63 @@
 # SABNAM — Publication Readiness Assessment
 
 **Assessment date:** 2026-12-06  
-**Branch:** Alpha  
-**Target software version:** 0.1.0  
-**Assessment type:** internal computational and mathematical review  
-**Decision:** candidate research-software release prepared; not a peer-reviewed original-theory publication
+**Frozen version:** v0.1.0 Mathematics Foundation  
+**Frozen commit:** `59a2e07c6b22a02a5d55f60936d33aa5e56b5143`  
+**Revision branch:** `Publication/Mathmatics-Foundation/v0.1.0-Revision`  
+**Assessment type:** internal mathematical, computational and documentation audit
 
-## 1. Completed evidence
+## Decision
 
-- The package version, runtime version, README, citation metadata and Zenodo metadata are aligned to 0.1.0.
-- The CI test suite has 196 tests, including the new benchmark-campaign smoke test.
-- The exact-head CI matrix passed on Python 3.10, 3.11, 3.12 and 3.13 for commit 2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23 (run 47605894403).
-- The 14 worked examples pass in the CI matrix.
-- Python 3.12 builds the 0.1.0 source distribution and wheel; Twine metadata checks pass.
-- A deterministic benchmark harness covers SU(2) transport round trips, diagonal and rotated SPD inertia families, inertia scale covariance, compliant-contact step refinement, an analytic three-stiffness RK4 sweep, and one-/three-candidate-contact frictionless impact checks.
-- The benchmark JSON and generated SVG figures are archived as a CI artifact.
-- The mathematical proof audit has been expanded with equation-level checks and explicit theorem hypotheses.
-- The literature/novelty audit has been expanded to compare the oloid claims with Kuleshov et al. (2011) and classify standard mathematical components.
-- The manuscript and software note have been aligned to the research-software contribution and explicit limitations.
+The frozen v0.1.0 software snapshot has a successful publication freeze workflow and an annotated tag operation. It is suitable as a versioned research-software foundation, subject to verification of the remote peeled tag target and normal archive metadata review. It is **not** a peer-reviewed original mathematical theory paper and it is not a cryptographic product.
 
-## 2. Numerical interpretation
+The revision branch contains a materially expanded manuscript, a dedicated cryptographic-potential assessment, corrected release checklist and corrected tag workflow. The revision branch is not yet declared verified until its own exact-head CI completes successfully.
 
-The smooth active-contact RK4 refinement case and the exact-reference stiffness sweep (k=1e2,1e3,1e4) produced observed diagnostic orders close to four in their selected smooth regimes. This is evidence for that one smooth finite-site ODE trajectory, not a global convergence theorem. The diagonal and rotated inertia tests cover finite deterministic condition-number families; they do not establish robustness for arbitrary SPD tensors near loss of representability. The impact tests cover selected finite frictionless LCP cases; they do not validate general rigid Coulomb contact.
+## 1. Verified frozen-snapshot evidence
 
-The full data and run provenance are recorded in research/NUMERICAL_ASSESSMENT_REPORT.md and the CI artifact. Failed initial benchmark attempts are preserved in workflow history; the final campaign uses a smooth always-active spring-contact scenario because the earlier contact-onset case was nonsmooth and did not provide a clean classical RK4 order estimate.
+- Publication freeze workflow [47608596769](https://github.com/AssayFlux/Sabnam/actions/runs/47608596769) completed successfully.
+- Python 3.10, 3.11, 3.12 and 3.13 matrix jobs succeeded.
+- The Python 3.12 job ran tests, examples, deterministic benchmarks, SVG figure generation, package build and Twine validation.
+- The test execution report records 196 passing tests and 14 worked examples for the tested source snapshot.
+- The historical pre-foundation commit is preserved on `Archive/pre-foundation-v0.1.0`.
+- The freeze workflow created the annotated `v0.1.0` tag for the frozen publication commit. Verify the remote tag target before using it for a DOI deposit.
 
-## 3. Mathematical and novelty decision
+These facts apply to the frozen commit and exact workflow, not later documentation changes.
 
-The internal audit finds the support-face classification, segment no-slip proposition and regularized finite-site ODE well-posedness result defensible under their stated assumptions. SU(2)/Pauli representation theory, spatial twists, winding degree, Lagrangian mechanics and standard ODE/LCP theory are established mathematics. Oloid rolling kinematics and the constant contact-segment length overlap prior literature.
+## 2. Revision-branch changes
 
-No generally new theorem has been identified. The present contribution is a reproducible mathematical/computational reference implementation and a transparent synthesis of established and model-specific results. An original-theory novelty claim is not justified.
+- Added `research/CRYPTOGRAPHIC_POTENTIAL_ASSESSMENT.md`, which states a conditional research case and formal falsification gates.
+- Expanded the manuscript from a short publication-positioning note into a structured mathematical/computational manuscript with definitions, scoped propositions, proofs, numerical boundaries and references.
+- Updated the paper index and release checklist.
+- Corrected README tag-history statements.
+- Added explicit cryptographic claim boundaries to the proof/claim register.
+- Corrected the tag workflow so it does not force-update an existing tag.
+- Added the revision branch to the CI trigger list.
 
-## 4. External review gate
+**Open:** run and inspect CI on the final revision-branch head; reconcile any remaining stale references and validate the rendered manuscript and bibliography.
 
-No independent external specialist has reviewed the proofs or supplied a written novelty opinion. This cannot be completed by an internal assistant audit. A qualified reviewer must independently check the theorem proofs, compare exact equations against primary sources, and issue a written assessment. Until then, label the manuscript not peer reviewed and do not claim independent novelty clearance.
+## 3. Mathematical claims and novelty
 
-## 5. Version and tag integrity
+The support-face classification and segment no-slip compatibility are stated with explicit assumptions and proofs. The standard SU(2)/Pauli action, spatial twists, circle-map degree, Lagrangian mechanics, ODE theory and complementarity machinery are not presented as new mathematics. Oloid rolling identities overlap prior literature.
 
-The package metadata is set to 0.1.0. A historical Git tag v0.1.0 is documented as pointing to an earlier source snapshot that does not contain the current Alpha work. The existing tag must not be silently moved or overwritten. The present branch is a v0.1.0 release candidate, but creating a matching immutable tag/release requires an explicit decision about the historical tag collision. No GitHub Release, PyPI upload or Zenodo DOI is asserted.
+No generally new theorem has passed independent novelty review. The current internal audit is not an external specialist review. The manuscript must remain labelled not peer reviewed until such a review is actually obtained.
 
-## 6. Scope exclusions
+## 4. Numerical interpretation
 
-Physical specimen characterization, material/friction measurements, traction calibration and experimental validation are explicitly out of scope and are not publication blockers.
+The smooth compliant-contact RK4 refinement gives an observed order near four only for its selected smooth always-active case. The rotated SPD experiment records relative error around 4.63% at condition number (10^8). The impact tests are finite-contact and frictionless; one three-candidate example activates only one impulse. None of these results proves a general convergence theorem, arbitrary conditioning robustness or a general rigid Coulomb solver.
 
-No cryptographic primitive, hardness reduction, independent cryptanalysis or post-quantum security result is established.
+## 5. Cryptographic potential
 
+SABNAM is a potential research substrate for future computational-security investigation, not a demonstrated cryptographic construction. The current SU(2) conjugation map has an explicit efficient inverse when its propagator is known. Geometry, nonlinearity, simulation cost, complex numbers and numerical sensitivity do not establish computational hardness.
 
-## v0.1.0 Mathematics Foundation status — 2026-12-06
+No primitive, formal security game, hardness reduction, classical/quantum security bound, independent cryptanalysis or post-quantum security result is established. The dedicated cryptographic assessment defines the work required before any such claim can be made.
 
-Publication branch: `Publication/Mathmatics-Foundation/v0.1.0`. Exact-head CI run 47608136308 passed all four Python jobs; Python 3.12 recorded 196 tests passed, 14 examples, benchmark/figure generation, package build and Twine checks. The exact tested publication commit and artifact IDs are recorded in `research/TEST_EXECUTION_REPORT.md`.
+## 6. External and archival gates
 
-The release is a mathematics/computational foundation. Internal proof/claim and bibliography audits are documented; independent specialist proof review and novelty review remain open. No generally novel theorem or post-quantum security result is claimed. The old annotated `v0.1.0` tag target is preserved on `Archive/pre-foundation-v0.1.0`; the replacement tag must point to the final frozen publication SHA. Zenodo deposit and DOI assignment remain owner actions after tagging.
+- [ ] Exact-head CI passes on the revision branch.
+- [ ] Verify remote annotated tag `v0.1.0` points to the frozen commit and remains immutable.
+- [ ] Verify GitHub release/Zenodo metadata; record DOI only after it is assigned.
+- [ ] Independent specialist proof review.
+- [ ] Independent novelty/prior-art review.
+- [ ] Independent cryptographic review only after a concrete finite primitive and security definition exist.
+
+Zenodo is an archive and DOI service, not peer review. Physical specimen validation is explicitly out of scope and is not a blocker for this mathematical/computational software snapshot.
