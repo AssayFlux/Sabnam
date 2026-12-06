@@ -24,7 +24,7 @@ A historical Git tag `v0.1.0` already points to an earlier source snapshot and d
 
 ## Required before release
 
-- [x] Run the full Python 3.10–3.13 CI matrix on exact Alpha head 1a0c6f761fafc4c3057a4395cc39982d549bb23d (run 47604803950); rerun if further changes are made.
+- [x] Run the full Python 3.10–3.13 CI matrix on exact Alpha head 772da711cb531d07f88962d794380bfb4497400b (run 47605682878); rerun if further changes are made.
 - [x] Run every worked example in the clean GitHub Actions matrix (Python 3.10–3.13).
 - [x] Build the v0.1.0 source distribution and wheel on Python 3.12.
 - [x] Validate both v0.1.0 distributions with Twine.
