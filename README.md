@@ -12,7 +12,7 @@
 
 **Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Research namespace:** AssayFlux · **Development branch:** `Alpha` · **Frozen baseline:** `v0.1.0` · **Remediation candidate:** `Publication/Mathmatics-Foundation/v0.1.0` · **Next tag:** `v0.1.0` only after exact-head CI and publication checks
 
-[Repository](https://github.com/AssayFlux/Sabnam) · [Roadmap](ROADMAP.md) · [Mathematical reference](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md) · [Vancouver thesis-style manuscript](paper/SABNAM_Vancouver_Manuscript.md) · [Publication assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)
+[Repository](https://github.com/AssayFlux/Sabnam) · [Zenodo DOI: 10.5281/zenodo.24889743](https://doi.org/10.5281/zenodo.24889743) · [Roadmap](ROADMAP.md) · [Mathematical reference](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md) · [Vancouver thesis-style manuscript](paper/SABNAM_Vancouver_Manuscript.md) · [Publication assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)
 
 </div>
 
@@ -379,12 +379,12 @@ Physical-object testing, laboratory experiments, specimen characterization, mate
 
 ## Revised manuscript status
 
-The Vancouver-numbered manuscript, numbered bibliography, dedication/authorship note and upload checklist are maintained directly on the canonical publication branch. The tag must be aligned with this branch's exact CI-verified commit. No Zenodo DOI is assigned to this snapshot yet; Zenodo should mint the identifier for the actual deposit.
+The Vancouver-numbered manuscript, numbered bibliography, dedication/authorship note and upload checklist are maintained directly on the canonical publication branch. The tag must be aligned with this branch's exact CI-verified commit. Zenodo assigned DOI [10.5281/zenodo.24889743](https://doi.org/10.5281/zenodo.24889743) during deposit. The identifier is recorded here as supplied by the maintainer; confirm that the Zenodo record is published and its landing page resolves before describing the deposit as publicly released.
 
 
 ## Copyright and reuse
 
-**Copyright © 2026 Md Safarujjaman. All rights reserved.** SABNAM is proprietary, source-available research material. Public repository visibility permits reading and evaluation only; it does not grant permission to copy, modify, redistribute, publish, or commercially exploit the work. Prior written permission is required, subject to applicable statutory exceptions and third-party licenses. See [LICENSE](LICENSE) and [RIGHTS_AND_REUSE.md](RIGHTS_AND_REUSE.md). SABNAM is not MIT-licensed or OSI-approved open-source software. The Zenodo deposit must use the closed/other license option and include the rights notice. A new DOI should be minted by Zenodo for the exact uploaded snapshot; the previously supplied DOI must be verified before reuse.
+**Copyright © 2026 Md Safarujjaman. All rights reserved.** SABNAM is proprietary, source-available research material. Public repository visibility permits reading and evaluation only; it does not grant permission to copy, modify, redistribute, publish, or commercially exploit the work. Prior written permission is required, subject to applicable statutory exceptions and third-party licenses. See [LICENSE](LICENSE) and [RIGHTS_AND_REUSE.md](RIGHTS_AND_REUSE.md). SABNAM is not MIT-licensed or OSI-approved open-source software. The Zenodo deposit must use the closed/other license option and include the rights notice. Zenodo assigned the deposit DOI [10.5281/zenodo.24889743](https://doi.org/10.5281/zenodo.24889743). Keep this DOI associated with the exact deposited snapshot; do not substitute a concept DOI or another version's DOI.
 
 
 ## Canonical branch and release policy — 2026-12-06
