@@ -3,13 +3,13 @@
 **Assessment date:** 2026-12-06  
 **Author:** Md Safarujjaman  
 **ORCID:** 0009-0003-0132-332X  
-**Candidate branch:** `Publication/Mathmatics-Foundation/v0.1.1`  
-**Candidate version:** 0.1.1  
+**Candidate branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
+**Candidate version:** 0.1.0  
 **Rights:** Copyright © 2026 Md Safarujjaman. All rights reserved.
 
 ## Current decision
 
-The v0.1.1 publication candidate consolidates updated package metadata, Zenodo software metadata, Citation File Format metadata, a Vancouver-style thesis-format research preprint, and a manual Zenodo preprint metadata template. The existing `v0.1.0` tag remains immutable and points to its previously verified snapshot. The v0.1.1 candidate must not be tagged or deposited as a frozen source snapshot until its own exact-head CI, distribution build, Twine check, PDF inspection, and checksum generation are complete.
+The v0.1.0 publication candidate consolidates updated package metadata, Zenodo software metadata, Citation File Format metadata, a Vancouver-style thesis-format research preprint, and a manual Zenodo preprint metadata template. The final `v0.1.0` tag must point to the exact audited publication commit after exact-head CI. The v0.1.0 candidate must not be tagged or deposited as a frozen source snapshot until its own exact-head CI, distribution build, Twine check, PDF inspection, and checksum generation are complete.
 
 The manuscript is a research preprint. It is not a peer-reviewed thesis, journal article, or independently reviewed mathematical work. Zenodo is an archive and DOI service, not a peer-review process.
 
@@ -31,20 +31,20 @@ The manuscript includes: oloid convex-hull support geometry; point/segment expos
 
 ## Metadata and rights
 
-Package name is normalized to `sabnam`; package version, runtime version, `CITATION.cff`, and Zenodo software metadata are synchronized to 0.1.1. The source-distribution manifest explicitly includes code, tests, examples, benchmarks, scripts, research documents, paper sources, figures, README, citation and rights files.
+Package name is normalized to `sabnam`; package version, runtime version, `CITATION.cff`, and Zenodo software metadata are synchronized to 0.1.0. The source-distribution manifest explicitly includes code, tests, examples, benchmarks, scripts, research documents, paper sources, figures, README, citation and rights files.
 
 The proprietary/source-available All Rights Reserved notice remains authoritative. For public Zenodo access, set access to Open for reading and select Other/Closed custom rights, using the exact name `SABNAM — All Rights Reserved`. Include `LICENSE` and `RIGHTS_AND_REUSE.md`; do not choose an open-source or Creative Commons license. Verify the final Zenodo preview manually.
 
 ## Release gates
 
-1. Run exact-head CI on the final v0.1.1 candidate branch.
+1. Run exact-head CI on the final v0.1.0 candidate branch.
 2. Confirm all configured Python jobs, tests, fourteen examples, benchmark and figure generation, source/wheel build, and Twine validation.
 3. Generate and visually inspect the final PDF; check all numbered citations against the Vancouver list.
-4. Create a source archive from the exact v0.1.1 tag only after the tag is created on the verified head.
+4. Create a source archive from the exact v0.1.0 tag only after the tag is created on the verified head.
 5. Generate SHA-256 checksums and retain CI/artifact provenance.
 6. Inspect Zenodo metadata, files, access and custom rights preview before publishing.
 7. Allow Zenodo to mint the DOI; do not invent or prepopulate an unverified DOI.
 
 ## Existing v0.1.0 record
 
-The previously verified annotated `v0.1.0` tag points to commit `5f99c4fde54292debf42baa95db0642ea2066617`. The v0.1.1 candidate is a subsequent revision and must receive its own tag and exact-head CI. Never move the v0.1.0 tag to represent these new files.
+The previously verified annotated `v0.1.0` tag points to commit `the earlier pre-synchronization commit`. The v0.1.0 candidate is a subsequent revision and must receive its own tag and exact-head CI. Never move the v0.1.0 tag to represent these new files.
