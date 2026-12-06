@@ -1,7 +1,7 @@
 # SABNAM — Mathematical and Software Traceability
 
 **Author:** Md Safarujjaman  
-**Audit date:** 2026-12-05  
+**Audit date:** 2026-12-06  
 **Branch:** Alpha  
 **Purpose:** Map the mathematical model to implementation, tests and unresolved assumptions.
 
@@ -194,3 +194,21 @@ The signed-branch reaction diagnostic is instantaneous. It reports negative norm
 | One-contact frictionless impact impulse | `rigid_impact.resolve_frictionless_simultaneous_impact` | Deterministic randomized effective-mass analytic oracle | Not a general independent multi-contact LCP solver |
 | Mass/inertia scale covariance | Rigid impact active-set scaling | Factors \(10^{-9}\) through \(10^9\), with proportionally scaled mass and inertia | Does not cover all length/time scaling or near-singular multi-contact systems |
 | Adaptive maximum error meaning | `AdaptiveStatistics.maximum_scaled_error` | Implementation docstring and tests | Maximum over all trial steps, including rejected trials |
+
+
+## 7. Consolidated modules and newly added verification cases (2026-12-06)
+
+| Model / implementation | Primary module | Test/benchmark location | Evidence status |
+|---|---|---|---|
+| Regularized finite-site contact ODE | `src/sabnam/compliant_contact.py` | `tests/test_compliant_contact.py` | Model implemented; theorem scoped to this vector field |
+| Adaptive RK4 step-doubling | `src/sabnam/integration.py` | `tests/test_integration.py` | Quaternion SO(3) error metric implemented; stiff reference case added, execution pending |
+| Frictionless instantaneous impact LCP | `src/sabnam/rigid_impact.py` | `tests/test_rigid_impact.py` | Finite active-set solver implemented; independent test-only two- and three-contact oracles added, execution pending |
+| Inertia validation/inversion | `src/sabnam/dynamics.py` | `tests/test_dynamics.py` | Scaled Cholesky and binary64 representability guard implemented |
+| All standalone examples | `examples/*.py` | `scripts/reproduce_examples.py` | Runner added; execution pending |
+| Declared numerical benchmark cases | `benchmarks/benchmark_manifest.json` | Per-case test modules listed in manifest | Configuration/metric manifest added; no result values fabricated |
+
+The active, consolidated equations and proofs are in `research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md`. The reproducibility commands and reporting fields are in `research/COMPUTATIONAL_REPRODUCIBILITY.md`. The two-step implementation record is in `research/STEP_1_AND_2_IMPLEMENTATION_RECORD.md`.
+
+## 8. Scope note
+
+Physical specimen validation, specimen-specific traction calibration, measured trajectories and experimental replication are explicitly out of scope. The phrase “full 3D physical dynamics still required” in older historical notes refers to a possible mathematical model extension, not a request for specimen experiments; the current project does not claim a general 3D rigid contact solver.
