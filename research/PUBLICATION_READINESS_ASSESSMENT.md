@@ -14,7 +14,7 @@ The mathematical/computational implementation and shared research records are ma
 ## Branch responsibilities and recovered material
 
 - `Alpha`: implementation, tests, examples, benchmarks, development roadmap, shared proof/claim register, cryptographic-potential assessment and research-scope policy.
-- `Publication/Mathmatics-Foundation/v0.1.0`: release source, Vancouver manuscript, numbered bibliography, dedication/authorship note, upload guide, reproducibility statement and publication evidence.
+- `Publication/Mathmatics-Foundation/v0.1.0`: release source, Vancouver manuscript, numbered bibliography, canonical dedication (`DEDICATION.md`) and authorship note, upload guide, reproducibility statement and publication evidence.
 - Deleted geometry/contact implementation work was merged through PR #2.
 - Security-foundation development from deleted history was continued into the current mathematical and computational work; the security assessment and claim register are retained as shared research documents.
 - Publication revisions were merged through PRs #3–#5. PR #6 merged the canonical research-scope policy into Alpha.
