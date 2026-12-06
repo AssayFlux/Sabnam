@@ -589,3 +589,45 @@ The support-face and segment-twist propositions are presented as model-specific 
 The internal proof and claim audit is recorded in `research/MATHEMATICAL_PROOF_AUDIT.md`. It is not an independent specialist review. A written external proof review and novelty assessment remain required before any original-theory publication claim. If no distinct original theorem survives that process, the manuscript should be positioned as an expository, computational or software study.
 
 Physical specimen validation is explicitly out of scope. No experimental validation is claimed.
+
+
+
+## Appendix A — Computational verification and reproducibility
+
+The v0.1.0 candidate implementation snapshot b44fa332cb845136e91bb081ca255430361e4256 passed GitHub Actions run 47604057636 on Python 3.10, 3.11, 3.12 and 3.13. The Python 3.12 job collected 196 tests and reported 196 passed. All 14 standalone examples passed. The same job ran the deterministic benchmark harness, generated three SVG figures and a figure manifest, built sabnam-0.1.0.tar.gz and sabnam-0.1.0-py3-none-any.whl, and passed Twine checks for both distributions.
+
+The machine-readable benchmark and generated figures are archived in the CI artifact sabnam-v0.1.0-research-artifacts. Full logs and numerical interpretation are provided in research/TEST_EXECUTION_REPORT.md and research/NUMERICAL_ASSESSMENT_REPORT.md.
+
+## Appendix B — Selected numerical results
+
+The deterministic SU(2) round-trip campaign used 40 samples at each of three angular-velocity scales (10^-6, 1, 10^6), with worst Frobenius reconstruction error 1.5101e-15. This is an inverse-consistency check of standard unitary conjugation.
+
+For diagonal SPD inertia matrices, the aligned-axis test reproduced the expected acceleration for condition numbers 1 through 10^12. A rotated SPD family exposed conditioning sensitivity: at condition number 10^8, the observed relative error on the smallest-eigenvalue axis was approximately 4.63e-2. For diagonal inertia scales 10^-12, 1, 10^12 with proportionally scaled torque, the maximum absolute acceleration discrepancy was 5.56e-17.
+
+A smooth always-active compliant spring-contact trajectory refined at N=32,64,128 gave state differences 4.60e-13 and 2.87e-14, corresponding to a diagnostic order of approximately 4.005. This is a single smooth finite-site ODE case, not a global convergence theorem.
+
+The single-contact frictionless impact case reduced kinetic energy from 0.5 to zero. A three-candidate-contact case with restitution e=0.2 had maximum complementarity product approximately 6.66e-17 and energy reduction from 0.5 to 0.02. The deterministic active-set convention selected one impulse; the other candidate contacts were separating. These examples do not validate general rigid Coulomb contact.
+
+## Appendix C — Limitations and publication status
+
+The current evidence supports a tested mathematical/computational reference implementation. It does not establish a novel mathematical discipline, a generally new theorem, a specimen-specific physical law, a general rigid Coulomb hybrid solver, or cryptographic/post-quantum security.
+
+The support-face and segment-twist propositions are model-specific derivations or elementary consequences of their assumptions. Oloid rolling results have prior literature. SU(2), Pauli, adjoint action, unitary conjugation, circle-map degree, spatial rigid-body kinematics and standard ODE theory are established mathematics. The compliant-contact existence/uniqueness result is scoped to the declared regularized finite-site ODE. The frictionless impact LCP is an instantaneous finite-contact model.
+
+The internal proof audit is not an independent specialist review. A written external proof review and novelty assessment remain required before any original-theory publication claim. The manuscript should be positioned as a mathematical/computational software study unless an independent reviewer establishes a narrower original result.
+
+Physical specimen validation is explicitly out of scope. No experimental validation is claimed.
+
+
+
+[7] B. C. Hall, *Lie Groups, Lie Algebras, and Representations: An Elementary Introduction*, 2nd ed., Springer (2015).
+
+[8] K. M. Lynch and F. C. Park, *Modern Robotics: Mechanics, Planning, and Control*, Cambridge University Press (2017).
+
+[9] E. Hairer, S. P. Nørsett and G. Wanner, *Solving Ordinary Differential Equations I: Nonstiff Problems*, 2nd revised ed., Springer (1993).
+
+[10] R. W. Cottle, J.-S. Pang and R. E. Stone, *The Linear Complementarity Problem*, Academic Press (1992).
+
+[11] R. T. Rockafellar, *Convex Analysis*, Princeton University Press (1970).
+
+[12] J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2012).
