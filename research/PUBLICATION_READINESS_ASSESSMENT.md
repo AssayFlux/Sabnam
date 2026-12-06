@@ -13,7 +13,7 @@
 - The exact-head CI matrix passed on Python 3.10, 3.11, 3.12 and 3.13 for commit 1a0c6f761fafc4c3057a4395cc39982d549bb23d (run 47604803950).
 - The 14 worked examples pass in the CI matrix.
 - Python 3.12 builds the 0.1.0 source distribution and wheel; Twine metadata checks pass.
-- A deterministic benchmark harness covers SU(2) transport round trips, diagonal and rotated SPD inertia families, inertia scale covariance, compliant-contact step refinement, and one-/three-contact frictionless impact checks.
+- A deterministic benchmark harness covers SU(2) transport round trips, diagonal and rotated SPD inertia families, inertia scale covariance, compliant-contact step refinement, an analytic three-stiffness RK4 sweep, and one-/three-candidate-contact frictionless impact checks.
 - The benchmark JSON and generated SVG figures are archived as a CI artifact.
 - The mathematical proof audit has been expanded with equation-level checks and explicit theorem hypotheses.
 - The literature/novelty audit has been expanded to compare the oloid claims with Kuleshov et al. (2011) and classify standard mathematical components.
@@ -21,7 +21,7 @@
 
 ## 2. Numerical interpretation
 
-The smooth active-contact RK4 refinement case produced an observed diagnostic order close to four in its selected parameter regime. This is evidence for that one smooth finite-site ODE trajectory, not a global convergence theorem. The diagonal and rotated inertia tests cover finite deterministic condition-number families; they do not establish robustness for arbitrary SPD tensors near loss of representability. The impact tests cover selected finite frictionless LCP cases; they do not validate general rigid Coulomb contact.
+The smooth active-contact RK4 refinement case and the exact-reference stiffness sweep (k=1e2,1e3,1e4) produced observed diagnostic orders close to four in their selected smooth regimes. This is evidence for that one smooth finite-site ODE trajectory, not a global convergence theorem. The diagonal and rotated inertia tests cover finite deterministic condition-number families; they do not establish robustness for arbitrary SPD tensors near loss of representability. The impact tests cover selected finite frictionless LCP cases; they do not validate general rigid Coulomb contact.
 
 The full data and run provenance are recorded in research/NUMERICAL_ASSESSMENT_REPORT.md and the CI artifact. Failed initial benchmark attempts are preserved in workflow history; the final campaign uses a smooth always-active spring-contact scenario because the earlier contact-onset case was nonsmooth and did not provide a clean classical RK4 order estimate.
 
