@@ -507,7 +507,7 @@ These are explicit research boundaries, not hidden claims of completion. Physica
 
 ## 16. Conclusion
 
-SABNAM v0.1.1 is a mathematical and computational reference for a declared oloid convex body, support geometry, ideal point/segment contact kinematics, two distinct reduced mass models, a supplied-wrench Newton–Euler evaluator, a finite-site regularized compliant-contact ODE, a finite-contact frictionless impact LCP, standard SU(2) matrix transport, and a restricted contact-axis winding descriptor. Its value lies in explicit assumptions, derivations, model-scoped proofs, executable examples, tests, numerical limitations, and reproducibility. It does not claim a new mathematical discipline, a generally novel theorem, a complete rigid contact solver, or a cryptographic construction.
+SABNAM v0.1.0 is a mathematical and computational reference for a declared oloid convex body, support geometry, ideal point/segment contact kinematics, two distinct reduced mass models, a supplied-wrench Newton–Euler evaluator, a finite-site regularized compliant-contact ODE, a finite-contact frictionless impact LCP, standard SU(2) matrix transport, and a restricted contact-axis winding descriptor. Its value lies in explicit assumptions, derivations, model-scoped proofs, executable examples, tests, numerical limitations, and reproducibility. It does not claim a new mathematical discipline, a generally novel theorem, a complete rigid contact solver, or a cryptographic construction.
 
 ## Dedication
 
