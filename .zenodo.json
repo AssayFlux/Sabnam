@@ -1,14 +1,13 @@
 {
   "title": "SABNAM: Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics",
   "upload_type": "software",
-  "publication_date": "2026-12-05",
-  "version": "0.1.0",
+  "version": "0.2.0.dev0",
   "creators": [
     {
       "name": "Safarujjaman, Md"
     }
   ],
-  "description": "SABNAM is exploratory mathematical research software by Md Safarujjaman. Version 0.1.0 provides a floating-point reference implementation for complex 2x2 matrix and Pauli-basis operations, standard SU(2) rotation lifts and unitary-conjugation transport, and analytic support geometry and finite-contact-generator no-slip kinematics for an oloid model. The implementation combines established mathematical constructions as a reproducible research baseline. It is not a complete force-driven rolling simulator, does not claim a new theorem or algebra, and is not a cryptographic or post-quantum security system. The open research question is whether exact oloid contact geometry can justify a genuinely distinct internal-state coupling or mathematical result.",
+  "description": "SABNAM is exploratory mathematical research software by Md Safarujjaman. The unreleased 0.2.0.dev0 development snapshot provides a floating-point reference implementation for complex 2x2 matrix and Pauli-basis operations, standard SU(2) rotation lifts and unitary-conjugation transport, and analytic support geometry and finite-contact-generator no-slip kinematics for an oloid model. The implementation combines established mathematical constructions as a reproducible research baseline. It is not a complete force-driven rolling simulator, does not claim a new theorem or algebra, and is not a cryptographic or post-quantum security system. Physical specimen validation is out of scope. The research programme is mathematical and computational; the current snapshot does not claim a novel theorem, experimental validation or cryptographic security.",
   "access_right": "open",
   "license": "mit",
   "keywords": [
