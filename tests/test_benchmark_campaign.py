@@ -16,7 +16,7 @@ def test_benchmark_campaign_has_required_cases_and_finite_json_values():
     } <= set(cases)
     assert all(
         value is None or isinstance(value, (int, float))
-        for row in cases["diagonal_inertia_conditioning"]["rows"]
+        for row in cases["inertia_conditioning_and_scale_covariance"]["rows"]
         for value in row.values()
         if not isinstance(value, str)
     )
