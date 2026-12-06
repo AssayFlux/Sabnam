@@ -12,6 +12,7 @@ def test_benchmark_campaign_has_required_cases_and_finite_json_values():
         "su2_transport_roundtrip",
         "inertia_conditioning_and_scale_covariance",
         "compliant_contact_step_refinement",
+        "compliant_stiffness_sweep",
         "frictionless_impact_checks",
     } <= set(cases)
     assert all(
@@ -32,3 +33,6 @@ def test_benchmark_campaign_has_required_cases_and_finite_json_values():
     assert len(conditioning["rotated_spd_rows"]) == 4
     assert len(conditioning["scale_covariance_rows"]) == 3
     assert cases["compliant_contact_step_refinement"]["fine_to_reference_state_error"] >= 0
+    stiffness = cases["compliant_stiffness_sweep"]["rows"]
+    assert len(stiffness) == 3
+    assert all(3.5 < order < 4.5 for row in stiffness for order in row["observed_orders"])
