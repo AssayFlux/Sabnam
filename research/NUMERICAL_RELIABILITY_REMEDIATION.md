@@ -110,3 +110,10 @@ CI evidence:
 - The final documentation head still requires its exact-commit workflow result.
 
 Remaining obligations are not hidden: a separately maintained general-purpose multi-contact LCP reference solver, broader property/conditioning tests, wider stiff-ODE studies and independent specialist review remain open. These are computational research tasks; physical validation is out of scope.
+
+
+### Independent general small-system LCP cross-check — 2026-12-06
+
+A test-only reference implementation has now been added for randomized three-contact frictionless impact problems. It independently assembles the Delassus matrix from the contact Jacobian, translational inverse mass and diagonal rotational inverse inertia, then solves the small LCP by its own subset enumeration and Gauss–Jordan elimination. It does not call the production active-set solver or its matrix assembly helpers. The test compares impulses, non-negativity, complementarity residuals and kinetic-energy non-increase over deterministic randomized cases.
+
+A separate regression verifies that the production dense solver classifies a nearly rank-deficient active matrix rather than returning an unstable solution. This is a small-system independent test oracle, not a claim that the production solver is validated for every contact count or every conditioning regime.
