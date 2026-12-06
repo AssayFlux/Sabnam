@@ -29,8 +29,8 @@ Physical experiment is not an evidence level in the active SABNAM programme; phy
 ### N1 — Adaptive integration
 - [x] SO(3)-geodesic quaternion error metric.
 - [x] Explicit failure when tolerance cannot be met at minimum step.
-- [ ] Independent smooth and stiff reference comparisons.
-- [ ] Broader tolerance/convergence studies.
+- [x] Added a stiff linear spring-contact comparison against a closed-form harmonic-oscillator reference case.
+- [ ] Execute that case on the final consolidated head and add broader tolerance/convergence studies.
 
 ### N2 — Inertia and conditioning
 - [x] Scale-normalized Cholesky positive-definiteness validation.
@@ -42,12 +42,13 @@ Physical experiment is not an evidence level in the active SABNAM programme; phy
 - [x] Central one-contact analytic effective-mass oracle.
 - [x] Randomized orthogonal multi-contact closed-form oracle.
 - [x] Nearly redundant-contact deterministic feasibility regression.
-- [ ] Independently implemented general small-system LCP oracle.
-- [ ] Broader randomized property tests and condition/rank diagnostics.
+- [x] Added a separate test-only randomized three-contact LCP oracle using independent Delassus assembly and Gauss–Jordan subset enumeration.
+- [x] Added near-rank-deficiency classification regression.
+- [ ] Execute these cases on the final consolidated head and expand randomized property/conditioning studies.
 
 ### N4 — Reproducibility
 - [x] CI matrix for Python 3.10–3.13.
-- [ ] Verify the latest remediation head passes all jobs and package checks.
+- [ ] Run the final consolidated Alpha head through every CI job and package check in the requested assessment phase.
 - [ ] Pin final figure/benchmark environment and preserve generated outputs.
 
 ## 4. Research and publication gates
