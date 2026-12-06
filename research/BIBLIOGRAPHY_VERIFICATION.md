@@ -63,3 +63,45 @@ Each source must support a specific mathematical claim, prior-art boundary or co
 - Sobolev et al. PubMed: https://pubmed.ncbi.nlm.nih.gov/37558849/
 - Kelly & Murray DOI: https://doi.org/10.1002/rob.4620120607
 - Montgomery DOI: https://doi.org/10.1119/1.16514
+
+
+## Vancouver citation-order remediation — revision branch 2026-12-06
+
+A semantic audit of the tagged manuscript found that the earlier automated 1–12 sequence check was insufficient: several numbers referred to the wrong bibliography records. The manuscript and standalone Vancouver list have now been corrected on `Publication/Mathmatics-Foundation/v0.1.0` using order of first citation:
+
+| Number | Source | Manuscript use |
+|---:|---|---|
+| 1 | Dirnböck & Stachel (1997) | Oloid development and rolling background |
+| 2 | Kuleshov et al. (2011) | Horizontal-plane rolling, contact parameterization and segment length |
+| 3 | Sobolev et al. (2023) | Solid-body trajectoid context |
+| 4 | Lynch & Park (2017) | SE(3), spatial twists and rigid-body kinematics |
+| 5 | Rockafellar (1970) | Convex hull/support-function argument |
+| 6 | Huisman (2026) | Homogeneous-solid oloid inertia attribution |
+| 7 | Cottle, Pang & Stone (1992) | Finite-dimensional LCP framework |
+| 8 | Stewart & Trinkle (1996) | Related rigid-body impact/friction formulation; not a proof of SABNAM solver properties |
+| 9 | Hall (2015) | Lie groups, SU(2) and representation theory |
+| 10 | Lee (2012) | Degree/winding background |
+| 11 | Kelly & Murray (1995) | Geometric phase and locomotion context |
+| 12 | Hairer, Nørsett & Wanner (1993) | ODE integration and numerical convergence background |
+
+The BibTeX source records are retained with their stable keys but reordered to match the Vancouver citation sequence. This is a semantic mapping correction, not an independent verification of every formula against its primary source. Publisher/primary-record verification, DOI resolution, and equation-by-equation prior-art comparison remain editorial gates. The revised manuscript uses every reference in the stated role; re-run automated citation extraction and manual review before deposit.
+
+
+## Primary-record metadata checks — 2026-12-06
+
+The following records were checked against publisher or primary-host metadata during remediation:
+
+- Dirnböck and Stachel: original journal PDF gives *Journal for Geometry and Graphics*, 1 (1997), no. 2, pp. 105–118; https://www.heldermann-verlag.de/jgg/jgg01_05/jgg0113.pdf.
+- Kuleshov et al.: journal page confirms title, authors, 2011, volume 7, no. 4, pp. 825–835 and DOI 10.20537/nd1104006; https://nd.ics.org.ru/nd1104006/.
+- Sobolev et al.: Nature publisher record confirms author list, volume 620, pp. 310–315, 2023 and DOI 10.1038/s41586-023-06306-y; https://www.nature.com/articles/s41586-023-06306-y.
+- Huisman: arXiv record confirms title, Sander G. Huisman, identifier arXiv:2603.15145 and first submission date 16 March 2026; https://arxiv.org/abs/2603.15145. The Vancouver date was corrected from 17 to 16 March.
+- Lynch and Park: Cambridge University Press title page/preview confirms title, authors, 2017 and ISBN 9781107156302; https://www.cambridge.org/ and https://api.pageplace.de/preview/DT0400.9781108515658_A30632538/preview-9781108515658_A30632538.pdf.
+- Rockafellar: Princeton University Press record confirms author, title and 1970 copyright; https://press.princeton.edu/books/paperback/9780691015866/convex-analysis.
+- Cottle, Pang and Stone: Elsevier confirms the 1992 Academic Press first edition and authors; https://shop.elsevier.com/books/the-linear-complementarity-problem/cottle/978-0-12-192350-1.
+- Stewart and Trinkle: DOI landing record confirms title and first-publication date 15 August 1996; https://doi.org/10.1002/(SICI)1097-0207(19960815)39:15<2673::AID-NME972>3.0.CO;2-I.
+- Hall: Springer confirms second edition, author, 2015 and DOI 10.1007/978-3-319-13467-3; https://link.springer.com/book/10.1007/978-3-319-13467-3.
+- Lee: Springer confirms second edition, author, 2012 and DOI 10.1007/978-1-4419-9982-5; https://link.springer.com/book/10.1007/978-1-4419-9982-5.
+- Kelly and Murray: Wiley confirms authors, journal, volume 12, issue 6, pages 417–431, June 1995 and DOI 10.1002/rob.4620120607; https://onlinelibrary.wiley.com/doi/10.1002/rob.4620120607.
+- Hairer, Wanner and Nørsett: Springer confirms author order, 1993 copyright, second edition and DOI 10.1007/978-3-540-78862-1; https://link.springer.com/book/10.1007/978-3-540-78862-1. The author order in the Vancouver and BibTeX records was corrected.
+
+These checks verify bibliographic metadata and source identity, not that each manuscript equation is correctly derived from or faithfully reproduced from those works. ISBNs/DOIs were added where publisher metadata was available. A final reference-style copyedit and equation-by-equation source comparison remain necessary.
