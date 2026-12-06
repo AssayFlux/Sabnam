@@ -36,9 +36,14 @@ The current SU(2) conjugation is reversible when its propagator is known. No gen
 ## Release gates
 
 1. The final publication-branch commit must pass its exact-head CI matrix.
-2. The owner deletes all old tags locally and remotely after final branch verification.
+2. The owner deletes the pre-audit tag locally/remotely after final branch verification.
 3. The owner creates a fresh `v0.1.0` tag on the exact publication-branch commit only; Alpha must not be tagged.
 4. The software source archive, metadata, rights notice, checksums and CI provenance are uploaded to Zenodo; the final custom Rights field is checked before publication.
 5. A separate paper deposit remains blocked until a real typeset PDF is generated and visually inspected and Vancouver numbering is checked. Do not rename Markdown as PDF.
 
 Zenodo is an archive and DOI service, not peer review. Independent specialist proof and novelty review remain external scholarly processes. Physical-object experiments are not release gates.
+
+
+## Cross-branch consolidation audit — 2026-12-06
+
+The former `Publication/Mathmatics-Foundation/v0.1.1` branch was found to contain 18 commits and substantive manuscript, bibliography, Zenodo metadata and package metadata changes. Those publication files have been recovered into the canonical v0.1.0 branch and normalized to version 0.1.0. The temporary branch is to be deleted only after verifying the recovered files and final CI. The existing v0.1.0 tag points to the pre-audit snapshot and must be replaced by the owner after final exact-head CI.
