@@ -95,13 +95,13 @@ The passing CI snapshot above is the tested implementation commit. Documentation
 
 ## v0.1.0 candidate evidence update — 2026-12-06
 
-- [x] 196 tests passed on Python 3.12; complete CI matrix passed on Python 3.10–3.13 for implementation snapshot b44fa332cb845136e91bb081ca255430361e4256.
+- [x] 196 tests passed on Python 3.12; complete CI matrix passed on Python 3.10–3.13 for implementation snapshot 1a0c6f761fafc4c3057a4395cc39982d549bb23d.
 - [x] All 14 standalone worked examples passed in CI.
 - [x] Package 0.1.0 source distribution and wheel built; both passed Twine checks.
 - [x] Deterministic numerical benchmark JSON generated and archived.
 - [x] Three SVG figures generated from source-controlled script; source and copies committed.
 - [x] Mathematical proof/claim audit and expanded literature/novelty audit recorded.
-- [ ] Run CI on the final documentation/source head before freezing the publication snapshot.
+- [x] Run CI on the final documentation/source head: 1a0c6f761fafc4c3057a4395cc39982d549bb23d, run 47604803950; rerun if further changes are made.
 - [ ] Obtain independent specialist proof review and written novelty assessment.
 - [ ] Complete primary-source bibliography verification and final journal formatting.
 - [ ] Resolve the historical v0.1.0 tag collision without silently moving or overwriting the old tag.
