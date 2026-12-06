@@ -1,5 +1,7 @@
 # SABNAM Research Plan
 
+> **Controlling scope decision (2026-12-06):** This is a mathematical and computational research programme. Physical specimen validation, specimen-specific traction calibration and experiments are explicitly out of scope. Any older sections below that mention specimen data, physical validation or experimental gates are historical and superseded by [COMPUTATIONAL_ONLY_SCOPE.md](COMPUTATIONAL_ONLY_SCOPE.md) and [the current roadmap](../ROADMAP.md). The oloid is a mathematical reference geometry; simulated data are not measurements.
+
 **Official expansion:** Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
 **Project:** AssayFlux/Sabnam  
 **Researcher:** Md Safarujjaman  
