@@ -15,12 +15,14 @@ import sys
 from pathlib import Path
 
 from sabnam import (
-    I2, ImpactContact, RigidBodyState, constant_angular_velocity_transport,
-    inverse_transport_matrix, matrix2, newton_euler_acceleration,
-    resolve_frictionless_simultaneous_impact, transport_matrix,
+    I2, constant_angular_velocity_transport, inverse_transport_matrix,
+    matrix2, newton_euler_acceleration, transport_matrix,
+    resolve_frictionless_simultaneous_impact,
 )
-from sabnam.algebra import frobenius_norm
-from sabnam.compliant_contact import ContactParameters, integrate_compliant_contacts
+from sabnam.compliant_contact import (
+    ContactParameters, RigidBodyState, integrate_compliant_contacts,
+)
+from sabnam.rigid_impact import ImpactContact
 from sabnam.integration import compliant_contact_refinement_study
 
 
