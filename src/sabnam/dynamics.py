@@ -7,7 +7,7 @@ inertia tensor is supplied in body coordinates about the centre of mass.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import isfinite
+from math import isfinite, sqrt
 from typing import Iterable
 
 from .geometry import Vec3, _rotation3, _v3, cross, dot, mat_vec, transpose
