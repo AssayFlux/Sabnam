@@ -120,3 +120,17 @@ A three-candidate-contact LCP with restitution (e=0.2) produced impulses ((1.2,0
 ### 7.5 Overall benchmark conclusion
 
 The campaign now supplies reproducible numerical evidence across four families and machine-readable results. It also identifies a clear conditioning limitation for rotated high-condition-number inertia. The campaign remains a selected deterministic study, not a comprehensive numerical characterization. Broader randomized distributions, parameter sweeps, independent external solver comparisons and uncertainty/performance studies remain open.
+
+### 7.6 Analytic stiffness sweep
+
+A second compliant-contact campaign compared RK4 against the exact solution of the single-site always-active linear spring equation over stiffness values (k=10^2,10^3,10^4). For each stiffness, the dimensionless phase was held at one radian and step counts (N=8,16,32) were used. The dimensionless final-state errors and observed orders were:
+
+| Stiffness (k) | Error at N=8 | Error at N=16 | Error at N=32 | Observed orders |
+|---:|---:|---:|---:|---:|
+| (10^2) | (4.0684\times10^{-8}) | (2.5430\times10^{-9}) | (1.5894\times10^{-10}) | 3.9998, 4.0000 |
+| (10^3) | (4.0684\times10^{-8}) | (2.5430\times10^{-9}) | (1.5894\times10^{-10}) | 3.9998, 4.0000 |
+| (10^4) | (4.0684\times10^{-8}) | (2.5430\times10^{-9}) | (1.5894\times10^{-10}) | 3.9998, 4.0000 |
+
+The near-identical dimensionless results are expected because duration is scaled inversely with the natural frequency, holding the nondimensional phase fixed. This is a controlled consistency test of the linear active-spring equation and classical RK4 in a smooth regime. It does not characterize nonsmooth contact onset, damping activation, high-frequency contact networks, or arbitrary multi-contact stiffness matrices.
+
+**Benchmark source:** `benchmarks/run_benchmarks.py`; CI run 47605213811, source commit `d64112e4c8ec97734a9733fbd0612cabc4726463`.
