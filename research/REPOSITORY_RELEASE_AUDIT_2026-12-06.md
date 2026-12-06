@@ -46,3 +46,16 @@ Software record: candidate after final exact-head CI, fresh owner-created `v0.1.
 ## Scientific scope
 
 This is mathematical/computational research. Physical object tests, specimen measurements, material/friction characterization, traction calibration and laboratory validation are explicitly out of scope. No generally novel theorem has passed independent novelty review. Current SU(2) conjugation is reversible when its propagator is known; no cryptographic primitive, hardness reduction or post-quantum security claim is established.
+
+
+## Deep release audit and cross-branch consolidation — 2026-12-06
+
+The repository had three branches at audit start: `Alpha`, canonical `Publication/Mathmatics-Foundation/v0.1.0`, and temporary `Publication/Mathmatics-Foundation/v0.1.1`. The v0.1.1 branch was 18 commits ahead and 2 behind v0.1.0 and contained material updates to the Vancouver manuscript, numbered references, BibTeX, package metadata, Zenodo software metadata and preprint/upload manifests. The publication files were recovered into the canonical v0.1.0 branch; version fields and primary release references were normalized to 0.1.0. The v0.1.1 branch is to be deleted only after local/remote verification of the recovered content.
+
+The Vancouver manuscript contains twelve numbered references. A text-level check found citation numbers 1–12 all used, no out-of-range citation, and no uncited numbered bibliography entry. The standalone Vancouver list was rewritten to match the manuscript order; BibTeX contains the corresponding source records. This check does not replace manual source/DOI verification or editorial review.
+
+The package metadata now declares package name `sabnam`, version 0.1.0, Python >=3.10, proprietary All Rights Reserved metadata and explicit source-distribution contents. Zenodo software and preprint metadata, CFF, README, upload guide and changelog were normalized to v0.1.0. No unverified DOI is asserted; Zenodo must mint the identifier for the actual deposit.
+
+The final typeset PDF is not present as a verified repository artifact. Three SVG figures are present; the remaining planned figures are not release blockers if the article's current diagrams adequately support its claims. Exact-head CI must be rerun after the latest consolidation commit. The pre-audit tag points to the old publication head and must be deleted/recreated by the owner after final CI.
+
+Research boundaries remain: no generally novel theorem has passed independent novelty review; standard SU(2) conjugation is reversible when the propagator is known; no cryptographic primitive, hardness reduction or post-quantum security result is established; the compliant-contact theorem is model-scoped; the impact solver is finite-contact, frictionless and instantaneous. Physical specimen testing and laboratory validation are explicitly out of scope.
