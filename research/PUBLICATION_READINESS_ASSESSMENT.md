@@ -44,3 +44,10 @@ The package metadata is set to 0.1.0. A historical Git tag v0.1.0 is documented 
 Physical specimen characterization, material/friction measurements, traction calibration and experimental validation are explicitly out of scope and are not publication blockers.
 
 No cryptographic primitive, hardness reduction, independent cryptanalysis or post-quantum security result is established.
+
+
+## v0.1.0 Mathematics Foundation status — 2026-12-06
+
+Publication branch: `Publication/Mathmatics-Foundation/v0.1.0`. Exact-head CI run 47608136308 passed all four Python jobs; Python 3.12 recorded 196 tests passed, 14 examples, benchmark/figure generation, package build and Twine checks. The exact tested publication commit and artifact IDs are recorded in `research/TEST_EXECUTION_REPORT.md`.
+
+The release is a mathematics/computational foundation. Internal proof/claim and bibliography audits are documented; independent specialist proof review and novelty review remain open. No generally novel theorem or post-quantum security result is claimed. The old annotated `v0.1.0` tag target is preserved on `Archive/pre-foundation-v0.1.0`; the replacement tag must point to the final frozen publication SHA. Zenodo deposit and DOI assignment remain owner actions after tagging.
