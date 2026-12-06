@@ -89,9 +89,21 @@ jobs:
         run: |
           actual="$(git ls-remote origin refs/heads/Archive/pre-foundation-v0.1.0 | awk '{print $1}')"
           test "$actual" = "$EXPECTED_ARCHIVE_SHA"
-      - name: Create the v0.1.0 Mathematics Foundation tag
+      - name: Create or verify the immutable v0.1.0 Mathematics Foundation tag
         run: |
+          set -euo pipefail
+          peeled="$(git ls-remote origin 'refs/tags/v0.1.0^{}' | awk '{print $1}')"
+          if [ -n "$peeled" ]; then
+            test "$peeled" = "$GITHUB_SHA"
+            echo "v0.1.0 already points to this exact commit; leaving it unchanged."
+            exit 0
+          fi
+          tag_object="$(git ls-remote origin refs/tags/v0.1.0 | awk '{print $1}')"
+          if [ -n "$tag_object" ]; then
+            echo "v0.1.0 exists but could not be verified as the expected annotated tag target." >&2
+            exit 1
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -f -a v0.1.0 "$GITHUB_SHA" -m "SABNAM v0.1.0 — Mathematics Foundation"
-          git push --force origin refs/tags/v0.1.0
+          git tag -a v0.1.0 "$GITHUB_SHA" -m "SABNAM v0.1.0 — Mathematics Foundation"
+          git push origin refs/tags/v0.1.0
