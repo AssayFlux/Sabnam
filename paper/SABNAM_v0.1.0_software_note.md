@@ -149,7 +149,7 @@ The synthetic winding estimator example does not establish physical reachability
 
 The package metadata, runtime version, citation metadata and Zenodo metadata are now aligned to 0.1.0. The current Alpha candidate extends the initial matrix/geometry reference with separate reduced mechanics, a regularized finite-site compliant ODE, adaptive integration, a finite-contact frictionless impact LCP, a deterministic numerical benchmark harness and generated SVG figures.
 
-The implementation snapshot 1a0c6f761fafc4c3057a4395cc39982d549bb23d passed GitHub Actions run 47604803950 on Python 3.10–3.13. The Python 3.12 job passed 196 tests and all 14 examples, ran the benchmark and figure-generation scripts, built the source distribution and wheel, and passed Twine checks. The benchmark JSON and three SVG figures are archived in the CI artifact sabnam-v0.1.0-research-artifacts (artifact ID 15968965635).
+The implementation snapshot 772da711cb531d07f88962d794380bfb4497400b passed GitHub Actions run 47605682878 on Python 3.10–3.13. The Python 3.12 job passed 196 tests and all 14 examples, ran the benchmark and figure-generation scripts, built the source distribution and wheel, and passed Twine checks. The benchmark JSON and three SVG figures are archived in the CI artifact sabnam-v0.1.0-research-artifacts (artifact ID 15969495972).
 
 The numerical campaign includes:
 - SU(2) round-trip errors near 1.51e-15 for the tested deterministic samples;
