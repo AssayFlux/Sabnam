@@ -561,3 +561,14 @@ A path-sensitive candidate can be written using an su(2)-valued connection A on 
 The targeted literature audit identifies prior work on oloid rolling, no-slip contact, SU(2)/SO(3), geometric phases and connection-based reconstruction. The current branch-specific zero-winding result is exact within its stated published branch, but its novelty is not established. No new theorem is claimed as independently reviewed or publication-cleared.
 
 Physical specimen validation, specimen-specific traction calibration and experimental coupling identification are explicitly out of scope under the project decision dated 2026-12-06. The oloid is a mathematical reference geometry. The present manuscript is a mathematical/computational research draft; it does not claim physical validation, an independently reviewed novel theorem or cryptographic security.
+
+
+## 12. Consolidated computational specification and reproducibility
+
+The canonical mathematical specification now consolidates the support geometry, frame convention, support-face classification, segment compatibility proof, matrix action, prescribed-path reversibility, contact-axis degree, reduced mass-model separation and the exact boundaries of the compliant and impact solvers [see the repository's complete mathematical reference]. A separate architecture document contains the model-dependency diagrams, while the computational reproducibility protocol fixes environment setup, canonical commands, run-configuration fields and required numerical reports.
+
+The implementation has been organized into two completion steps. Step 1 consolidates the mathematical and computational foundation, including the source/equation/test traceability and numerical remediation work. Step 2 consolidates the manuscript, diagrams, worked-example guide, reproducibility instructions and archive metadata. The implementation record explicitly separates these deliverables from the next verification phase. The author has requested that the full test suite, worked examples, package build, numerical benchmarks and final assessment be performed after the two implementation steps; consequently, this manuscript does not claim that those checks have been rerun on the final consolidated source snapshot.
+
+The software version in the current working tree is an unreleased development version, `0.2.0.dev0`. No release tag, DOI or archival publication is asserted. The historical `v0.1.0` tag must not be treated as containing later Alpha work.
+
+The research architecture diagrams make explicit that the reduced Lagrangian, supplied-wrench Newton–Euler evaluator, regularized compliant-contact ODE and frictionless instantaneous impact LCP are distinct mathematical models. In particular, the current software does not constitute a general rigid Coulomb hybrid solver. Physical specimen validation is explicitly out of scope. Independent mathematical review and novelty assessment remain external evidence tasks.
