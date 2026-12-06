@@ -219,7 +219,7 @@ The refreshed README and project checks were verified by GitHub Actions run 4760
 | Check | Result |
 |---|---|
 | Active branch | Alpha |
-| Repository branches | One: Alpha |
+| Maintained branches | `Alpha` and `Publication/Mathmatics-Foundation/v0.1.0` |
 | Automated test suite | 196 passed |
 | Python CI matrix | 3.10, 3.11, 3.12 and 3.13 passed |
 | Worked examples | 14 passed |
@@ -300,11 +300,11 @@ For the full environment, CI and traceability protocol, see [Computational Repro
 | Cryptographic primitive / hardness proof | Not established. |
 | Post-quantum security | Not established. |
 | Physical specimen validation | Explicitly out of scope. |
-| Annotated v0.1.0 tag created for the frozen publication snapshot; Zenodo deposit and DOI assignment remain separate owner actions. |
+| `v0.1.0` tag | To be retargeted to the final CI-verified commit on this publication branch. |
 
 ### Important release note
 
-The canonical publication branch is `Publication/Mathmatics-Foundation/v0.1.0`; `Alpha` remains the development branch. The `v0.1.0` tag is intended to identify the canonical publication branch snapshot. The existing tag currently peels to an earlier commit; it must be retargeted to the final publication commit only after the latest exact-head CI succeeds. Do not use the old tag target as the current publication snapshot.
+The canonical publication branch is `Publication/Mathmatics-Foundation/v0.1.0`; `Alpha` remains the development branch. The existing annotated `v0.1.0` tag currently peels to an earlier commit. After the final publication commit passes exact-head CI, retarget `v0.1.0` to that exact commit and verify the remote peeled SHA. Until then, use the branch SHA for all source-archive preparation.
 
 This is an independent research project in authorship and development, but its current mathematical contribution is an auditable synthesis, model-specific derivations, scoped propositions, reference implementation and reproducibility evidence. A generally novel theorem, independent novelty clearance, cryptographic hardness result and post-quantum security are not claimed. Zenodo is an archive/DOI service, not a substitute for peer review.
 
@@ -389,7 +389,7 @@ Physical-object testing, laboratory experiments, specimen characterization, mate
 
 ## Revised manuscript status
 
-The Vancouver-numbered manuscript, numbered bibliography, dedication/authorship note and upload checklist are maintained directly on the canonical publication branch. The release tag is to be aligned with this branch's final CI-verified commit. No Zenodo DOI is assigned to this revised snapshot yet; Zenodo should mint the identifier for the actual deposit.
+The Vancouver-numbered manuscript, numbered bibliography, dedication/authorship note and upload checklist are maintained directly on the canonical publication branch. The tag must be aligned with this branch's exact CI-verified commit. No Zenodo DOI is assigned to this snapshot yet; Zenodo should mint the identifier for the actual deposit.
 
 
 ## Copyright and reuse
