@@ -68,6 +68,6 @@ jobs:
       - name: Upload distributions as CI artifacts only
         uses: actions/upload-artifact@v4
         with:
-          name: sabnam-${{ github.ref_name }}-distributions
+          name: sabnam-distributions-${{ github.run_id }}
           path: dist/
           if-no-files-found: error
