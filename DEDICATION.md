@@ -10,3 +10,10 @@
 ## Authorship clarification
 
 This dedication is personal and does not confer authorship, research contribution, endorsement, affiliation, or responsibility for the research. **Sole author:** Md Safarujjaman. **ORCID:** 0009-0003-0132-332X.
+
+
+## A Dedication Beyond Equations
+
+*To Sabnam Sultana —*
+
+This work carries your name not because mathematics can measure what you mean to me, but because some inspirations are too meaningful to be confined to words. I chose to build something that seeks continuity, structure, and permanence—a work whose ideas may continue to move forward long after the moment of their beginning. If these pages preserve anything beyond equations and discoveries, let it be the quiet truth that you were part of the inspiration behind their creation. **The mathematics may describe motion through space and time; this dedication preserves the reason I chose to begin the journey.**
