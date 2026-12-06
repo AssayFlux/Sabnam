@@ -72,3 +72,51 @@ Therefore this report does not mark the full numerical-assessment gate as passed
 - Independent external numerical review: **NOT PERFORMED**.
 
 Physical specimen validation is explicitly out of scope.
+
+
+## 7. Deterministic benchmark campaign — exact artifact
+
+**Workflow run:** 47604057636  
+**Benchmark source commit:** `b44fa332cb845136e91bb081ca255430361e4256`  
+**Python:** 3.12.16  
+**Artifact:** `sabnam-v0.1.0-research-artifacts` (JSON plus generated SVG figures)
+
+### 7.1 SU(2) round-trip campaign
+
+Forty deterministic matrix round trips were evaluated at each of three angular-velocity scales ((10^{-6},1,10^6)). The worst Frobenius reconstruction error was (1.5100665727558131\times10^{-15}) at every scale. This is a floating-point inverse-consistency check for standard unitary conjugation, not cryptographic evidence.
+
+### 7.2 Inertia conditioning and scale covariance
+
+The public Newton–Euler path was tested on diagonal SPD tensors with condition numbers from (1) through (10^{12}). The selected aligned-axis angular-acceleration checks had zero observed relative error in binary64 for those diagonal cases.
+
+A rotated SPD family gave the following results:
+
+| Condition number | Relative error on smallest-eigenvalue axis |
+|---:|---:|
+| (10^2) | (4.7112\times10^{-14}) |
+| (10^4) | (4.9013\times10^{-10}) |
+| (10^6) | (4.9756\times10^{-5}) |
+| (10^8) | (4.6313\times10^{-2}) |
+
+The rotated family demonstrates growing numerical sensitivity as the condition number increases. The 4.63% relative error at (10^8) is an important limitation, not a pass. The test must not be generalized to arbitrary SPD matrices or interpreted as a universal conditioning threshold.
+
+For diagonal tensors scaled by (10^{-12},1,10^{12}), with torque scaled consistently, the expected angular acceleration (1/3) was reproduced with absolute error no greater than (5.56\times10^{-17}). This is a finite scale-covariance check.
+
+### 7.3 Smooth compliant-contact step refinement
+
+For the specified smooth always-active single-site spring-contact scenario, RK4 was run at (N=32,64,128). The final-state differences were:
+- (E_{32,64}=4.601374758445578\times10^{-13})
+- (E_{64,128}=2.865802013814608\times10^{-14})
+- observed diagnostic order (p=4.005054112926184)
+
+This is consistent with fourth-order behavior in this selected smooth regime. It is not a general convergence proof for nonsmooth contact onset, damping activation, arbitrary contact modes or stiff parameter ranges. The earlier benchmark configuration crossed a nonsmooth contact boundary and gave a low apparent order; that run was not used for the final classical-order diagnostic and remains visible in CI history.
+
+### 7.4 Frictionless impact checks
+
+The single-contact inelastic check used impulse (1), preimpact normal speed (-1), postimpact speed (0), and kinetic energy (0.5	o0).
+
+A three-candidate-contact LCP with restitution (e=0.2) produced impulses ((1.2,0,0)), postimpact normal speeds ((0.2,0.2,0.2)), complementarity product maximum (6.66\times10^{-17}), and kinetic energy (0.5	o0.02). The lexicographic solver selected one active impulse; the other candidate contacts are separating after the impulse. This is not evidence that all three contacts carry impulse, and it does not validate frictional or persistent contact.
+
+### 7.5 Overall benchmark conclusion
+
+The campaign now supplies reproducible numerical evidence across four families and machine-readable results. It also identifies a clear conditioning limitation for rotated high-condition-number inertia. The campaign remains a selected deterministic study, not a comprehensive numerical characterization. Broader randomized distributions, parameter sweeps, independent external solver comparisons and uncertainty/performance studies remain open.
