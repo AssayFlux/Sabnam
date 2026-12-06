@@ -23,6 +23,8 @@
 - [Mathematical proof audit](../research/MATHEMATICAL_PROOF_AUDIT.md)
 - [Literature and novelty audit](../research/LITERATURE_AND_NOVELTY_AUDIT.md)
 - [Publication readiness assessment](../research/PUBLICATION_READINESS_ASSESSMENT.md)
+- [Independent reviewer packet](../research/INDEPENDENT_REVIEW_PACKET.md)
+- [Independent review response log](../research/INDEPENDENT_REVIEW_RESPONSE_LOG.md)
 
 ## Current evidence
 
