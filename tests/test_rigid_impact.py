@@ -271,3 +271,118 @@ def test_large_separating_speed_does_not_mask_small_approaching_contact():
     )
     assert result.normal_impulses[0] == pytest.approx(1.5e-12, rel=1e-10)
     assert result.normal_impulses[1] == pytest.approx(0.0, abs=0.0)
+
+
+def test_randomized_multi_contact_impacts_match_independent_small_lcp_oracle():
+    import itertools
+    import math
+    import random
+
+    def dot3(a, b):
+        return sum(x*y for x, y in zip(a, b))
+
+    def cross3(a, b):
+        return (a[1]*b[2]-a[2]*b[1],
+                a[2]*b[0]-a[0]*b[2],
+                a[0]*b[1]-a[1]*b[0])
+
+    def gaussian_solve(matrix, rhs):
+        # Separate test-only Gauss-Jordan implementation; no production solver
+        # routines or Delassus assembly helpers are used by this oracle.
+        n = len(rhs)
+        a = [list(map(float, matrix[i])) + [float(rhs[i])] for i in range(n)]
+        for col in range(n):
+            pivot = max(range(col, n), key=lambda row: abs(a[row][col]))
+            if abs(a[pivot][col]) < 1e-12:
+                return None
+            a[col], a[pivot] = a[pivot], a[col]
+            divisor = a[col][col]
+            a[col] = [value/divisor for value in a[col]]
+            for row in range(n):
+                if row == col:
+                    continue
+                factor = a[row][col]
+                a[row] = [x-factor*y for x, y in zip(a[row], a[col])]
+        return tuple(a[i][-1] for i in range(n))
+
+    def reference_lcp(matrix, q):
+        n = len(q)
+        tolerance = 2e-8
+        for size in range(n+1):
+            for active in itertools.combinations(range(n), size):
+                impulses = [0.0]*n
+                if active:
+                    sub = [[matrix[i][j] for j in active] for i in active]
+                    values = gaussian_solve(sub, [-q[i] for i in active])
+                    if values is None or any(value < -tolerance for value in values):
+                        continue
+                    for index, value in zip(active, values):
+                        impulses[index] = max(0.0, value)
+                residual = [q[i]+sum(matrix[i][j]*impulses[j] for j in range(n))
+                            for i in range(n)]
+                if (all(value >= -tolerance for value in residual)
+                        and all(abs(impulses[i]*residual[i]) <= tolerance
+                                for i in range(n))):
+                    return tuple(impulses)
+        raise AssertionError("independent oracle found no feasible LCP active set")
+
+    rng = random.Random(20261208)
+    inertia = ((1.1, 0.0, 0.0), (0.0, 1.4, 0.0), (0.0, 0.0, 1.8))
+    inverse_diagonal = (1/1.1, 1/1.4, 1/1.8)
+    mass = 1.7
+    for _ in range(60):
+        points = []
+        normals = []
+        contacts = []
+        for _contact in range(3):
+            point = tuple(1.4*rng.random()-0.7 for _ in range(3))
+            raw = tuple(2*rng.random()-1 for _ in range(3))
+            length = math.sqrt(dot3(raw, raw))
+            normal = tuple(value/length for value in raw)
+            points.append(point)
+            normals.append(normal)
+            contacts.append(ImpactContact(point, normal))
+
+        velocity = tuple(2*rng.random()-1 for _ in range(3))
+        omega = tuple(2*rng.random()-1 for _ in range(3))
+        restitution = 0.15 + 0.7*rng.random()
+        rows = []
+        pre = []
+        for point, normal in zip(points, normals):
+            lever_normal = cross3(point, normal)
+            rows.append((normal, lever_normal))
+            spin_velocity = cross3(omega, point)
+            pre.append(dot3(normal, tuple(velocity[i]+spin_velocity[i] for i in range(3))))
+
+        matrix = []
+        for i in range(3):
+            row = []
+            for j in range(3):
+                translational = dot3(normals[i], normals[j])/mass
+                rotational = sum(rows[i][1][k]*inverse_diagonal[k]*rows[j][1][k]
+                                 for k in range(3))
+                row.append(translational+rotational)
+            matrix.append(row)
+        q = tuple((1.0+restitution)*value for value in pre)
+        expected = reference_lcp(matrix, q)
+
+        result = resolve_frictionless_simultaneous_impact(
+            RigidBodyState((0, 0, 0), Q, velocity, omega),
+            mass=mass, inertia_body=inertia, contacts=contacts,
+            restitution=restitution, tolerance=1e-10,
+        )
+        assert result.normal_impulses == pytest.approx(expected, rel=2e-7, abs=2e-8)
+        assert all(value >= -2e-8 for value in result.normal_impulses)
+        residual = [q[i]+sum(matrix[i][j]*result.normal_impulses[j]
+                             for j in range(3)) for i in range(3)]
+        assert all(value >= -2e-8 for value in residual)
+        assert all(abs(result.normal_impulses[i]*residual[i]) <= 2e-8
+                   for i in range(3))
+        assert result.kinetic_energy_after <= result.kinetic_energy_before*(1+2e-8)
+
+
+def test_active_set_linear_solver_classifies_near_rank_deficiency():
+    from sabnam.rigid_impact import _solve_linear
+
+    with pytest.raises(ArithmeticError, match="rank-deficient"):
+        _solve_linear(((1.0, 1.0), (1.0, 1.0+1e-15)), (1.0, 1.0))
