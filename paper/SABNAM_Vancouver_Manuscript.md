@@ -3,7 +3,7 @@
 **Author:** Md Safarujjaman  
 **ORCID:** https://orcid.org/0009-0003-0132-332X  
 **Project:** SABNAM — Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
-**Version:** v0.1.1 remediation candidate (unreleased; based on frozen v0.1.0 software baseline)  
+**Version:** v0.1.0 remediation candidate (unreleased; based on frozen v0.1.0 software baseline)  
 **Document type:** Research preprint / mathematical and computational thesis-style paper  
 **Review status:** Not peer reviewed; independent mathematical novelty review not completed  
 **Archive DOI:** To be assigned by Zenodo to the exact deposited record
