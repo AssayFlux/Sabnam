@@ -1,5 +1,7 @@
 # SABNAM — Completion Dossier and Eight-Gate Research Programme
 
+> **Historical research specification — superseded for active planning on 2026-12-06.** This document contains former physical/specimen validation gates. They are retired and explicitly out of scope. The active requirements are in [COMPUTATIONAL_ONLY_SCOPE.md](COMPUTATIONAL_ONLY_SCOPE.md) and [ROADMAP.md](../ROADMAP.md). Retain this dossier only as historical record; do not use it to block current completion.
+
 **Author:** Md Safarujjaman  
 **Project:** Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
 **Branch:** Alpha  
