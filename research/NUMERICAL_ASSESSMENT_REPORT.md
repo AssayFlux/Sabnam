@@ -133,9 +133,9 @@ A second compliant-contact campaign compared RK4 against the exact solution of t
 
 The near-identical dimensionless results are expected because duration is scaled inversely with the natural frequency, holding the nondimensional phase fixed. This is a controlled consistency test of the linear active-spring equation and classical RK4 in a smooth regime. It does not characterize nonsmooth contact onset, damping activation, high-frequency contact networks, or arbitrary multi-contact stiffness matrices.
 
-**Benchmark source:** `benchmarks/run_benchmarks.py`; Final candidate CI run 47605682878, source commit `772da711cb531d07f88962d794380bfb4497400b`.
+**Benchmark source:** `benchmarks/run_benchmarks.py`; Final candidate CI run 47605894403, source commit `2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23`.
 
 
 ## 8. Final v0.1.0 exact-head provenance
 
-The expanded benchmark campaign, including the analytic three-stiffness sweep, was rerun on exact Alpha commit 772da711cb531d07f88962d794380bfb4497400b in GitHub Actions run 47605682878. The Python 3.12 job passed all 196 tests, all 14 examples, benchmark execution, figure generation, package build and Twine validation. The final research artifact is 15969495972; the distribution artifact is 15969485947. The final test/build report is research/TEST_EXECUTION_REPORT.md.
+The expanded benchmark campaign, including the analytic three-stiffness sweep, was rerun on exact Alpha commit 772da711cb531d07f88962d794380bfb4497400b in GitHub Actions run 47605682878. The Python 3.12 job passed all 196 tests, all 14 examples, benchmark execution, figure generation, package build and Twine validation. The final research artifact is 15969017279; the distribution artifact is 15968918133. The final test/build report is research/TEST_EXECUTION_REPORT.md.
