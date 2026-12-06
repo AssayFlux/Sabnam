@@ -61,7 +61,7 @@ These runs verify only the stated pre-synchronization commit SHAs. The final doc
 
 ## Cross-branch consolidation and final retag boundary — 2026-12-06
 
-The owner retagged `v0.1.0` to the pre-audit commit `f2ba7b93aac572b023481cbc12bd0f2152771f59`. The former `Publication/Mathmatics-Foundation/v0.1.1` branch contained 18 commits and material manuscript, bibliography, package and Zenodo metadata changes. Those files were recovered into the canonical v0.1.0 branch and normalized. The publication branch has since advanced beyond the old tested snapshots recorded above. None of the historical CI runs in this report verifies the current consolidated head. A new exact-head CI run is mandatory before the owner creates the final annotated v0.1.0 tag. The old tag must be deleted/recreated by the owner after CI; do not infer current CI success from historical run IDs.
+The owner retagged `v0.1.0` to the pre-audit commit `f2ba7b93aac572b023481cbc12bd0f2152771f59`. The former `Publication/Mathmatics-Foundation/v0.1.0` branch contained 18 commits and material manuscript, bibliography, package and Zenodo metadata changes. Those files were recovered into the canonical v0.1.0 branch and normalized. The publication branch has since advanced beyond the old tested snapshots recorded above. None of the historical CI runs in this report verifies the current consolidated head. A new exact-head CI run is mandatory before the owner creates the final annotated v0.1.0 tag. The old tag must be deleted/recreated by the owner after CI; do not infer current CI success from historical run IDs.
 
 
 ## Consolidated v0.1.0 publication head — exact CI verification — 2026-12-06
@@ -83,12 +83,12 @@ The tag object is annotated but unsigned; GitHub reports `verification.verified=
 
 ## Post-tag remediation boundary
 
-The branch `Publication/Mathmatics-Foundation/v0.1.1` was created from the verified tag target for citation and dedication corrections. It requires its own exact-head workflow result. No CI claim for that branch is made in this report until the run is observed.
+The branch `Publication/Mathmatics-Foundation/v0.1.0` was created from the verified tag target for citation and dedication corrections. It requires its own exact-head workflow result. No CI claim for that branch is made in this report until the run is observed.
 
 
-## v0.1.1 candidate exact-head CI — 2026-12-06
+## v0.1.0 candidate exact-head CI — 2026-12-06
 
-**Candidate branch:** `Publication/Mathmatics-Foundation/v0.1.1`  
+**Candidate branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
 **Exact tested commit:** `5486e995865a86fce71e13e81f2b7803ec0a4247`  
 **Workflow run:** [47629430706](https://github.com/AssayFlux/Sabnam/actions/runs/47629430706)  
 **Overall result:** success.
