@@ -58,3 +58,15 @@ For each ID, a reviewer should mark: correct; correct with missing hypotheses; i
 - `LITERATURE_AND_NOVELTY_AUDIT.md`
 - `NUMERICAL_ASSESSMENT_REPORT.md`
 - `IMPLEMENTATION_TRACEABILITY.md`
+
+## Cryptographic potential claim boundary — 2026-12-06
+
+| ID | Claim | Current status | Evidence / required next step |
+|---|---|---|---|
+| C-SEC-01 | SABNAM v0.1.0 is a cryptographic primitive | Not established; explicitly not claimed | No primitive definition, security game, finite encoding or parameter set |
+| C-SEC-02 | Current SU(2) conjugation is one-way | False when the propagator is known | Proposition in `research/CRYPTOGRAPHIC_POTENTIAL_ASSESSMENT.md` gives the explicit inverse |
+| C-SEC-03 | Geometry/nonlinearity/numerical cost implies hardness | Not established | Must define a finite computational problem and analyze classical/quantum attacks |
+| C-SEC-04 | SABNAM is a potential research substrate for future security work | Conditional research proposition, not a security theorem | Requires finite path problem, adversarial game, reductions, attack baselines and independent cryptographic review |
+| C-SEC-05 | SABNAM is post-quantum secure | Not established; must not be claimed | No quantum security reduction or independent cryptanalysis |
+
+The existence of a research direction is not evidence that a proposed primitive will survive cryptanalysis. The falsification gates and stop conditions are maintained in the cryptographic potential assessment.

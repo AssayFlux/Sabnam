@@ -1,10 +1,11 @@
 cff-version: 1.2.0
-message: "If you use SABNAM, please cite the archived version and its DOI when available."
+message: "If you use SABNAM, cite the software archive DOI listed below."
 title: "SABNAM: Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics"
 type: software
 authors:
   - family-names: Safarujjaman
     given-names: Md
+    orcid: "https://orcid.org/0009-0003-0132-332X"
 version: 0.1.0
 abstract: >-
   SABNAM is mathematical and computational research software by Md Safarujjaman.
@@ -31,3 +32,7 @@ keywords:
   - mathematical research software
 license: "LicenseRef-All-Rights-Reserved"
 repository-code: "https://github.com/AssayFlux/Sabnam"
+
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24885770"

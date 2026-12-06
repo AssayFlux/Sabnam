@@ -1,46 +1,38 @@
 # SABNAM paper workspace
 
-**Target software version:** 0.1.0 candidate  
-**Branch:** Alpha  
-**Publication status:** research-software manuscript draft; not peer reviewed
+**Version:** 0.1.0 Mathematics Foundation  
+**Frozen publication branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
+**Revision branch:** `Publication/Mathmatics-Foundation/v0.1.0-Revision`  
+**Development branch:** `Alpha`  
+**Software archive DOI:** [10.5281/zenodo.24885770](https://doi.org/10.5281/zenodo.24885770)  
+**Author ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X)  
+**Publication status:** expanded research manuscript; not peer reviewed
 
-## Main manuscript and source documents
+## Main manuscript and research documents
 
-- [SABNAM mathematical manuscript draft](SABNAM_mathematical_manuscript_draft.md)
+- [SABNAM mathematical manuscript](SABNAM_mathematical_manuscript_draft.md)
 - [v0.1.0 software research note](SABNAM_v0.1.0_software_note.md)
 - [Results and tables](RESULTS_AND_TABLES.md)
 - [Reproducibility statement](REPRODUCIBILITY_STATEMENT.md)
 - [Figure catalog](FIGURE_CATALOG.md)
-- [Publication readiness checklist](PUBLICATION_READINESS_CHECKLIST.md)
 - [Bibliography](references.bib)
-- [Generated support-face figure](figures/generated/figure_01_support_face_modes.svg)
-- [Generated segment-twist figure](figures/generated/figure_02_segment_twist.svg)
-- [Generated compliant-refinement figure](figures/generated/figure_03_compliant_refinement.svg)
-- [Figure provenance manifest](figures/generated/figure_manifest.json)
 - [Complete mathematical reference](../research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md)
+- [Proof and claim register](../research/PROOF_AND_CLAIM_REGISTER_v0.1.0.md)
 - [Test execution report](../research/TEST_EXECUTION_REPORT.md)
 - [Numerical assessment report](../research/NUMERICAL_ASSESSMENT_REPORT.md)
-- [Mathematical proof audit](../research/MATHEMATICAL_PROOF_AUDIT.md)
-- [Literature and novelty audit](../research/LITERATURE_AND_NOVELTY_AUDIT.md)
 - [Publication readiness assessment](../research/PUBLICATION_READINESS_ASSESSMENT.md)
-- [Independent reviewer packet](../research/INDEPENDENT_REVIEW_PACKET.md)
-- [Independent review response log](../research/INDEPENDENT_REVIEW_RESPONSE_LOG.md)
+- [Cryptographic potential assessment](../research/CRYPTOGRAPHIC_POTENTIAL_ASSESSMENT.md)
 
-## Current evidence
+## Release provenance
 
-The v0.1.0 candidate implementation snapshot 2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23 passed GitHub Actions run 47605894403 on Python 3.10–3.13. Python 3.12 passed 196 tests, all 14 worked examples, the numerical benchmark campaign, SVG generation, source/wheel builds and Twine validation. The benchmark JSON and generated figures are archived in artifact 15969017279; the built source distribution and wheel are archived in artifact 15968918133.
+The frozen publication snapshot is commit `59a2e07c6b22a02a5d55f60936d33aa5e56b5143`. The publication freeze workflow created the annotated `v0.1.0` tag after the validation job (run 47608596769). The historical pre-foundation commit remains preserved on `Archive/pre-foundation-v0.1.0`. The revision branch contains later manuscript/documentation changes and must receive its own exact-head CI before it is treated as a new frozen snapshot.
 
-The numerical study includes a fourth-order diagnostic for one smooth compliant-contact trajectory, a three-stiffness analytic RK4 sweep, and a rotated high-condition-number inertia accuracy loss. The paper explicitly limits these results to the tested parameter families.
+The earlier exact-source CI evidence includes 196 tests, 14 examples, Python 3.10–3.13, benchmark/figure generation, package build and Twine validation. Always cite the exact commit/run pair from `research/TEST_EXECUTION_REPORT.md`; do not transfer a successful run's status to a later commit.
 
-## Publication boundary
+## Scholarly and security boundary
 
-The manuscript is a mathematical/computational research-software study, not a peer-reviewed original-theory paper. No generally new theorem has been established. SU(2)/Pauli/adjoint action, spatial twists and circle-map degree are established mathematics. The compliant ODE theorem is model-specific; the impact solver is finite-contact and frictionless. No cryptographic security claim is asserted. Physical specimen validation is explicitly out of scope.
+This is a mathematical/computational research-software manuscript, not an independently reviewed original-theory paper. The manuscript distinguishes established mathematics, model-specific propositions, numerical observations and open questions. No generally novel theorem has passed independent review.
 
-A historical Git tag v0.1.0 points to an earlier source snapshot. The current candidate has not been tagged or published; no DOI or journal submission exists. Independent mathematical proof review and novelty assessment remain external requirements.
+The current SU(2) conjugation transport is efficiently reversible when its propagator is known. SABNAM is a potential research substrate for future computational-security investigation only; no primitive, hardness reduction, cryptanalysis result or post-quantum security claim is established. Physical specimen validation remains explicitly out of scope.
 
-
-## v0.1.0 Mathematics Foundation publication update — 2026-12-06
-
-The publication snapshot is maintained on `Publication/Mathmatics-Foundation/v0.1.0`; ongoing development remains on `Alpha`. The historical annotated `v0.1.0` tag targets commit `8795a5b1773968602f841c20062b2003764667de`, preserved on `Archive/pre-foundation-v0.1.0`. The new tag must be created on the final frozen publication commit after exact-head CI; the current connected GitHub tools cannot retarget annotated tags. The branch's full CI run 47608136308 passed on Python 3.10–3.13; Python 3.12 recorded 196 passing tests, all 14 examples, benchmark and figure generation, distribution build and Twine validation. See `research/TEST_EXECUTION_REPORT.md` for exact provenance.
-
-v0.1.0 is the Mathematics Foundation, not a cryptographic product. The work is independent in authorship and development, while its mathematical ingredients are classified honestly as established theory, model-specific derivations, numerical evidence or open questions. No generally novel theorem, independent peer-review approval, hardness proof or post-quantum security claim is asserted. External proof and novelty review remain requested future gates; Zenodo is archival DOI infrastructure, not peer review.
+Zenodo archiving and DOI assignment are separate from peer review. The supplied software archive DOI is 10.5281/zenodo.24885770. Confirm its Zenodo record metadata and files before attributing it to a particular release snapshot. Zenodo archiving and DOI assignment are separate from peer review.

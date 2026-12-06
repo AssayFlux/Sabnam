@@ -20,3 +20,15 @@ Publication-branch CI run `47608136308` passed all four jobs on commit `475a5e23
 ## Latest exact publication-head CI — 2026-12-06
 
 Commit `c814603d670fd50b26451609935e9e3366b1fb05` passed GitHub Actions run [47608410089](https://github.com/AssayFlux/Sabnam/actions/runs/47608410089): Python 3.10, 3.11, 3.12 and 3.13 all succeeded. The Python 3.12 log confirms 196 tests passed, all 14 examples, benchmark/figure generation, distribution build and Twine validation. Research artifact `15970221120`; distribution artifact `15969763172`. This is the exact verified source-and-documentation snapshot before this report synchronization commit. Any later commit must be checked by its own CI run before tag freeze.
+
+## Frozen v0.1.0 tag verification — 2026-12-06
+
+The publication freeze workflow run [47608596769](https://github.com/AssayFlux/Sabnam/actions/runs/47608596769) completed successfully. All four Python matrix jobs (3.10, 3.11, 3.12, 3.13) succeeded. The Python 3.12 job ran tests, worked examples, numerical benchmarks, SVG figure generation, distribution build and Twine validation. The dedicated tag job also succeeded after verifying the archival branch. The frozen publication commit is `59a2e07c6b22a02a5d55f60936d33aa5e56b5143`; the annotated `v0.1.0` tag is intended to identify this immutable snapshot. Confirm the remote peeled tag target with `git ls-remote` before using it in a citation or archive deposit.
+
+The later revision branch `Publication/Mathmatics-Foundation/v0.1.0-Revision` contains documentation and manuscript changes after the frozen tag. These changes are not covered by run 47608596769. A fresh exact-head CI run is required for the revision branch before treating it as a revised publication snapshot.
+
+## Revision-branch exact-head CI — 2026-12-06
+
+The revised publication branch head `1be93e8d6fac4743a1d45c9c34d841c4fff21a34` passed GitHub Actions run [47610111201](https://github.com/AssayFlux/Sabnam/actions/runs/47610111201). All four Python jobs (3.10, 3.11, 3.12, 3.13) completed successfully. The Python 3.12 job passed tests and all configured worked examples, ran the deterministic benchmark campaign and figure generation, built the source distribution and wheel, and passed Twine validation. Artifacts: research `15970912962`; distributions `15971036305`.
+
+This CI result verifies the exact revision-branch source and documentation snapshot at the SHA above. It does not change the frozen `v0.1.0` tag at commit `59a2e07c6b22a02a5d55f60936d33aa5e56b5143`, and it does not constitute external mathematical, novelty or cryptographic review.

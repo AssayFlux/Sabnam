@@ -10,7 +10,7 @@
 
 *An animated project identity asset. The mathematical diagrams and equations below define the actual research models.*
 
-**Author:** Md Safarujjaman · **Research namespace:** AssayFlux · **Development branch:** Alpha · **Publication snapshot:** `Publication/Mathmatics-Foundation/v0.1.0` · **Version:** 0.1.0
+**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Software archive DOI:** [10.5281/zenodo.24885770](https://doi.org/10.5281/zenodo.24885770) · **Research namespace:** AssayFlux · **Development branch:** Alpha · **Frozen snapshot:** `v0.1.0` · **Revision candidate:** `Publication/Mathmatics-Foundation/v0.1.0-Release-Candidate`
 
 [Repository](https://github.com/AssayFlux/Sabnam) · [Roadmap](ROADMAP.md) · [Mathematical reference](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md) · [Research paper draft](paper/SABNAM_mathematical_manuscript_draft.md) · [Publication assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)
 
@@ -33,7 +33,8 @@ The project deliberately separates mathematical definitions, derivations, comput
 | Repository | AssayFlux/Sabnam |
 | Development branch | Alpha (ongoing research) |
 | Publication snapshot branch | `Publication/Mathmatics-Foundation/v0.1.0` |
-| Release version | `v0.1.0` — Mathematics Foundation snapshot; final tag operation pending |
+| Frozen release | `v0.1.0` — immutable Mathematics Foundation snapshot at `59a2e07c6b22a02a5d55f60936d33aa5e56b5143` |
+| Revised candidate | `Publication/Mathmatics-Foundation/v0.1.0-Release-Candidate` — post-freeze documentation/manuscript revision; requires its own CI and release tag |
 | Software candidate | 0.1.0 |
 | Main language | Python |
 | Supported Python versions | 3.10–3.13 |
@@ -299,11 +300,11 @@ For the full environment, CI and traceability protocol, see [Computational Repro
 | Cryptographic primitive / hardness proof | Not established. |
 | Post-quantum security | Not established. |
 | Physical specimen validation | Explicitly out of scope. |
-| Public v0.1.0 release / Zenodo DOI | Not completed for the current source snapshot. |
+| Annotated v0.1.0 tag created for the frozen publication snapshot; Zenodo deposit and DOI assignment remain separate owner actions. |
 
 ### Important release note
 
-The publication branch is `Publication/Mathmatics-Foundation/v0.1.0` (Git ref names cannot contain spaces; the hyphen preserves the requested wording). The existing annotated `v0.1.0` tag points to historical commit `8795a5b1773968602f841c20062b2003764667de`, now preserved on `Archive/pre-foundation-v0.1.0`. The old annotated tag target is preserved on `Archive/pre-foundation-v0.1.0`. A guarded publication-workflow job is being added to create the replacement annotated `v0.1.0` tag only on the designated freeze commit and only after the complete Python test matrix passes; it first verifies the archival branch still points to the historical target. The tag must not move on later commits.
+The frozen publication branch is `Publication/Mathmatics-Foundation/v0.1.0` (Git ref names cannot contain spaces; the hyphen preserves the requested wording). The annotated `v0.1.0` tag was created by successful publication freeze workflow run [47608596769](https://github.com/AssayFlux/Sabnam/actions/runs/47608596769) for commit `59a2e07c6b22a02a5d55f60936d33aa5e56b5143`. The historical pre-foundation commit `8795a5b1773968602f841c20062b2003764667de` remains preserved on `Archive/pre-foundation-v0.1.0`. The revision branch `Publication/Mathmatics-Foundation/v0.1.0-Revision` contains post-freeze manuscript and documentation work and is not covered by the v0.1.0 tag or its earlier CI. The tag is immutable; verify its remote peeled target before using it for a release archive.
 
 This is an independent research project in authorship and development, but its current mathematical contribution is an auditable synthesis, model-specific derivations, scoped propositions, reference implementation and reproducibility evidence. A generally novel theorem, independent novelty clearance, cryptographic hardness result and post-quantum security are not claimed. Zenodo is an archive/DOI service, not a substitute for peer review.
 
@@ -372,9 +373,11 @@ Publication-branch CI run `47608136308` passed all four jobs on commit `475a5e23
 **Result:** all four Python jobs (3.10, 3.11, 3.12, 3.13) succeeded. Python 3.12 recorded **196 tests passed**, all 14 standalone examples, deterministic benchmark execution, three SVG figure generation, source distribution/wheel build and Twine validation. Research artifact ID `15970546256`; distribution artifact ID `15970101898`. These results are tied to this exact SHA and do not constitute external mathematical review.
 
 
-**Latest exact-head CI:** commit `c814603d670fd50b26451609935e9e3366b1fb05`, run [47608410089](https://github.com/AssayFlux/Sabnam/actions/runs/47608410089), all four Python jobs passed; 196 tests, 14 examples, benchmark/figures, build and Twine checks passed. The final annotated tag operation, Zenodo deposit and independent review remain outstanding.
+**Latest exact-head CI:** commit `c814603d670fd50b26451609935e9e3366b1fb05`, run [47608410089](https://github.com/AssayFlux/Sabnam/actions/runs/47608410089), all four Python jobs passed; 196 tests, 14 examples, benchmark/figures, build and Twine checks passed. The annotated v0.1.0 tag exists for the frozen publication commit. Zenodo deposit and independent mathematical/novelty review remain outstanding.
 
 
-## Copyright and permissions
+## Citation and persistent identifiers
 
-Copyright © 2026 Md Safarujjaman. All rights reserved. Public visibility permits reading and inspection only; copying, modification, redistribution, derivative publication and commercial exploitation of protected project material require prior written permission, subject to applicable statutory exceptions. See [LICENSE](LICENSE). This is source-available, not open-source software.
+- **Software archive DOI:** [10.5281/zenodo.24885770](https://doi.org/10.5281/zenodo.24885770)
+- **Author ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X)
+- Cite the archived version using the DOI above. The frozen Git tag `v0.1.0` and the revised release-candidate branch are distinct source snapshots; do not attribute later revision commits to the frozen tag.
