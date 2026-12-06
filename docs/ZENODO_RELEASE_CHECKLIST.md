@@ -38,7 +38,7 @@ Let Zenodo mint the DOI for this new deposit. The identifier `10.5281/zenodo.248
 
 ## Mandatory pre-publication gates
 
-- [ ] Fresh exact-head CI passes after the consistency commit (all Python matrix jobs; build/Twine/artifacts in the designated job).
+- [ ] Before release, verify the latest successful exact-head CI run for the publication branch and inspect its Python 3.12 benchmark/build/Twine artifacts.
 - [ ] Inspect source archive contents and SHA-256 manifest.
 - [ ] Generate and inspect a real PDF; verify equations, fonts, figure placement, references and page breaks.
 - [ ] Ensure manuscript references and Vancouver bibliography match exactly.

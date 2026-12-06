@@ -2,7 +2,7 @@
 
 ## Decision
 
-**Status: publication candidate; not yet ready to press Publish on Zenodo.** The mathematical/computational scope is documented and the repository has a Vancouver manuscript, bibliography, figures, software package, tests and prior CI evidence. This consistency update addresses metadata and documentation drift. The resulting commit must pass fresh exact-head CI and the manuscript still needs a visually inspected typeset PDF before a paper deposit.
+**Status: software-archive candidate.** The software source, research documents, bibliography, figures, tests, examples, rights notice and Zenodo metadata are maintained on the publication branch. Before deposit, the owner must verify exact-head CI, prepare the source archive/checksum and confirm the custom Rights field in Zenodo. A separate paper deposit is not ready until a real typeset PDF is visually inspected.
 
 ## Repository state at audit start
 
@@ -53,13 +53,13 @@ The repository did not contain a verified final PDF at audit start. Do not uploa
 
 ## Historical tag safety
 
-The annotated `v0.1.0` tag is historical and points to an earlier snapshot. Do not force-update, delete or recreate it. The revised manuscript and current publication branch are later content. If a new version is to be frozen, choose a new version identifier after exact-head CI and version review; this audit does not move tags.
+The existing `v0.1.0` tag is an obsolete earlier snapshot. The owner will delete all existing tags locally and remotely, then create a fresh `v0.1.0` tag on the exact final publication-branch commit after exact-head CI. Do not tag Alpha.
 
 ## Outstanding gates
 
 1. Complete the current documentation/metadata update on both existing branches.
 2. Confirm both branch heads and ensure only the two intended branches remain.
-3. Run fresh exact-head CI on the publication branch; verify all matrix jobs and Python 3.12 build/Twine/artifact jobs.
+3. Verify that the latest successful exact-head CI run matches the final publication-branch SHA; inspect all matrix jobs and Python 3.12 build/Twine/artifact jobs.
 4. Inspect generated benchmark/figure artifacts and record exact provenance.
 5. Verify Vancouver in-text citations against the numbered reference list and primary-source bibliographic details.
 6. Generate a real typeset PDF and inspect equations, symbols, figures, captions, fonts and page breaks.
