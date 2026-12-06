@@ -8,9 +8,9 @@
 **Research group / repository namespace:** AssayFlux  
 **Repository:** https://github.com/AssayFlux/Sabnam  
 **Working branch:** Alpha  
-**Software version:** 0.2.0.dev0 (unreleased Alpha development snapshot)  
+**Software version:** 0.1.0 (release candidate; not tagged or published)  
 **Document type:** Scientific project paper and software reference  
-**Research status:** Mathematical and computational reference framework; Steps 1 and 2 implementation artifacts consolidated for the subsequent test and assessment phase; physical specimen validation is explicitly out of scope; mathematical novelty and cryptographic security are not established.
+**Research status:** Mathematical and computational reference framework; test matrix and benchmark campaign executed; internal proof and novelty audit completed; external independent review remains outstanding; physical specimen validation is explicitly out of scope; mathematical novelty and cryptographic security are not established.
 
 **Canonical execution plan:** [Two-Step Computational Research Roadmap](ROADMAP.md)  
 **Active scope:** Mathematical and computational research only.  
