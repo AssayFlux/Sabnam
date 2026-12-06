@@ -148,3 +148,29 @@ def test_impact_is_covariant_under_mass_inertia_scaling():
         assert scaled.state_after.angular_velocity_body == pytest.approx(
             base.state_after.angular_velocity_body, abs=2e-9,
         )
+
+
+def test_impact_solver_preserves_relative_tolerance_at_tiny_speeds():
+    initial = RigidBodyState((0, 0, 0), Q, (0, 0, -1e-12), (0, 0, 0))
+    result = resolve_frictionless_simultaneous_impact(
+        initial, mass=1e-6, inertia_body=I3,
+        contacts=[ImpactContact((0, 0, 0), (0, 0, 1))],
+        restitution=0.5,
+    )
+    assert result.normal_impulses == pytest.approx((1.5e-18,), rel=1e-10)
+    assert result.state_after.linear_velocity[2] == pytest.approx(5e-13, rel=1e-10)
+    assert result.kinetic_energy_after <= result.kinetic_energy_before
+
+
+def test_impact_energy_guard_is_relative_at_tiny_energy(monkeypatch):
+    import sabnam.rigid_impact as impact
+
+    values = iter((1e-24, 2e-24))
+    monkeypatch.setattr(impact, "_energy", lambda *args: next(values))
+    initial = RigidBodyState((0, 0, 0), Q, (0, 0, -1e-12), (0, 0, 0))
+    with pytest.raises(RuntimeError, match="non-increase of kinetic energy"):
+        resolve_frictionless_simultaneous_impact(
+            initial, mass=1e-6, inertia_body=I3,
+            contacts=[ImpactContact((0, 0, 0), (0, 0, 1))],
+            restitution=0.5,
+        )
