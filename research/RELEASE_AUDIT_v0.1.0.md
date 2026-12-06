@@ -156,3 +156,31 @@ The Alpha source now includes published contact-curve reproduction tests, both-c
 The latest completed full CI run for the mechanics code, commit d0e3e3a02ad19429232b4431ec9b374a4fd6a520, passed 109 tests on Python 3.10–3.13, ran all worked examples, built distributions on Python 3.12 and passed Twine validation. Later changes are documentation-only; the current Alpha head's own workflow must pass before any release snapshot is considered.
 
 This evidence supports software consistency and published-geometry reproduction. It does not complete the hybrid unilateral contact/impact solver, full-cycle ENOC waveform comparison, independent experimental validation, mathematical novelty review or cryptographic security gates. The historical v0.1.0 tag remains an older source snapshot and must not be represented as containing the current Alpha work.
+
+
+
+## 8. v0.1.0 candidate verification addendum — 2026-12-06
+
+**Tested implementation commit:** b44fa332cb845136e91bb081ca255430361e4256  
+**CI run:** 47604057636  
+**CI result:** all four Python jobs passed.
+
+- Python 3.12: 196 tests passed.
+- All 14 standalone examples passed.
+- Deterministic numerical benchmark campaign executed.
+- Three SVG figures and figure manifest generated from the benchmark result.
+- Source distribution and wheel built as sabnam-0.1.0.tar.gz and sabnam-0.1.0-py3-none-any.whl.
+- Twine checks passed for both distributions.
+- CI artifact: sabnam-v0.1.0-research-artifacts.
+
+The benchmark results are documented in research/NUMERICAL_ASSESSMENT_REPORT.md. In particular, the smooth finite-site contact refinement case gives an observed diagnostic order of approximately 4.005, while the rotated SPD inertia family shows a relative error of approximately 4.63% at condition number 1e8. The latter is a numerical limitation that must remain visible in release notes.
+
+## 9. Final release blockers and integrity
+
+1. The historical Git tag v0.1.0 points to an earlier source snapshot. Do not overwrite or force-move it silently. The current Alpha candidate is versioned 0.1.0 in package metadata, but a matching immutable tag/release requires an explicit resolution of that tag collision.
+2. The exact final documentation snapshot must pass CI after all report/manuscript updates.
+3. Independent mathematical proof review and novelty assessment have not been obtained. The internal proof audit does not replace them.
+4. The release should be described as research software, not a newly established mathematical discipline or original-theory result.
+5. No PyPI publication, GitHub Release or Zenodo DOI has been created.
+
+Physical specimen validation remains explicitly out of scope. Cryptographic hardness and post-quantum security are not established.
