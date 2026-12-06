@@ -71,3 +71,8 @@ The deterministic campaign ran on Python 3.12.16 at source commit `1a0c6f761fafc
 The rotated SPD result at condition number (10^8) shows a meaningful loss of accuracy and must be discussed as a limitation. The compliant order estimate applies only to the smooth selected scenario. The three-contact LCP example has three candidate contacts but the lexicographic solution activates one impulse; the other contacts are separating afterward. These data do not validate general rigid Coulomb contact or all contact configurations.
 
 See `../research/NUMERICAL_ASSESSMENT_REPORT.md` for full rows, equations and limitations.
+
+
+### Analytic compliant-contact stiffness sweep
+
+The additional exact-reference campaign uses a single always-active linear spring with stiffness (k=10^2,10^3,10^4), dimensionless phase one radian and RK4 step counts (N=8,16,32). For each stiffness the dimensionless final-state errors were approximately (4.0684\times10^{-8}), (2.5430\times10^{-9}), and (1.5894\times10^{-10}), with observed orders approximately (3.9998) and (4.0000). The duration was scaled inversely with natural frequency, so the matching dimensionless errors are expected. This supports fourth-order convergence for the selected smooth linear active-contact equation only; it does not cover nonsmooth contact transitions or arbitrary stiff contact networks.
