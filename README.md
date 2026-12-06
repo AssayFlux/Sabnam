@@ -35,9 +35,9 @@ The project deliberately separates mathematical definitions, derivations, comput
 | Repository | AssayFlux/Sabnam |
 | Development branch | Alpha (ongoing research) |
 | Publication snapshot branch | `Publication/Mathmatics-Foundation/v0.1.1` |
-| Release tag | `v0.1.1` — to identify the verified publication-branch snapshot after final CI and tag retarget |
+| Release tag | `v0.1.1` — to identify the verified publication-branch snapshot after exact-head CI |
 | Publication source | `Publication/Mathmatics-Foundation/v0.1.1` — canonical software and manuscript snapshot for v0.1.1 |
-| Software candidate | 0.1.0 |
+| Software candidate | 0.1.1 |
 | Main language | Python |
 | Supported Python versions | 3.10–3.13 |
 | Primary mathematical setting | Convex geometry, SE(3), mechanics, SU(2), complex matrices |
