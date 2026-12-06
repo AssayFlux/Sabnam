@@ -69,3 +69,18 @@ The owner retagged `v0.1.0` to the pre-audit commit `f2ba7b93aac572b023481cbc12b
 **Exact publication commit:** `789586a46bf7d7490fb0bf5f906f55e7192631c6`  
 **GitHub Actions:** [run 47622011025](https://github.com/AssayFlux/Sabnam/actions/runs/47622011025)  
 **Result:** all four Python matrix jobs (3.10, 3.11, 3.12 and 3.13) succeeded. The Python 3.12 job passed tests, all fourteen worked examples, numerical benchmark execution, three SVG figure generation, source distribution and wheel build, and Twine validation. This verifies the exact SHA above only; any later commit requires its own exact-head run. It does not constitute independent mathematical or novelty review.
+
+
+## Annotated v0.1.0 tag validation — 2026-12-06
+
+**Tag:** `v0.1.0`  
+**Peeled commit:** `f734591ff0de3c76d14bc4722942fd8c4d241d22`  
+**Tag object:** `3daa3c352d8fa70891b12eaf506ded67a108e496`  
+**Workflow:** [47623433860](https://github.com/AssayFlux/Sabnam/actions/runs/47623433860)  
+**Result:** success. The dedicated tag workflow completed package installation, tag/package version consistency, the configured test suite, source distribution and wheel build, Twine validation, and CI artifact upload. It did not run the separate 14-example/benchmark/figure matrix workflow and did not generate the PDF/DOCX. The exact job log shows the test step succeeded but the summary in this record does not assert a test count not captured in the tag workflow record.
+
+The tag object is annotated but unsigned; GitHub reports `verification.verified=false`, reason `unsigned`. Its tagger email is the literal placeholder `YOUR_GITHUB_EMAIL`; the target commit author/committer email is `assayflux@gmail.com`. The tag's peeled commit remains correct. Do not rewrite this immutable tag as part of manuscript remediation.
+
+## Post-tag remediation boundary
+
+The branch `Publication/Mathmatics-Foundation/v0.1.1` was created from the verified tag target for citation and dedication corrections. It requires its own exact-head workflow result. No CI claim for that branch is made in this report until the run is observed.
