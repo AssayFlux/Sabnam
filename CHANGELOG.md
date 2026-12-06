@@ -34,7 +34,7 @@ All notable changes to SABNAM are recorded here. This project uses research-soft
 - Physical specimen validation is explicitly out of scope.
 
 ### Release status
-This is a candidate package version only. A historical Git tag v0.1.0 points to an earlier source snapshot; the current Alpha candidate has not been tagged, published to PyPI, released on GitHub or deposited on Zenodo. The tag collision must be resolved without silently rewriting history. Independent external mathematical review remains outstanding.
+This changelog records the historical development candidate. Current release procedure (2026-12-06): Alpha is development only; the canonical Zenodo source is Publication/Mathmatics-Foundation/v0.1.0. The owner will delete all existing tags locally/remotely, then create a fresh v0.1.0 tag on the exact publication commit after its final CI passes. The release-tag workflow only tests/builds distributions; it does not publish to PyPI. Zenodo deposit remains an owner action. Independent proof and novelty review remain external scholarly processes.
 
 
 ## v0.1.0 Mathematics Foundation publication update — 2026-12-06

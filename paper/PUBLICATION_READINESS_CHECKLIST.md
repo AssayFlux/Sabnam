@@ -105,7 +105,7 @@ The passing CI snapshot above is the tested implementation commit. Documentation
 - [x] Run CI on the final documentation/source head: 1a0c6f761fafc4c3057a4395cc39982d549bb23d, run 47605894403; rerun if further changes are made.
 - [ ] Obtain independent specialist proof review and written novelty assessment. Reviewer packet and response log are prepared under research/. 
 - [ ] Complete primary-source bibliography verification and final journal formatting.
-- [ ] Resolve the historical v0.1.0 tag collision without silently moving or overwriting the old tag.
+- [x] Tag plan settled: owner deletes all existing tags and creates a fresh v0.1.0 tag on the final publication commit after exact-head CI.
 - [ ] Inspect final source archive for secrets/temporary files and create a reproducible archive.
 
 This checklist distinguishes completed internal work from external review. The v0.1.0 package metadata does not mean a release has been published. Final research artifact: 15969017279; final distribution artifact: 15968918133.

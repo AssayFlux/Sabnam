@@ -162,7 +162,7 @@ These are selected deterministic software experiments. They do not establish glo
 
 ## 13. Current publication and tag status
 
-This document describes the v0.1.0 package candidate, not a published release. The historical Git tag v0.1.0 points to an earlier source snapshot and does not contain the current Alpha implementation. It must not be silently moved or overwritten. The current candidate has not received a new immutable release tag, GitHub Release, PyPI upload or Zenodo DOI.
+This document describes the v0.1.0 package candidate, not a published release. The historical Git tag v0.1.0 points to an earlier source snapshot and does not contain the current Alpha implementation. It must not be silently moved or overwritten. The old tag is an obsolete snapshot and will be deleted by the owner. A fresh v0.1.0 tag will be created only on the final CI-verified publication-branch commit. The tag workflow builds and validates distributions but does not publish to PyPI. Zenodo DOI assignment occurs only after deposit.
 
 The internal mathematical audit is not independent peer review. No generally new theorem has been established, and no independent novelty clearance is claimed. The strongest defensible publication position is a mathematical/computational software note with transparent prior-art attribution and model limitations.
 
