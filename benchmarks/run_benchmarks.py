@@ -92,7 +92,7 @@ def compliant_refinement_campaign():
     rows = []
     for steps in (32, 64, 128):
         trajectory = integrate_compliant_contacts(
-            initial, steps=steps, gravity_world=(0.0, 0.0, -9.81), **common)
+            initial, steps=steps, gravity_world=(0.0, 0.0, 0.0), **common)
         rows.append({"steps": steps, "frames": len(trajectory.frames),
                      "final_time": trajectory.frames[-1].time,
                      "final_z": trajectory.frames[-1].state.position[2],
