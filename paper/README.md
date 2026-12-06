@@ -37,3 +37,8 @@ The numerical study includes a fourth-order diagnostic for one smooth compliant-
 The manuscript is a mathematical/computational research-software study, not a peer-reviewed original-theory paper. No generally new theorem has been established. SU(2)/Pauli/adjoint action, spatial twists and circle-map degree are established mathematics. The compliant ODE theorem is model-specific; the impact solver is finite-contact and frictionless. No cryptographic security claim is asserted. Physical specimen validation is explicitly out of scope.
 
 A historical Git tag v0.1.0 points to an earlier source snapshot. The current candidate has not been tagged or published; no DOI or journal submission exists. Independent mathematical proof review and novelty assessment remain external requirements.
+
+
+## Current archive and rights policy — 2026-12-06
+
+The maintained development branch is `Alpha`; the Zenodo deposit source is the separate `Publication/Mathmatics-Foundation/v0.1.0` branch after its exact-head verification. Copyright © 2026 Md Safarujjaman. All rights reserved. No general reproduction, modification, redistribution or commercial-use license is granted. See the repository `LICENSE` and `RIGHTS_AND_REUSE.md`. The project is not MIT-licensed or OSI-approved open source. Physical-object testing is explicitly out of scope.

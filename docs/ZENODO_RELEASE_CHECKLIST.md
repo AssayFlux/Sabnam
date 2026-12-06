@@ -1,60 +1,57 @@
-# SABNAM — Release and Zenodo Archive Checklist
+# SABNAM — Zenodo Release Checklist
 
-**Release candidate version:** 0.1.0  
-**Current branch:** Alpha  
-**Release status:** Candidate prepared; not tagged, uploaded or published  
-**Scope:** Mathematical and computational research only
+**Author:** Md Safarujjaman  
+**ORCID:** https://orcid.org/0009-0003-0132-332X  
+**Version:** 0.1.0  
+**Publication source:** `Publication/Mathmatics-Foundation/v0.1.0`  
+**Current source head before this consistency update:** `650e12d57d2a2dea89c19728c731f2d830b1b441`
 
-## Archive meaning
+## Release decision
 
-The next archive must preserve the exact reviewed source and manuscript snapshot for SABNAM, a mathematical/computational research software framework. It must not be described as an experimentally validated oloid simulator, a novel mathematical discipline or a cryptographic system.
+This branch is a publication candidate, not yet a frozen Zenodo upload snapshot. After the consistency commit, require a fresh exact-head GitHub Actions run and inspect the resulting artifacts. Do not claim that a run for an earlier commit validates a later documentation or metadata commit.
 
-Physical specimen validation is explicitly out of scope. Simulated trajectories are not physical measurements.
+## License and copyright
 
-## Current metadata
+Copyright © 2026 Md Safarujjaman. All rights reserved. SABNAM is proprietary, source-available material. Public access is for reading and evaluation only; reuse requires prior written permission, subject to statutory exceptions and separate third-party licenses. It is not MIT licensed and is not OSI-approved open source. Set Zenodo's license to the closed/other option (`other-closed`) and include `LICENSE` plus `RIGHTS_AND_REUSE.md` in the deposit. Do not select MIT, CC-BY, CC0, Apache, BSD or another reuse-granting license.
 
-- Package version: `0.1.0` (release-candidate metadata).
-- Creator: Md Safarujjaman.
-- License: MIT.
-- Citation source: `CITATION.cff`.
-- Zenodo metadata source: `.zenodo.json`.
-- Repository: https://github.com/AssayFlux/Sabnam
+## Files to deposit
 
-A historical Git tag `v0.1.0` already points to an earlier source snapshot and does not contain the current Alpha work. Do not silently overwrite or move that tag. The package metadata is aligned to 0.1.0, but a new immutable tag/release for this source snapshot requires an explicit decision about the existing tag collision. No GitHub Release, PyPI publication or Zenodo DOI has been created.
+For the **software record**, upload the exact source archive generated from the verified publication commit, together with `LICENSE`, `RIGHTS_AND_REUSE.md`, `CITATION.cff`, `.zenodo.json`, README, and the reproducibility/evidence documents. Prefer a GitHub source archive or a locally generated archive tied to the exact commit SHA. Do not mix CI artifacts from different commits.
 
-## Required before release
+For the **research-paper record**, upload a final inspected PDF of `paper/SABNAM_Vancouver_Manuscript.md`, `paper/Vancouver_References.txt`, the three SVG figures (or verified PDF/PNG exports embedded in the article), and the rights notice. The repository currently stores the editable manuscript and SVGs; a verified typeset PDF must be generated before a paper-only upload. Do not upload Markdown renamed as PDF.
 
-- [x] Run the full Python 3.10–3.13 CI matrix on exact Alpha head 2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23 (run 47605894403); rerun if further changes are made.
-- [x] Run every worked example in the clean GitHub Actions matrix (Python 3.10–3.13).
-- [x] Build the v0.1.0 source distribution and wheel on Python 3.12.
-- [x] Validate both v0.1.0 distributions with Twine.
-- [x] Execute the deterministic benchmark campaign on Python 3.12 and preserve the JSON artifact; broaden parameter coverage before a stronger numerical claim.
-- [x] Complete internal theorem-statement, hypothesis, sign and boundary-case audit; external proof review remains open.
-- [ ] Complete citation/DOI/bibliography verification against primary sources.
-- [ ] Obtain independent proof review and written novelty assessment (not performed internally).
-- [x] Align README, package metadata, `CITATION.cff` and `.zenodo.json` to candidate version 0.1.0; final source SHA and tag collision still require resolution.
-- [ ] Inspect the final source archive for secrets, private data and temporary artifacts.
-- [ ] Freeze the exact reviewed source SHA before tagging.
+## Metadata
 
-## Zenodo process
+- Title: SABNAM v0.1.0: Mathematics Foundation — Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics
+- Upload type: software for the code archive; publication for a separate paper record
+- Creator: Md Safarujjaman
+- ORCID: 0009-0003-0132-332X
+- Version: 0.1.0 only if the uploaded files exactly match that versioned snapshot
+- Access: open access to read/download; reuse restricted by the included All Rights Reserved notice
+- License: other/closed; verify the displayed Zenodo selection before publishing
+- Peer-review status: not peer reviewed
+- Physical specimen tests: explicitly out of scope, not a publication blocker
 
-1. The account owner enables the GitHub integration and grants access to this repository.
-2. After the assessment approves a release, create a new version tag from the frozen Alpha commit; do not overwrite old tags.
-3. Review the imported title, creator, abstract, version, license and keywords.
-4. Publish the record and obtain the DOI assigned by Zenodo.
-5. Add the actual version DOI to citation metadata in a follow-up commit; never invent a DOI.
+## DOI handling
 
-## Citation before DOI assignment
+Let Zenodo mint the DOI for this new deposit. The identifier `10.5281/zenodo.24885770` was supplied by the author but has not been independently verified against a Zenodo landing page in this audit. Do not place it in the new record as an existing DOI or cite it as this version's DOI until its title, creator, version and files are confirmed. Do not overwrite or repurpose a DOI.
 
-Safarujjaman M. SABNAM: Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics. Research software. GitHub repository: https://github.com/AssayFlux/Sabnam.
+## Mandatory pre-publication gates
 
-## Integrity rule
+- [ ] Fresh exact-head CI passes after the consistency commit (all Python matrix jobs; build/Twine/artifacts in the designated job).
+- [ ] Inspect source archive contents and SHA-256 manifest.
+- [ ] Generate and inspect a real PDF; verify equations, fonts, figure placement, references and page breaks.
+- [ ] Ensure manuscript references and Vancouver bibliography match exactly.
+- [ ] Verify `.zenodo.json` parses and the Zenodo form reflects its intended metadata.
+- [ ] Confirm the selected Zenodo license is closed/other and the rights notice is included.
+- [ ] Verify author and ORCID.
+- [ ] Upload only artifacts tied to the exact commit; record commit SHA and CI run in the record description.
+- [ ] Preview the Zenodo landing page and files before publishing.
 
-A successful archive preserves a reproducible snapshot. It does not certify mathematical novelty, universal solver correctness, physical validation, cryptographic hardness or post-quantum security.
+## Tag and branch safety
 
+Only two branches are intended to remain: `Alpha` and `Publication/Mathmatics-Foundation/v0.1.0`. No branch is to be created. The existing annotated `v0.1.0` tag points to an older commit and must not be moved, force-updated, deleted or silently reused for the revised manuscript. Publish a distinct new version/tag only after exact-head CI and explicit versioning review.
 
-## Candidate evidence snapshot
+## Scientific claim boundaries
 
-The implementation snapshot 1a0c6f761fafc4c3057a4395cc39982d549bb23d passed run 47604803950 on Python 3.10–3.13, with 196 tests and all 14 examples passing on the matrix. Python 3.12 generated the benchmark JSON and three SVG figures, built the 0.1.0 source distribution and wheel, and passed Twine checks. The report and artifact links are recorded in research/TEST_EXECUTION_REPORT.md.
-
-The current branch has continued to receive manuscript and release-documentation updates after that tested snapshot. Do not freeze or tag until the current exact Alpha head passes CI. The historical v0.1.0 tag collision also remains unresolved.
+The work is mathematical and computational. The current SU(2) conjugation map is reversible when its propagator is known; no cryptographic primitive, hardness reduction or post-quantum security result is established. The impact model is finite-contact and frictionless; the compliant ODE is regularized and finite-site. No generally novel theorem or independent novelty clearance is claimed. Independent specialist review remains outstanding.

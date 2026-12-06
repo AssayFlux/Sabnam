@@ -10,7 +10,7 @@
 
 *An animated project identity asset. The mathematical diagrams and equations below define the actual research models.*
 
-**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Software archive DOI:** [10.5281/zenodo.24885770](https://doi.org/10.5281/zenodo.24885770) · **Research namespace:** AssayFlux · **Active branch:** Alpha · **Candidate version:** 0.1.0
+**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Research namespace:** AssayFlux · **Active branch:** Alpha · **Candidate version:** 0.1.0
 
 [Repository](https://github.com/AssayFlux/Sabnam) · [Roadmap](ROADMAP.md) · [Mathematical reference](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md) · [Research paper draft](paper/SABNAM_mathematical_manuscript_draft.md) · [Publication assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)
 
@@ -346,3 +346,8 @@ SABNAM is named in honour of **Sabnam Sultana**; I began this work with your nam
 **Project:** AssayFlux / SABNAM  
 **License:** All Rights Reserved — public reading only; reuse requires prior written permission.  
 **Development branch:** Alpha
+
+
+## Copyright and reuse
+
+**Copyright © 2026 Md Safarujjaman. All rights reserved.** SABNAM is proprietary, source-available research material. Public repository visibility permits reading and evaluation only; it does not grant permission to copy, modify, redistribute, publish, or commercially exploit the work. Prior written permission is required, subject to applicable statutory exceptions and third-party licenses. See [LICENSE](LICENSE) and [RIGHTS_AND_REUSE.md](RIGHTS_AND_REUSE.md). SABNAM is not MIT-licensed or OSI-approved open-source software. The Zenodo deposit must use the closed/other license option and include the rights notice. A new DOI should be minted by Zenodo for the exact uploaded snapshot; the previously supplied DOI must be verified before reuse.

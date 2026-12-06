@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use SABNAM, cite the software archive DOI listed below."
+message: "After archival, cite the exact version-specific DOI minted by Zenodo together with the version and author."
 title: "SABNAM: Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics"
 type: software
 authors:
@@ -8,31 +8,26 @@ authors:
     orcid: "https://orcid.org/0009-0003-0132-332X"
 version: 0.1.0
 abstract: >-
-  SABNAM is mathematical and computational research software by Md Safarujjaman.
-  The v0.1.0 research-software candidate provides reference implementations
-  for complex 2x2 matrix and Pauli algebra, SU(2)/SO(3) rotation lifts and
-  unitary-conjugation transport, oloid convex support geometry and point/segment
-  no-slip kinematics, reduced one-coordinate mechanics for two declared mass
-  idealizations, a supplied-wrench Newton-Euler evaluator, a regularized
-  finite-site compliant-contact ODE with adaptive integration, and a finite-
-  contact frictionless instantaneous Newton-restitution impact map. The
-  mathematical ingredients are established constructions or model-specific
-  derivations; independent novelty is not claimed. It is not a general rigid
-  Coulomb hybrid solver or a cryptographic/post-quantum security system.
-  Physical specimen validation is explicitly out of scope.
+  SABNAM is a mathematical and computational research framework for a declared
+  oloid convex body, support geometry, spatial-twist contact kinematics,
+  separate reduced mechanical models, supplied-wrench Newton-Euler evaluation,
+  regularized finite-site compliant-contact simulation, finite-contact
+  frictionless impact complementarity, Pauli-basis complex matrices and
+  standard SU(2)/SO(3) transport. Its evidence consists of mathematical
+  definitions, scoped proofs, software tests, numerical simulations and
+  reproducibility records. Physical-object testing, specimen characterization
+  and laboratory validation are explicitly outside the declared research
+  scope and are not publication prerequisites. No generally novel theorem,
+  general rigid Coulomb solver, cryptographic primitive, hardness proof or
+  post-quantum security result is claimed.
 keywords:
   - oloid
-  - geometric mechanics
-  - complex matrices
-  - Pauli matrices
-  - SU(2)
-  - SO(3)
+  - convex geometry
+  - support function
   - rigid-body kinematics
-  - reversible transformations
-  - mathematical research software
+  - contact mechanics
+  - SU(2)
+  - Pauli matrices
+  - numerical reproducibility
 license: "LicenseRef-All-Rights-Reserved"
 repository-code: "https://github.com/AssayFlux/Sabnam"
-
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.24885770"

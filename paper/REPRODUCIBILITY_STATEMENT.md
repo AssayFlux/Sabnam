@@ -1,17 +1,20 @@
-# Reproducibility Statement
+# Reproducibility Statement — SABNAM v0.1.0
 
-The v0.1.0 candidate implementation snapshot assessed for this manuscript is SABNAM commit `2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23` on branch `Alpha`. The GitHub Actions run is [47605894403](https://github.com/AssayFlux/Sabnam/actions/runs/47604057636).
+**Author:** Md Safarujjaman  
+**ORCID:** 0009-0003-0132-332X  
+**Publication branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
+**Pre-update source head:** `650e12d57d2a2dea89c19728c731f2d830b1b441`  
+**Previously recorded exact-head CI:** run [47614493508](https://github.com/AssayFlux/Sabnam/actions/runs/47614493508).  
+**Status:** a fresh exact-head run is required after the present metadata/documentation consistency commit.
 
-The workflow passed on Python 3.10, 3.11, 3.12 and 3.13. On Python 3.12.16 with pytest 9.2.0, 196 tests passed. All 14 configured standalone examples passed in the matrix. The Python 3.12 job ran the deterministic benchmark campaign, generated three SVG figures and a manifest, built the 0.1.0 source distribution and wheel, and passed `twine check` for both distributions. The benchmark and figures are preserved in CI artifact `sabnam-v0.1.0-research-artifacts (artifact ID 15969017279); distributions artifact 15968918133`. Full details are in `../research/TEST_EXECUTION_REPORT.md` and `../research/NUMERICAL_ASSESSMENT_REPORT.md`.
-
-Reproduction from a clean checkout:
+## Reproduction commands
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e ".[dev]" build twine
-python -m pytest
+python -m pytest -q
 python scripts/reproduce_examples.py
 python benchmarks/run_benchmarks.py --output benchmark-results/results.json
 python paper/figures/generate_figures.py --benchmark-json benchmark-results/results.json --output-dir benchmark-results/figures
@@ -19,6 +22,20 @@ python -m build
 python -m twine check dist/*
 ```
 
-The exact commit above is the tested implementation snapshot. Subsequent documentation commits are not covered by that run; the final publication snapshot must have its own successful exact-commit CI result. The historical Git tag `v0.1.0` points to an earlier snapshot, so the current candidate has not been tagged or published. Benchmark parameter values, random seeds and metrics must be retained with any future generated dataset.
+The GitHub Actions workflow tests Python 3.10–3.13. The benchmark, figure generation, package build and Twine validation are run in the Python 3.12 matrix job. Record the new workflow run ID and exact head SHA before claiming the updated snapshot is verified.
 
-All trajectories are numerical simulations. Physical specimen validation is explicitly out of scope. Passing tests does not imply independent proof review, novelty, general solver stability or cryptographic security.
+## Evidence interpretation
+
+Tests establish selected software behaviours on the tested commit; they do not prove general mathematical novelty, independent theorem review, physical validity, universal solver stability, cryptographic hardness or post-quantum security. The reported trajectories are numerical simulations, not physical measurements. Physical specimen testing, characterization, material measurement and traction calibration are explicitly outside the declared research scope and are not release prerequisites.
+
+## Model limitations
+
+- SU(2) conjugation is a standard reversible unitary action; if the propagator is known, the inverse is explicit.
+- The proposed path-sensitive connection is not uniquely determined by the current physical assumptions.
+- The compliant contact implementation is a finite-site regularized ODE, not exact set-valued rigid Coulomb contact.
+- The impact solver is a finite-contact frictionless Newton-restitution model, not a general frictional hybrid solver.
+- Newton–Euler evaluation uses supplied external wrenches and does not infer contact reactions.
+
+## Snapshot and artifact integrity
+
+Every deposited archive, figure set, benchmark artifact and manuscript must be tied to one exact commit. Do not combine artifacts from earlier runs without an explicit provenance table. Store the commit SHA, workflow run ID, artifact names and SHA-256 checksums in the Zenodo description or accompanying manifest. The old annotated `v0.1.0` tag is historical and must not be moved to include later revisions.
