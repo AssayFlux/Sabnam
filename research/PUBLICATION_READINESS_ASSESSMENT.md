@@ -33,7 +33,7 @@ These facts apply to the frozen commit and exact workflow, not later documentati
 - Corrected the tag workflow so it does not force-update an existing tag.
 - Added the revision branch to the CI trigger list.
 
-**Open:** run and inspect CI on the final revision-branch head; reconcile any remaining stale references and validate the rendered manuscript and bibliography.
+Revision-branch CI run [47610111201](https://github.com/AssayFlux/Sabnam/actions/runs/47610111201) passed all four Python jobs on commit `1be93e8d6fac4743a1d45c9c34d841c4fff21a34`; the Python 3.12 job passed tests, examples, benchmark/figure generation, package build and Twine validation. A subsequent documentation-only provenance update advanced the branch head, so the final branch head still needs one clean exact-head run after all documentation synchronization.
 
 ## 3. Mathematical claims and novelty
 
