@@ -5,7 +5,7 @@
 **Researcher:** Md Safarujjaman  
 **Controlled branch:** `Alpha`  
 **Effective scope decision:** 2026-12-06  
-**Status:** Implementation phase for Steps 1 and 2 prepared; verification/assessment follows separately
+**Status:** v0.1.0 candidate; test/benchmark execution and internal assessment performed; external review and immutable release tag remain open
 
 The binding scope is [COMPUTATIONAL_ONLY_SCOPE.md](research/COMPUTATIONAL_ONLY_SCOPE.md). The consolidated equations are in [SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md). The architecture diagrams are in [SABNAM_RESEARCH_ARCHITECTURE.md](docs/SABNAM_RESEARCH_ARCHITECTURE.md).
 
@@ -44,17 +44,17 @@ The binding scope is [COMPUTATIONAL_ONLY_SCOPE.md](research/COMPUTATIONAL_ONLY_S
 - Reproducibility protocol and canonical run commands.
 - Research manuscript and bibliography workspace.
 - Literature/equivalence and novelty boundaries.
-- Citation/archive metadata for unreleased `0.2.0.dev0`.
+- Citation/archive metadata aligned to candidate `0.1.0`.
 - Publication and archive checklist.
 - Explicit release limitations and no physical validation requirement.
 
-## Separate next phase — Tests and assessment
+## Verification and assessment — executed with remaining research gates
 
-The user requested tests and assessment only after Steps 1 and 2 implementation. Therefore the current implementation record does **not** claim these gates have just been rerun or passed. The next phase must run the full test matrix, all worked examples, package build, metadata validation and numerical benchmark suite against one exact Alpha SHA; inspect every failure; then perform the mathematical, numerical and publication-readiness assessment.
+The exact-head test matrix, worked examples, package build, metadata validation and deterministic benchmark campaign have now been executed. Reports record exact commits and limitations. Broader benchmark families and external proof/novelty review remain open; do not confuse internal audit with external peer review.
 
 ## Exit and release integrity
 
-A step is not verified complete merely because its documentation exists. Verification requires execution evidence. Independent mathematical review and independent novelty assessment require external reviewers and remain separate. No release tag, GitHub Release, Zenodo DOI or journal submission is created by this implementation pass.
+A step is not verified complete merely because its documentation exists. Verification requires execution evidence. Independent mathematical review and independent novelty assessment require external reviewers and remain separate. The package metadata is set to candidate 0.1.0. A historical `v0.1.0` tag points to an earlier snapshot; do not move it without an explicit decision. No current-snapshot GitHub Release, Zenodo DOI or journal submission is asserted.
 
 ## Explicitly out of scope
 
