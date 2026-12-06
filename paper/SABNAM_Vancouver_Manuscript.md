@@ -3,7 +3,7 @@
 **Author:** Md Safarujjaman  
 **ORCID:** https://orcid.org/0009-0003-0132-332X  
 **Project:** SABNAM — Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
-**Version:** 0.1.0 Mathematics Foundation  
+**Version:** v0.1.1 remediation candidate (unreleased; based on frozen v0.1.0 software baseline)  
 **Document type:** Research preprint / mathematical and computational thesis-style paper  
 **Review status:** Not peer reviewed; independent mathematical novelty review not completed  
 **Archive DOI:** To be assigned by Zenodo to the exact deposited record
@@ -507,7 +507,7 @@ These are explicit research boundaries, not hidden claims of completion. Physica
 
 ## 16. Conclusion
 
-SABNAM v0.1.0 is a mathematical and computational reference for a declared oloid convex body, support geometry, ideal point/segment contact kinematics, two distinct reduced mass models, a supplied-wrench Newton–Euler evaluator, a finite-site regularized compliant-contact ODE, a finite-contact frictionless impact LCP, standard SU(2) matrix transport, and a restricted contact-axis winding descriptor. Its value lies in explicit assumptions, derivations, model-scoped proofs, executable examples, tests, numerical limitations, and reproducibility. It does not claim a new mathematical discipline, a generally novel theorem, a complete rigid contact solver, or a cryptographic construction.
+This SABNAM Mathematics Foundation candidate is a mathematical and computational reference for a declared oloid convex body, support geometry, ideal point/segment contact kinematics, two distinct reduced mass models, a supplied-wrench Newton–Euler evaluator, a finite-site regularized compliant-contact ODE, a finite-contact frictionless impact LCP, standard SU(2) matrix transport, and a restricted contact-axis winding descriptor. Its value lies in explicit assumptions, derivations, model-scoped proofs, executable examples, tests, numerical limitations, and reproducibility. It does not claim a new mathematical discipline, a generally novel theorem, a complete rigid contact solver, or a cryptographic construction.
 
 ## Dedication
 
