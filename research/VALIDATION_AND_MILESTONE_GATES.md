@@ -67,3 +67,27 @@ Specimen characterization, physical measurements, traction calibration, material
 ## 6. Integrity rule
 
 CI validates only the code paths and environments it runs. Internal tests are not an independent review. No result is called novel, universally stable, physically validated or cryptographically secure without the corresponding evidence.
+
+
+## 7. Exact-head verification update — 2026-12-06
+
+The consolidated implementation commit `602493a990fefe96f3d88361da48e6f7a4410df3` passed GitHub Actions run 47602178922:
+- Python 3.10, 3.11, 3.12 and 3.13 jobs: success.
+- Python 3.12: 195/195 pytest cases passed.
+- All 14 configured standalone examples: success in the matrix.
+- Python 3.12 source distribution and wheel build: success.
+- Twine checks for both distributions: passed.
+
+See [TEST_EXECUTION_REPORT.md](TEST_EXECUTION_REPORT.md) for the exact evidence and [NUMERICAL_ASSESSMENT_REPORT.md](NUMERICAL_ASSESSMENT_REPORT.md) for the selected example diagnostics.
+
+### Updated gate interpretation
+
+- N1–N3 implementation and committed regression coverage: present; exact-head suite passed.
+- N1–N3 broad numerical refinement and conditioning studies: still open.
+- N4 exact-head CI and package checks: passed for the implementation snapshot.
+- Research proof audit: internal preliminary audit recorded; external review open.
+- Novelty review: open; no original theorem is asserted.
+- Publication figures: catalog prepared; generated figures remain open.
+- Publication snapshot: documentation/manuscript updates have been committed after the tested implementation snapshot and must be re-run as one exact final head before release.
+
+This update does not elevate internal tests to independent review. Physical specimen validation remains out of scope.
