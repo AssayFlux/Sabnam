@@ -10,7 +10,7 @@
 
 *An animated project identity asset. The mathematical diagrams and equations below define the actual research models.*
 
-**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Research namespace:** AssayFlux · **Development branch:** `Alpha` · **Frozen baseline:** `v0.1.0` · **Remediation candidate:** `Publication/Mathmatics-Foundation/v0.1.1` · **Next tag:** `v0.1.1` only after exact-head CI and publication checks
+**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Research namespace:** AssayFlux · **Development branch:** `Alpha` · **Frozen baseline:** `v0.1.0` · **Remediation candidate:** `Publication/Mathmatics-Foundation/v0.1.0` · **Next tag:** `v0.1.0` only after exact-head CI and publication checks
 
 [Repository](https://github.com/AssayFlux/Sabnam) · [Roadmap](ROADMAP.md) · [Mathematical reference](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md) · [Vancouver thesis-style manuscript](paper/SABNAM_Vancouver_Manuscript.md) · [Publication assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)
 
@@ -20,7 +20,7 @@
 
 ## 1. Project at a glance
 
-**Publication status:** The annotated `v0.1.0` tag is frozen at `f734591ff0de3c76d14bc4722942fd8c4d241d22` and its dedicated tag-validation workflow passed. Corrections are being prepared on `Publication/Mathmatics-Foundation/v0.1.1`, package version `0.1.1`. This candidate is not tagged or deposited yet; exact-head CI passed on `5486e995865a86fce71e13e81f2b7803ec0a4247` (run 47629430706), while final PDF/DOCX checks remain required. The Vancouver manuscript is a research preprint, not a peer-reviewed thesis or journal article.
+**Publication status:** The consolidated v0.1.0 publication snapshot incorporates the bibliography corrections, approved dedication update, aligned metadata and CI validation. The release tag will be recreated by the maintainer on the final merged publication commit after verifying the PDF/DOCX deliverables. The Vancouver manuscript is a research preprint, not a peer-reviewed thesis or journal article.
 
 SABNAM is a mathematical and computational research project built around a precise geometric model: an **oloid**, represented as the convex hull of two congruent circles in perpendicular planes. It uses that geometry to study support faces, rigid-body kinematics, no-slip compatibility, reduced mechanical models, compliant contact, frictionless impact and the transport of a complex matrix state.
 
@@ -36,8 +36,8 @@ The project deliberately separates mathematical definitions, derivations, comput
 | Development branch | Alpha (ongoing research) |
 | Frozen publication baseline | `Publication/Mathmatics-Foundation/v0.1.0` at tag `v0.1.0` |
 | Frozen tag | `v0.1.0` — immutable baseline at `f734591ff0de3c76d14bc4722942fd8c4d241d22` |
-| Remediation candidate | `Publication/Mathmatics-Foundation/v0.1.1` — proposed next publication snapshot |
-| Software candidate | 0.1.1 (unreleased) |
+| Remediation candidate | `Publication/Mathmatics-Foundation/v0.1.0` — proposed next publication snapshot |
+| Software candidate | 0.1.0 (unreleased) |
 | Main language | Python |
 | Supported Python versions | 3.10–3.13 |
 | Primary mathematical setting | Convex geometry, SE(3), mechanics, SU(2), complex matrices |
@@ -221,7 +221,7 @@ The numerical evidence in this section belongs to its recorded benchmark snapsho
 | Check | Result |
 |---|---|
 | Active branch | Alpha |
-| Maintained branches | `Alpha`, frozen v0.1.0 baseline branch, and v0.1.1 remediation candidate |
+| Maintained branches | `Alpha`, frozen v0.1.0 baseline branch, and v0.1.0 remediation candidate |
 | Automated test suite | 196 passed |
 | Python CI matrix | 3.10, 3.11, 3.12 and 3.13 passed |
 | Worked examples | 14 passed |
@@ -306,7 +306,7 @@ For the full environment, CI and traceability protocol, see [Computational Repro
 
 ### Important release note
 
-The frozen `v0.1.0` tag remains at `f734591ff0de3c76d14bc4722942fd8c4d241d22`; do not delete or retarget it. The v0.1.1 remediation branch is a separate candidate. If approved, update and validate the final v0.1.1 snapshot, run exact-head CI, and create a new annotated `v0.1.1` tag on that exact commit. Use the exact tagged SHA for source-archive preparation; do not tag Alpha.
+The canonical publication branch is `Publication/Mathmatics-Foundation/v0.1.0`; `Alpha` remains the development branch. After the final merged commit passes exact-head CI and the manuscript deliverables are verified, the maintainer will replace the existing `v0.1.0` tag with a fresh annotated tag on that exact commit. Do not tag Alpha.
 
 This is an independent research project in authorship and development, but its current mathematical contribution is an auditable synthesis, model-specific derivations, scoped propositions, reference implementation and reproducibility evidence. A generally novel theorem, independent novelty clearance, cryptographic hardness result and post-quantum security are not claimed. Zenodo is an archive/DOI service, not a substitute for peer review.
 
@@ -363,9 +363,9 @@ The complete dedication and note on the mathematics are maintained in [DEDICATIO
 **Development branch:** Alpha
 
 
-## v0.1.1 remediation candidate
+## v0.1.0 remediation candidate
 
-Version 0.1.1 is the proposed remediation release for the SABNAM Mathematics Foundation; v0.1.0 remains the frozen baseline. It is intentionally separated from the later cryptography/post-quantum research phase. The dossier, proof register, bibliography audit, manuscript and reproducibility records define what is established, what is standard prior art, what is conditional, and what remains open.
+Version 0.1.0 is the proposed remediation release for the SABNAM Mathematics Foundation; v0.1.0 remains the frozen baseline. It is intentionally separated from the later cryptography/post-quantum research phase. The dossier, proof register, bibliography audit, manuscript and reproducibility records define what is established, what is standard prior art, what is conditional, and what remains open.
 
 
 ## Current synchronization verification — 2026-12-06
@@ -390,7 +390,7 @@ The Vancouver-numbered manuscript, numbered bibliography, dedication/authorship 
 ## Canonical branch and release policy — 2026-12-06
 
 - `Alpha` is the ongoing development branch.
-- `Publication/Mathmatics-Foundation/v0.1.0` is the frozen v0.1.0 baseline; `Publication/Mathmatics-Foundation/v0.1.1` contains the corrected v0.1.1 candidate.
-- Do not delete or retarget `v0.1.0`. Create `v0.1.1` only after exact-head CI, final manuscript/PDF inspection, and version metadata checks all pass.
+- `Publication/Mathmatics-Foundation/v0.1.0` is the frozen v0.1.0 baseline; `Publication/Mathmatics-Foundation/v0.1.0` contains the corrected v0.1.0 candidate.
+- Do not delete or retarget `v0.1.0`. Create `v0.1.0` only after exact-head CI, final manuscript/PDF inspection, and version metadata checks all pass.
 - The only maintained branches are these two. Deleted revision/release-candidate branches are historical; their required work has been recovered into the two maintained branches.
 - Copyright © 2026 Md Safarujjaman. All rights reserved. See `LICENSE` and `RIGHTS_AND_REUSE.md`.
