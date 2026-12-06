@@ -157,7 +157,7 @@ def resolve_frictionless_simultaneous_impact(
 
     # Tolerances are relative to this problem's own speed and effective-mass
     # scales. A unit-sized floor would erase small-velocity/energy problems.
-    speed_scale = max((abs(x) for x in pre), default=0.0)
+    speed_scale = max((-x for x in pre if x < 0.0), default=0.0)
     velocity_tol = tol * speed_scale
     inverse_effective_masses = tuple(W[i][i] for i in range(count) if W[i][i] > 0.0)
     if not inverse_effective_masses:
