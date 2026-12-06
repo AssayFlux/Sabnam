@@ -1,5 +1,7 @@
 # SABNAM Masterplan
 
+> **Controlling scope decision (2026-12-06):** SABNAM is a mathematical and computational research project. Physical specimen validation is explicitly out of scope. The former three-stage plan and all specimen/experiment requirements below are historical planning material and are superseded by [ROADMAP.md](ROADMAP.md) and [research/COMPUTATIONAL_ONLY_SCOPE.md](research/COMPUTATIONAL_ONLY_SCOPE.md). Do not treat old physical-validation gates as active requirements.
+
 **Full name:** Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
 **Project:** AssayFlux/Sabnam  
 **Researcher:** Md Safarujjaman  
