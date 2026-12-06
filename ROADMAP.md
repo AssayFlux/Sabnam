@@ -5,67 +5,61 @@
 **Researcher:** Md Safarujjaman  
 **Controlled branch:** `Alpha`  
 **Effective scope decision:** 2026-12-06  
-**Status:** Computational-only research; no physical specimen validation
+**Status:** Implementation phase for Steps 1 and 2 prepared; verification/assessment follows separately
 
-The binding scope and acceptance criteria are in [COMPUTATIONAL_ONLY_SCOPE.md](research/COMPUTATIONAL_ONLY_SCOPE.md). This roadmap supersedes the former three-stage plan that made physical validation a Stage 2 gate.
+The binding scope is [COMPUTATIONAL_ONLY_SCOPE.md](research/COMPUTATIONAL_ONLY_SCOPE.md). The consolidated equations are in [SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md). The architecture diagrams are in [SABNAM_RESEARCH_ARCHITECTURE.md](docs/SABNAM_RESEARCH_ARCHITECTURE.md).
 
 ## Governance
 
-1. Make repository changes on `Alpha` only.
-2. Inspect the live branch head and current file versions before each write.
-3. Define mathematical assumptions before implementation.
-4. Keep distinct mathematical models separate; never transfer a theorem between them without proof.
-5. Separate proof, implementation, tests, numerical benchmarks and independent review.
-6. Never claim novelty, physical validation, general solver completeness or cryptographic security without the required evidence.
-7. Update source, tests and documentation together.
-8. Preserve counterexamples, negative results and limitations.
+1. Repository changes only on `Alpha`.
+2. Inspect live head and current file SHA before writes.
+3. State assumptions and conventions before equations or implementation.
+4. Keep the reduced, supplied-wrench, compliant and impact models separate.
+5. Separate proofs, implementation, tests, benchmarks and external review.
+6. Preserve counterexamples and negative results.
+7. No unsupported novelty, completeness, physical-validation or cryptographic-security claims.
 
-## Two-step completion plan
+## Step 1 — Mathematical and computational foundation
 
-### Step 1 — Mathematical and computational foundation
+**Implementation scope:** consolidated and prepared for verification.
 
-**Objective:** resolve known correctness/reliability defects and produce a reproducible, independently benchmarked computational foundation.
+- Oloid convex-hull geometry, support minimum, signed gap and point/segment support-face classification.
+- Spatial-twist convention and point/segment no-slip compatibility, with explicit proof.
+- Standard matrix algebra, Pauli coordinates, SU(2)/SO(3) lift and conjugation action.
+- Prescribed-path transport, inverse map, invariants and endpoint-history limitation.
+- Contact-axis degree/winding definition and branch-specific zero-winding proof.
+- Separate thin-lamina and homogeneous-solid reduced mechanics.
+- Newton–Euler supplied-wrench baseline.
+- Regularized compliant finite-site ODE and scoped well-posedness/dissipation result.
+- Frictionless finite-contact instantaneous impact LCP.
+- Numerical methods, conditioning and failure boundaries documented.
+- Source/equation/test traceability and independent small-system LCP oracle added.
 
-Work packages:
-- Correct adaptive integration failure handling, matrix/inertia conditioning checks and impact-solver tolerance scaling.
-- Add regression, property and degenerate-case tests for contact, inertia, integration and impact.
-- Add independent analytical/reference benchmarks for multi-contact and reduced dynamics.
-- Assess near-singular active sets and classify numerical failure modes.
-- Run smooth/stiff convergence studies with reproducible configurations.
-- Audit theorem hypotheses and equation-to-code-to-test traceability.
-- Reconcile every active document with computational-only scope.
+## Step 2 — Research consolidation and release preparation
 
-**Exit criteria:** critical defects addressed; regression suite and examples pass; analytical oracles agree; numerical limits and failure modes are explicit; no physical validation requirement remains in active plans; exact-commit CI evidence recorded.
+**Implementation scope:** consolidated and prepared for verification.
 
-### Step 2 — Research consolidation and release preparation
+- One controlling mathematical reference.
+- One research architecture diagram set.
+- Reproducibility protocol and canonical run commands.
+- Research manuscript and bibliography workspace.
+- Literature/equivalence and novelty boundaries.
+- Citation/archive metadata for unreleased `0.2.0.dev0`.
+- Publication and archive checklist.
+- Explicit release limitations and no physical validation requirement.
 
-**Objective:** create a coherent, reproducible mathematical/computational research package.
+## Separate next phase — Tests and assessment
 
-Work packages:
-- Consolidate definitions, notation, model assumptions, derivations, propositions and proof dependencies.
-- Complete literature/equivalence comparisons for every proposed contribution.
-- Record results as proved, standard, conjectural, numerically observed or not established.
-- Finalize manuscript, diagrams, worked examples and benchmark-generation scripts.
-- Synchronize README, master plan, research plan, manuscript, citation and archive metadata.
-- Freeze the exact reviewed source snapshot; build and validate distributions.
-- Prepare release/archive notes with no unsupported claims.
+The user requested tests and assessment only after Steps 1 and 2 implementation. Therefore the current implementation record does **not** claim these gates have just been rerun or passed. The next phase must run the full test matrix, all worked examples, package build, metadata validation and numerical benchmark suite against one exact Alpha SHA; inspect every failure; then perform the mathematical, numerical and publication-readiness assessment.
 
-**Exit criteria:** exact source snapshot and manuscript agree; tests, examples, build and metadata checks pass; reproducibility instructions are complete; limitations and independent-review status are explicit.
+## Exit and release integrity
 
-## Current software and mathematical boundaries
-
-The repository contains ideal oloid support geometry and contact kinematics; two separately declared reduced mass models; standard SU(2)/SO(3) matrix transport; a regularized finite-site compliant-contact ODE; and a finite-contact frictionless Newton-restitution impact map.
-
-The compliant-contact well-posedness result applies only to its stated regularized ODE. The impact map is instantaneous and frictionless. Neither implies a general rigid Coulomb hybrid solver. Standard SU(2), Pauli, connection and holonomy constructions are not original merely by being used in SABNAM.
+A step is not verified complete merely because its documentation exists. Verification requires execution evidence. Independent mathematical review and independent novelty assessment require external reviewers and remain separate. No release tag, GitHub Release, Zenodo DOI or journal submission is created by this implementation pass.
 
 ## Explicitly out of scope
 
-Physical specimen characterization, measured material/friction properties, specimen-specific traction calibration, calibrated physical trajectories, held-out physical experiments and experimental validation are **out of scope**, not blocked milestones. The oloid is a mathematical reference geometry.
+Physical specimen acquisition/characterization, measured material or friction properties, specimen-specific traction calibration, measured trajectories, held-out physical runs and experimental validation are not pending tasks. The oloid is a mathematical reference geometry; simulations are not measurements.
 
-## Research and security integrity
+## Security boundary
 
-No new theorem is promised in advance. Novelty requires exact statement comparison with prior literature and independent review. Cryptographic research remains separate and conditional: no hardness or post-quantum security claim follows from geometry, complex numbers, SU(2), reversibility or computational cost.
-
-## Current remediation record
-
-Known numerical corrections and regression coverage are tracked in [NUMERICAL_RELIABILITY_REMEDIATION.md](research/NUMERICAL_RELIABILITY_REMEDIATION.md). The latest Alpha head and CI status must be checked from GitHub before claiming completion. External mathematical review and an independently maintained general multi-contact benchmark remain evidence tasks; they cannot be self-certified by this repository.
+No cryptographic primitive, hardness reduction or post-quantum security result is established. Any later cryptographic programme needs a finite bit-level problem, threat model, formal security definition, concrete parameters, a defensible hardness basis and independent cryptanalysis.
