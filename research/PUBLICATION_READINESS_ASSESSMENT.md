@@ -2,47 +2,45 @@
 
 **Assessment date:** 2026-12-06  
 **Branch:** Alpha  
-**Assessment type:** internal evidence review  
-**Decision:** not ready for an original-theory publication or public release yet
+**Target software version:** 0.1.0  
+**Assessment type:** internal computational and mathematical review  
+**Decision:** candidate research-software release prepared; not a peer-reviewed original-theory publication
 
-## 1. What is complete
+## 1. Completed evidence
 
-- The mathematical reference and implementation architecture are consolidated.
-- The tested implementation snapshot `602493a990fefe96f3d88361da48e6f7a4410df3` passed the four-version Python CI matrix.
-- The Python 3.12 job passed all 195 tests, all 14 worked examples, source/wheel builds and Twine checks.
-- Selected simulation residuals and the test-only independent impact-oracle results are documented with limitations.
-- The manuscript draft now includes a reproducibility and limitations statement.
-- Results, figure provenance plan and publication checklist are in the paper workspace.
-- The internal mathematical claim audit distinguishes standard theory from model-specific results and open claims.
+- The package version, runtime version, README, citation metadata and Zenodo metadata are aligned to 0.1.0.
+- The CI test suite has 196 tests, including the new benchmark-campaign smoke test.
+- The exact-head CI matrix is being verified on Python 3.10, 3.11, 3.12 and 3.13; the final run SHA must match the frozen branch head.
+- The 14 worked examples pass in the CI matrix.
+- Python 3.12 builds the 0.1.0 source distribution and wheel; Twine metadata checks pass.
+- A deterministic benchmark harness covers SU(2) transport round trips, diagonal and rotated SPD inertia families, inertia scale covariance, compliant-contact step refinement, and one-/three-contact frictionless impact checks.
+- The benchmark JSON and generated SVG figures are archived as a CI artifact.
+- The mathematical proof audit has been expanded with equation-level checks and explicit theorem hypotheses.
+- The literature/novelty audit has been expanded to compare the oloid claims with Kuleshov et al. (2011) and classify standard mathematical components.
+- The manuscript and software note have been aligned to the research-software contribution and explicit limitations.
 
-## 2. What is not complete
+## 2. Numerical interpretation
 
-1. **Numerical assessment:** broad tolerance refinement, stiffness sweeps, conditioning sweeps and external solver comparisons are not yet performed.
-2. **Mathematical review:** the internal audit is not a line-by-line independent proof review.
-3. **Novelty:** no distinct original theorem has been established by an independent comparison with primary literature.
-4. **Figures:** the figure catalog is ready, but final figures have not been generated from versioned scripts.
-5. **Final snapshot:** the passing implementation SHA predates the new research and manuscript documents. The latest complete repository head must pass the full CI matrix before an archive/release.
-6. **External review:** no independent reviewer has supplied a written report. This cannot be represented as complete by an internal assistant assessment.
+The smooth active-contact RK4 refinement case produced an observed diagnostic order close to four in its selected parameter regime. This is evidence for that one smooth finite-site ODE trajectory, not a global convergence theorem. The diagonal and rotated inertia tests cover finite deterministic condition-number families; they do not establish robustness for arbitrary SPD tensors near loss of representability. The impact tests cover selected finite frictionless LCP cases; they do not validate general rigid Coulomb contact.
 
-## 3. Defensible publication positioning
+The full data and run provenance are recorded in research/NUMERICAL_ASSESSMENT_REPORT.md and the CI artifact. Failed initial benchmark attempts are preserved in workflow history; the final campaign uses a smooth always-active spring-contact scenario because the earlier contact-onset case was nonsmooth and did not provide a clean classical RK4 order estimate.
 
-The strongest current positioning is a transparent mathematical/computational study or software note documenting:
-- the oloid convex-hull support formulation and its relation to established rolling literature;
-- exact instantaneous point/segment no-slip compatibility;
-- distinct reduced mass idealizations;
-- standard SU(2)/SO(3) matrix transport and its endpoint-only limitation;
-- a scoped regularized compliant finite-site ODE;
-- a finite-contact frictionless instantaneous impact LCP implementation;
-- reproducibility tests and explicit model boundaries.
+## 3. Mathematical and novelty decision
 
-An original-theory claim is not justified at this stage. If independent review finds no genuinely new theorem, use an expository, computational or software venue and state the contribution accurately.
+The internal audit finds the support-face classification, segment no-slip proposition and regularized finite-site ODE well-posedness result defensible under their stated assumptions. SU(2)/Pauli representation theory, spatial twists, winding degree, Lagrangian mechanics and standard ODE/LCP theory are established mathematics. Oloid rolling kinematics and the constant contact-segment length overlap prior literature.
 
-## 4. Release decision
+No generally new theorem has been identified. The present contribution is a reproducible mathematical/computational reference implementation and a transparent synthesis of established and model-specific results. An original-theory novelty claim is not justified.
 
-**Do not create a GitHub release, PyPI publication, Zenodo DOI or claim journal submission at this stage.** The current development version remains `0.2.0.dev0`. Archive metadata being present in the repository is preparation only.
+## 4. External review gate
 
-## 5. Scope exclusions
+No independent external specialist has reviewed the proofs or supplied a written novelty opinion. This cannot be completed by an internal assistant audit. A qualified reviewer must independently check the theorem proofs, compare exact equations against primary sources, and issue a written assessment. Until then, label the manuscript not peer reviewed and do not claim independent novelty clearance.
 
-Physical specimen characterization, measurements, traction calibration, material/friction tests and experimental validation are explicitly out of scope and are not publication blockers.
+## 5. Version and tag integrity
 
-Cryptographic hardness, cryptographic security and post-quantum security are not established by this project and must not be claimed.
+The package metadata is set to 0.1.0. A historical Git tag v0.1.0 is documented as pointing to an earlier source snapshot that does not contain the current Alpha work. The existing tag must not be silently moved or overwritten. The present branch is a v0.1.0 release candidate, but creating a matching immutable tag/release requires an explicit decision about the historical tag collision. No GitHub Release, PyPI upload or Zenodo DOI is asserted.
+
+## 6. Scope exclusions
+
+Physical specimen characterization, material/friction measurements, traction calibration and experimental validation are explicitly out of scope and are not publication blockers.
+
+No cryptographic primitive, hardness reduction, independent cryptanalysis or post-quantum security result is established.
