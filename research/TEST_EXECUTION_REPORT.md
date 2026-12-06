@@ -88,15 +88,22 @@ This run covers the repository state at the SHA above. Any subsequent source or 
 
 ## 8. Final v0.1.0 candidate verification — 2026-12-06
 
-**Exact tested Alpha head:** `772da711cb531d07f88962d794380bfb4497400b`  
-**GitHub Actions run:** [47605682878](https://github.com/AssayFlux/Sabnam/actions/runs/47605682878)  
+**Exact tested Alpha head:** `2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23`  
+**GitHub Actions run:** [47605894403](https://github.com/AssayFlux/Sabnam/actions/runs/47605682878)  
 **Result:** success on all Python 3.10, 3.11, 3.12 and 3.13 jobs.
 
 Python 3.12.16 / pytest 9.2.0 collected 196 tests and reported 196 passed. All 14 worked examples passed. The Python 3.12 job also ran the expanded benchmark campaign, generated the three SVG figures and manifest, built the v0.1.0 sdist and wheel, passed Twine checks, and uploaded both artifact bundles:
 
-- Research outputs and figures: artifact ID 15969495972, `sabnam-v0.1.0-research-artifacts`.
-- Source distribution and wheel: artifact ID 15969485947, `sabnam-v0.1.0-distributions`.
+- Research outputs and figures: artifact ID 15969017279, `sabnam-v0.1.0-research-artifacts`.
+- Source distribution and wheel: artifact ID 15968918133, `sabnam-v0.1.0-distributions`.
 
 The distribution bundle contains `sabnam-0.1.0.tar.gz` (approximately 257 KB) and `sabnam-0.1.0-py3-none-any.whl` (approximately 45 KB). The sdist excludes the unused 6.6 MB animation and archived specimen experiment templates, while retaining the benchmark JSON and generated figures. A filename-pattern scan of the built sdist found no .env, private-key, PEM or credential-named files; this is a limited archive hygiene check, not a complete source-code secret audit.
 
 The exact tested commit above is the v0.1.0 candidate snapshot. No GitHub Release, PyPI upload or Zenodo DOI has been created because the historical v0.1.0 tag collision remains unresolved and independent external proof/novelty review has not occurred.
+
+
+## 9. Final exact-head recheck — source and documentation snapshot
+
+The current source and documentation head `2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23` passed GitHub Actions run 47605894403 on all four Python versions. Python 3.12 passed 196 tests, 14 examples, benchmark execution, SVG generation, package build, Twine validation and distribution-artifact upload.
+
+The final benchmark JSON records the same exact source SHA. The final artifacts are research outputs 15969017279 and distributions 15968918133. The sdist is approximately 264 KB and the wheel approximately 45 KB. The built sdist includes the generated benchmark JSON and figures but excludes the unused large animation and archived specimen templates. Filename-pattern inspection found no obvious credential/private-key filenames; this remains a limited archive hygiene check.
