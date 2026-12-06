@@ -38,7 +38,7 @@ Tests establish selected software behaviours on the tested commit; they do not p
 
 ## Snapshot and artifact integrity
 
-Every deposited archive, figure set, benchmark artifact and manuscript must be tied to one exact commit. Do not combine artifacts from earlier runs without an explicit provenance table. Store the commit SHA, workflow run ID, artifact names and SHA-256 checksums in the Zenodo description or accompanying manifest. The old annotated `v0.1.0` tag is historical and must not be moved to include later revisions.
+Every deposited archive, figure set, benchmark artifact and manuscript must be tied to one exact commit. Do not combine artifacts from earlier runs without an explicit provenance table. Store the commit SHA, workflow run ID, artifact names and SHA-256 checksums in the Zenodo description or accompanying manifest. The old annotated `v0.1.0` tag is an obsolete snapshot and will be deleted by the owner. After exact-head CI succeeds, the owner will create a fresh `v0.1.0` tag on the exact publication-branch commit; do not tag Alpha.
 
 
 ## Current branch synchronization and tag target
