@@ -2,14 +2,14 @@
   "title": "SABNAM: A Mathematical and Computational Foundation for Oloid Geometry, Contact Mechanics, and Matrix Transport",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "0.1.1",
+  "version": "0.1.0",
   "creators": [
     {
       "name": "Safarujjaman, Md",
       "orcid": "0009-0003-0132-332X"
     }
   ],
-  "description": "A thesis-style mathematical and computational research preprint consolidating the SABNAM v0.1.1 framework: oloid convex support geometry, point/segment no-slip kinematics, two distinct reduced mass models, a supplied-wrench Newton–Euler baseline, finite-site regularized compliant contact and its model-scoped global existence-and-uniqueness theorem, finite-contact frictionless impact complementarity, Pauli-basis SU(2) transport, contact-axis winding, fourteen executable examples, numerical diagnostics, limitations, and reproducibility. The manuscript does not claim peer review, a generally novel theorem, a general rigid Coulomb solver, or a cryptographic primitive. Physical-object testing and experimental validation are explicitly outside scope. This is a preprint candidate for software revision v0.1.1 and is not peer reviewed.",
+  "description": "A thesis-style mathematical and computational research preprint consolidating the SABNAM v0.1.0 framework: oloid convex support geometry, point/segment no-slip kinematics, two distinct reduced mass models, a supplied-wrench Newton–Euler baseline, finite-site regularized compliant contact and its model-scoped global existence-and-uniqueness theorem, finite-contact frictionless impact complementarity, Pauli-basis SU(2) transport, contact-axis winding, fourteen executable examples, numerical diagnostics, limitations, and reproducibility. The manuscript does not claim peer review, a generally novel theorem, a general rigid Coulomb solver, or a cryptographic primitive. Physical-object testing and experimental validation are explicitly outside scope. This is a preprint candidate for software revision v0.1.0 and is not peer reviewed.",
   "access_right": "open",
   "license": "other-closed",
   "keywords": [
@@ -27,7 +27,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/AssayFlux/Sabnam/tree/Publication/Mathmatics-Foundation/v0.1.1",
+      "identifier": "https://github.com/AssayFlux/Sabnam/tree/Publication/Mathmatics-Foundation/v0.1.0",
       "relation": "isSupplementedBy",
       "scheme": "url"
     }
