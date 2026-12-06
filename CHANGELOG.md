@@ -2,7 +2,16 @@
 
 All notable SABNAM software and research-documentation changes are recorded here. Version labels identify repository snapshots; they do not imply peer review, mathematical novelty, physical validation, or cryptographic security.
 
-## 0.1.0 — Mathematics Foundation (publication candidate)
+## 0.1.1 — Mathematics Foundation remediation candidate (unreleased)
+
+- Corrected semantic Vancouver citation mapping and reordered the numbered references by first appearance.
+- Synchronized the embedded manuscript bibliography, standalone Vancouver list and BibTeX record order.
+- Corrected source metadata for the Huisman preprint date and Hairer–Wanner–Nørsett author order; added verified publisher identifiers where available.
+- Added the approved “A Dedication Beyond Equations” passage while preserving the sole-author clarification.
+- Corrected Zenodo guidance, release provenance, CI branch coverage and artifact naming.
+- Preserved the existing v0.1.0 tag; this candidate is not released until exact-head CI and final PDF/DOCX checks pass.
+
+## 0.1.0 — Mathematics Foundation (frozen baseline)
 
 - Consolidated oloid convex-hull support geometry, exposed-face classification, point/segment no-slip kinematics, and distinct reduced mass models.
 - Documented supplied-wrench Newton–Euler evaluation, the finite-site regularized compliant-contact ODE, and finite-contact frictionless impact LCP with explicit model boundaries.
