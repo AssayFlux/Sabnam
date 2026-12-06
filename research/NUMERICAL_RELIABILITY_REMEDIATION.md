@@ -117,3 +117,15 @@ Remaining obligations are not hidden: a separately maintained general-purpose mu
 A test-only reference implementation has now been added for randomized three-contact frictionless impact problems. It independently assembles the Delassus matrix from the contact Jacobian, translational inverse mass and diagonal rotational inverse inertia, then solves the small LCP by its own subset enumeration and Gauss–Jordan elimination. It does not call the production active-set solver or its matrix assembly helpers. The test compares impulses, non-negativity, complementarity residuals and kinetic-energy non-increase over deterministic randomized cases.
 
 A separate regression verifies that the production dense solver classifies a nearly rank-deficient active matrix rather than returning an unstable solution. This is a small-system independent test oracle, not a claim that the production solver is validated for every contact count or every conditioning regime.
+
+
+## 2026-12-06 consolidation addendum
+
+The following additional test implementations are now present on Alpha; their execution on the final consolidated commit is deferred to the requested test/assessment phase:
+
+- A deterministic randomized three-contact frictionless-impact reference oracle. The test independently assembles the 3x3 Delassus matrix from contact normals, lever arms, mass and diagonal inverse inertia; it solves candidate active subsets with test-only Gauss–Jordan elimination and checks impulse agreement, non-negativity, complementarity and kinetic-energy non-increase.
+- A near-rank-deficiency regression for the production active-set linear solver.
+- A stiff linear spring-contact trajectory comparison against its exact harmonic-oscillator solution over a fully engaged-contact interval.
+- A two-contact nonorthogonal closed-form LCP oracle and a mixed large-separating/small-approaching speed regression.
+
+These are reference cases and regression implementations, not evidence of universal solver correctness. The full execution report must record the exact commit SHA, Python version, residuals and failures.
