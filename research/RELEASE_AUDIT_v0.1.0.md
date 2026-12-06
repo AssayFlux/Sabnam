@@ -161,8 +161,8 @@ This evidence supports software consistency and published-geometry reproduction.
 
 ## 8. v0.1.0 candidate verification addendum — 2026-12-06
 
-**Tested implementation commit:** b44fa332cb845136e91bb081ca255430361e4256  
-**CI run:** 47604057636  
+**Tested implementation commit:** 1a0c6f761fafc4c3057a4395cc39982d549bb23d  
+**CI run:** 47604803950  
 **CI result:** all four Python jobs passed.
 
 - Python 3.12: 196 tests passed.
@@ -171,7 +171,7 @@ This evidence supports software consistency and published-geometry reproduction.
 - Three SVG figures and figure manifest generated from the benchmark result.
 - Source distribution and wheel built as sabnam-0.1.0.tar.gz and sabnam-0.1.0-py3-none-any.whl.
 - Twine checks passed for both distributions.
-- CI artifact: sabnam-v0.1.0-research-artifacts.
+- CI artifact: sabnam-v0.1.0-research-artifacts (artifact ID 15968965635).
 
 The benchmark results are documented in research/NUMERICAL_ASSESSMENT_REPORT.md. In particular, the smooth finite-site contact refinement case gives an observed diagnostic order of approximately 4.005, while the rotated SPD inertia family shows a relative error of approximately 4.63% at condition number 1e8. The latter is a numerical limitation that must remain visible in release notes.
 
