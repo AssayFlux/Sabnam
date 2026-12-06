@@ -10,9 +10,9 @@ def test_benchmark_campaign_has_required_cases_and_finite_json_values():
     cases = {item["case"]: item for item in result["campaigns"]}
     assert {
         "su2_transport_roundtrip",
-        "diagonal_inertia_conditioning",
+        "inertia_conditioning_and_scale_covariance",
         "compliant_contact_step_refinement",
-        "frictionless_single_contact_impact",
+        "frictionless_impact_checks",
     } <= set(cases)
     assert all(
         value is None or isinstance(value, (int, float))
@@ -20,7 +20,15 @@ def test_benchmark_campaign_has_required_cases_and_finite_json_values():
         for value in row.values()
         if not isinstance(value, str)
     )
-    assert cases["frictionless_single_contact_impact"]["kinetic_energy_after"] <= (
-        cases["frictionless_single_contact_impact"]["kinetic_energy_before"] + 1e-10
+    impact = cases["frictionless_impact_checks"]
+    assert impact["single_contact"]["kinetic_energy_after"] <= (
+        impact["single_contact"]["kinetic_energy_before"] + 1e-10
     )
+    assert impact["three_contact_restitution_0_2"]["kinetic_energy_after"] <= (
+        impact["three_contact_restitution_0_2"]["kinetic_energy_before"] + 1e-10
+    )
+    assert len(impact["three_contact_restitution_0_2"]["normal_impulses"]) == 3
+    conditioning = cases["inertia_conditioning_and_scale_covariance"]
+    assert len(conditioning["rotated_spd_rows"]) == 4
+    assert len(conditioning["scale_covariance_rows"]) == 3
     assert cases["compliant_contact_step_refinement"]["fine_to_reference_state_error"] >= 0
