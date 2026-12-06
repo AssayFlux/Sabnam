@@ -6,7 +6,7 @@ authors:
   - family-names: Safarujjaman
     given-names: Md
     orcid: "https://orcid.org/0009-0003-0132-332X"
-version: 0.1.0
+version: 0.1.1
 date-released: "2026-12-06"
 abstract: >-
   SABNAM is a mathematical and computational research-software framework for
