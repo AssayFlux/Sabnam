@@ -10,7 +10,7 @@
 
 - The package version, runtime version, README, citation metadata and Zenodo metadata are aligned to 0.1.0.
 - The CI test suite has 196 tests, including the new benchmark-campaign smoke test.
-- The exact-head CI matrix passed on Python 3.10, 3.11, 3.12 and 3.13 for commit 772da711cb531d07f88962d794380bfb4497400b (run 47605682878).
+- The exact-head CI matrix passed on Python 3.10, 3.11, 3.12 and 3.13 for commit 2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23 (run 47605894403).
 - The 14 worked examples pass in the CI matrix.
 - Python 3.12 builds the 0.1.0 source distribution and wheel; Twine metadata checks pass.
 - A deterministic benchmark harness covers SU(2) transport round trips, diagonal and rotated SPD inertia families, inertia scale covariance, compliant-contact step refinement, an analytic three-stiffness RK4 sweep, and one-/three-candidate-contact frictionless impact checks.
