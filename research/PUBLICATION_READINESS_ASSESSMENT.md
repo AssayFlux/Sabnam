@@ -3,14 +3,14 @@
 **Assessment date:** 2026-12-06  
 **Frozen version:** v0.1.0 Mathematics Foundation  
 **Frozen commit:** `59a2e07c6b22a02a5d55f60936d33aa5e56b5143`  
-**Revision branch:** `Publication/Mathmatics-Foundation/v0.1.0-Revision`  
+**Revision branch:** `Publication/Mathmatics-Foundation/v0.1.0-Release-Candidate`  
 **Assessment type:** internal mathematical, computational and documentation audit
 
 ## Decision
 
 The frozen v0.1.0 software snapshot has a successful publication freeze workflow and an annotated tag operation. It is suitable as a versioned research-software foundation, subject to verification of the remote peeled tag target and normal archive metadata review. It is **not** a peer-reviewed original mathematical theory paper and it is not a cryptographic product.
 
-The revision branch contains a materially expanded manuscript, a dedicated cryptographic-potential assessment, corrected release checklist and corrected tag workflow. The revision branch is not yet declared verified until its own exact-head CI completes successfully.
+The revision branch contains a materially expanded manuscript, a dedicated cryptographic-potential assessment, corrected release checklist and corrected tag workflow. The release-candidate branch passed exact-head CI run 47612657229 on commit `758890f30a344bddc471e65d7c9762d2d90a4ff7` and was merged by PR #4. The publication branch merge commit `dedb25e9dd5733401f745f9126f0f19e7a679161` passed post-merge CI run 47612752325.
 
 ## 1. Verified frozen-snapshot evidence
 
@@ -33,7 +33,7 @@ These facts apply to the frozen commit and exact workflow, not later documentati
 - Corrected the tag workflow so it does not force-update an existing tag.
 - Added the revision branch to the CI trigger list.
 
-Revision-branch CI run [47610111201](https://github.com/AssayFlux/Sabnam/actions/runs/47610111201) passed all four Python jobs on commit `1be93e8d6fac4743a1d45c9c34d841c4fff21a34`; the Python 3.12 job passed tests, examples, benchmark/figure generation, package build and Twine validation. A subsequent documentation-only provenance update advanced the branch head, so the final branch head still needs one clean exact-head run after all documentation synchronization.
+Release-candidate exact-head CI run [47612657229](https://github.com/AssayFlux/Sabnam/actions/runs/47612657229) passed all four Python jobs on commit `758890f30a344bddc471e65d7c9762d2d90a4ff7`. After PR #4 was merged, post-merge CI run [47612752325](https://github.com/AssayFlux/Sabnam/actions/runs/47612752325) passed all four jobs on merge commit `dedb25e9dd5733401f745f9126f0f19e7a679161`.
 
 ## 3. Mathematical claims and novelty
 
@@ -53,11 +53,14 @@ No primitive, formal security game, hardness reduction, classical/quantum securi
 
 ## 6. External and archival gates
 
-- [ ] Exact-head CI passes on the revision branch.
+- [x] Exact-head CI passes on the release-candidate branch and post-merge publication-branch CI passes.
 - [ ] Verify remote annotated tag `v0.1.0` points to the frozen commit and remains immutable.
-- [ ] Verify GitHub release/Zenodo metadata; record DOI only after it is assigned.
+- [ ] Verify the Zenodo landing-page record title, author, files and rights metadata for the supplied DOI `10.5281/zenodo.24885770`.
 - [ ] Independent specialist proof review.
 - [ ] Independent novelty/prior-art review.
 - [ ] Independent cryptographic review only after a concrete finite primitive and security definition exist.
 
 Zenodo is an archive and DOI service, not peer review. Physical specimen validation is explicitly out of scope and is not a blocker for this mathematical/computational software snapshot.
+
+
+Author ORCID: https://orcid.org/0009-0003-0132-332X. Software archive DOI supplied by the author: https://doi.org/10.5281/zenodo.24885770. The DOI was recorded as supplied; its landing-page metadata was not independently verified in this audit.
