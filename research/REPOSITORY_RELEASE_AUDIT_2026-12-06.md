@@ -33,7 +33,7 @@ The author-supplied DOI `10.5281/zenodo.24885770` was not independently verified
 - Alpha: `37f8247278d6f88ce107ab48126c6a81202cc2cc`; run [47615950163](https://github.com/AssayFlux/Sabnam/actions/runs/47615950163), all four Python jobs passed.
 - Publication: `a211f23756d4494c8668d0750d0c67fe4b3314c7`; run [47615898725](https://github.com/AssayFlux/Sabnam/actions/runs/47615898725), all four Python jobs passed.
 
-Those CI runs verify those exact commits only. New synchronization commits require new exact-head CI. Python 3.12 is the workflow job that runs benchmarks, figure generation, package build and Twine validation.
+CI evidence is SHA-specific. For any release, verify the latest successful Actions run against the exact publication commit being tagged. Python 3.12 is the workflow job that runs benchmarks, figure generation, package build and Twine validation.
 
 ## Tag operation required
 

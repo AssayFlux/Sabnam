@@ -4,13 +4,11 @@
 **ORCID:** https://orcid.org/0009-0003-0132-332X  
 **Version:** 0.1.0  
 **Publication source:** `Publication/Mathmatics-Foundation/v0.1.0`  
-**Latest pre-synchronization source head:** `e3baf47667d3e5cc8cfa4fbffc2c9d2865941316`  
-**Latest exact-head CI:** [47616860739](https://github.com/AssayFlux/Sabnam/actions/runs/47616860739) — all four Python matrix jobs passed  
-**Final synchronization:** new exact-head CI required after this commit
+**CI rule:** verify the latest successful Actions run against the exact publication commit before tagging or archiving.
 
 ## Release decision
 
-This is the canonical publication branch and the sole Zenodo source. Its latest pre-synchronization head passed exact-head CI run 47616860739 (all four Python jobs). The final documentation synchronization commit must receive its own exact-head run and the resulting artifacts must be inspected. Earlier CI does not validate later commits.
+This is the canonical publication branch and the sole Zenodo source. CI evidence is SHA-specific; inspect the latest successful run for the exact commit being archived, including all Python matrix jobs and the Python 3.12 benchmark/build/Twine artifacts.
 
 ## License and copyright
 
@@ -40,7 +38,7 @@ Let Zenodo mint the DOI for this new deposit. The identifier `10.5281/zenodo.248
 
 ## Mandatory pre-publication gates
 
-- [ ] Fresh exact-head CI passes after the consistency commit (all Python matrix jobs; build/Twine/artifacts in the designated job).
+- [ ] Verify the latest successful exact-head CI run matches the final publication SHA and inspect its Python 3.12 artifacts.
 - [ ] Inspect source archive contents and SHA-256 manifest.
 - [ ] Generate and inspect a real PDF; verify equations, fonts, figure placement, references and page breaks.
 - [ ] Ensure manuscript references and Vancouver bibliography match exactly.

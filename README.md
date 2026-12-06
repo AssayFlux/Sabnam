@@ -300,7 +300,7 @@ For the full environment, CI and traceability protocol, see [Computational Repro
 | Cryptographic primitive / hardness proof | Not established. |
 | Post-quantum security | Not established. |
 | Physical specimen validation | Explicitly out of scope. |
-| `v0.1.0` tag | To be retargeted to the final CI-verified commit on this publication branch. |
+| `v0.1.0` tag | Old tag will be deleted; owner creates a fresh tag on the final CI-verified publication commit. |
 
 ### Important release note
 
@@ -363,7 +363,7 @@ Version 0.1.0 is the SABNAM Mathematics Foundation. It is intentionally separate
 
 ## Current synchronization verification — 2026-12-06
 
-The pre-synchronization publication head `a211f23756d4494c8668d0750d0c67fe4b3314c7` passed exact-head CI run [47615898725](https://github.com/AssayFlux/Sabnam/actions/runs/47615898725), and the pre-synchronization Alpha head `37f8247278d6f88ce107ab48126c6a81202cc2cc` passed run [47615950163](https://github.com/AssayFlux/Sabnam/actions/runs/47615950163); all four Python matrix jobs succeeded on each. The subsequent README and research-document synchronization commits are new source snapshots and require their own exact-head CI runs before the tag is moved. Python 3.12 performs numerical benchmarks, figure generation, distribution build and Twine validation.
+Historical run IDs above verify only their named commits. Before tagging, verify that the latest successful Actions run belongs to the exact current publication-branch SHA. The Python 3.12 job performs numerical benchmarks, figure generation, distribution build and Twine validation.
 
 
 ## Research scope clarification — mathematical and computational only
