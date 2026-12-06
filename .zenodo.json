@@ -4,10 +4,11 @@
   "version": "0.1.0",
   "creators": [
     {
-      "name": "Safarujjaman, Md"
+      "name": "Safarujjaman, Md",
+      "orcid": "0009-0003-0132-332X"
     }
   ],
-  "description": "SABNAM is mathematical and computational research software by Md Safarujjaman. The v0.1.0 research-software candidate contains a reference implementation for complex 2x2 matrix and Pauli algebra, SU(2)/SO(3) rotation lifts and unitary-conjugation transport, oloid convex support geometry and point/segment no-slip kinematics, reduced one-coordinate mechanics for two declared mass idealizations, a supplied-wrench Newton–Euler evaluator, a regularized finite-site compliant-contact ODE with adaptive integration, and a finite-contact frictionless instantaneous Newton-restitution impact map. The mathematical ingredients are established constructions or model-specific derivations; no independent novelty claim is made. It is not a general rigid Coulomb hybrid solver or a cryptographic/post-quantum security system. Physical specimen validation is explicitly out of scope. Copyright © 2026 Md Safarujjaman. All rights reserved. Public access is for reading and inspection; reuse requires prior written permission, subject to statutory exceptions. Configure the Zenodo deposit with a custom license titled 'SABNAM — All Rights Reserved' and the terms in LICENSE.",
+  "description": "SABNAM is mathematical and computational research software by Md Safarujjaman. The v0.1.0 research-software candidate contains a reference implementation for complex 2x2 matrix and Pauli algebra, SU(2)/SO(3) rotation lifts and unitary-conjugation transport, oloid convex support geometry and point/segment no-slip kinematics, reduced one-coordinate mechanics for two declared mass idealizations, a supplied-wrench Newton–Euler evaluator, a regularized finite-site compliant-contact ODE with adaptive integration, and a finite-contact frictionless instantaneous Newton-restitution impact map. The mathematical ingredients are established constructions or model-specific derivations; no independent novelty claim is made. It is not a general rigid Coulomb hybrid solver or a cryptographic/post-quantum security system. Physical specimen validation is explicitly out of scope. Copyright © 2026 Md Safarujjaman. All rights reserved. Public access is for reading and inspection; reuse requires prior written permission, subject to statutory exceptions. Configure the Zenodo deposit with a custom license titled 'SABNAM — All Rights Reserved' and the terms in LICENSE. Software archive DOI: https://doi.org/10.5281/zenodo.24885770. Author ORCID: https://orcid.org/0009-0003-0132-332X.",
   "access_right": "open",
   "license": "other-closed",
   "keywords": [
