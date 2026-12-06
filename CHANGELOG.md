@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.1 — 2026-12-06 (publication candidate)
+
+- Normalized the distribution name to `sabnam` and synchronized the package runtime version.
+- Updated PEP 621 project metadata, proprietary license declaration, classifiers, project URLs, development extras, and explicit source-distribution contents.
+- Updated Zenodo software metadata and Citation File Format metadata for version 0.1.1.
+- Expanded the Vancouver-style thesis-format research preprint to consolidate the oloid support derivation, point/segment kinematics, both reduced mass models, endpoint chart, reaction/friction diagnostic, compliant-contact theorem, impact LCP, SU(2) transport, winding descriptor, worked examples, numerical evidence, limitations, and references.
+- Added a separate manual Zenodo preprint metadata file and a publication upload manifest.
+- Preserved the existing `v0.1.0` tag as an immutable historical snapshot. The `v0.1.1` tag is pending exact-head CI.
+
+## 0.1.0
+
+- Initial mathematics foundation snapshot. See the immutable `v0.1.0` tag and its archived commit for exact source provenance.
+
+# Changelog
+
 All notable changes to SABNAM are recorded here. This project uses research-software versioning; a version label does not imply mathematical novelty or physical validation.
 
 ## 0.1.0 — release candidate (2026-12-06)
