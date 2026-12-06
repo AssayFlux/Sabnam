@@ -24,16 +24,16 @@ A historical Git tag `v0.1.0` already points to an earlier source snapshot and d
 
 ## Required before release
 
-- [ ] Run the full Python 3.10–3.13 CI matrix on the exact final commit.
-- [ ] Run every worked example from a clean environment.
-- [ ] Build sdist and wheel.
-- [ ] Validate package metadata and distributions.
+- [ ] Run the full Python 3.10–3.13 CI matrix on the exact final documentation/source commit after freeze.
+- [x] Run every worked example in the clean GitHub Actions matrix (Python 3.10–3.13).
+- [x] Build the v0.1.0 source distribution and wheel on Python 3.12.
+- [x] Validate both v0.1.0 distributions with Twine.
 - [x] Execute the deterministic benchmark campaign on Python 3.12 and preserve the JSON artifact; broaden parameter coverage before a stronger numerical claim.
-- [ ] Review all theorem statements, hypotheses, signs and boundary cases.
+- [x] Complete internal theorem-statement, hypothesis, sign and boundary-case audit; external proof review remains open.
 - [ ] Complete citation/DOI/bibliography verification against primary sources.
-- [ ] Obtain independent proof review and novelty assessment, or explicitly publish without a novelty claim.
+- [ ] Obtain independent proof review and written novelty assessment (not performed internally).
 - [x] Align README, package metadata, `CITATION.cff` and `.zenodo.json` to candidate version 0.1.0; final source SHA and tag collision still require resolution.
-- [ ] Inspect the source archive for secrets, private data and temporary artifacts.
+- [ ] Inspect the final source archive for secrets, private data and temporary artifacts.
 - [ ] Freeze the exact reviewed source SHA before tagging.
 
 ## Zenodo process
@@ -51,3 +51,10 @@ Safarujjaman M. SABNAM: Spatial Algebra and Bidirectional Nonlinear Analytical M
 ## Integrity rule
 
 A successful archive preserves a reproducible snapshot. It does not certify mathematical novelty, universal solver correctness, physical validation, cryptographic hardness or post-quantum security.
+
+
+## Candidate evidence snapshot
+
+The implementation snapshot b44fa332cb845136e91bb081ca255430361e4256 passed run 47604057636 on Python 3.10–3.13, with 196 tests and all 14 examples passing on the matrix. Python 3.12 generated the benchmark JSON and three SVG figures, built the 0.1.0 source distribution and wheel, and passed Twine checks. The report and artifact links are recorded in research/TEST_EXECUTION_REPORT.md.
+
+The current branch has continued to receive manuscript and release-documentation updates after that tested snapshot. Do not freeze or tag until the current exact Alpha head passes CI. The historical v0.1.0 tag collision also remains unresolved.
