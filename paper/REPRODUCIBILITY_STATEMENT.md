@@ -49,3 +49,8 @@ The Vancouver semantic mapping has been corrected and first-citation order is 1â
 ## 5. Explicit scope exclusions
 
 Physical-object testing, prototype fabrication, laboratory measurements, specimen characterization, material/friction measurement, traction calibration and experimental validation are explicitly outside scope and are not publication prerequisites. No generally novel theorem, cryptographic primitive, hardness reduction or post-quantum security result is claimed. The manuscript is not peer reviewed. Zenodo deposit and DOI minting remain owner actions.
+
+
+## v0.1.1 candidate CI evidence â€” 2026-12-06
+
+The candidate commit `5486e995865a86fce71e13e81f2b7803ec0a4247` passed exact-head GitHub Actions workflow [47629430706](https://github.com/AssayFlux/Sabnam/actions/runs/47629430706). Python 3.10, 3.11, 3.12 and 3.13 matrix jobs passed version metadata alignment, tests, bibliography checks and all configured examples. The Python 3.12 job also passed benchmarks, SVG figure generation, artifact upload, sdist/wheel build and Twine validation. The run does not generate PDF/DOCX or establish peer review, independent novelty, physical validation or cryptographic security.
