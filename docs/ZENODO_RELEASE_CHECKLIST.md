@@ -3,7 +3,7 @@
 **Version:** 0.1.0  
 **Development branch:** `Alpha`  
 **Frozen publication branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
-**Revision branch:** `Publication/Mathmatics-Foundation/v0.1.0-Revision`  
+**Revision branch:** `Publication/Mathmatics-Foundation/v0.1.0-Release-Candidate`  
 **Author:** Md Safarujjaman  
 **Scope:** mathematical and computational research software  
 **Assessment date:** 2026-12-06
@@ -18,7 +18,7 @@ v0.1.0 is a Mathematics Foundation software/research snapshot. It is not a peer-
 - The publication freeze workflow completed and created the annotated `v0.1.0` tag at that snapshot (workflow run 47608596769).
 - The historical pre-foundation target `8795a5b1773968602f841c20062b2003764667de` is preserved on `Archive/pre-foundation-v0.1.0`.
 - The tag must remain immutable. Never use `git push --force`, delete/recreate the tag, or move it to the revision branch.
-- The new `Publication/Mathmatics-Foundation/v0.1.0-Revision` branch contains post-freeze manuscript and documentation corrections. Those commits are not part of the frozen v0.1.0 tag until separately released.
+- The `Publication/Mathmatics-Foundation/v0.1.0-Release-Candidate` branch carried post-freeze manuscript and documentation corrections and was merged by PR #4. The resulting publication-branch merge commit is `dedb25e9dd5733401f745f9126f0f19e7a679161`. The immutable `v0.1.0` tag still points to the earlier frozen commit and does not include these revisions.
 - A tag points to a commit; it is not a branch label. The v0.1.0 tag is on the publication branch's frozen commit, and remains reachable from that branch even after later commits are added.
 
 ## Evidence already recorded for the frozen snapshot
@@ -48,10 +48,17 @@ No cryptographic primitive, hardness reduction, classical or quantum security bo
 1. Verify the exact tagged commit and repository archive.
 2. Connect the GitHub repository to Zenodo and publish the GitHub Release from the existing annotated `v0.1.0` tag.
 3. Review title, author, abstract, license, version and keywords.
-4. Record the DOI actually assigned; never invent one.
+4. Record the supplied software archive DOI `10.5281/zenodo.24885770` and author ORCID `0009-0003-0132-332X`; verify the DOI's Zenodo landing-page title, creator and files before asserting record contents.
 5. If metadata changes are required, make a follow-up commit without altering the tag.
 6. Peer review and journal submission are separate processes; Zenodo is an archive/DOI service, not a peer-review authority.
 
 ## Termux tag verification
 
 Run the guarded, idempotent command sequence in the project handoff instructions. It must confirm that the remote tag resolves to the frozen publication commit and that the tag commit is reachable from the publication branch. If the tag already exists at the correct commit, it must make no change. If the tag is missing, create it only after checking the archival branch and exact CI evidence. If the tag exists at another commit, stop and investigate; never force it.
+
+
+## Persistent identifiers
+
+- Software archive DOI supplied by the author: https://doi.org/10.5281/zenodo.24885770
+- Author ORCID: https://orcid.org/0009-0003-0132-332X
+- DOI landing-page metadata was not independently verified during this repository update; the identifier is recorded as supplied.
