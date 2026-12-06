@@ -1,8 +1,8 @@
 # SABNAM — Release and Zenodo Archive Checklist
 
-**Current working version:** 0.2.0.dev0  
+**Release candidate version:** 0.1.0  
 **Current branch:** Alpha  
-**Release status:** Not released  
+**Release status:** Candidate prepared; not tagged, uploaded or published  
 **Scope:** Mathematical and computational research only
 
 ## Archive meaning
@@ -13,14 +13,14 @@ Physical specimen validation is explicitly out of scope. Simulated trajectories 
 
 ## Current metadata
 
-- Package version: `0.2.0.dev0` (unreleased development version).
+- Package version: `0.1.0` (release-candidate metadata).
 - Creator: Md Safarujjaman.
 - License: MIT.
 - Citation source: `CITATION.cff`.
 - Zenodo metadata source: `.zenodo.json`.
 - Repository: https://github.com/AssayFlux/Sabnam
 
-The old `v0.1.0` archive instructions are superseded. Do not create a `v0.1.0` release from the current tree and do not move an existing tag. The eventual release version must be chosen only after the test/assessment phase and source freeze.
+A historical Git tag `v0.1.0` already points to an earlier source snapshot and does not contain the current Alpha work. Do not silently overwrite or move that tag. The package metadata is aligned to 0.1.0, but a new immutable tag/release for this source snapshot requires an explicit decision about the existing tag collision. No GitHub Release, PyPI publication or Zenodo DOI has been created.
 
 ## Required before release
 
@@ -28,11 +28,11 @@ The old `v0.1.0` archive instructions are superseded. Do not create a `v0.1.0` r
 - [ ] Run every worked example from a clean environment.
 - [ ] Build sdist and wheel.
 - [ ] Validate package metadata and distributions.
-- [ ] Execute the independent numerical benchmark suite and preserve its configuration/results.
+- [x] Execute the deterministic benchmark campaign on Python 3.12 and preserve the JSON artifact; broaden parameter coverage before a stronger numerical claim.
 - [ ] Review all theorem statements, hypotheses, signs and boundary cases.
 - [ ] Complete citation/DOI/bibliography verification against primary sources.
 - [ ] Obtain independent proof review and novelty assessment, or explicitly publish without a novelty claim.
-- [ ] Confirm README, manuscript, package version, `CITATION.cff` and `.zenodo.json` agree.
+- [x] Align README, package metadata, `CITATION.cff` and `.zenodo.json` to candidate version 0.1.0; final source SHA and tag collision still require resolution.
 - [ ] Inspect the source archive for secrets, private data and temporary artifacts.
 - [ ] Freeze the exact reviewed source SHA before tagging.
 
