@@ -67,8 +67,8 @@ No cryptographic primitive, hardness reduction or post-quantum security result i
 
 ## Current candidate evidence
 
-- Tested implementation snapshot: b44fa332cb845136e91bb081ca255430361e4256.
-- GitHub Actions run: 47604057636; Python 3.10–3.13 matrix passed.
+- Tested implementation snapshot: 1a0c6f761fafc4c3057a4395cc39982d549bb23d.
+- GitHub Actions run: 47604803950; Python 3.10–3.13 matrix passed.
 - Python 3.12: 196 tests passed; 14 worked examples passed.
 - Source distribution and wheel for package 0.1.0 built and passed Twine checks.
 - Numerical benchmark JSON and three SVG figures generated and archived.
