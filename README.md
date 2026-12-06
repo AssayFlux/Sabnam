@@ -33,7 +33,7 @@ The project deliberately separates mathematical definitions, derivations, comput
 | Repository | AssayFlux/Sabnam |
 | Development branch | Alpha (ongoing research) |
 | Publication snapshot branch | `Publication/Mathmatics-Foundation/v0.1.0` |
-| Release version | `v0.1.0` — Mathematics Foundation snapshot; final tag operation pending |
+| Release version | `v0.1.0` — frozen Mathematics Foundation snapshot; annotated tag created on commit `59a2e07c6b22a02a5d55f60936d33aa5e56b5143` |
 | Software candidate | 0.1.0 |
 | Main language | Python |
 | Supported Python versions | 3.10–3.13 |
@@ -299,7 +299,7 @@ For the full environment, CI and traceability protocol, see [Computational Repro
 | Cryptographic primitive / hardness proof | Not established. |
 | Post-quantum security | Not established. |
 | Physical specimen validation | Explicitly out of scope. |
-| Public v0.1.0 release / Zenodo DOI | Not completed for the current source snapshot. |
+| Annotated v0.1.0 tag created for the frozen publication snapshot; Zenodo deposit and DOI assignment remain separate owner actions. |
 
 ### Important release note
 
@@ -372,4 +372,4 @@ Publication-branch CI run `47608136308` passed all four jobs on commit `475a5e23
 **Result:** all four Python jobs (3.10, 3.11, 3.12, 3.13) succeeded. Python 3.12 recorded **196 tests passed**, all 14 standalone examples, deterministic benchmark execution, three SVG figure generation, source distribution/wheel build and Twine validation. Research artifact ID `15970546256`; distribution artifact ID `15970101898`. These results are tied to this exact SHA and do not constitute external mathematical review.
 
 
-**Latest exact-head CI:** commit `c814603d670fd50b26451609935e9e3366b1fb05`, run [47608410089](https://github.com/AssayFlux/Sabnam/actions/runs/47608410089), all four Python jobs passed; 196 tests, 14 examples, benchmark/figures, build and Twine checks passed. The final annotated tag operation, Zenodo deposit and independent review remain outstanding.
+**Latest exact-head CI:** commit `c814603d670fd50b26451609935e9e3366b1fb05`, run [47608410089](https://github.com/AssayFlux/Sabnam/actions/runs/47608410089), all four Python jobs passed; 196 tests, 14 examples, benchmark/figures, build and Twine checks passed. The annotated v0.1.0 tag exists for the frozen publication commit. Zenodo deposit and independent mathematical/novelty review remain outstanding.
