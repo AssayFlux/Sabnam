@@ -172,16 +172,14 @@ flowchart TD
     A["Published oloid geometry"] --> B["Analytic contact reproduction"]
     B --> C["Two-contact 3D pose checks"]
     C --> D["Reduced-branch dynamics"]
-    D --> E["Hybrid unilateral contact solver"]
-    E --> F["Independent simulation or experiment"]
-    F --> G["Independent mathematical review"]
-    G --> H["Conditional application research"]
-    D -. "current implementation ends here" .-> X["Open boundary: transition law"]
-    E -. "not implemented" .-> Y["Gap / normal force / friction / impact"]
-    F -. "no data yet" .-> Z["No experimental validation claim"]
+    D --> E["Independent computational benchmarks"]
+    E --> F["Independent mathematical and numerical review"]
+    F --> G["Research consolidation and reproducible release"]
+    D -. "current implementation boundary" .-> X["Open boundary: general rigid hybrid solver"]
+    E -. "benchmarking incomplete" .-> Y["General multi-contact oracle / stiff references"]
 \`\`\`
 
-The graph is a research dependency map, not a claim that later stages are already implemented. See research/VALIDATION_AND_MILESTONE_GATES.md for exact exit criteria and research/EXPERIMENTAL_VALIDATION_PROTOCOL.md for the physical-data requirements.
+The graph is a research dependency map, not a claim that later stages are already implemented. See research/VALIDATION_AND_MILESTONE_GATES.md and research/COMPUTATIONAL_ONLY_SCOPE.md for the active computational evidence gates. Physical specimen validation is explicitly out of scope.
 
 
 ## 12. Signed two-contact continuation
