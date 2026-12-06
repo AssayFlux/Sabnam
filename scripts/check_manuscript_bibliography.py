@@ -61,9 +61,9 @@ for number, fragment in expected_source_fragments.items():
         raise SystemExit(f"Reference {number} should identify {fragment}; found {parsed[number]!r}.")
 
 semantic_checks = [
-    ("Kuleshov et al. [2]", "published oloid rolling"),
+    ("Kuleshov et al. report the same separation [2]", "published oloid rolling"),
     ("Huisman [6]", "homogeneous-solid inertia attribution"),
-    ("LCP [7]", "linear complementarity framework"),
+    ("linear complementarity problem [7]", "linear complementarity framework"),
     ("[8]; the present LCP", "related rigid-body frictional time-stepping work"),
     ("adjoint action X↦UXU† [9]", "SU(2) representation theory"),
     ("circle map [10]", "degree/winding theory"),
