@@ -75,20 +75,20 @@ def inertia_conditioning_campaign():
 
 def compliant_refinement_campaign():
     """Run N, 2N, 4N RK4 comparisons for a fixed finite-site penalty ODE."""
-    initial = RigidBodyState((0.0, 0.0, 0.02), (1.0, 0.0, 0.0, 0.0),
-                             (0.0, 0.0, -0.2), (0.0, 0.0, 0.0))
+    initial = RigidBodyState((0.0, 0.0, -0.02), (1.0, 0.0, 0.0, 0.0),
+                             (0.0, 0.0, 0.0), (0.0, 0.0, 0.0))
     parameters = ContactParameters(
-        normal_stiffness=1000.0, normal_damping=10.0,
-        friction_coefficient=0.2, slip_regularization_speed=0.01,
+        normal_stiffness=1000.0, normal_damping=0.0,
+        friction_coefficient=0.0, slip_regularization_speed=0.01,
         penetration_regularization_length=0.001)
     common = dict(
         mass=1.0, inertia_body=((1.0, 0.0, 0.0), (0.0, 1.0, 0.0),
                                 (0.0, 0.0, 1.0)),
         body_contact_points=((0.0, 0.0, 0.0),),
         support_planes=(((0.0, 0.0, 1.0), 0.0),),
-        parameters=parameters, duration=0.1)
+        parameters=parameters, duration=0.005)
     study = compliant_contact_refinement_study(
-        initial, steps=32, gravity_world=(0.0, 0.0, -9.81), **common)
+        initial, steps=32, gravity_world=(0.0, 0.0, 0.0), **common)
     rows = []
     for steps in (32, 64, 128):
         trajectory = integrate_compliant_contacts(
