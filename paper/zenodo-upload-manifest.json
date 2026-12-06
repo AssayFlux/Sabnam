@@ -1,9 +1,9 @@
 {
-  "version": "0.1.0 frozen baseline; v0.1.1 remediation candidate",
+  "version": "0.1.1",
   "frozen_tag": "v0.1.0",
   "frozen_commit": "f734591ff0de3c76d14bc4722942fd8c4d241d22",
   "remediation_branch": "Publication/Mathmatics-Foundation/v0.1.1",
-  "status": "v0.1.0_tag_ci_passed; v0.1.1_not_yet_release_ready",
+  "status": "v0.1.1_candidate_not_tagged",
   "software_metadata": ".zenodo.json",
   "paper_metadata": "paper/zenodo-paper-metadata.json",
   "manuscript_markdown": "paper/SABNAM_Vancouver_Manuscript.md",
@@ -15,8 +15,8 @@
     "references.bib"
   ],
   "binary_status": {
-    "pdf": "not present as a verified committed artifact at v0.1.0; generate and inspect",
-    "docx": "not present as a verified committed artifact at v0.1.0; generate and inspect"
+    "pdf": "not present; generate and visually inspect before deposit",
+    "docx": "not present; generate before deposit"
   },
   "source_archive": "Generate only from the exact final release tag after exact-head CI; do not use a moving branch archive.",
   "rights": "SABNAM — All Rights Reserved",
@@ -37,5 +37,10 @@
     "generate SHA-256 checksums",
     "verify Zenodo custom rights preview",
     "confirm archive and manuscript refer to same exact release"
-  ]
+  ],
+  "candidate_branch": "Publication/Mathmatics-Foundation/v0.1.1",
+  "frozen_baseline": {
+    "tag": "v0.1.0",
+    "commit": "f734591ff0de3c76d14bc4722942fd8c4d241d22"
+  }
 }
