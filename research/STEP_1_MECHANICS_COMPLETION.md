@@ -4,7 +4,7 @@
 **Branch:** Alpha  
 **Milestone:** Step 1 engineering completion candidate  
 **Scope:** software-defined mathematical models and reproducible numerical checks  
-**Status:** implemented reference components; external and specimen-dependent gates remain open
+**Status:** implemented reference components; independent numerical and mathematical review gates remain open
 
 ## 1. Executive result
 
@@ -81,7 +81,7 @@ This controls local truncation error for the regularized ODE. It does not detect
 
 The refinement study runs fixed-step RK4 at N, 2N, and 4N steps and reports final-state differences and an observed order estimate. This is a diagnostic; it is not by itself a proof of convergence. Smooth free-fall tests compare against the exact constant-acceleration solution and exercise the expected fourth-order trend.
 
-The hand-derived regression cases are catalogued in [Step 1 Analytical Benchmarks](../benchmarks/STEP_1_ANALYTICAL_BENCHMARKS.md). They are analytic checks, not independent external-solver or physical validation.\n\n## 4. Verification matrix
+The hand-derived regression cases are catalogued in [Step 1 Analytical Benchmarks](../benchmarks/STEP_1_ANALYTICAL_BENCHMARKS.md). They are analytic checks, not a general independent external-solver benchmark. Physical validation is out of scope.\n\n## 4. Verification matrix
 
 | Area | Implemented verification | What it establishes |
 |---|---|---|
@@ -126,7 +126,7 @@ The new public functions are exported from the package:
 
 ## 7. Completion decision
 
-The software-defined Step 1 baseline is substantially implemented: compliant contact, a scoped rigid normal-impact solver, adaptive integration, refinement diagnostics, mathematical notes and regression tests. The following remain explicitly open before Step 1 can be called independently validated or mechanically complete in the broadest sense: frictional rigid impacts, persistent rigid contact/event handling, comparison against an independent solver, and physical specimen characterization/validation.
+The software-defined Step 1 baseline is substantially implemented: compliant contact, a scoped rigid normal-impact solver, adaptive integration, refinement diagnostics, mathematical notes and regression tests. The following remain explicitly open before Step 1 can be called independently validated or mechanically complete in the broadest sense: frictional rigid impacts, persistent rigid contact/event handling, comparison against an independent solver, and independent mathematical/numerical review. Physical specimen characterization/validation is out of scope.
 
 No mathematical novelty, actual oloid physical accuracy, unique SU(2) coupling, or cryptographic hardness is claimed by this milestone.
 
@@ -141,7 +141,7 @@ Stage 1 therefore closes the software-defined baseline with these explicit bound
 - The compliant finite-site regularized ODE is the persistent-contact continuous-time reference model.
 - The frictionless Newton-restitution LCP is an instantaneous rigid-impact reference map for at most 16 supplied contacts.
 - The reduced oloid branch remains a reference model under its stated assumptions.
-- Persistent rigid Coulomb contact, exact static-friction inclusion, a general stick/slip event system, a non-Zeno theorem and specimen-specific distributed traction are not implemented or claimed.
+- Persistent rigid Coulomb contact, exact static-friction inclusion, a general stick/slip event system, a non-Zeno theorem and specimen-specific distributed traction are not implemented or claimed; physical specimen validation is out of scope.
 - Physical calibration and held-out experiment are Stage 2 obligations.
 - External solver review is an independent-evidence obligation; CI and analytic-oracle tests do not substitute for it.
 
