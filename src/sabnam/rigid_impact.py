@@ -155,11 +155,14 @@ def resolve_frictionless_simultaneous_impact(
                     for j in range(count)) for i in range(count))
     qvec = tuple((1.0 + e)*x for x in pre)
 
-    speed_scale = max(1.0, *(abs(x) for x in pre))
+    # Tolerances are relative to this problem's own speed and effective-mass
+    # scales. A unit-sized floor would erase small-velocity/energy problems.
+    speed_scale = max((abs(x) for x in pre), default=0.0)
     velocity_tol = tol * speed_scale
-    characteristic_length = max((sqrt(dot(r, r)) for r in r_world), default=0.0)
-    inertia_scale = max(abs(inertia[i][i]) for i in range(3))
-    effective_mass_scale = max(mass, inertia_scale / max(characteristic_length**2, 1e-24))
+    inverse_effective_masses = tuple(W[i][i] for i in range(count) if W[i][i] > 0.0)
+    if not inverse_effective_masses:
+        raise RuntimeError("impact Delassus matrix has no positive effective mass")
+    effective_mass_scale = max(1.0 / value for value in inverse_effective_masses)
     impulse_tol = tol * effective_mass_scale * speed_scale
 
     chosen = None
@@ -204,7 +207,13 @@ def resolve_frictionless_simultaneous_impact(
                         for i in range(count))
     ke_before = _energy(before, mass, inertia)
     ke_after = _energy(after, mass, inertia)
-    if ke_after > ke_before + 100*tol*max(1.0, ke_before):
-        raise RuntimeError("impact solution violates the expected non-increase of kinetic energy")
+    energy_scale = max(ke_before, ke_after)
+    energy_tolerance = 100.0 * tol * energy_scale
+    if ke_after > ke_before + energy_tolerance:
+        raise RuntimeError(
+            "impact solution violates the expected non-increase of kinetic energy "
+            f"(before={ke_before:.17g}, after={ke_after:.17g}, "
+            f"relative tolerance={100.0*tol:.6g})"
+        )
     return ImpactResult(before, after, chosen, tuple(pre), post_speeds,
                         ke_before, ke_after, chosen_active)
