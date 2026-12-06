@@ -21,7 +21,7 @@ The binding scope is [COMPUTATIONAL_ONLY_SCOPE.md](research/COMPUTATIONAL_ONLY_S
 
 ## Step 1 — Mathematical and computational foundation
 
-**Implementation scope:** consolidated and prepared for verification.
+**Implementation and baseline verification:** complete for the tested candidate snapshot; broad parameter studies remain open.
 
 - Oloid convex-hull geometry, support minimum, signed gap and point/segment support-face classification.
 - Spatial-twist convention and point/segment no-slip compatibility, with explicit proof.
@@ -37,7 +37,7 @@ The binding scope is [COMPUTATIONAL_ONLY_SCOPE.md](research/COMPUTATIONAL_ONLY_S
 
 ## Step 2 — Research consolidation and release preparation
 
-**Implementation scope:** consolidated and prepared for verification.
+**Research manuscript and release preparation:** consolidated; external review and final tag resolution remain open.
 
 - One controlling mathematical reference.
 - One research architecture diagram set.
@@ -63,3 +63,15 @@ Physical specimen acquisition/characterization, measured material or friction pr
 ## Security boundary
 
 No cryptographic primitive, hardness reduction or post-quantum security result is established. Any later cryptographic programme needs a finite bit-level problem, threat model, formal security definition, concrete parameters, a defensible hardness basis and independent cryptanalysis.
+
+
+## Current candidate evidence
+
+- Tested implementation snapshot: b44fa332cb845136e91bb081ca255430361e4256.
+- GitHub Actions run: 47604057636; Python 3.10–3.13 matrix passed.
+- Python 3.12: 196 tests passed; 14 worked examples passed.
+- Source distribution and wheel for package 0.1.0 built and passed Twine checks.
+- Numerical benchmark JSON and three SVG figures generated and archived.
+- Current manuscript, audit and release documentation updates require one final exact-head CI run before a release snapshot is frozen.
+
+The historical v0.1.0 Git tag points to an earlier snapshot. Do not move it without explicit resolution. The package metadata currently identifies the candidate as 0.1.0, but it is not yet tagged or published.
