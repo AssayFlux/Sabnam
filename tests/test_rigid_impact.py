@@ -227,3 +227,47 @@ def test_nearly_redundant_contacts_have_deterministic_feasible_solution():
     assert first.active_contacts == second.active_contacts
     assert all(value >= -1e-10 for value in first.postimpact_normal_speeds)
     assert all(value >= 0.0 for value in first.normal_impulses)
+
+
+def test_two_contact_nonorthogonal_impact_matches_closed_form_lcp_oracle():
+    import math
+    import random
+
+    rng = random.Random(20261207)
+    for _ in range(50):
+        angle = 0.2 + 1.2*rng.random()
+        cosine, sine = math.cos(angle), math.sin(angle)
+        normals = ((1.0, 0.0, 0.0), (cosine, sine, 0.0))
+        mass = 0.1 + 3.0*rng.random()
+        approach = 0.1 + 2.0*rng.random()
+        restitution = rng.random()
+        velocity = tuple(-approach*(normals[0][i]+normals[1][i]) for i in range(3))
+        result = resolve_frictionless_simultaneous_impact(
+            RigidBodyState((0, 0, 0), Q, velocity, (0, 0, 0)),
+            mass=mass, inertia_body=I3,
+            contacts=[ImpactContact((0, 0, 0), normals[0]),
+                      ImpactContact((0, 0, 0), normals[1])],
+            restitution=restitution,
+        )
+        # For COM contacts W=(1/m)[[1,c],[c,1]] and the chosen
+        # symmetric approach vector, the exact solution is lambda_i=m(1+e)s.
+        expected_impulse = mass*(1.0+restitution)*approach
+        assert result.normal_impulses == pytest.approx(
+            (expected_impulse, expected_impulse), rel=2e-9, abs=2e-12,
+        )
+        assert result.postimpact_normal_speeds == pytest.approx(
+            (restitution*approach*(1.0+cosine),)*2, rel=2e-9, abs=2e-12,
+        )
+        assert result.kinetic_energy_after <= result.kinetic_energy_before*(1+1e-9)
+
+
+def test_large_separating_speed_does_not_mask_small_approaching_contact():
+    initial = RigidBodyState((0, 0, 0), Q, (0, 0, -1e-12), (0, 0, 0))
+    # A second contact normal is reversed and therefore separating at speed 1e12.
+    contacts = [ImpactContact((0, 0, 0), (0, 0, 1)),
+                ImpactContact((0, 0, 0), (0, 0, -1))]
+    result = resolve_frictionless_simultaneous_impact(
+        initial, mass=1.0, inertia_body=I3, contacts=contacts, restitution=0.5,
+    )
+    assert result.normal_impulses[0] == pytest.approx(1.5e-12, rel=1e-10)
+    assert result.normal_impulses[1] == pytest.approx(0.0, abs=0.0)
