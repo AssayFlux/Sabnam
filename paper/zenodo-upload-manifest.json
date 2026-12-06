@@ -1,6 +1,6 @@
 {
-  "version": "0.1.1",
-  "candidate_branch": "Publication/Mathmatics-Foundation/v0.1.1",
+  "version": "0.1.0",
+  "candidate_branch": "Publication/Mathmatics-Foundation/v0.1.0",
   "status": "candidate_not_frozen",
   "software_metadata": ".zenodo.json",
   "paper_metadata": "paper/zenodo-paper-metadata.json",
@@ -12,7 +12,7 @@
     "Vancouver_References.txt",
     "references.bib"
   ],
-  "source_archive": "Generate from exact v0.1.1 tag after exact-head CI; do not use a moving branch archive.",
+  "source_archive": "Generate from exact final v0.1.0 tag after exact-head CI; do not use a moving branch archive.",
   "rights": "SABNAM — All Rights Reserved",
   "access_right": "open",
   "doi": "Minted by Zenodo after publication; do not prepopulate.",
