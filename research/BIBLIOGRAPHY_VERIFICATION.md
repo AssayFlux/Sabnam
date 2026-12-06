@@ -67,7 +67,7 @@ Each source must support a specific mathematical claim, prior-art boundary or co
 
 ## Vancouver citation-order remediation — revision branch 2026-12-06
 
-A semantic audit of the tagged manuscript found that the earlier automated 1–12 sequence check was insufficient: several numbers referred to the wrong bibliography records. The manuscript and standalone Vancouver list have now been corrected on `Publication/Mathmatics-Foundation/v0.1.1` using order of first citation:
+A semantic audit of the tagged manuscript found that the earlier automated 1–12 sequence check was insufficient: several numbers referred to the wrong bibliography records. The manuscript and standalone Vancouver list have now been corrected on `Publication/Mathmatics-Foundation/v0.1.0` using order of first citation:
 
 | Number | Source | Manuscript use |
 |---:|---|---|
