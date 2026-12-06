@@ -29,7 +29,7 @@ The existing tag was independently read through GitHub's Git tag API. It points 
 
 ## Remaining release gates
 
-- Exact-head CI for this remediation branch.
+- [x] Exact-head CI passed on `5486e995865a86fce71e13e81f2b7803ec0a4247` (workflow 47629430706).
 - Generate PDF and DOCX from the canonical Markdown source and inspect every PDF page.
 - Verify each bibliographic record and DOI at primary publisher/author records; perform equation-by-equation source comparison.
 - Run exact-head CI on the aligned v0.1.1 candidate; create the v0.1.1 tag only after all release gates pass.
@@ -37,4 +37,4 @@ The existing tag was independently read through GitHub's Git tag API. It points 
 - Obtain independent mathematical proof and novelty review; do not claim it has occurred.
 - Zenodo deposit and DOI minting remain user actions.
 
-This record documents repository remediation, not peer review, independent validation, or publication acceptance.
+The v0.1.1 candidate exact-head CI passed on the recorded commit. PDF/DOCX generation and inspection, full equation/source review, independent mathematical proof/novelty review, tag creation and Zenodo deposit remain outstanding. This record documents repository remediation, not peer review, independent validation, or publication acceptance.
