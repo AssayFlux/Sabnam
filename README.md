@@ -10,7 +10,7 @@
 
 *An animated project identity asset. The mathematical diagrams and equations below define the actual research models.*
 
-**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Research namespace:** AssayFlux · **Development branch:** `Alpha` · **Publication branch:** `Publication/Mathmatics-Foundation/v0.1.0` · **Release tag:** `v0.1.0` (retarget to the verified publication commit after final CI)
+**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Research namespace:** AssayFlux · **Development branch:** `Alpha` · **Publication branch:** `Publication/Mathmatics-Foundation/v0.1.0` · **Release tag:** `v0.1.0` (create afresh on the final publication commit after exact-head CI)
 
 [Repository](https://github.com/AssayFlux/Sabnam) · [Roadmap](ROADMAP.md) · [Mathematical reference](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md) · [Research paper draft](paper/SABNAM_mathematical_manuscript_draft.md) · [Publication assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)
 
@@ -214,7 +214,7 @@ The following table is the compact equation index for the repository. Full defin
 
 ### 6.1 Verified candidate snapshot
 
-The refreshed README and project checks were verified by GitHub Actions run 47607126725 on commit 8d07baa347fd9950038d30e2a6ef406a90149e32.
+The numerical evidence in this section belongs to its recorded benchmark snapshot. The latest pre-synchronization publication head `e3baf47667d3e5cc8cfa4fbffc2c9d2865941316` passed GitHub Actions run [47616860739](https://github.com/AssayFlux/Sabnam/actions/runs/47616860739), with all four Python matrix jobs succeeding. The final publication documentation synchronization commit must receive its own exact-head run before release.
 
 | Check | Result |
 |---|---|
@@ -304,7 +304,7 @@ For the full environment, CI and traceability protocol, see [Computational Repro
 
 ### Important release note
 
-The canonical publication branch is `Publication/Mathmatics-Foundation/v0.1.0`; `Alpha` remains the development branch. The existing annotated `v0.1.0` tag currently peels to an earlier commit. After the final publication commit passes exact-head CI, retarget `v0.1.0` to that exact commit and verify the remote peeled SHA. Until then, use the branch SHA for all source-archive preparation.
+The canonical publication branch is `Publication/Mathmatics-Foundation/v0.1.0`; `Alpha` remains the development branch. The existing annotated `v0.1.0` tag is an obsolete earlier snapshot. The owner will delete all existing tags locally and remotely after the final branch verification. After the final publication commit passes exact-head CI, create a fresh `v0.1.0` tag on that exact commit and verify its peeled SHA. Use the publication branch SHA for source-archive preparation; do not tag Alpha.
 
 This is an independent research project in authorship and development, but its current mathematical contribution is an auditable synthesis, model-specific derivations, scoped propositions, reference implementation and reproducibility evidence. A generally novel theorem, independent novelty clearance, cryptographic hardness result and post-quantum security are not claimed. Zenodo is an archive/DOI service, not a substitute for peer review.
 
@@ -384,6 +384,6 @@ The Vancouver-numbered manuscript, numbered bibliography, dedication/authorship 
 
 - `Alpha` is the ongoing development branch.
 - `Publication/Mathmatics-Foundation/v0.1.0` is the canonical v0.1.0 publication snapshot branch.
-- The `v0.1.0` tag must point to the exact final commit on the publication branch after exact-head CI succeeds. Until retargeting is verified, use the branch commit SHA—not the old tag—for archive preparation.
+- The owner will delete all existing tags locally and remotely. After final exact-head CI, create a fresh `v0.1.0` tag on the exact publication branch commit. Until that owner action is complete, use the publication branch commit SHA for archive preparation.
 - The only maintained branches are these two. Deleted revision/release-candidate branches are historical; their required work has been recovered into the two maintained branches.
 - Copyright © 2026 Md Safarujjaman. All rights reserved. See `LICENSE` and `RIGHTS_AND_REUSE.md`.

@@ -5,7 +5,7 @@
 **Publication branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
 **Development branch:** `Alpha`  
 **Release:** 0.1.0 Mathematics Foundation  
-**Tag target:** final exact-head-verified commit of the canonical publication branch
+**Tag target:** owner-created fresh `v0.1.0` tag on the final exact-head-verified publication commit
 
 ## Choose the record type
 
@@ -47,11 +47,12 @@ Copyright © 2026 Md Safarujjaman. All rights reserved. Public access is for rea
 
 ## DOI
 
-Let Zenodo mint a new DOI for the new deposit. The author-supplied identifier `10.5281/zenodo.24885770` remains unverified in this audit; verify the Zenodo landing page's title, creator, version and files before citing it or linking it as this release's DOI.
+Let Zenodo mint a new DOI for this deposit. The previously supplied identifier `10.5281/zenodo.24885770` remains unverified and is not used as the identifier for this release.
 
 ## Final checks
 
-- [ ] Fresh exact-head CI passes after the last repository change.
+- [ ] Fresh exact-head CI passes on the final publication commit after the last repository change.
+- [ ] Owner deletes all pre-existing tags locally/remotely, then creates `v0.1.0` on that exact publication commit.
 - [ ] Archive SHA-256 and commit SHA are recorded.
 - [ ] PDF equations, symbols, fonts, figures, captions and references are visually checked.
 - [ ] License selection is Other/Closed and matches the included notice.

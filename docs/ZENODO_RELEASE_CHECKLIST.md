@@ -4,13 +4,13 @@
 **ORCID:** https://orcid.org/0009-0003-0132-332X  
 **Version:** 0.1.0  
 **Publication source:** `Publication/Mathmatics-Foundation/v0.1.0`  
-**Prior verified source head:** `a211f23756d4494c8668d0750d0c67fe4b3314c7`  
-**Prior exact-head CI:** [47615898725](https://github.com/AssayFlux/Sabnam/actions/runs/47615898725) — all four Python matrix jobs passed  
-**Current synchronization:** new exact-head CI required after this commit
+**Latest pre-synchronization source head:** `e3baf47667d3e5cc8cfa4fbffc2c9d2865941316`  
+**Latest exact-head CI:** [47616860739](https://github.com/AssayFlux/Sabnam/actions/runs/47616860739) — all four Python matrix jobs passed  
+**Final synchronization:** new exact-head CI required after this commit
 
 ## Release decision
 
-This branch is a publication candidate, not yet a frozen Zenodo upload snapshot. After the consistency commit, require a fresh exact-head GitHub Actions run and inspect the resulting artifacts. Do not claim that a run for an earlier commit validates a later documentation or metadata commit.
+This is the canonical publication branch and the sole Zenodo source. Its latest pre-synchronization head passed exact-head CI run 47616860739 (all four Python jobs). The final documentation synchronization commit must receive its own exact-head run and the resulting artifacts must be inspected. Earlier CI does not validate later commits.
 
 ## License and copyright
 
@@ -52,7 +52,7 @@ Let Zenodo mint the DOI for this new deposit. The identifier `10.5281/zenodo.248
 
 ## Tag and branch safety
 
-Only two branches are maintained: `Alpha` and `Publication/Mathmatics-Foundation/v0.1.0`. No additional branch is to be created. Work from deleted branches has been reviewed and recovered into these two branches. The user has directed that `v0.1.0` must identify the canonical publication branch. After the final publication commit passes exact-head CI, retarget the existing tag to that exact commit and verify its peeled target. Do not use the current old tag target as the source archive. Preserve the tag name `v0.1.0`; do not create another branch.
+Only two branches are maintained: `Alpha` and `Publication/Mathmatics-Foundation/v0.1.0`. No additional branch is to be created. Work from deleted branches has been reviewed and recovered into these two branches. The owner will delete all existing tags locally and remotely. After the final publication commit passes exact-head CI, create one fresh `v0.1.0` tag at that exact commit and verify its peeled target. Do not tag Alpha. Do not create another branch.
 
 ## Scientific claim boundaries
 

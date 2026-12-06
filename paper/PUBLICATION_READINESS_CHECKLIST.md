@@ -1,7 +1,8 @@
 # SABNAM Mathematical and Computational Research Checklist
 
 **Owner:** Md Safarujjaman  
-**Branch:** Alpha  
+**Canonical publication branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
+**Development branch:** `Alpha`  
 **Scope:** Mathematical and computational research only  
 **Status:** Draft; external review and release gates remain open
 
@@ -114,7 +115,7 @@ This checklist distinguishes completed internal work from external review. The v
 
 Publication branch: `Publication/Mathmatics-Foundation/v0.1.0`. Exact-head CI run 47608136308 passed all four Python jobs; Python 3.12 recorded 196 tests passed, 14 examples, benchmark/figure generation, package build and Twine checks. The exact tested publication commit and artifact IDs are recorded in `research/TEST_EXECUTION_REPORT.md`.
 
-The release is a mathematics/computational foundation. Internal proof/claim and bibliography audits are documented; independent specialist proof review and novelty review remain open. No generally novel theorem or post-quantum security result is claimed. The old annotated `v0.1.0` tag target is preserved on `Archive/pre-foundation-v0.1.0`; the replacement tag must point to the final frozen publication SHA. Zenodo deposit and DOI assignment remain owner actions after tagging.
+The release is a mathematics/computational foundation. Internal proof/claim and bibliography audits are documented; independent specialist proof review and novelty review remain open. No generally novel theorem or post-quantum security result is claimed. The owner will delete all existing tags locally and remotely. After final publication-branch CI, the owner will create a fresh `v0.1.0` tag at the exact publication SHA. Zenodo deposit and DOI assignment remain owner actions.
 
 
 ## Exact-head verification boundary — 2026-12-06
@@ -133,11 +134,16 @@ Publication-branch CI run `47608136308` passed all four jobs on commit `475a5e23
 - [x] All Rights Reserved copyright notice is the governing project notice; MIT/OSI license metadata must not appear.
 - [x] Zenodo software metadata uses the closed/other license identifier and open access for public reading.
 - [x] Current publication branch and Alpha are the only intended branches; no revision branch is required.
-- [ ] Fresh exact-head CI after the final consistency commit.
+- [x] Latest pre-synchronization publication head passed exact-head CI run 47616860739; rerun after this final synchronization commit.
 - [ ] Generate and visually inspect the final typeset PDF; no verified PDF is currently committed.
 - [ ] Confirm Vancouver in-text citation numbering matches the standalone bibliography.
-- [ ] Verify the author-supplied DOI `10.5281/zenodo.24885770` against its Zenodo landing page before citing it; let Zenodo mint the DOI for this new deposit.
+- [x] No unverified DOI is asserted for this release; Zenodo will mint the DOI for the exact deposit.
 - [ ] Upload exact commit source archive, rights notice, metadata, manuscript PDF and figures with checksums/provenance.
 - [ ] Independent mathematical proof and novelty review remains external and outstanding; do not claim it has occurred.
 
 Physical specimen testing, laboratory experiments, material/friction measurement and experimental validation are explicitly outside the scope and are not required for this mathematical/computational deposit.
+
+
+## Release source and tag policy — 2026-12-06
+
+Only `Publication/Mathmatics-Foundation/v0.1.0` is the release source; `Alpha` is development only. Delete all existing tags before release, then create one fresh `v0.1.0` tag at the exact publication commit after exact-head CI. A separate paper deposit requires a visually inspected typeset PDF. Physical specimen testing and laboratory experiments are explicitly out of scope and are not required.

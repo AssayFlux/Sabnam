@@ -3,7 +3,7 @@
 **Version:** 0.1.0 Mathematics Foundation  
 **Canonical publication branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
 **Development branch:** `Alpha`  
-**Release tag:** `v0.1.0` (must be retargeted to the final CI-verified publication commit)  
+**Release tag:** `v0.1.0` (owner creates afresh after final publication-commit CI)  
 **Author ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X)  
 **Publication status:** mathematical/computational research manuscript; not peer reviewed
 
@@ -27,7 +27,7 @@
 
 ## Branch and release provenance
 
-The canonical source branch is `Publication/Mathmatics-Foundation/v0.1.0`; the active development branch is `Alpha`. The prior publication head `a211f23756d4494c8668d0750d0c67fe4b3314c7` passed exact-head GitHub Actions run [47615898725](https://github.com/AssayFlux/Sabnam/actions/runs/47615898725), with all four Python matrix jobs succeeding. Subsequent branch-synchronization and README/documentation changes require a new exact-head run before the tag is moved. The old annotated tag target `59a2e07c6b22a02a5d55f60936d33aa5e56b5143` is not the current publication snapshot; it is to be retargeted to the final verified publication commit as requested.
+The canonical source branch is `Publication/Mathmatics-Foundation/v0.1.0`; the active development branch is `Alpha`. The latest pre-synchronization publication head `e3baf47667d3e5cc8cfa4fbffc2c9d2865941316` passed exact-head Actions run [47616860739](https://github.com/AssayFlux/Sabnam/actions/runs/47616860739), all four Python matrix jobs. The final synchronization commit requires a new exact-head run. The obsolete existing tag will be deleted by the owner; a fresh `v0.1.0` tag is to be created only on the final CI-verified publication commit.
 
 ## Scholarly and security boundary
 

@@ -46,6 +46,14 @@ The immutable annotated tag `v0.1.0` remains pointed at `59a2e07c6b22a02a5d55f60
 - Publication branch commit `a211f23756d4494c8668d0750d0c67fe4b3314c7`: workflow run [47615898725](https://github.com/AssayFlux/Sabnam/actions/runs/47615898725), all four Python matrix jobs passed.
 - Alpha commit `37f8247278d6f88ce107ab48126c6a81202cc2cc`: workflow run [47615950163](https://github.com/AssayFlux/Sabnam/actions/runs/47615950163), all four Python matrix jobs passed.
 
-These runs do not verify the synchronization commits that update the README, recover shared research dossiers into Alpha and align publication metadata. Trigger and inspect fresh exact-head runs before retargeting `v0.1.0`.
 
-The user requires the existing `v0.1.0` tag to point to the canonical publication branch. At audit time, the annotated tag still peels to `59a2e07c6b22a02a5d55f60936d33aa5e56b5143`; after final CI, move the tag to the exact publication head and verify its remote peeled target.
+
+The existing annotated `v0.1.0` tag points to an obsolete snapshot. The owner will delete all tags before creating a fresh `v0.1.0` tag on the exact final publication commit after CI.
+
+
+## Latest pre-synchronization branch-head verification — 2026-12-06
+
+- Publication branch commit `e3baf47667d3e5cc8cfa4fbffc2c9d2865941316`: run [47616860739](https://github.com/AssayFlux/Sabnam/actions/runs/47616860739), all four Python matrix jobs passed.
+- Alpha commit `172fa842eeff76d87cf9112591cb8c85973c987e`: run [47616764008](https://github.com/AssayFlux/Sabnam/actions/runs/47616764008), all four Python matrix jobs passed.
+
+These runs verify only the stated pre-synchronization commit SHAs. The final documentation synchronization commits require their own exact-head CI. The Python 3.12 job is responsible for the benchmark, figure generation, distribution build and Twine validation. Preserve artifact and numerical claims with their original tested commit provenance.

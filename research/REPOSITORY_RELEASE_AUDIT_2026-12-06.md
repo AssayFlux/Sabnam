@@ -37,11 +37,11 @@ Those CI runs verify those exact commits only. New synchronization commits requi
 
 ## Tag operation required
 
-The current annotated `v0.1.0` tag object `fb743b530c7a79f7bb326a8df553d70303ba7a6d` peels to old commit `59a2e07c6b22a02a5d55f60936d33aa5e56b5143`. The user requires `v0.1.0` to point to the canonical publication branch. After final publication CI passes, retarget the annotated tag to the final publication commit and force-push that tag deliberately. Verify that the remote peeled tag SHA equals the publication branch head. Do not move it before the final commit is fixed and tested.
+The existing `v0.1.0` tag is an obsolete earlier snapshot. The owner will delete all existing tags locally and remotely after the final branch verification. Once the final publication branch commit passes exact-head CI, the owner will create a fresh `v0.1.0` tag on that exact commit. Do not tag Alpha. Verify the new tag's peeled SHA equals the publication branch head.
 
 ## Zenodo status
 
-Software record: candidate after fresh exact-head CI and verified tag retarget. Paper record: not ready until a real typeset PDF is generated and visually inspected. Keep the software and article deposits separate if both are deposited. Do not upload a Markdown file renamed as PDF.
+Software record: candidate after final exact-head CI, fresh owner-created `v0.1.0` tag, source-archive checksum and Zenodo custom Rights preview verification. Paper record: not ready until a real typeset PDF is generated and visually inspected. Keep the software and article deposits separate if both are deposited. Do not upload a Markdown file renamed as PDF.
 
 ## Scientific scope
 
