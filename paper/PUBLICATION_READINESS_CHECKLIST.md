@@ -33,7 +33,7 @@ Physical specimen validation is explicitly out of scope. This checklist supersed
 - [x] Add deterministic randomized small-LCP feasibility, complementarity and energy checks; broader property coverage remains open.
 - [x] Add smooth and stiff analytic reference tests; broad stiffness/tolerance sweeps remain open.
 - [x] Add finite diagonal/rotated SPD condition families and inertia scale-covariance experiments; broader parameter coverage remains open.
-- [x] Record deterministic benchmark configurations and archive machine-readable output.
+- [x] Record deterministic benchmark configurations, including a three-stiffness analytic RK4 sweep, and archive machine-readable output.
 
 ## C. Software quality and reproducibility
 
