@@ -1,70 +1,53 @@
-# SABNAM v0.1.0 — Release and Zenodo Archive Checklist
+# SABNAM — Release and Zenodo Archive Checklist
 
-**Author:** Md Safarujjaman  
-**Software version:** 0.1.0  
-**Prepared:** 2026-12-05  
-**Target branch:** `Alpha`
+**Current working version:** 0.2.0.dev0  
+**Current branch:** Alpha  
+**Release status:** Not released  
+**Scope:** Mathematical and computational research only
 
-## What this archive represents
+## Archive meaning
 
-This is a versioned archive of the SABNAM 0.1.0 research-software baseline. It contains the package source, tests, mathematical specifications, implementation traceability, and a preliminary software research note.
+The next archive must preserve the exact reviewed source and manuscript snapshot for SABNAM, a mathematical/computational research software framework. It must not be described as an experimentally validated oloid simulator, a novel mathematical discipline or a cryptographic system.
 
-It does not represent a completed new mathematical theory, a complete physical oloid simulator, or a cryptographic system. The oloid support geometry and prescribed-angular-velocity no-slip kinematics are reference calculations; full force-driven dynamics and the search for an original coupling remain future work.
+Physical specimen validation is explicitly out of scope. Simulated trajectories are not physical measurements.
 
-## Archive metadata
+## Current metadata
 
-The repository-root `.zenodo.json` is the Zenodo deposition metadata source. `CITATION.cff` is the software citation metadata. Both identify:
-- Creator: Md Safarujjaman
-- Title: SABNAM: Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics
-- Version: 0.1.0
-- Publication date: 2026-12-05
-- Resource type: software
-- License: MIT
+- Package version: `0.2.0.dev0` (unreleased development version).
+- Creator: Md Safarujjaman.
+- License: MIT.
+- Citation source: `CITATION.cff`.
+- Zenodo metadata source: `.zenodo.json`.
+- Repository: https://github.com/AssayFlux/Sabnam
 
-No DOI is embedded because Zenodo must assign the concept DOI and version DOI after the first successful archive. Never invent or prefill a DOI. After Zenodo creates the record, add the actual version DOI to `CITATION.cff`, the README citation section and the release record in a follow-up commit on `Alpha`.
+The old `v0.1.0` archive instructions are superseded. Do not create a `v0.1.0` release from the current tree and do not move an existing tag. The eventual release version must be chosen only after the test/assessment phase and source freeze.
 
-## Pre-deposition checks
+## Required before release
 
-- [ ] Confirm `Alpha` is the intended default branch and contains the final source.
-- [ ] Confirm package version is exactly 0.1.0 in `pyproject.toml` and `src/sabnam/__init__.py`.
-- [ ] Confirm `CITATION.cff` and `.zenodo.json` both describe version 0.1.0 and Md Safarujjaman.
-- [ ] Run `python -m pip install -e ".[dev]"` and `python -m pytest`.
-- [ ] Build and validate both distributions with `python -m build` and `python -m twine check dist/*`.
-- [ ] Confirm the GitHub Actions run on the final Alpha commit passes.
-- [ ] Inspect the exact source archive and confirm it contains `src/`, `tests/`, research documentation, license and metadata.
-- [ ] Confirm no secrets, private data, temporary files or local build outputs are included.
-- [ ] Check the MIT license and all third-party citations.
+- [ ] Run the full Python 3.10–3.13 CI matrix on the exact final commit.
+- [ ] Run every worked example from a clean environment.
+- [ ] Build sdist and wheel.
+- [ ] Validate package metadata and distributions.
+- [ ] Execute the independent numerical benchmark suite and preserve its configuration/results.
+- [ ] Review all theorem statements, hypotheses, signs and boundary cases.
+- [ ] Complete citation/DOI/bibliography verification against primary sources.
+- [ ] Obtain independent proof review and novelty assessment, or explicitly publish without a novelty claim.
+- [ ] Confirm README, manuscript, package version, `CITATION.cff` and `.zenodo.json` agree.
+- [ ] Inspect the source archive for secrets, private data and temporary artifacts.
+- [ ] Freeze the exact reviewed source SHA before tagging.
 
-## Zenodo steps requiring the account owner
+## Zenodo process
 
-1. Sign in to Zenodo with the account that should own the archive.
-2. Enable GitHub integration in Zenodo account settings and grant access to `AssayFlux/Sabnam`.
-3. Create a GitHub Release for tag `v0.1.0` from the final, reviewed `Alpha` commit. Do not silently move an existing tag; if `v0.1.0` already points to an older commit, first inspect the tag and decide whether to preserve it or use a new version.
-4. Wait for Zenodo to import the GitHub release. Review the imported metadata against `.zenodo.json`.
-5. Confirm the archive is public, the version is 0.1.0, the source snapshot is correct, and the license is MIT.
-6. Publish the record. Zenodo should issue a version-specific DOI and a concept DOI.
-7. Save both DOI values and the public record URL. Update the citation metadata and README on `Alpha` with the actual version DOI. Do not change the archived source snapshot after publication; any correction should be a new version.
+1. The account owner enables the GitHub integration and grants access to this repository.
+2. After the assessment approves a release, create a new version tag from the frozen Alpha commit; do not overwrite old tags.
+3. Review the imported title, creator, abstract, version, license and keywords.
+4. Publish the record and obtain the DOI assigned by Zenodo.
+5. Add the actual version DOI to citation metadata in a follow-up commit; never invent a DOI.
 
-## Citation before and after archival
+## Citation before DOI assignment
 
-Before DOI assignment:
+Safarujjaman M. SABNAM: Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics. Research software. GitHub repository: https://github.com/AssayFlux/Sabnam.
 
-> Safarujjaman, M. (2026). *SABNAM: Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics* (Version 0.1.0) [Computer software]. https://github.com/AssayFlux/Sabnam
+## Integrity rule
 
-After archival, cite the Zenodo version DOI, not merely the concept DOI, when referring to this exact release.
-
-## Release gate
-
-A successful archive means the exact software snapshot and its metadata are preserved and citable. It does not certify mathematical novelty, correctness beyond the stated tests, physical completeness, cryptographic hardness, or quantum resistance.
-
-
-## Alpha theory documentation update
-
-Before creating a new Zenodo snapshot, include and cross-check:
-- `research/SABNAM_CONTACT_REDUCED_THEORY.md` — consolidated definitions and proofs;
-- `docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md` — model diagrams;
-- `research/WORKED_EXAMPLES_AND_PURPOSE.md` — updated runnable examples and explicit synthetic-data warning;
-- `examples/segment_contact_twist.py`, `examples/contact_axis_winding.py` and `examples/published_contact_axis.py`;
-- `tests/test_contact_topology.py` and updated segment-contact tests.
-
-The winding descriptor is standard circle-map degree applied to the contact axis; do not describe it as a novel invariant. Physical reachability, force-driven dynamics and any cryptographic security claim remain open. Do not deposit the old v0.1.0 tag as if it contains these additions.
+A successful archive preserves a reproducible snapshot. It does not certify mathematical novelty, universal solver correctness, physical validation, cryptographic hardness or post-quantum security.
