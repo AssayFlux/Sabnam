@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite the archived version-specific DOI minted by Zenodo for the exact release you used."
+message: "Cite the archived version-specific Zenodo record for the exact release you used (DOI: 10.5281/zenodo.24889743)."
 title: "SABNAM: Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics"
 type: software
 authors:
@@ -7,6 +7,7 @@ authors:
     given-names: Md
     orcid: "https://orcid.org/0009-0003-0132-332X"
 version: 0.1.0
+doi: "10.5281/zenodo.24889743"
 date-released: "2026-12-06"
 abstract: >-
   SABNAM is a mathematical and computational research-software framework for
