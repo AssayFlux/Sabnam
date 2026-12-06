@@ -1,5 +1,7 @@
 # SABNAM — Hybrid Contact Mechanics and Coupling Determination
 
+> **Scope note (2026-12-06):** This is a mathematical model note, not an active physical-validation plan. Specimen measurements, physical traction calibration and experiments are out of scope. Any physical/experimental requirements discussed below are conditional model-identification context only, not SABNAM milestones. The active project scope is [COMPUTATIONAL_ONLY_SCOPE.md](COMPUTATIONAL_ONLY_SCOPE.md).
+
 **Author:** Md Safarujjaman  
 **Project:** Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
 **Repository:** AssayFlux/Sabnam  
