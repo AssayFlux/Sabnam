@@ -112,3 +112,10 @@ The final benchmark JSON records the same exact source SHA. The final artifacts 
 ## Cross-branch release audit addendum — 2026-12-06
 
 The v0.1.0 tag was reset by the owner to the pre-audit publication head `f2ba7b93aac572b023481cbc12bd0f2152771f59`. Subsequent cross-branch recovery and metadata/manuscript corrections have advanced the canonical publication branch. Historical CI runs in this report do not verify those later commits. A fresh exact-head CI run is mandatory before the owner creates the final annotated v0.1.0 tag. The former v0.1.1 branch's substantive manuscript and metadata work is being consolidated into the canonical publication branch before that temporary branch is deleted.
+
+
+## Alpha metadata synchronization verification — 2026-12-06
+
+**Exact Alpha commit:** `af8263edf3ec5d49cc091c1c5d427e0c3f1122de`  
+**GitHub Actions:** [run 47621904036](https://github.com/AssayFlux/Sabnam/actions/runs/47621904036)  
+**Result:** all four Python matrix jobs (3.10, 3.11, 3.12 and 3.13) succeeded after synchronizing package, citation, Zenodo and release-checklist metadata. This is development-branch verification only; it is not publication-branch release evidence.
