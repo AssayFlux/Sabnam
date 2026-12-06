@@ -351,7 +351,7 @@ The instantaneous Newton-restitution model uses a finite candidate contact set. 
 
     0 ≤ λ ⟂ Wλ + (1+e)u⁻ ≥ 0.                            (28)
 
-This is a finite-dimensional linear complementarity problem [7]. The implementation uses a declared finite contact limit and deterministic active-set selection. It is frictionless and instantaneous. It is not a persistent-contact integrator, not a general rigid Coulomb solver, and not a proof of uniqueness for every redundant contact configuration [8].
+This is a finite-dimensional linear complementarity problem [7]. The implementation uses a declared finite contact limit and deterministic active-set selection. It is frictionless and instantaneous. Related time-stepping formulations treat broader rigid-body dynamics with friction under their own assumptions [8]; the present LCP does not implement those formulations.
 
 ## 9. Pauli algebra and SU(2) matrix transport
 
