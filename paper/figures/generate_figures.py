@@ -107,7 +107,7 @@ def main():
         "schematics_are_physical_measurements": False,
     }
     (args.output_dir / "figure_manifest.json").write_text(
-        json.dumps(manifest, indent=2, sort_keys=True) + "\\n",
+        json.dumps(manifest, indent=2, sort_keys=True) + "\n",
         encoding="utf-8")
 
 
