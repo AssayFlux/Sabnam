@@ -12,8 +12,8 @@
 **Document type:** Scientific project paper and software reference  
 **Research status:** Mathematical and computational reference framework; numerical remediation is in progress; physical specimen validation is explicitly out of scope; mathematical novelty and cryptographic security are not established.
 
-**Canonical execution plan:** [Three-Stage Research and Development Roadmap](ROADMAP.md)  
-**Active stage:** Stage 2 — Original Theory and Physical Validation (blocked pending specimen data and independent review).
+**Canonical execution plan:** [Two-Step Computational Research Roadmap](ROADMAP.md)  
+**Active scope:** Mathematical and computational research only.
 
 
 ---
@@ -22,7 +22,7 @@
 
 ### Background
 
-SABNAM investigates whether the exact support geometry of an oloid can provide a rigorous setting for studying constrained rigid-body motion and the transport of an internal algebraic state. The project combines convex support geometry, rigid-body kinematics on SE(3), reduced Lagrangian mechanics and the standard SU(2) action on complex 2 × 2 matrices. The central research question is whether a physically justified coupling can be derived from contact mechanics rather than introduced as an arbitrary mathematical term.
+SABNAM investigates whether the exact support geometry of an oloid can provide a rigorous setting for studying constrained rigid-body motion and the transport of an internal algebraic state. The project combines convex support geometry, rigid-body kinematics on SE(3), reduced Lagrangian mechanics and the standard SU(2) action on complex 2 × 2 matrices. The central research question is whether a mathematically justified internal-state coupling or other distinct result can be derived from explicit geometric and dynamical assumptions rather than introduced as an arbitrary term.
 
 ### Methods
 
