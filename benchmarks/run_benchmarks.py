@@ -100,7 +100,7 @@ def compliant_refinement_campaign():
             "base_steps": study.steps,
             "coarse_to_fine_state_error": study.coarse_to_fine_error,
             "fine_to_reference_state_error": study.fine_to_reference_error,
-            "diagnostic_order": study.estimated_order,
+            "diagnostic_order": (study.estimated_order if math.isfinite(study.estimated_order) else None),
             "rows": rows,
             "interpretation": "Single regularized finite-site scenario; order estimate is diagnostic and not a global convergence theorem."}
 
