@@ -8,7 +8,7 @@ authors:
 version: 0.1.0
 abstract: >-
   SABNAM is mathematical and computational research software by Md Safarujjaman.
-  The v0.1.0 research-software candidate provides reference implementations
+  The v0.1.0 Mathematics Foundation research-software snapshot provides reference implementations
   for complex 2x2 matrix and Pauli algebra, SU(2)/SO(3) rotation lifts and
   unitary-conjugation transport, oloid convex support geometry and point/segment
   no-slip kinematics, reduced one-coordinate mechanics for two declared mass
@@ -16,7 +16,7 @@ abstract: >-
   finite-site compliant-contact ODE with adaptive integration, and a finite-
   contact frictionless instantaneous Newton-restitution impact map. The
   mathematical ingredients are established constructions or model-specific
-  derivations; independent novelty is not claimed. It is not a general rigid
+  derivations; independent novelty is not claimed. The archive is a reproducible mathematical/computational foundation, not a cryptographic or post-quantum security product. It is not a general rigid
   Coulomb hybrid solver or a cryptographic/post-quantum security system.
   Physical specimen validation is explicitly out of scope.
 keywords:
