@@ -5,4 +5,4 @@ The canonical thesis-style Vancouver manuscript is [SABNAM_Vancouver_Manuscript.
 **Frozen baseline:** tag `v0.1.0`, commit `f734591ff0de3c76d14bc4722942fd8c4d241d22`.  
 **Candidate:** branch `Publication/Mathmatics-Foundation/v0.1.1`, package version `0.1.1`, not yet tagged or deposited.
 
-Use [README_UPLOAD_GUIDE.md](README_UPLOAD_GUIDE.md) for Zenodo instructions. Software metadata is in the repository-root `.zenodo.json`; separate manual preprint metadata is in `zenodo-paper-metadata.json`. The PDF and DOCX are not yet verified committed deliverables. Generate both from the final Markdown source and inspect the PDF before deposit. Do not overwrite the v0.1.0 tag.
+Use [README_UPLOAD_GUIDE.md](README_UPLOAD_GUIDE.md) for Zenodo instructions. Software metadata is in the repository-root `.zenodo.json`; separate manual preprint metadata is in `zenodo-paper-metadata.json`. Exact-head CI passed on `5486e995865a86fce71e13e81f2b7803ec0a4247` (run 47629430706). The PDF and DOCX are not yet verified committed deliverables. Generate both from the final Markdown source and inspect the PDF before deposit. Do not overwrite the v0.1.0 tag.
