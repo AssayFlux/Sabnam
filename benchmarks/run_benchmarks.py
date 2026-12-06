@@ -143,6 +143,51 @@ def compliant_refinement_campaign():
             "interpretation": "Single regularized finite-site scenario; order estimate is diagnostic and not a global convergence theorem."}
 
 
+
+def compliant_stiffness_sweep_campaign():
+    """Compare RK4 against the exact active linear-spring solution by stiffness."""
+    rows = []
+    for stiffness in (1e2, 1e3, 1e4):
+        frequency = math.sqrt(stiffness)
+        duration = 0.05 / frequency
+        initial = RigidBodyState((0.0, 0.0, -0.02),
+                                 (1.0, 0.0, 0.0, 0.0),
+                                 (0.0, 0.0, 0.0),
+                                 (0.0, 0.0, 0.0))
+        parameters = ContactParameters(
+            normal_stiffness=stiffness, normal_damping=0.0,
+            friction_coefficient=0.0, slip_regularization_speed=0.01,
+            penetration_regularization_length=0.001)
+        errors = []
+        for steps in (32, 64, 128):
+            trajectory = integrate_compliant_contacts(
+                initial, mass=1.0,
+                inertia_body=((1.0, 0.0, 0.0), (0.0, 1.0, 0.0),
+                              (0.0, 0.0, 1.0)),
+                body_contact_points=((0.0, 0.0, 0.0),),
+                support_planes=(((0.0, 0.0, 1.0), 0.0),),
+                parameters=parameters, duration=duration, steps=steps,
+                gravity_world=(0.0, 0.0, 0.0))
+            state = trajectory.frames[-1].state
+            exact_z = -0.02 * math.cos(frequency * duration)
+            exact_vz = 0.02 * frequency * math.sin(frequency * duration)
+            error = math.sqrt((state.position[2] - exact_z) ** 2 +
+                              ((state.linear_velocity[2] - exact_vz) / frequency) ** 2)
+            errors.append(error)
+        order_32_64 = math.log(errors[0] / errors[1], 2)
+        order_64_128 = math.log(errors[1] / errors[2], 2)
+        rows.append({
+            "stiffness": stiffness, "frequency": frequency,
+            "duration": duration, "steps": [32, 64, 128],
+            "dimensionless_final_state_errors": errors,
+            "observed_orders": [order_32_64, order_64_128],
+        })
+    return {
+        "case": "compliant_stiffness_sweep",
+        "rows": rows,
+        "interpretation": "Exact linear active-spring reference over three stiffnesses; does not cover nonsmooth contact onset, damping activation or arbitrary stiff contact networks."
+    }
+
 def impact_campaign():
     """Deterministic one- and three-contact frictionless LCP checks."""
     state = RigidBodyState((0.0, 0.0, 0.0), (1.0, 0.0, 0.0, 0.0),
@@ -202,6 +247,7 @@ def run_campaign():
             transport_campaign(),
             inertia_conditioning_campaign(),
             compliant_refinement_campaign(),
+            compliant_stiffness_sweep_campaign(),
             impact_campaign(),
         ],
         "limitations": [
