@@ -35,9 +35,9 @@ The SU(2) conjugation and connection framework use established mathematics. The 
 Internal tests and CI support only the tested code paths. They do not establish general numerical stability, independent solver validity, mathematical novelty or cryptographic hardness.
 
 Remaining computational research obligations include:
-1. independent analytical/reference comparison for multi-contact impact cases;
-2. near-singular active-set conditioning and explicit failure classification;
-3. stiff-ODE reference and convergence studies;
+1. execute the newly added independent three-contact LCP oracle and extend it to broader randomized cases;
+2. execute near-singular active-set conditioning regressions and expand explicit failure classification;
+3. execute the newly added stiff linear contact reference test and broaden stiff-ODE convergence studies;
 4. systematic equation-level comparison with primary literature;
 5. independent mathematical and numerical review;
 6. reproducible manuscript figures, tables and exact source snapshot.
@@ -61,3 +61,10 @@ Historical experiment templates may remain in the repository as archived artefac
 A publication may be a mathematical, computational, expository or software contribution depending on what survives proof and novelty review. Do not claim an original theorem without independent assessment. Do not claim physical validation. Do not claim cryptographic or post-quantum security.
 
 The final publication status must state exactly which results are proved, implemented, numerically benchmarked and independently reviewed.
+
+
+## 7. Step 1 and Step 2 implementation consolidation
+
+The controlling mathematical reference, research architecture diagrams, computational reproducibility protocol, benchmark manifest, all-example runner, manuscript integration and current citation/archive metadata have been added or synchronized. See [STEP_1_AND_2_IMPLEMENTATION_RECORD.md](STEP_1_AND_2_IMPLEMENTATION_RECORD.md).
+
+The independent LCP oracle and stiff reference test have been added to the source test suite. The author has requested that the consolidated suite and examples be executed only after Step 1 and Step 2 implementation. Therefore this dossier makes no claim that these new cases have passed on the final consolidated commit.
