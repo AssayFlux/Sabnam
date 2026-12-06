@@ -107,3 +107,8 @@ The exact tested commit above is the v0.1.0 candidate snapshot. No GitHub Releas
 The current source and documentation head `2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23` passed GitHub Actions run 47605894403 on all four Python versions. Python 3.12 passed 196 tests, 14 examples, benchmark execution, SVG generation, package build, Twine validation and distribution-artifact upload.
 
 The final benchmark JSON records the same exact source SHA. The final artifacts are research outputs 15969017279 and distributions 15968918133. The sdist is approximately 264 KB and the wheel approximately 45 KB. The built sdist includes the generated benchmark JSON and figures but excludes the unused large animation and archived specimen templates. Filename-pattern inspection found no obvious credential/private-key filenames; this remains a limited archive hygiene check.
+
+
+## Cross-branch release audit addendum — 2026-12-06
+
+The v0.1.0 tag was reset by the owner to the pre-audit publication head `f2ba7b93aac572b023481cbc12bd0f2152771f59`. Subsequent cross-branch recovery and metadata/manuscript corrections have advanced the canonical publication branch. Historical CI runs in this report do not verify those later commits. A fresh exact-head CI run is mandatory before the owner creates the final annotated v0.1.0 tag. The former v0.1.1 branch's substantive manuscript and metadata work is being consolidated into the canonical publication branch before that temporary branch is deleted.
