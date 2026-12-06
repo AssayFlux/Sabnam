@@ -37,3 +37,9 @@ packages = ["src/sabnam"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+  "Assets/Sabnam.gif",
+  "experiments/**",
+]
