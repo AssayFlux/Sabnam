@@ -69,8 +69,43 @@ def inertia_conditioning_campaign():
                      "expected_z_angular_acceleration": expected,
                      "observed_z_angular_acceleration": observed,
                      "relative_error": abs(observed - expected) / expected})
-    return {"case": "diagonal_inertia_conditioning", "rows": rows,
-            "interpretation": "Diagonal SPD acceptance and response; does not characterize arbitrary rotated or near-rank-deficient tensors."}
+    rotated_rows = []
+    angle = 0.37
+    cs, sn = math.cos(angle), math.sin(angle)
+    q = ((cs, 0.0, sn), (0.0, 1.0, 0.0), (-sn, 0.0, cs))
+    for condition in (1e2, 1e4, 1e6, 1e8):
+        eigenvalues = (1.0, 1.0 / condition, 1.0 / (condition * condition))
+        inertia = tuple(tuple(sum(q[i][k] * eigenvalues[k] * q[j][k]
+                                  for k in range(3)) for j in range(3))
+                        for i in range(3))
+        axis = (sn, 0.0, cs)
+        result = newton_euler_acceleration(
+            1.0, inertia, ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0),
+                           (0.0, 0.0, 1.0)),
+            (0.0, 0.0, 0.0), (0.0, 0.0, 0.0), axis,
+            (0.0, 0.0, 0.0))
+        expected = condition * condition
+        projected = sum(result.angular[i] * axis[i] for i in range(3))
+        rotated_rows.append({"condition_number": condition,
+                             "expected_eigenaxis_acceleration": expected,
+                             "observed_eigenaxis_acceleration": projected,
+                             "relative_error": abs(projected - expected) / expected})
+    scale_rows = []
+    for scale in (1e-12, 1.0, 1e12):
+        inertia = ((scale, 0.0, 0.0), (0.0, 2.0*scale, 0.0),
+                   (0.0, 0.0, 3.0*scale))
+        result = newton_euler_acceleration(
+            1.0, inertia, ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0),
+                           (0.0, 0.0, 1.0)),
+            (0.0, 0.0, 0.0), (0.0, 0.0, 0.0),
+            (0.0, 0.0, scale), (0.0, 0.0, 0.0))
+        scale_rows.append({"inertia_scale": scale,
+                           "expected_z_angular_acceleration": 1.0/3.0,
+                           "observed_z_angular_acceleration": result.angular[2],
+                           "absolute_error": abs(result.angular[2] - 1.0/3.0)})
+    return {"case": "inertia_conditioning_and_scale_covariance", "rows": rows,
+            "rotated_spd_rows": rotated_rows, "scale_covariance_rows": scale_rows,
+            "interpretation": "Diagonal and rotated SPD families plus scale covariance; finite deterministic samples do not establish robustness for arbitrary matrices or rank-deficient limits."}
 
 
 def compliant_refinement_campaign():
@@ -108,7 +143,7 @@ def compliant_refinement_campaign():
 
 
 def impact_campaign():
-    """One deterministic frictionless normal-impact feasibility check."""
+    """Deterministic one- and three-contact frictionless LCP checks."""
     state = RigidBodyState((0.0, 0.0, 0.0), (1.0, 0.0, 0.0, 0.0),
                            (0.0, 0.0, -1.0), (0.0, 0.0, 0.0))
     result = resolve_frictionless_simultaneous_impact(
@@ -120,15 +155,37 @@ def impact_campaign():
     complementarity = max(
         (abs(result.normal_impulses[i] * result.postimpact_normal_speeds[i])
          for i in range(len(result.normal_impulses))), default=0.0)
-    return {"case": "frictionless_single_contact_impact",
-            "normal_impulses": list(result.normal_impulses),
-            "preimpact_normal_speeds": list(result.preimpact_normal_speeds),
-            "postimpact_normal_speeds": list(result.postimpact_normal_speeds),
-            "complementarity_product_max": complementarity,
-            "kinetic_energy_before": result.kinetic_energy_before,
-            "kinetic_energy_after": result.kinetic_energy_after,
-            "active_contacts": list(result.active_contacts),
-            "interpretation": "One frictionless instantaneous impact case; not a general Coulomb or hybrid-contact validation."}
+    multi = resolve_frictionless_simultaneous_impact(
+        state, mass=1.0,
+        inertia_body=((1.0, 0.0, 0.0), (0.0, 1.0, 0.0),
+                      (0.0, 0.0, 1.0)),
+        contacts=(
+            ImpactContact((0.0, 0.0, 0.0), (0.0, 0.0, 1.0)),
+            ImpactContact((1.0, 0.0, 0.0), (0.0, 0.0, 1.0)),
+            ImpactContact((0.0, 1.0, 0.0), (0.0, 0.0, 1.0)),
+        ), restitution=0.2)
+    multi_lcp = max(abs(multi.normal_impulses[i] *
+                        (multi.postimpact_normal_speeds[i] +
+                         0.2 * multi.preimpact_normal_speeds[i]))
+                    for i in range(3))
+    return {"case": "frictionless_impact_checks",
+            "single_contact": {
+                "normal_impulses": list(result.normal_impulses),
+                "preimpact_normal_speeds": list(result.preimpact_normal_speeds),
+                "postimpact_normal_speeds": list(result.postimpact_normal_speeds),
+                "complementarity_product_max": complementarity,
+                "kinetic_energy_before": result.kinetic_energy_before,
+                "kinetic_energy_after": result.kinetic_energy_after,
+                "active_contacts": list(result.active_contacts)},
+            "three_contact_restitution_0_2": {
+                "normal_impulses": list(multi.normal_impulses),
+                "preimpact_normal_speeds": list(multi.preimpact_normal_speeds),
+                "postimpact_normal_speeds": list(multi.postimpact_normal_speeds),
+                "complementarity_product_max": multi_lcp,
+                "kinetic_energy_before": multi.kinetic_energy_before,
+                "kinetic_energy_after": multi.kinetic_energy_after,
+                "active_contacts": list(multi.active_contacts)},
+            "interpretation": "Selected finite-contact frictionless instantaneous LCP cases; not a general Coulomb or hybrid-contact validation."}
 
 
 def run_campaign():
