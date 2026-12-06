@@ -1,0 +1,65 @@
+# SABNAM — Bibliography Verification and Source Map
+
+**Version:** v0.1.0 publication preparation  
+**Audit date:** 2026-12-06  
+**Status:** primary-source spot-check completed for core oloid references; venue-specific copyedit remains.
+
+## 1. Verification policy
+
+Each source must support a specific mathematical claim, prior-art boundary or computational method. Prefer publisher/journal pages, DOI landing pages, author-hosted primary PDFs, arXiv records and authoritative bibliographic databases. Search snippets and secondary aggregators are discovery aids, not final authority. A source's existence does not mean every SABNAM equation has been independently checked against it.
+
+## 2. Core oloid sources
+
+| Source | Verified locator | Used for | Decision |
+|---|---|---|---|
+| Dirnböck & Stachel (1997) | *Journal for Geometry and Graphics*, 1(2), 105–118. Primary PDF: https://www.heldermann-verlag.de/jgg/jgg01_05/jgg0113.pdf | Oloid definition, development and rolling geometry | Primary source located; geometry/rolling are prior art |
+| Kuleshov et al. (2011) | *Russian Journal of Nonlinear Dynamics*, 7(4), 825–835. DOI: https://doi.org/10.20537/nd1104006 | Horizontal-plane motion, no-slip integrability and contact trajectories | Journal/DOI metadata verified; direct prior art |
+| Kuleshov et al. (2011), ENOC | “Motion of the Oloid-toy,” ENOC 2011 proceedings; accessible PDF: https://istina.fnkcrr.ru/download/9649068/1uYAqh%3AwJXo4KRDp1SghqmJAA6senpAi1HbTWGC91raWUhBqMo/ | Qualitative reduced-speed waveform context | Use only qualitatively until initial conditions and full proceedings metadata are confirmed |
+| Huisman (2026) | “The moment of inertia tensor of an oloid,” arXiv:2603.15145, https://arxiv.org/abs/2603.15145 | Homogeneous-solid inertia tensor used by one model | Attribute tensor to Huisman; not SABNAM-original |
+| Sobolev et al. (2023) | *Nature*, 620, 310–315. DOI: https://doi.org/10.1038/s41586-023-06306-y | Contemporary trajectoid/path-designed rolling-body context | Publisher and PubMed metadata confirm authorship, issue/pages and DOI |
+
+## 3. Standard mathematical references
+
+| Source | Relevant material | Boundary |
+|---|---|---|
+| Hall (2015), *Lie Groups, Lie Algebras, and Representations*, 2nd ed., Springer | Lie groups, Lie algebras, representations, SU(2) | Standard representation theory |
+| Lynch & Park (2017), *Modern Robotics*, Cambridge University Press | SE(3), twists, rigid-body kinematics | Standard spatial twist and point velocity |
+| Lee (2012), *Introduction to Smooth Manifolds*, 2nd ed., Springer | Smooth manifolds and differential geometry | General background |
+| Rockafellar (1970), *Convex Analysis*, Princeton University Press | Convex sets and support functions | General convex analysis |
+| Hairer, Nørsett & Wanner (1993), *Solving Ordinary Differential Equations I*, 2nd revised ed., Springer | Runge–Kutta and convergence theory | Numerical method background |
+| Cottle, Pang & Stone (1992), *The Linear Complementarity Problem*, Academic Press | LCP theory and algorithms | Does not prove a general frictional contact solver |
+| Kelly & Murray (1995), “Geometric phases and robotic locomotion,” *Journal of Robotic Systems*, 12(6), 417–431. DOI: 10.1002/rob.4620120607 | Connections, geometric phase, constrained locomotion | Prior art for holonomy/reconstruction |
+| Montgomery (1991), “How much does the rigid body rotate? A Berry's phase from the 18th century,” *American Journal of Physics*, 59(5), 394–398. DOI: 10.1119/1.16514 | Geometric phase in rigid-body rotation | Prior art for phase/holonomy |
+
+## 4. Claim-to-source map
+
+- Oloid definition/development: Dirnböck–Stachel (1997).
+- Horizontal-plane oloid no-slip/contact curves: Kuleshov et al. (2011); exact conventions still require equation-by-equation comparison.
+- Homogeneous-solid oloid inertia: Huisman (2026), arXiv:2603.15145.
+- General rolling-body path design: Sobolev et al. (2023).
+- Spatial twists and rigid-body point velocity: Lynch–Park (2017).
+- SU(2), Lie algebra and representations: Hall (2015).
+- Convex support arguments: Rockafellar (1970).
+- Geometric phase and reconstruction: Kelly–Murray (1995), Montgomery (1991).
+- ODE integration: Hairer–Nørsett–Wanner (1993).
+- Finite LCP framework: Cottle–Pang–Stone (1992).
+
+## 5. Remaining bibliography work
+
+1. This is a targeted audit, not a systematic review of all languages, proceedings, theses, patents or preprints.
+2. Confirm exact ENOC proceedings pagination and initial-condition data before claiming quantitative reproduction of its waveform.
+3. Check publisher ISBNs/DOIs for standard books during journal-style copyedit.
+4. Perform line-by-line theorem/equation comparison with primary sources.
+5. Check every manuscript citation is present and used; remove unused entries.
+6. No reference list or DOI constitutes independent proof review.
+
+## 6. Primary records consulted
+
+- Dirnböck & Stachel PDF: https://www.heldermann-verlag.de/jgg/jgg01_05/jgg0113.pdf
+- Kuleshov et al. journal page: https://nd.ics.org.ru/nd1104006/
+- Kuleshov et al. MathNet record: https://www.mathnet.ru/php/archive.phtml?jrnid=nd&option_lang=eng&paperid=294&wshow=paper
+- Huisman arXiv: https://arxiv.org/abs/2603.15145
+- Sobolev et al. Nature: https://www.nature.com/articles/s41586-023-06306-y
+- Sobolev et al. PubMed: https://pubmed.ncbi.nlm.nih.gov/37558849/
+- Kelly & Murray DOI: https://doi.org/10.1002/rob.4620120607
+- Montgomery DOI: https://doi.org/10.1119/1.16514

@@ -42,3 +42,13 @@ A historical Git tag v0.1.0 points to an earlier source snapshot. The current ca
 ## Current archive and rights policy — 2026-12-06
 
 The maintained development branch is `Alpha`; the Zenodo deposit source is the separate `Publication/Mathmatics-Foundation/v0.1.0` branch after its exact-head verification. Copyright © 2026 Md Safarujjaman. All rights reserved. No general reproduction, modification, redistribution or commercial-use license is granted. See the repository `LICENSE` and `RIGHTS_AND_REUSE.md`. The project is not MIT-licensed or OSI-approved open source. Physical-object testing is explicitly out of scope.
+
+
+## Shared research records
+
+- [Cryptographic potential assessment](../research/CRYPTOGRAPHIC_POTENTIAL_ASSESSMENT.md)
+- [Proof and claim register](../research/PROOF_AND_CLAIM_REGISTER_v0.1.0.md)
+- [Bibliography verification](../research/BIBLIOGRAPHY_VERIFICATION.md)
+- [Mathematical foundation dossier](../research/PUBLICATION_FOUNDATION_v0.1.0.md)
+
+These shared research records are now present on Alpha as well as the canonical publication branch. The Vancouver manuscript and release-specific materials remain maintained on the publication branch.

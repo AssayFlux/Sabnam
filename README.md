@@ -10,7 +10,7 @@
 
 *An animated project identity asset. The mathematical diagrams and equations below define the actual research models.*
 
-**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Research namespace:** AssayFlux · **Active branch:** Alpha · **Candidate version:** 0.1.0
+**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Research namespace:** AssayFlux · **Development branch:** `Alpha` · **Publication branch:** `Publication/Mathmatics-Foundation/v0.1.0` · **Target release:** `v0.1.0`
 
 [Repository](https://github.com/AssayFlux/Sabnam) · [Roadmap](ROADMAP.md) · [Mathematical reference](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md) · [Research paper draft](paper/SABNAM_mathematical_manuscript_draft.md) · [Publication assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)
 
@@ -32,7 +32,8 @@ The project deliberately separates mathematical definitions, derivations, comput
 | Project namespace | AssayFlux |
 | Repository | AssayFlux/Sabnam |
 | Active development branch | Alpha |
-| Software candidate | 0.1.0 |
+| Canonical publication branch | `Publication/Mathmatics-Foundation/v0.1.0` |
+| Development version | 0.1.0 |
 | Main language | Python |
 | Supported Python versions | 3.10–3.13 |
 | Primary mathematical setting | Convex geometry, SE(3), mechanics, SU(2), complex matrices |
@@ -216,7 +217,7 @@ The refreshed README and project checks were verified by GitHub Actions run 4760
 | Check | Result |
 |---|---|
 | Active branch | Alpha |
-| Repository branches | One: Alpha |
+| Maintained branches | Alpha and `Publication/Mathmatics-Foundation/v0.1.0` |
 | Automated test suite | 196 passed |
 | Python CI matrix | 3.10, 3.11, 3.12 and 3.13 passed |
 | Worked examples | 14 passed |
@@ -351,3 +352,12 @@ SABNAM is named in honour of **Sabnam Sultana**; I began this work with your nam
 ## Copyright and reuse
 
 **Copyright © 2026 Md Safarujjaman. All rights reserved.** SABNAM is proprietary, source-available research material. Public repository visibility permits reading and evaluation only; it does not grant permission to copy, modify, redistribute, publish, or commercially exploit the work. Prior written permission is required, subject to applicable statutory exceptions and third-party licenses. See [LICENSE](LICENSE) and [RIGHTS_AND_REUSE.md](RIGHTS_AND_REUSE.md). SABNAM is not MIT-licensed or OSI-approved open-source software. The Zenodo deposit must use the closed/other license option and include the rights notice. A new DOI should be minted by Zenodo for the exact uploaded snapshot; the previously supplied DOI must be verified before reuse.
+
+
+## Shared research dossiers recovered from deleted branches
+
+The current development branch includes the shared proof/claim register, cryptographic-potential assessment, bibliography verification and v0.1.0 mathematical-foundation dossier. These records are maintained alongside the implementation to keep research claims and security boundaries visible during ongoing development. The detailed Vancouver article and release-specific upload package remain on the canonical publication branch.
+
+## Branch and rights policy
+
+Only two branches are maintained: `Alpha` for development and `Publication/Mathmatics-Foundation/v0.1.0` for the publication snapshot. Deleted revision branches have been reviewed; required implementation and research material has been recovered. Copyright © 2026 Md Safarujjaman. All rights reserved. See `LICENSE` and `RIGHTS_AND_REUSE.md`.
