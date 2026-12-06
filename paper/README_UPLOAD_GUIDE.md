@@ -1,80 +1,55 @@
-# Zenodo upload guide — SABNAM v0.1.0
+# Zenodo upload guide — SABNAM publication candidate
 
-**Canonical candidate branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
-**Version:** 0.1.0  
+**Frozen baseline:** `v0.1.0` at `f734591ff0de3c76d14bc4722942fd8c4d241d22`  
+**Remediation branch:** `Publication/Mathmatics-Foundation/v0.1.1`  
 **Author:** Md Safarujjaman  
 **ORCID:** 0009-0003-0132-332X  
 **Rights:** Copyright © 2026 Md Safarujjaman. All rights reserved.  
-**Status:** publication candidate; do not publish until exact-head CI and final PDF inspection pass.
+**Status:** v0.1.0 software tag is CI-validated; v0.1.1 is an untagged remediation candidate and is not yet a release.
 
-## 1. Preserve version provenance
+## 1. Preserve release provenance
 
-The final annotated `v0.1.0` tag has not yet been created for this audited snapshot. Create it only after the final publication branch head passes exact-head CI. The tag must identify the exact commit used to generate the source archive and checksums. Do not tag Alpha.
+Do not move, delete, or recreate the existing `v0.1.0` tag. It is an immutable baseline at commit `f734591ff0de3c76d14bc4722942fd8c4d241d22`. Its dedicated GitHub Actions run [47623433860](https://github.com/AssayFlux/Sabnam/actions/runs/47623433860) passed the configured tag validation, package version check, test suite, source/wheel build and Twine validation. That workflow did not generate the manuscript PDF/DOCX, perform the bibliography semantic audit, or establish independent mathematical review.
+
+The current remediation branch corrects manuscript citation mapping and dedication text. It must receive its own exact-head CI, PDF/DOCX generation and inspection, and a complete metadata/version review before any v0.1.1 tag or deposit is considered. Never upload the remediation branch under the v0.1.0 label.
 
 ## 2. Recommended Zenodo records
 
-Use two records if both the software and the paper are to be independently citable:
+Use separate records if both the software and manuscript are to be independently citable:
 
-1. **Software record:** use repository-root `.zenodo.json` (upload type `software`). Upload the exact tagged source archive, the paper PDF, editable manuscript, bibliography, license/rights files, citation metadata, figures and reproducibility records.
-2. **Preprint record:** use `paper/zenodo-paper-metadata.json` as the manual metadata template (upload type `publication`, subtype `preprint`). Upload the final PDF as the primary file, plus the editable Markdown/DOCX and supplementary figures if desired. Link the software record after its DOI exists.
+1. **Software record:** upload a source archive generated from the exact final release tag, plus repository software metadata. For the already tagged v0.1.0 baseline, use only if you intentionally deposit that exact baseline and clearly disclose that the separate manuscript typesetting package is not included in that source tag. Prefer waiting for a corrected release if the article and software are intended to describe the same snapshot.
+2. **Preprint record:** upload the final visually inspected PDF as the primary file, with optional DOCX/Markdown, references, and figures. Identify it as a preprint, not a peer-reviewed journal article.
 
-If you prefer a single record, use the software record and include the PDF as a companion file; do not label the software record as a peer-reviewed journal article.
+## 3. Required paper files
 
-## 3. Software archive contents
-
-Upload a source ZIP created from the exact `v0.1.0` tag, not from a moving branch. The archive should include:
-
-- `src/`, `tests/`, `examples/`, `benchmarks/`, `scripts/`
-- `research/`, `docs/`, `paper/`
-- `README.md`, `CHANGELOG.md`, `LICENSE`, `RIGHTS_AND_REUSE.md`, `DEDICATION.md`
-- `pyproject.toml`, `CITATION.cff`, `.zenodo.json`
-
-Do not include caches, virtual environments, local build folders, or untracked machine-specific files. Preserve the full source tree, tests, examples, benchmark scripts, and figures.
-
-## 4. Paper files
-
-The paper package should contain:
-
-- `SABNAM_Vancouver_Manuscript.pdf` — final inspected PDF;
+- `SABNAM_Vancouver_Manuscript.pdf` — final generated and visually inspected PDF;
 - `SABNAM_Vancouver_Manuscript.docx` — editable document;
-- `SABNAM_Vancouver_Manuscript.md` — source;
+- `SABNAM_Vancouver_Manuscript.md` — canonical source;
 - `Vancouver_References.txt` and `references.bib`;
-- figure files and the figure-generation script;
-- this guide and the paper metadata JSON.
+- figures, captions, generation script and provenance;
+- metadata and reproducibility records.
 
-The PDF must be generated from the manuscript source, visually inspected page by page, and checked for missing glyphs, broken equations, clipped tables, incorrect page numbering, and citation/reference mismatches. A Markdown file is not a substitute for the PDF.
+**Current audit status:** the PDF and DOCX are not present as verified committed files in the tagged v0.1.0 tree. Do not rename Markdown to PDF or claim that the manuscript is typeset. Generate both from the revised source and inspect every PDF page for equations, glyphs, line breaks, figure placement, citations and page numbering.
 
-## 5. Zenodo rights settings
+## 4. Rights and metadata
 
-Set access to **Open** for reading. For the rights field choose the platform's **Other / Closed** custom-rights option, if available, and enter the exact name:
+Set access to Open for public reading if desired. In the Zenodo rights selector choose Other/Closed and enter `SABNAM — All Rights Reserved`, if the interface supports a custom rights label. Inspect the final preview. Do not choose MIT, Apache-2.0, BSD, CC0 or a Creative Commons reuse license. Include `LICENSE` and `RIGHTS_AND_REUSE.md`. Public access is not a reuse license; statutory exceptions and third-party rights remain applicable.
 
-`SABNAM — All Rights Reserved`
+## 5. DOI and citation
 
-Include both `LICENSE` and `RIGHTS_AND_REUSE.md` in the archive. Do not choose MIT, Apache-2.0, BSD, CC0, or a Creative Commons license that grants reuse rights. Public access does not itself grant permission to reproduce or adapt the protected work. Preserve statutory exceptions and third-party licenses. Inspect the final Zenodo preview before publishing; the JSON alone does not guarantee the platform's displayed rights wording.
+Do not invent or prefill a DOI. Zenodo mints the DOI for the actual deposited record. After publication, resolve the DOI landing page, confirm the metadata/files/rights, and then update citation instructions with the version-specific DOI and concept DOI as appropriate.
 
-## 6. DOI and citation
+## 6. Final deposit gates
 
-Do not invent or prefill a DOI. Zenodo will mint a DOI for the exact record when it is published. After publication:
+- [ ] Select one exact release commit and verify exact-head CI on that SHA.
+- [ ] Verify source distribution, wheel and Twine checks.
+- [ ] Run all configured tests and examples; preserve exact commit/run provenance.
+- [ ] Re-run semantic citation-number audit and manually verify primary source records.
+- [ ] Generate PDF and DOCX from the same canonical manuscript source.
+- [ ] Inspect PDF page-by-page; verify figures, equations, references and page numbering.
+- [ ] Generate SHA-256 checksums for every deposited file.
+- [ ] Verify source archive contents and exclude caches/secrets/local artifacts.
+- [ ] Confirm All Rights Reserved wording in the final Zenodo preview.
+- [ ] Confirm no unverified DOI and no claims of peer review, novelty, cryptographic hardness or physical validation.
 
-1. Open the record and verify title, author, ORCID, version, files, license and access.
-2. Copy the version-specific DOI and concept DOI separately.
-3. Update repository citation instructions only after the DOI landing page resolves and matches the record.
-4. Cite the exact version DOI in papers and software references.
-
-## 7. Final pre-publication checklist
-
-- [ ] Current v0.1.0 branch head is recorded.
-- [ ] Exact-head CI passes all configured Python versions.
-- [ ] Package source distribution and wheel build.
-- [ ] Twine metadata check passes.
-- [ ] Fourteen examples and benchmark campaign complete.
-- [ ] Vancouver citations are sequential and every in-text number maps to one reference.
-- [ ] PDF has been visually inspected.
-- [ ] Source ZIP is generated from the exact v0.1.0 tag.
-- [ ] SHA-256 checksums are recorded.
-- [ ] Rights field says `SABNAM — All Rights Reserved`.
-- [ ] No unverified DOI is present.
-- [ ] The record description says the manuscript is not peer reviewed.
-- [ ] No physical validation, novelty, or cryptographic claim is overstated.
-
-Zenodo is an archival DOI service, not peer review. Do not describe the deposit as peer-reviewed publication.
+Zenodo is an archival DOI service, not peer review. Physical-object testing, specimen characterization, friction/material measurement and experimental validation are explicitly outside the declared mathematical/computational scope and are not deposit prerequisites.
