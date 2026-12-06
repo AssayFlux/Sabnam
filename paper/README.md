@@ -36,3 +36,14 @@ This is a mathematical/computational research-software manuscript, not an indepe
 The current SU(2) conjugation transport is efficiently reversible when its propagator is known. SABNAM is a potential research substrate for future computational-security investigation only; no primitive, hardness reduction, cryptanalysis result or post-quantum security claim is established. Physical specimen validation remains explicitly out of scope.
 
 Zenodo archiving and DOI assignment are separate from peer review. The software archive DOI supplied by the author is 10.5281/zenodo.24885770; verify the landing-page record metadata before attributing specific files or release contents to it. Author ORCID: 0009-0003-0132-332X. Zenodo archiving and DOI assignment are separate from peer review.
+
+
+## Vancouver-style manuscript revision
+
+- [Vancouver-style research manuscript](SABNAM_Vancouver_Manuscript.md)
+- [Numbered Vancouver references](Vancouver_References.txt)
+- [Upload checklist](README_UPLOAD_GUIDE.md)
+- [Dedication and authorship note](DEDICATION_AND_AUTHORSHIP_NOTE.md)
+- [Research scope and evidence policy](../research/RESEARCH_SCOPE_AND_EVIDENCE_POLICY.md)
+
+Physical-object testing, laboratory work, specimen characterization and experimental validation are explicitly outside the scope of this mathematical/computational study. They are not unfinished publication milestones. The evidence standard is analytical derivation, scoped proof, software tests, numerical simulations and reproducibility. The manuscript remains not peer reviewed.
