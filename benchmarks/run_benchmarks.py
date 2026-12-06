@@ -174,13 +174,13 @@ def compliant_stiffness_sweep_campaign():
             error = math.sqrt((state.position[2] - exact_z) ** 2 +
                               ((state.linear_velocity[2] - exact_vz) / frequency) ** 2)
             errors.append(error)
-        order_32_64 = math.log(errors[0] / errors[1], 2)
-        order_64_128 = math.log(errors[1] / errors[2], 2)
+        order_8_16 = math.log(errors[0] / errors[1], 2)
+        order_16_32 = math.log(errors[1] / errors[2], 2)
         rows.append({
             "stiffness": stiffness, "frequency": frequency,
             "duration": duration, "steps": [8, 16, 32],
             "dimensionless_final_state_errors": errors,
-            "observed_orders": [order_32_64, order_64_128],
+            "observed_orders": [order_8_16, order_16_32],
         })
     return {
         "case": "compliant_stiffness_sweep",
