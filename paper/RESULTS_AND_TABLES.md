@@ -56,7 +56,7 @@ No broad convergence-order estimate, stiffness sweep, condition-number sweep, pe
 
 ## 4. v0.1.0 candidate benchmark campaign
 
-The deterministic campaign ran on Python 3.12.16 at source commit `772da711cb531d07f88962d794380bfb4497400b` (GitHub Actions run 47605682878). The JSON result and generated SVG figures are archived in the workflow artifact `sabnam-v0.1.0-research-artifacts` (artifact ID 15969495972).
+The deterministic campaign ran on Python 3.12.16 at source commit `2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23` (GitHub Actions run 47605894403). The JSON result and generated SVG figures are archived in the workflow artifact `sabnam-v0.1.0-research-artifacts` (artifact ID 15969017279).
 
 | Experiment | Observed result | Scope |
 |---|---:|---|
