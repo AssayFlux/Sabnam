@@ -5,10 +5,10 @@ type: software
 authors:
   - family-names: Safarujjaman
     given-names: Md
-version: 0.2.0.dev0
+version: 0.1.0
 abstract: >-
   SABNAM is mathematical and computational research software by Md Safarujjaman.
-  The unreleased 0.2.0.dev0 Alpha snapshot provides reference implementations
+  The v0.1.0 research-software candidate provides reference implementations
   for complex 2x2 matrix and Pauli algebra, SU(2)/SO(3) rotation lifts and
   unitary-conjugation transport, oloid convex support geometry and point/segment
   no-slip kinematics, reduced one-coordinate mechanics for two declared mass
