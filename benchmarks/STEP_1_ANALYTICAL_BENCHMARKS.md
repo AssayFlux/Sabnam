@@ -44,4 +44,4 @@ A spherical body with identity inertia, no applied torque, and constant body ang
 
 ## Interpretation
 
-Passing these tests verifies the implementation against selected analytic cases. It does not establish accuracy for stiff specimen contact, frictional rigid impacts, arbitrary simultaneous contacts, or physical oloid rolling. Those require independent solvers, mesh/time-step studies and measured validation data.
+Passing these tests verifies the implementation against selected analytic cases. It does not establish accuracy for all stiff contact regimes, frictional rigid impacts or arbitrary simultaneous contacts. Those require independent numerical solvers, conditioning analysis and time-step refinement. Physical specimen validation is out of scope.
