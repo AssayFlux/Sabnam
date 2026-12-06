@@ -174,3 +174,56 @@ def test_impact_energy_guard_is_relative_at_tiny_energy(monkeypatch):
             contacts=[ImpactContact((0, 0, 0), (0, 0, 1))],
             restitution=0.5,
         )
+
+
+def test_randomized_orthogonal_multi_contact_impact_matches_closed_form_oracle():
+    import random
+
+    rng = random.Random(20261206)
+    normals = ((1., 0., 0.), (0., 1., 0.), (0., 0., 1.))
+    for _ in range(40):
+        mass = 0.1 + 5.0*rng.random()
+        restitution = rng.random()
+        velocity = tuple((2.0*rng.random()-1.0) for _ in range(3))
+        # Include only approaching axes; all contacts act at the COM, so W is
+        # diagonal and the exact multi-contact oracle is componentwise.
+        axes = [i for i, value in enumerate(velocity) if value < -1e-8]
+        if not axes:
+            continue
+        contacts = [ImpactContact((0, 0, 0), normals[i]) for i in axes]
+        result = resolve_frictionless_simultaneous_impact(
+            RigidBodyState((0, 0, 0), Q, velocity, (0, 0, 0)),
+            mass=mass, inertia_body=I3, contacts=contacts,
+            restitution=restitution,
+        )
+        expected = tuple(-(1.0+restitution)*mass*velocity[i] for i in axes)
+        assert result.normal_impulses == pytest.approx(expected, rel=2e-10, abs=1e-14)
+        for i, axis in enumerate(axes):
+            assert result.postimpact_normal_speeds[i] == pytest.approx(
+                -restitution*velocity[axis], rel=2e-10, abs=1e-13,
+            )
+            assert result.normal_impulses[i] >= 0.0
+        assert result.kinetic_energy_after <= result.kinetic_energy_before + (
+            1e-9*result.kinetic_energy_before
+        )
+
+
+def test_nearly_redundant_contacts_have_deterministic_feasible_solution():
+    import math
+
+    epsilon = 1e-7
+    normal_a = (0.0, 0.0, 1.0)
+    normal_b = (epsilon, 0.0, math.sqrt(1.0-epsilon*epsilon))
+    initial = RigidBodyState((0, 0, 0), Q, (0, 0, -1), (0, 0, 0))
+    contacts = [ImpactContact((0, 0, 0), normal_a),
+                ImpactContact((0, 0, 0), normal_b)]
+    first = resolve_frictionless_simultaneous_impact(
+        initial, mass=1, inertia_body=I3, contacts=contacts, restitution=0,
+    )
+    second = resolve_frictionless_simultaneous_impact(
+        initial, mass=1, inertia_body=I3, contacts=contacts, restitution=0,
+    )
+    assert first.normal_impulses == second.normal_impulses
+    assert first.active_contacts == second.active_contacts
+    assert all(value >= -1e-10 for value in first.postimpact_normal_speeds)
+    assert all(value >= 0.0 for value in first.normal_impulses)
