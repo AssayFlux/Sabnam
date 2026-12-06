@@ -19,6 +19,9 @@ On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`.
 
 ## 2. Canonical commands
 
+The complete standalone example runner is `python scripts/reproduce_examples.py`. The declared numerical cases and their intended metrics are listed in `benchmarks/benchmark_manifest.json`; the manifest contains no pre-filled or invented result values.
+
+
 ```bash
 python -m pytest
 python examples/oloid_3d_pose.py
