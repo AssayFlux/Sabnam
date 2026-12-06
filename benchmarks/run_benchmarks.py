@@ -135,6 +135,7 @@ def compliant_refinement_campaign():
                      "final_penetration_energy": trajectory.frames[-1].penalty_energy})
     return {"case": "compliant_contact_step_refinement",
             "base_steps": study.steps,
+            "doubled_steps": study.doubled_steps,
             "coarse_to_fine_state_error": study.coarse_to_fine_error,
             "fine_to_reference_state_error": study.fine_to_reference_error,
             "diagnostic_order": (study.estimated_order if math.isfinite(study.estimated_order) else None),
