@@ -12,7 +12,7 @@
 
 **Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Research namespace:** AssayFlux · **Development branch:** `Alpha` · **Publication branch:** `Publication/Mathmatics-Foundation/v0.1.0` · **Release tag:** `v0.1.0` (on the canonical publication snapshot; not on Alpha)
 
-[Repository](https://github.com/AssayFlux/Sabnam) · [Roadmap](ROADMAP.md) · [Mathematical reference](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md) · [Research paper draft](paper/SABNAM_mathematical_manuscript_draft.md) · [Publication assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)
+[Repository](https://github.com/AssayFlux/Sabnam) · [Roadmap](ROADMAP.md) · [Mathematical reference](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md) · [Vancouver manuscript (canonical publication branch)](https://github.com/AssayFlux/Sabnam/blob/Publication/Mathmatics-Foundation/v0.1.0/paper/SABNAM_Vancouver_Manuscript.md) · [Publication assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)
 
 </div>
 
@@ -212,7 +212,7 @@ The following table is the compact equation index for the repository. Full defin
 
 ### 6.1 Verified candidate snapshot
 
-The numerical evidence in this section belongs to its recorded benchmark snapshot. The pre-README publication commit `5f99c4fde54292debf42baa95db0642ea2066617` passed exact-head CI (run `47619898845`). The README synchronization commits are newer and have their own CI runs; check those runs before treating the updated branch heads as verified. Historical run IDs apply only to their named commits.
+The numerical evidence in this section belongs to its recorded benchmark snapshot. Historical CI results are SHA-specific and apply only to the commits named in `research/TEST_EXECUTION_REPORT.md`. The publication branch is undergoing a final cross-branch metadata and manuscript consolidation; its final exact-head CI is still required. Historical run IDs apply only to their named commits.
 
 | Check | Result |
 |---|---|
@@ -298,11 +298,11 @@ For the full environment, CI and traceability protocol, see [Computational Repro
 | Cryptographic primitive / hardness proof | Not established. |
 | Post-quantum security | Not established. |
 | Physical specimen validation | Explicitly out of scope. |
-| Git release tag | `v0.1.0` is created and pushed on the canonical publication commit `5f99c4fde54292debf42baa95db0642ea2066617`; it does not tag `Alpha`. |
+| Git release tag | The existing `v0.1.0` tag points to the pre-audit publication snapshot and must be deleted/recreated by the owner only after final publication-head CI passes; it must not tag `Alpha`. |
 
 ### Important release note
 
-The annotated `v0.1.0` tag has been created and pushed to the canonical publication commit `5f99c4fde54292debf42baa95db0642ea2066617` on `Publication/Mathmatics-Foundation/v0.1.0`. The tag's peeled commit was verified against that SHA. `Alpha` is not tagged. This tag identifies the publication snapshot; later branch-only documentation commits do not silently move it. Zenodo deposit completion and a Zenodo-minted DOI are separate steps and are not claimed here.
+The current `v0.1.0` tag is a pre-audit tag and is not the final release marker. After all publication-branch changes and exact-head CI pass, the owner must delete the old tag and create one fresh annotated `v0.1.0` tag on the final publication SHA. `Alpha` is not tagged. Zenodo deposit and DOI minting remain separate owner actions.
 
 ## 9. Research documents
 
@@ -365,4 +365,4 @@ The current development branch includes the shared proof/claim register, cryptog
 
 ## Branch and rights policy
 
-Only two branches are maintained: `Alpha` for development and `Publication/Mathmatics-Foundation/v0.1.0` for the publication snapshot. Deleted revision branches have been reviewed; required implementation and research material has been recovered. Copyright © 2026 Md Safarujjaman. All rights reserved. See `LICENSE` and `RIGHTS_AND_REUSE.md`.
+The intended maintained branches are `Alpha` for development and `Publication/Mathmatics-Foundation/v0.1.0` for the publication snapshot. The temporary `Publication/Mathmatics-Foundation/v0.1.1` branch is being retired after its substantive manuscript and metadata changes have been recovered. Copyright © 2026 Md Safarujjaman. All rights reserved. See `LICENSE` and `RIGHTS_AND_REUSE.md`.
