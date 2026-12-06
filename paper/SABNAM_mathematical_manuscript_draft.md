@@ -1,6 +1,8 @@
 # Oloid Contact Geometry and Reduced No-Slip Kinematics: An Auditable Mathematical and Computational Study
 
 **Author:** Md Safarujjaman  
+**ORCID:** https://orcid.org/0009-0003-0132-332X  
+**Software archive DOI:** https://doi.org/10.5281/zenodo.24885770  
 **Affiliation:** Independent researcher, AssayFlux  
 **Project:** SABNAM — Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
 **Manuscript status:** Research draft; not peer reviewed; novelty not established  
