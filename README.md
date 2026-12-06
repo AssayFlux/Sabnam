@@ -351,7 +351,7 @@ SABNAM is named in honour of **Sabnam Sultana**; I began this work with your nam
 
 **Author:** Md Safarujjaman  
 **Project:** AssayFlux / SABNAM  
-**License:** MIT  
+**License:** All Rights Reserved — public reading only; reuse requires prior written permission.  
 **Development branch:** Alpha
 
 
