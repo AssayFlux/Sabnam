@@ -26,7 +26,7 @@
 
 ## Current evidence
 
-The v0.1.0 candidate implementation snapshot b44fa332cb845136e91bb081ca255430361e4256 passed GitHub Actions run 47604057636 on Python 3.10–3.13. Python 3.12 passed 196 tests, all 14 worked examples, the numerical benchmark campaign, SVG generation, source/wheel builds and Twine validation. The benchmark JSON and generated figures are archived in the CI artifact sabnam-v0.1.0-research-artifacts.
+The v0.1.0 candidate implementation snapshot 1a0c6f761fafc4c3057a4395cc39982d549bb23d passed GitHub Actions run 47604803950 on Python 3.10–3.13. Python 3.12 passed 196 tests, all 14 worked examples, the numerical benchmark campaign, SVG generation, source/wheel builds and Twine validation. The benchmark JSON and generated figures are archived in the CI artifact sabnam-v0.1.0-research-artifacts (artifact ID 15968965635).
 
 The numerical study includes a fourth-order diagnostic for one smooth compliant-contact trajectory and documents a rotated high-condition-number inertia accuracy loss. The paper explicitly limits these results to the tested parameter families.
 
