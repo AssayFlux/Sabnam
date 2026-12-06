@@ -94,3 +94,25 @@ def test_positive_definiteness_check_is_scale_aware():
             1, asymmetric, IDENTITY, (0, 0, 0), (0, 0, 0),
             gravity_world=(0, 0, 0),
         )
+
+
+def test_cholesky_accepts_resolvable_highly_anisotropic_inertia():
+    inertia = ((1.0, 0.0, 0.0),
+               (0.0, 1e-8, 0.0),
+               (0.0, 0.0, 1e-16))
+    result = newton_euler_acceleration(
+        1.0, inertia, IDENTITY, (0, 0, 0), (0, 0, 0),
+        (0, 0, 1e-16), gravity_world=(0, 0, 0),
+    )
+    assert result.angular == pytest.approx((0, 0, 1), rel=1e-12, abs=1e-12)
+
+
+def test_cholesky_rejects_non_positive_definite_anisotropic_inertia():
+    inertia = ((1.0, 0.0, 0.0),
+               (0.0, 1e-8, 0.0),
+               (0.0, 0.0, -1e-16))
+    with pytest.raises(ValueError, match="positive definite"):
+        newton_euler_acceleration(
+            1.0, inertia, IDENTITY, (0, 0, 0), (0, 0, 0),
+            gravity_world=(0, 0, 0),
+        )
