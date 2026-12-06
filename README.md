@@ -300,11 +300,11 @@ For the full environment, CI and traceability protocol, see [Computational Repro
 | Cryptographic primitive / hardness proof | Not established. |
 | Post-quantum security | Not established. |
 | Physical specimen validation | Explicitly out of scope. |
-| `v0.1.0` tag | Old tag will be deleted; owner creates a fresh tag on the final CI-verified publication commit. |
+| `v0.1.0` tag | Created and pushed; annotated tag peels to publication commit `5f99c4fde54292debf42baa95db0642ea2066617`. |
 
 ### Important release note
 
-The canonical publication branch is `Publication/Mathmatics-Foundation/v0.1.0`; `Alpha` remains the development branch. The existing annotated `v0.1.0` tag is an obsolete earlier snapshot. The owner will delete all existing tags locally and remotely after the final branch verification. After the final publication commit passes exact-head CI, create a fresh `v0.1.0` tag on that exact commit and verify its peeled SHA. Use the publication branch SHA for source-archive preparation; do not tag Alpha.
+The canonical publication branch is `Publication/Mathmatics-Foundation/v0.1.0`; `Alpha` remains the development branch. The annotated `v0.1.0` tag has been created and pushed. Its remote peeled reference was verified as `5f99c4fde54292debf42baa95db0642ea2066617`, the publication commit whose exact-head CI passed before this README synchronization. The tag is the immutable v0.1.0 snapshot; this README update will create a newer branch commit and will not move the tag. Do not tag Alpha. Before Zenodo upload, decide whether the deposit should use the already-tagged snapshot or a newly finalized snapshot with an updated tag.
 
 This is an independent research project in authorship and development, but its current mathematical contribution is an auditable synthesis, model-specific derivations, scoped propositions, reference implementation and reproducibility evidence. A generally novel theorem, independent novelty clearance, cryptographic hardness result and post-quantum security are not claimed. Zenodo is an archive/DOI service, not a substitute for peer review.
 
@@ -358,7 +358,7 @@ The complete dedication and note on the mathematics are maintained in [DEDICATIO
 **Author:** Md Safarujjaman  
 **Project:** AssayFlux / SABNAM  
 **License:** All Rights Reserved — public reading only; reuse requires prior written permission.  
-**Development branch:** Alpha
+**Canonical branch for this document:** `Publication/Mathmatics-Foundation/v0.1.0`
 
 
 ## v0.1.0 publication package
@@ -368,16 +368,16 @@ Version 0.1.0 is the SABNAM Mathematics Foundation. It is intentionally separate
 
 ## Current synchronization verification — 2026-12-06
 
-Historical run IDs above verify only their named commits. Before tagging, verify that the latest successful Actions run belongs to the exact current publication-branch SHA. The Python 3.12 job performs numerical benchmarks, figure generation, distribution build and Twine validation.
+CI evidence is commit-specific. The pre-README publication snapshot `5f99c4fde54292debf42baa95db0642ea2066617` passed its recorded exact-head Actions run (run `47619898845`). This README-only synchronization creates a newer branch commit; its own CI status must be checked separately before treating the updated branch as fully verified. The Python 3.12 job performs numerical benchmarks, figure generation, distribution build and Twine validation.
 
 
 ## Research scope clarification — mathematical and computational only
 
 Physical-object testing, laboratory experiments, specimen characterization, material measurement, traction calibration and experimental validation are explicitly outside the declared scope of SABNAM's current mathematical/computational research. They are not unfinished milestones or prerequisites for publication. The evidence standard is mathematical definitions, derivations, proofs under stated assumptions, software tests, numerical simulations, numerical-error analysis and reproducibility records. Simulations must not be described as physical measurements. See [Research Scope and Evidence Policy](research/RESEARCH_SCOPE_AND_EVIDENCE_POLICY.md) and the [Vancouver-style manuscript](paper/SABNAM_Vancouver_Manuscript.md).
 
-## Revised manuscript status
+## Revised manuscript and Zenodo deposit status
 
-The Vancouver-numbered manuscript, numbered bibliography, dedication/authorship note and upload checklist are maintained directly on the canonical publication branch. The tag must be aligned with this branch's exact CI-verified commit. No Zenodo DOI is assigned to this snapshot yet; Zenodo should mint the identifier for the actual deposit.
+The Vancouver-numbered manuscript, numbered bibliography, dedication/authorship note and upload checklist are maintained directly on the canonical publication branch. The Git tag `v0.1.0` exists and points to the verified publication snapshot SHA stated above. No Zenodo deposit is confirmed and no Zenodo DOI is asserted for this snapshot; Zenodo should mint the identifier for the actual deposit.
 
 
 ## Copyright and reuse
@@ -389,6 +389,7 @@ The Vancouver-numbered manuscript, numbered bibliography, dedication/authorship 
 
 - `Alpha` is the ongoing development branch.
 - `Publication/Mathmatics-Foundation/v0.1.0` is the canonical v0.1.0 publication snapshot branch.
-- The owner will delete all existing tags locally and remotely. After final exact-head CI, create a fresh `v0.1.0` tag on the exact publication branch commit. Until that owner action is complete, use the publication branch commit SHA for archive preparation.
+- The annotated `v0.1.0` tag has been pushed and its peeled target verified as `5f99c4fde54292debf42baa95db0642ea2066617`.
+- This README synchronization is a post-tag documentation change. It advances the publication branch but does not alter the existing tag. The tag remains the exact v0.1.0 source snapshot; review the branch/tag difference before preparing the Zenodo archive.
 - The only maintained branches are these two. Deleted revision/release-candidate branches are historical; their required work has been recovered into the two maintained branches.
 - Copyright © 2026 Md Safarujjaman. All rights reserved. See `LICENSE` and `RIGHTS_AND_REUSE.md`.
