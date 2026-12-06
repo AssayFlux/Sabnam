@@ -1,3 +1,5 @@
+> **Superseded diagram set:** This file is retained as a historical architecture note. For the current consolidated model-dependency diagrams and evidence flow, use [SABNAM_RESEARCH_ARCHITECTURE.md](SABNAM_RESEARCH_ARCHITECTURE.md). For canonical equations, use [SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md](../research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md).
+
 # SABNAM — Mathematical Architecture and Diagrams
 
 These diagrams summarize the exact current model. They are conceptual maps, not physical simulations.
