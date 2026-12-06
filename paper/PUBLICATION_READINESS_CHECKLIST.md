@@ -126,3 +126,18 @@ Publication-branch CI run `47608136308` passed all four jobs on commit `475a5e23
 - [ ] Replace the historical annotated tag `v0.1.0` with an annotated tag on the final frozen publication SHA (manual Git operation required).
 - [ ] Zenodo deposit and DOI assignment after tag/release.
 - [ ] Independent external proof and novelty review.
+
+
+## Zenodo deposit gate — 2026-12-06
+
+- [x] All Rights Reserved copyright notice is the governing project notice; MIT/OSI license metadata must not appear.
+- [x] Zenodo software metadata uses the closed/other license identifier and open access for public reading.
+- [x] Current publication branch and Alpha are the only intended branches; no revision branch is required.
+- [ ] Fresh exact-head CI after the final consistency commit.
+- [ ] Generate and visually inspect the final typeset PDF; no verified PDF is currently committed.
+- [ ] Confirm Vancouver in-text citation numbering matches the standalone bibliography.
+- [ ] Verify the author-supplied DOI `10.5281/zenodo.24885770` against its Zenodo landing page before citing it; let Zenodo mint the DOI for this new deposit.
+- [ ] Upload exact commit source archive, rights notice, metadata, manuscript PDF and figures with checksums/provenance.
+- [ ] Independent mathematical proof and novelty review remains external and outstanding; do not claim it has occurred.
+
+Physical specimen testing, laboratory experiments, material/friction measurement and experimental validation are explicitly outside the scope and are not required for this mathematical/computational deposit.

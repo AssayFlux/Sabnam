@@ -10,7 +10,7 @@
 
 *An animated project identity asset. The mathematical diagrams and equations below define the actual research models.*
 
-**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Software archive DOI:** [10.5281/zenodo.24885770](https://doi.org/10.5281/zenodo.24885770) · **Research namespace:** AssayFlux · **Development branch:** Alpha · **Frozen snapshot:** `v0.1.0` · **Revision candidate:** `Publication/Mathmatics-Foundation/v0.1.0-Release-Candidate`
+**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Research namespace:** AssayFlux · **Development branch:** Alpha · **Frozen snapshot:** `v0.1.0` · **Revision candidate:** `Publication/Mathmatics-Foundation/v0.1.0`
 
 [Repository](https://github.com/AssayFlux/Sabnam) · [Roadmap](ROADMAP.md) · [Mathematical reference](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md) · [Research paper draft](paper/SABNAM_mathematical_manuscript_draft.md) · [Publication assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)
 
@@ -34,7 +34,7 @@ The project deliberately separates mathematical definitions, derivations, comput
 | Development branch | Alpha (ongoing research) |
 | Publication snapshot branch | `Publication/Mathmatics-Foundation/v0.1.0` |
 | Frozen release | `v0.1.0` — immutable Mathematics Foundation snapshot at `59a2e07c6b22a02a5d55f60936d33aa5e56b5143` |
-| Revised candidate | `Publication/Mathmatics-Foundation/v0.1.0-Release-Candidate` — post-freeze documentation/manuscript revision; requires its own CI and release tag |
+| Revised candidate | `Publication/Mathmatics-Foundation/v0.1.0` — post-freeze documentation/manuscript revision; requires its own CI and release tag |
 | Software candidate | 0.1.0 |
 | Main language | Python |
 | Supported Python versions | 3.10–3.13 |
@@ -390,3 +390,8 @@ Physical-object testing, laboratory experiments, specimen characterization, mate
 ## Revised manuscript status
 
 The Vancouver-numbered manuscript, numbered bibliography, dedication/authorship note and upload checklist are maintained on the revision branch. This revision is not part of the historical v0.1.0 tag. It must pass exact-head CI and editorial review before being frozen as a new immutable publication snapshot. The author-supplied DOI must be verified against the actual Zenodo record before attributing this revised manuscript to it.
+
+
+## Copyright and reuse
+
+**Copyright © 2026 Md Safarujjaman. All rights reserved.** SABNAM is proprietary, source-available research material. Public repository visibility permits reading and evaluation only; it does not grant permission to copy, modify, redistribute, publish, or commercially exploit the work. Prior written permission is required, subject to applicable statutory exceptions and third-party licenses. See [LICENSE](LICENSE) and [RIGHTS_AND_REUSE.md](RIGHTS_AND_REUSE.md). SABNAM is not MIT-licensed or OSI-approved open-source software. The Zenodo deposit must use the closed/other license option and include the rights notice. A new DOI should be minted by Zenodo for the exact uploaded snapshot; the previously supplied DOI must be verified before reuse.

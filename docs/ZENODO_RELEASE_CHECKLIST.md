@@ -1,64 +1,57 @@
-# SABNAM — v0.1.0 Mathematics Foundation Release Checklist
+# SABNAM — Zenodo Release Checklist
 
-**Version:** 0.1.0  
-**Development branch:** `Alpha`  
-**Frozen publication branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
-**Revision branch:** `Publication/Mathmatics-Foundation/v0.1.0-Release-Candidate`  
 **Author:** Md Safarujjaman  
-**Scope:** mathematical and computational research software  
-**Assessment date:** 2026-12-06
+**ORCID:** https://orcid.org/0009-0003-0132-332X  
+**Version:** 0.1.0  
+**Publication source:** `Publication/Mathmatics-Foundation/v0.1.0`  
+**Current source head before this consistency update:** `650e12d57d2a2dea89c19728c731f2d830b1b441`
 
-## Release meaning
+## Release decision
 
-v0.1.0 is a Mathematics Foundation software/research snapshot. It is not a peer-reviewed original-theory paper, physical specimen validation, a general rigid Coulomb solver, a cryptographic primitive or a post-quantum security product.
+This branch is a publication candidate, not yet a frozen Zenodo upload snapshot. After the consistency commit, require a fresh exact-head GitHub Actions run and inspect the resulting artifacts. Do not claim that a run for an earlier commit validates a later documentation or metadata commit.
 
-## Tag and branch integrity
+## License and copyright
 
-- Frozen publication snapshot commit: `59a2e07c6b22a02a5d55f60936d33aa5e56b5143`.
-- The publication freeze workflow completed and created the annotated `v0.1.0` tag at that snapshot (workflow run 47608596769).
-- The historical pre-foundation target `8795a5b1773968602f841c20062b2003764667de` is preserved on `Archive/pre-foundation-v0.1.0`.
-- The tag must remain immutable. Never use `git push --force`, delete/recreate the tag, or move it to the revision branch.
-- The `Publication/Mathmatics-Foundation/v0.1.0-Release-Candidate` branch carried post-freeze manuscript and documentation corrections and was merged by PR #4. The resulting publication-branch merge commit is `dedb25e9dd5733401f745f9126f0f19e7a679161`. The immutable `v0.1.0` tag still points to the earlier frozen commit and does not include these revisions.
-- A tag points to a commit; it is not a branch label. The v0.1.0 tag is on the publication branch's frozen commit, and remains reachable from that branch even after later commits are added.
+Copyright © 2026 Md Safarujjaman. All rights reserved. SABNAM is proprietary, source-available material. Public access is for reading and evaluation only; reuse requires prior written permission, subject to statutory exceptions and separate third-party licenses. It is not MIT licensed and is not OSI-approved open source. Set Zenodo's license to the closed/other option (`other-closed`) and include `LICENSE` plus `RIGHTS_AND_REUSE.md` in the deposit. Do not select MIT, CC-BY, CC0, Apache, BSD or another reuse-granting license.
 
-## Evidence already recorded for the frozen snapshot
+## Files to deposit
 
-- CI run 47608596769 completed successfully for the freeze operation after the test job.
-- The preceding exact source verification recorded 196 tests, 14 worked examples, Python 3.10–3.13, benchmark/figure generation, package build and Twine checks.
-- These results are tied to their exact tested commit and are not independent proof review or cryptographic validation.
+For the **software record**, upload the exact source archive generated from the verified publication commit, together with `LICENSE`, `RIGHTS_AND_REUSE.md`, `CITATION.cff`, `.zenodo.json`, README, and the reproducibility/evidence documents. Prefer a GitHub source archive or a locally generated archive tied to the exact commit SHA. Do not mix CI artifacts from different commits.
 
-## Revision-branch work
+For the **research-paper record**, upload a final inspected PDF of `paper/SABNAM_Vancouver_Manuscript.md`, `paper/Vancouver_References.txt`, the three SVG figures (or verified PDF/PNG exports embedded in the article), and the rights notice. The repository currently stores the editable manuscript and SVGs; a verified typeset PDF must be generated before a paper-only upload. Do not upload Markdown renamed as PDF.
 
-- [x] Add a dedicated cryptographic-potential assessment with formal boundaries and falsification gates.
-- [x] Expand the manuscript from a positioning note into a structured mathematical/computational manuscript with explicit scoped proofs and limitations.
-- [ ] Reconcile README, paper index, reproducibility statement, results tables and all remaining stale provenance.
-- [ ] Correct the tag workflow so it refuses to overwrite an existing tag.
-- [x] Revision-branch CI passed on commit `1be93e8d6fac4743a1d45c9c34d841c4fff21a34` (run `47610111201`). A documentation-only provenance update followed; run exact-head CI again on the final synchronized head.
-- [ ] Inspect generated artifacts, package metadata and repository archive.
-- [ ] Obtain independent mathematical and novelty review before presenting the work as independently validated.
+## Metadata
 
-## Cryptographic claims
+- Title: SABNAM v0.1.0: Mathematics Foundation — Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics
+- Upload type: software for the code archive; publication for a separate paper record
+- Creator: Md Safarujjaman
+- ORCID: 0009-0003-0132-332X
+- Version: 0.1.0 only if the uploaded files exactly match that versioned snapshot
+- Access: open access to read/download; reuse restricted by the included All Rights Reserved notice
+- License: other/closed; verify the displayed Zenodo selection before publishing
+- Peer-review status: not peer reviewed
+- Physical specimen tests: explicitly out of scope, not a publication blocker
 
-The existing SU(2) conjugation map (X\mapsto QXQ^\dagger) is efficiently invertible when (Q) is known. It is not a one-way function. Geometry, nonlinearity, numerical sensitivity and runtime do not prove hardness. The companion document `research/CRYPTOGRAPHIC_POTENTIAL_ASSESSMENT.md` specifies what must be defined and tested before any candidate primitive can be considered.
+## DOI handling
 
-No cryptographic primitive, hardness reduction, classical or quantum security bound, or post-quantum claim is established by v0.1.0.
+Let Zenodo mint the DOI for this new deposit. The identifier `10.5281/zenodo.24885770` was supplied by the author but has not been independently verified against a Zenodo landing page in this audit. Do not place it in the new record as an existing DOI or cite it as this version's DOI until its title, creator, version and files are confirmed. Do not overwrite or repurpose a DOI.
 
-## Zenodo
+## Mandatory pre-publication gates
 
-1. Verify the exact tagged commit and repository archive.
-2. Connect the GitHub repository to Zenodo and publish the GitHub Release from the existing annotated `v0.1.0` tag.
-3. Review title, author, abstract, license, version and keywords.
-4. Record the supplied software archive DOI `10.5281/zenodo.24885770` and author ORCID `0009-0003-0132-332X`; verify the DOI's Zenodo landing-page title, creator and files before asserting record contents.
-5. If metadata changes are required, make a follow-up commit without altering the tag.
-6. Peer review and journal submission are separate processes; Zenodo is an archive/DOI service, not a peer-review authority.
+- [ ] Fresh exact-head CI passes after the consistency commit (all Python matrix jobs; build/Twine/artifacts in the designated job).
+- [ ] Inspect source archive contents and SHA-256 manifest.
+- [ ] Generate and inspect a real PDF; verify equations, fonts, figure placement, references and page breaks.
+- [ ] Ensure manuscript references and Vancouver bibliography match exactly.
+- [ ] Verify `.zenodo.json` parses and the Zenodo form reflects its intended metadata.
+- [ ] Confirm the selected Zenodo license is closed/other and the rights notice is included.
+- [ ] Verify author and ORCID.
+- [ ] Upload only artifacts tied to the exact commit; record commit SHA and CI run in the record description.
+- [ ] Preview the Zenodo landing page and files before publishing.
 
-## Termux tag verification
+## Tag and branch safety
 
-Run the guarded, idempotent command sequence in the project handoff instructions. It must confirm that the remote tag resolves to the frozen publication commit and that the tag commit is reachable from the publication branch. If the tag already exists at the correct commit, it must make no change. If the tag is missing, create it only after checking the archival branch and exact CI evidence. If the tag exists at another commit, stop and investigate; never force it.
+Only two branches are intended to remain: `Alpha` and `Publication/Mathmatics-Foundation/v0.1.0`. No branch is to be created. The existing annotated `v0.1.0` tag points to an older commit and must not be moved, force-updated, deleted or silently reused for the revised manuscript. Publish a distinct new version/tag only after exact-head CI and explicit versioning review.
 
+## Scientific claim boundaries
 
-## Persistent identifiers
-
-- Software archive DOI supplied by the author: https://doi.org/10.5281/zenodo.24885770
-- Author ORCID: https://orcid.org/0009-0003-0132-332X
-- DOI landing-page metadata was not independently verified during this repository update; the identifier is recorded as supplied.
+The work is mathematical and computational. The current SU(2) conjugation map is reversible when its propagator is known; no cryptographic primitive, hardness reduction or post-quantum security result is established. The impact model is finite-contact and frictionless; the compliant ODE is regularized and finite-site. No generally novel theorem or independent novelty clearance is claimed. Independent specialist review remains outstanding.

@@ -1,24 +1,20 @@
-# Reproducibility Statement
+# Reproducibility Statement — SABNAM v0.1.0
 
-**Frozen software snapshot:** `v0.1.0`  
-**Publication commit:** `59a2e07c6b22a02a5d55f60936d33aa5e56b5143`  
-**Freeze workflow:** [47608596769](https://github.com/AssayFlux/Sabnam/actions/runs/47608596769)  
-**Revision branch:** `Publication/Mathmatics-Foundation/v0.1.0-Revision`
+**Author:** Md Safarujjaman  
+**ORCID:** 0009-0003-0132-332X  
+**Publication branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
+**Pre-update source head:** `650e12d57d2a2dea89c19728c731f2d830b1b441`  
+**Previously recorded exact-head CI:** run [47614493508](https://github.com/AssayFlux/Sabnam/actions/runs/47614493508).  
+**Status:** a fresh exact-head run is required after the present metadata/documentation consistency commit.
 
-## Frozen v0.1.0 verification
-
-The publication freeze workflow completed successfully. Its Python 3.10, 3.11, 3.12 and 3.13 jobs all succeeded. The Python 3.12 job executed the tests, 14 worked examples, deterministic numerical benchmark campaign, SVG figure generation, source distribution and wheel build, and Twine validation. The dedicated tag job succeeded after checking that the historical pre-foundation commit remained preserved on `Archive/pre-foundation-v0.1.0`.
-
-The earlier exact-source campaign records 196 passing tests, all 14 examples, Python 3.10–3.13, benchmark/figure generation, distribution build and Twine checks. Exact run/commit provenance is maintained in `../research/TEST_EXECUTION_REPORT.md`. The tag target and the branch head must be verified from Git before archive deposit; do not infer a tag target from a display label.
-
-## Clean reproduction
+## Reproduction commands
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e ".[dev]" build twine
-python -m pytest
+python -m pytest -q
 python scripts/reproduce_examples.py
 python benchmarks/run_benchmarks.py --output benchmark-results/results.json
 python paper/figures/generate_figures.py --benchmark-json benchmark-results/results.json --output-dir benchmark-results/figures
@@ -26,10 +22,20 @@ python -m build
 python -m twine check dist/*
 ```
 
-## Revision boundary
+The GitHub Actions workflow tests Python 3.10–3.13. The benchmark, figure generation, package build and Twine validation are run in the Python 3.12 matrix job. Record the new workflow run ID and exact head SHA before claiming the updated snapshot is verified.
 
-The branch `Publication/Mathmatics-Foundation/v0.1.0-Revision` contains post-freeze manuscript and documentation corrections, including the expanded manuscript and cryptographic-potential assessment. These later commits are **not** covered by the v0.1.0 tag or workflow 47608596769. The revision branch has its own CI trigger; its exact-head workflow must pass before that revised snapshot is called verified or frozen.
+## Evidence interpretation
 
-## Interpretation
+Tests establish selected software behaviours on the tested commit; they do not prove general mathematical novelty, independent theorem review, physical validity, universal solver stability, cryptographic hardness or post-quantum security. The reported trajectories are numerical simulations, not physical measurements. Physical specimen testing, characterization, material measurement and traction calibration are explicitly outside the declared research scope and are not release prerequisites.
 
-A test pass establishes only the tested software behaviours on the exact commit. It does not establish independent theorem review, novelty, physical validation, general solver stability, cryptographic hardness or post-quantum security. All trajectories are numerical simulations. Physical specimen validation remains explicitly out of scope. The current SU(2) conjugation flow is reversible when its propagator is known.
+## Model limitations
+
+- SU(2) conjugation is a standard reversible unitary action; if the propagator is known, the inverse is explicit.
+- The proposed path-sensitive connection is not uniquely determined by the current physical assumptions.
+- The compliant contact implementation is a finite-site regularized ODE, not exact set-valued rigid Coulomb contact.
+- The impact solver is a finite-contact frictionless Newton-restitution model, not a general frictional hybrid solver.
+- Newton–Euler evaluation uses supplied external wrenches and does not infer contact reactions.
+
+## Snapshot and artifact integrity
+
+Every deposited archive, figure set, benchmark artifact and manuscript must be tied to one exact commit. Do not combine artifacts from earlier runs without an explicit provenance table. Store the commit SHA, workflow run ID, artifact names and SHA-256 checksums in the Zenodo description or accompanying manifest. The old annotated `v0.1.0` tag is historical and must not be moved to include later revisions.

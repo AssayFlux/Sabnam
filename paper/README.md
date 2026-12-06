@@ -2,7 +2,7 @@
 
 **Version:** 0.1.0 Mathematics Foundation  
 **Frozen publication branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
-**Revision branch:** `Publication/Mathmatics-Foundation/v0.1.0-Release-Candidate`  
+**Revision branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
 **Development branch:** `Alpha`  
 **Software archive DOI:** [10.5281/zenodo.24885770](https://doi.org/10.5281/zenodo.24885770)  
 **Author ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X)  
@@ -47,3 +47,10 @@ Zenodo archiving and DOI assignment are separate from peer review. The software 
 - [Research scope and evidence policy](../research/RESEARCH_SCOPE_AND_EVIDENCE_POLICY.md)
 
 Physical-object testing, laboratory work, specimen characterization and experimental validation are explicitly outside the scope of this mathematical/computational study. They are not unfinished publication milestones. The evidence standard is analytical derivation, scoped proof, software tests, numerical simulations and reproducibility. The manuscript remains not peer reviewed.
+
+
+## Current archive and rights policy — 2026-12-06
+
+The only maintained branches are `Alpha` and `Publication/Mathmatics-Foundation/v0.1.0`. References to prior revision/release-candidate branch names are historical only; those branches are not current upload targets. Copyright © 2026 Md Safarujjaman. All rights reserved. No general reproduction, modification, redistribution or commercial-use license is granted. See the repository `LICENSE` and `RIGHTS_AND_REUSE.md`. The project is not MIT-licensed or OSI-approved open source.
+
+The revised manuscript is a research draft and is not peer reviewed. The old annotated `v0.1.0` tag is an immutable historical snapshot and does not include later manuscript revisions. A fresh exact-head CI run and final PDF inspection are required before deposit. Physical-object testing is explicitly out of scope.

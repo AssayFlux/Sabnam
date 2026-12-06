@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use SABNAM, cite the exact archived software version and manuscript snapshot."
+message: "After archival, cite the exact version-specific DOI minted by Zenodo together with the version and author."
 title: "SABNAM: Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics"
 type: software
 authors:
@@ -31,6 +31,3 @@ keywords:
   - numerical reproducibility
 license: "LicenseRef-All-Rights-Reserved"
 repository-code: "https://github.com/AssayFlux/Sabnam"
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.24885770"

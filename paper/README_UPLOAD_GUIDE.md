@@ -1,34 +1,58 @@
-# SABNAM — Publication Upload Checklist
+# SABNAM — Zenodo Upload Guide
 
-## Source branch
-Use **Publication/Mathmatics-Foundation/v0.1.0-Vancouver-Revision** for review of the updated manuscript and documentation. It is based on publication snapshot commit 12e81e1b1da72c061f8f4ced1380af890fb69777.
+**Author:** Md Safarujjaman  
+**ORCID:** 0009-0003-0132-332X  
+**Publication branch:** `Publication/Mathmatics-Foundation/v0.1.0`  
+**Development branch:** `Alpha`  
+**Release:** 0.1.0 Mathematics Foundation (candidate until fresh exact-head CI passes)
 
-The established publication branch Publication/Mathmatics-Foundation/v0.1.0 remains the base snapshot. The historical annotated Git tag v0.1.0 remains untouched and points to the older frozen snapshot. Do not say the updated Vancouver paper is already contained in that old tag.
+## Choose the record type
 
-## Files for a paper deposit
-1. SABNAM_Vancouver_Research_Paper.pdf — primary article PDF (generate and verify before upload).
-2. SABNAM_Vancouver_Manuscript.md — editable manuscript source.
-3. figures/ — source and rendered diagrams used by the paper.
-4. Vancouver_References.txt — standalone numbered bibliography.
-5. README_UPLOAD_GUIDE.md — scope and upload notes.
+1. **Software archive:** upload the exact source archive for the verified publication commit. Use Zenodo upload type **Software**.
+2. **Research paper:** upload a typeset and visually inspected PDF of `SABNAM_Vancouver_Manuscript.md`, with the bibliography and figures. Use Zenodo upload type **Publication**. Do not upload the Markdown source as a PDF.
+3. If you want both, create separate, clearly cross-linked records; do not imply the software record is a peer-reviewed article.
 
-## Optional software archive deposit
-If archiving software alongside the paper, include the source archive and exact CI research/distribution artifacts for the same commit. Do not mix artifacts from different commits without stating provenance.
+## Software upload contents
 
-## Metadata
-- Author: Md Safarujjaman
+- Exact source archive from the publication commit (ZIP or TAR.GZ).
+- `LICENSE` and `RIGHTS_AND_REUSE.md`.
+- `CITATION.cff`, `.zenodo.json`, and `README.md`.
+- `research/TEST_EXECUTION_REPORT.md`, `research/PROOF_AND_CLAIM_REGISTER_v0.1.0.md`, `research/MATHEMATICAL_PROOF_AUDIT.md`, `research/LITERATURE_AND_NOVELTY_AUDIT.md`, `research/BIBLIOGRAPHY_VERIFICATION.md`, and `research/RESEARCH_SCOPE_AND_EVIDENCE_POLICY.md`.
+- `paper/figures/generated/` and `paper/Vancouver_References.txt`.
+
+## Paper upload contents
+
+- Final PDF generated from `paper/SABNAM_Vancouver_Manuscript.md` and visually inspected.
+- `paper/Vancouver_References.txt` and the figure source/renderings.
+- `LICENSE` and `RIGHTS_AND_REUSE.md`.
+- Optional editable Markdown manuscript and reproducibility statement.
+
+A final typeset PDF is not currently committed in the repository. Generate it after the manuscript and figure review; do not fabricate a PDF filename or rename Markdown to PDF.
+
+## Zenodo metadata
+
+- Title: SABNAM v0.1.0: Mathematics Foundation — Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics
+- Creator: Md Safarujjaman
 - ORCID: 0009-0003-0132-332X
-- Article status: not peer reviewed
-- Physical-object testing: explicitly out of scope
-- DOI supplied by author: 10.5281/zenodo.24885770 — verify the landing page and version metadata before assigning it to this exact manuscript.
+- Version: 0.1.0 only for an exact matching snapshot
+- Access: Open (publicly readable)
+- License: Other/Closed (`other-closed`); include the complete All Rights Reserved notice
+- Article status: Not peer reviewed
+- Description: include the exact Git commit SHA and successful exact-head CI run ID
 
-## License
-The revised repository branch states All Rights Reserved. Confirm the actual Zenodo license/terms supported by the deposit interface before upload. Do not select an open license that contradicts the author's stated restrictions. Public repository visibility and platform features may still permit platform-level forking; a LICENSE notice cannot override platform terms or statutory exceptions.
+## Rights notice
 
-## Before publishing
-- [ ] Review final PDF rendering, equations, figure captions and references.
-- [ ] Confirm all figure files are included and readable.
-- [ ] Confirm author and ORCID metadata.
-- [ ] Verify DOI ownership and whether it is a concept DOI or version DOI.
-- [ ] Ensure the deposit describes only the exact files and commit uploaded.
-- [ ] Keep the manuscript labelled not peer reviewed unless review actually occurs.
+Copyright © 2026 Md Safarujjaman. All rights reserved. Public access is for reading and evaluation only. No permission is granted to reproduce, modify, redistribute, publish, sublicense or commercially exploit SABNAM without prior written permission, subject to applicable statutory exceptions and third-party licenses. Do not select MIT or a Creative Commons/open-source license.
+
+## DOI
+
+Let Zenodo mint a new DOI for the new deposit. The author-supplied identifier `10.5281/zenodo.24885770` remains unverified in this audit; verify the Zenodo landing page's title, creator, version and files before citing it or linking it as this release's DOI.
+
+## Final checks
+
+- [ ] Fresh exact-head CI passes after the last repository change.
+- [ ] Archive SHA-256 and commit SHA are recorded.
+- [ ] PDF equations, symbols, fonts, figures, captions and references are visually checked.
+- [ ] License selection is Other/Closed and matches the included notice.
+- [ ] All claims are bounded as in the manuscript; no physical test or cryptographic-hardness claim is implied.
+- [ ] Zenodo preview is checked before publishing.

@@ -200,3 +200,10 @@ This work is dedicated to **Sabnam Sultana**. Her name is the personal inspirati
 6. Cottle RW, Pang JS, Stone RE. The linear complementarity problem. Boston: Academic Press; 1992.
 7. Stewart DE, Trinkle JC. An implicit time-stepping scheme for rigid body dynamics with inelastic collisions and Coulomb friction. Int J Numer Methods Eng. 1996;39(15):2673-2691. doi:10.1002/(SICI)1097-0207(19960815)39:15<2673::AID-NME972>3.0.CO;2-I.
 8. Lee JM. Introduction to smooth manifolds. 2nd ed. New York: Springer; 2012.
+
+
+---
+
+## Copyright and access notice
+
+Copyright © 2026 Md Safarujjaman. All rights reserved. This manuscript and associated SABNAM project materials are proprietary copyrighted works. Public availability is for reading and scholarly evaluation only; no permission is granted to reproduce, adapt, redistribute, republish or commercially exploit protected material without prior written permission, subject to applicable statutory exceptions and third-party rights. This work has not been peer reviewed. Physical specimen testing is outside the declared scope.
