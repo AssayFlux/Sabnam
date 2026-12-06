@@ -16,7 +16,7 @@
 
 - Generator: `paper/figures/generate_figures.py`.
 - Benchmark harness: `benchmarks/run_benchmarks.py`.
-- Benchmark run: GitHub Actions 47604057636, source commit `b44fa332cb845136e91bb081ca255430361e4256`.
+- Benchmark run: GitHub Actions 47604803950, source commit `1a0c6f761fafc4c3057a4395cc39982d549bb23d`.
 - Generated artifact: `sabnam-v0.1.0-research-artifacts`; the SVGs and manifest are also committed under `paper/figures/generated/`.
 - The first two figures are explanatory schematics. The third is generated from the numerical refinement data. None represents physical measurements.
 
