@@ -62,3 +62,10 @@ These runs verify only the stated pre-synchronization commit SHAs. The final doc
 ## Cross-branch consolidation and final retag boundary — 2026-12-06
 
 The owner retagged `v0.1.0` to the pre-audit commit `f2ba7b93aac572b023481cbc12bd0f2152771f59`. The former `Publication/Mathmatics-Foundation/v0.1.1` branch contained 18 commits and material manuscript, bibliography, package and Zenodo metadata changes. Those files were recovered into the canonical v0.1.0 branch and normalized. The publication branch has since advanced beyond the old tested snapshots recorded above. None of the historical CI runs in this report verifies the current consolidated head. A new exact-head CI run is mandatory before the owner creates the final annotated v0.1.0 tag. The old tag must be deleted/recreated by the owner after CI; do not infer current CI success from historical run IDs.
+
+
+## Consolidated v0.1.0 publication head — exact CI verification — 2026-12-06
+
+**Exact publication commit:** `789586a46bf7d7490fb0bf5f906f55e7192631c6`  
+**GitHub Actions:** [run 47622011025](https://github.com/AssayFlux/Sabnam/actions/runs/47622011025)  
+**Result:** all four Python matrix jobs (3.10, 3.11, 3.12 and 3.13) succeeded. The Python 3.12 job passed tests, all fourteen worked examples, numerical benchmark execution, three SVG figure generation, source distribution and wheel build, and Twine validation. This verifies the exact SHA above only; any later commit requires its own exact-head run. It does not constitute independent mathematical or novelty review.
