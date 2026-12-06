@@ -10,7 +10,7 @@
 
 *An animated project identity asset. The mathematical diagrams and equations below define the actual research models.*
 
-**Author:** Md Safarujjaman · **Research namespace:** AssayFlux · **Active branch:** Alpha · **Candidate version:** 0.1.0
+**Author:** Md Safarujjaman · **Research namespace:** AssayFlux · **Development branch:** Alpha · **Publication snapshot:** `Publication/Mathmatics-Foundation/v0.1.0` · **Version:** 0.1.0
 
 [Repository](https://github.com/AssayFlux/Sabnam) · [Roadmap](ROADMAP.md) · [Mathematical reference](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md) · [Research paper draft](paper/SABNAM_mathematical_manuscript_draft.md) · [Publication assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)
 
@@ -31,7 +31,9 @@ The project deliberately separates mathematical definitions, derivations, comput
 | Author | Md Safarujjaman |
 | Project namespace | AssayFlux |
 | Repository | AssayFlux/Sabnam |
-| Active development branch | Alpha |
+| Development branch | Alpha (ongoing research) |
+| Publication snapshot branch | `Publication/Mathmatics-Foundation/v0.1.0` |
+| Release version | `v0.1.0` — Mathematics Foundation snapshot; final tag operation pending |
 | Software candidate | 0.1.0 |
 | Main language | Python |
 | Supported Python versions | 3.10–3.13 |
@@ -301,7 +303,9 @@ For the full environment, CI and traceability protocol, see [Computational Repro
 
 ### Important release note
 
-The repository already contains a historical Git tag named v0.1.0, and it points to an earlier source snapshot. The current Alpha candidate must not silently move or overwrite that tag. The package metadata is 0.1.0, but a matching immutable release for the current source requires a deliberate version/tag decision. No current-source GitHub Release, PyPI publication or Zenodo DOI is claimed.
+The publication branch is `Publication/Mathmatics-Foundation/v0.1.0` (Git ref names cannot contain spaces; the hyphen preserves the requested wording). The existing annotated `v0.1.0` tag points to historical commit `8795a5b1773968602f841c20062b2003764667de`, now preserved on `Archive/pre-foundation-v0.1.0`. The old tag has not yet been replaced; the connected GitHub tools cannot retarget annotated tags. Do not treat the old tag as the new release. See [the release checklist](docs/ZENODO_RELEASE_CHECKLIST.md) for the exact final tagging procedure.
+
+This is an independent research project in authorship and development, but its current mathematical contribution is an auditable synthesis, model-specific derivations, scoped propositions, reference implementation and reproducibility evidence. A generally novel theorem, independent novelty clearance, cryptographic hardness result and post-quantum security are not claimed. Zenodo is an archive/DOI service, not a substitute for peer review.
 
 ## 9. Research documents
 
@@ -311,6 +315,9 @@ The repository already contains a historical Git tag named v0.1.0, and it points
 - [Literature and Novelty Audit](research/LITERATURE_AND_NOVELTY_AUDIT.md)
 - [Numerical Assessment Report](research/NUMERICAL_ASSESSMENT_REPORT.md)
 - [Publication Readiness Assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)
+- [v0.1.0 Mathematics Foundation Dossier](research/PUBLICATION_FOUNDATION_v0.1.0.md)
+- [Proof and Claim Register](research/PROOF_AND_CLAIM_REGISTER_v0.1.0.md)
+- [Bibliography Verification Audit](research/BIBLIOGRAPHY_VERIFICATION.md)
 - [Computational Reproducibility Protocol](research/COMPUTATIONAL_REPRODUCIBILITY.md)
 - [Figure Catalog and Provenance](paper/FIGURE_CATALOG.md)
 - [Research Paper Draft](paper/SABNAM_mathematical_manuscript_draft.md)
@@ -346,3 +353,8 @@ SABNAM is named in honour of **Sabnam Sultana**; I began this work with your nam
 **Project:** AssayFlux / SABNAM  
 **License:** MIT  
 **Development branch:** Alpha
+
+
+## v0.1.0 publication package
+
+Version 0.1.0 is the SABNAM Mathematics Foundation. It is intentionally separated from the later cryptography/post-quantum research phase. The dossier, proof register, bibliography audit, manuscript and reproducibility records define what is established, what is standard prior art, what is conditional, and what remains open.
