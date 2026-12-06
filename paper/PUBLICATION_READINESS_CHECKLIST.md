@@ -95,16 +95,16 @@ The passing CI snapshot above is the tested implementation commit. Documentation
 
 ## v0.1.0 candidate evidence update — 2026-12-06
 
-- [x] 196 tests passed on Python 3.12; complete CI matrix passed on Python 3.10–3.13 for implementation snapshot 772da711cb531d07f88962d794380bfb4497400b.
+- [x] 196 tests passed on Python 3.12; complete CI matrix passed on Python 3.10–3.13 for implementation snapshot 2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23.
 - [x] All 14 standalone worked examples passed in CI.
 - [x] Package 0.1.0 source distribution and wheel built; both passed Twine checks.
 - [x] Deterministic numerical benchmark JSON generated and archived.
 - [x] Three SVG figures generated from source-controlled script; source and copies committed.
 - [x] Mathematical proof/claim audit and expanded literature/novelty audit recorded.
-- [x] Run CI on the final documentation/source head: 1a0c6f761fafc4c3057a4395cc39982d549bb23d, run 47605682878; rerun if further changes are made.
+- [x] Run CI on the final documentation/source head: 1a0c6f761fafc4c3057a4395cc39982d549bb23d, run 47605894403; rerun if further changes are made.
 - [ ] Obtain independent specialist proof review and written novelty assessment. Reviewer packet and response log are prepared under research/. 
 - [ ] Complete primary-source bibliography verification and final journal formatting.
 - [ ] Resolve the historical v0.1.0 tag collision without silently moving or overwriting the old tag.
 - [ ] Inspect final source archive for secrets/temporary files and create a reproducible archive.
 
-This checklist distinguishes completed internal work from external review. The v0.1.0 package metadata does not mean a release has been published. Final research artifact: 15969495972; final distribution artifact: 15969485947.
+This checklist distinguishes completed internal work from external review. The v0.1.0 package metadata does not mean a release has been published. Final research artifact: 15969017279; final distribution artifact: 15968918133.
