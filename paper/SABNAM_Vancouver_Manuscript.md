@@ -6,7 +6,7 @@
 **Version:** v0.1.0 remediation candidate (unreleased; based on frozen v0.1.0 software baseline)  
 **Document type:** Research preprint / mathematical and computational thesis-style paper  
 **Review status:** Not peer reviewed; independent mathematical novelty review not completed  
-**Archive DOI:** To be assigned by Zenodo to the exact deposited record
+**Archive DOI:** [10.5281/zenodo.24889743](https://doi.org/10.5281/zenodo.24889743) (assigned by Zenodo during deposit; publication/resolution status should be checked on the record landing page)
 
 ## Abstract
 
