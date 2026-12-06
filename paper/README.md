@@ -28,7 +28,7 @@
 
 ## Current evidence
 
-The v0.1.0 candidate implementation snapshot 772da711cb531d07f88962d794380bfb4497400b passed GitHub Actions run 47605682878 on Python 3.10–3.13. Python 3.12 passed 196 tests, all 14 worked examples, the numerical benchmark campaign, SVG generation, source/wheel builds and Twine validation. The benchmark JSON and generated figures are archived in artifact 15969495972; the built source distribution and wheel are archived in artifact 15969485947.
+The v0.1.0 candidate implementation snapshot 2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23 passed GitHub Actions run 47605894403 on Python 3.10–3.13. Python 3.12 passed 196 tests, all 14 worked examples, the numerical benchmark campaign, SVG generation, source/wheel builds and Twine validation. The benchmark JSON and generated figures are archived in artifact 15969017279; the built source distribution and wheel are archived in artifact 15968918133.
 
 The numerical study includes a fourth-order diagnostic for one smooth compliant-contact trajectory, a three-stiffness analytic RK4 sweep, and a rotated high-condition-number inertia accuracy loss. The paper explicitly limits these results to the tested parameter families.
 
