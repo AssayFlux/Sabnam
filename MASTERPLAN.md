@@ -68,15 +68,9 @@ A passing test or CI job is not proof of mathematical novelty, universal numeric
 
 ## 5. Two-step completion programme
 
-### Step 1 — Mathematical and computational foundation
+Step 1 implementation is consolidated in [SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md), with source/equation/test mapping and numerical remediation records. Step 2 implementation is consolidated in the research architecture diagrams, reproducibility protocol, manuscript workspace and citation/archive metadata.
 
-Resolve identified numerical defects; add independent analytical/reference cases; test scale covariance, conditioning, complementarity, conservation identities and convergence; audit proof assumptions; maintain source/test/documentation traceability; and synchronize all project documents.
-
-### Step 2 — Research consolidation and release preparation
-
-Consolidate definitions, derivations, proof statements, counterexamples, literature comparison, manuscript, diagrams, examples, reproducible benchmarks, citation metadata and exact release snapshot. Release only what the evidence supports.
-
-The canonical task list and exit gates are in [ROADMAP.md](ROADMAP.md).
+The implementation record is [STEP_1_AND_2_IMPLEMENTATION_RECORD.md](research/STEP_1_AND_2_IMPLEMENTATION_RECORD.md). The user-requested test and assessment phase is deliberately separate and has not been substituted by a documentation claim. The canonical sequencing is in [ROADMAP.md](ROADMAP.md).
 
 ## 6. Current limitations
 
