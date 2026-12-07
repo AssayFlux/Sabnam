@@ -422,6 +422,11 @@ def rolling_path_gauge_signature(
         state[axis] = target
 
     final: EulerState = tuple(state)
+    level_deltas = {
+        level: delta
+        for level, delta in level_deltas.items()
+        if delta.rational or delta.angle_terms
+    }
 
     def potential(euler_state: EulerState) -> ExactTranslation:
         a_s, a_c = _sin_cos_half_parameter(euler_state[0])
