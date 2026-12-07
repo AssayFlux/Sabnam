@@ -16,7 +16,7 @@ There are exactly **three remaining stages**, governed by [THREE_STAGE_REMAINING
 2. **Stage 2 — Cryptographic Feasibility, Adversarial Testing and Go/No-Go.** Blocked because Stage 1 produced no candidate. Reopen only if a separate justified mathematical development supplies a precise scalable problem and defensible security assumptions.
 3. **Stage 3 — Final Research Validation and Publication.** On hold until Stage 1 is revalidated. A cryptographic primitive release is not authorized.
 
-The current negative result is a valid research outcome. A future positive attempt must be a separate research effort after this result is frozen; it must not rewrite the current evidence.
+The earlier negative assessment remains preserved, but Stage 1 is reopened while the corrected endpoint is revalidated. Any later positive attempt must preserve the historical record and earn its own evidence.
 
 ## Stage 1 decision
 
@@ -39,7 +39,7 @@ The [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 | Former Stage 2 — global contact/path model | Passed for the prescribed-control kinematic path model only; not a force-driven Coulomb hybrid solver | [Global contact/path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) |
 | Former Stage 3 — information surviving gauge reduction | Scoped information factorization, equivalence and leakage characterized | [Information audit](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md) |
 | Former Stage 4 — parameterized finite problem | Negative feasibility assessment; no mechanics-justified asymptotic hard family established | [Parameterized feasibility](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md) |
-| Former Stage 5 — adversarial cryptanalysis | Negative assessment; current tested finite candidates reconstructible on reported instances; security gate not passed | [Adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) |
+| Former Stage 5 — adversarial cryptanalysis | Historical attack results against the old endpoint; corrected endpoint rerun pending | [Adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) |
 
 These former-stage labels remain in historical reports for provenance only. They are not additional remaining stages.
 
@@ -53,7 +53,7 @@ The negative result does not prove that every future construction derived from S
 
 ## Stage 3 publication direction
 
-Prepare the current branch as a negative cryptanalysis / mathematical research release:
+Do not advance to publication preparation until Stage 1 revalidation is complete. The prior negative-cryptanalysis materials remain preserved as historical evidence:
 - freeze the exact source commit;
 - preserve all Stage 1–5 evidence and the new Stage 1 opportunity audit;
 - reproduce the tests and bounded attack campaigns;
