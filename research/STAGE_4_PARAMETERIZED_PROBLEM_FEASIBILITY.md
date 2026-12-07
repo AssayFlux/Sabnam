@@ -1,5 +1,8 @@
 # Stage 4 — Parameterized Finite Problem Definition and Feasibility
 
+**Revalidation note (2026-12-07):** A later deep audit found the previous finite endpoint orientation quaternion encoded twice the declared Euler angle. The implementation now uses an exact rational SO(3) matrix and a 288-byte endpoint. All attack and benchmark claims from the previous seven-field/168-byte encoding are historical until rerun against this corrected endpoint. The abstract gauge-reduction and fixed-alphabet formal-state analysis are unaffected; finite endpoint counts and attack results require revalidation.
+
+
 **Date:** 2026-12-07  
 **Controlled branch:** \`Publication/Cryptographic-Capabilities/v0.1.1\`  
 **Stage status:** PASS as a negative feasibility assessment and specification audit  
