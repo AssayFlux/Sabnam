@@ -117,6 +117,14 @@ The integral is invariant under a cyclic change of starting phase along the same
 The one-cycle displacement now has the exact closed form \(\|\Delta p_\parallel\|=8\pi\sqrt3/9=8\pi/(3\sqrt3)\). For the reference initialization, its exact vector is \((40\pi/27,-8\pi\sqrt2/27,0)\), matching independent full-pose integration. This translation is part of the full SE(3) endpoint, not an additional independent path-history coordinate. See the [hybrid translational holonomy audit](research/HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md), [orbit benchmark](benchmarks/hybrid_segment_orbit_holonomy.py) and [regression tests](tests/test_hybrid_segment_translation.py). This is a positive geometric result, not a cryptographic primitive.
 
 
+### 3.6 Exact point/segment switching geometry
+
+On the support tie set, the exact identity \(\nabla_q\Delta=-d\) gives
+\[
+\dot\Delta=w\cdot(q\times d),\qquad w=R^T\omega_s.
+\]
+Thus a segment-compatible twist \(w=\kappa d\) is tangent to the tie curve. A transversal point-side velocity cannot be continued into segment mode with a globally \(C^1\) pose; smooth-velocity grazing switches are locally possible through a second-order departure. Pose remains continuous and the mode is always recomputed from the support discriminator. See the [switching audit](research/HYBRID_POINT_SEGMENT_SWITCHING_AUDIT.md), [global Stage 2 model](research/STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md), and regression tests in tests/test_hybrid_segment_stratum.py. This is local kinematic transition geometry, not arbitrary switching reachability or a cryptographic result.
+
 ## 4. Mathematical foundation
 
 SABNAM represents the oloid as the convex hull of two congruent circles in perpendicular planes. A rigid-body pose is T = (R,p) in SE(3), with orientation R in SO(3) and translation p in R³.
