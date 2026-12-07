@@ -25,11 +25,9 @@ The source trees were enumerated recursively (neither source tree was truncated)
 - Alpha's original README, package metadata and CI workflow are preserved at `provenance/source-alpha/` with their exact original blobs.
 - Every one of the 133 Alpha source blobs and 127 Publication source blobs is preserved at its expected active or provenance path. The identical Alpha/Publication `pyproject.toml` source blob is preserved once in the Alpha provenance archive. The original Alpha README, `pyproject.toml` and `.github/workflows/tests.yml` are archived verbatim because the active target versions were deliberately corrected.
 - No source-file blob or Git file mode mismatch was found in this comparison.
-- The initial consolidation tree contained 178 tracked files. After the audit report and exact Alpha-source archives for the README, package metadata and CI workflow were added, the audited target tree contains 181 tracked files and is not truncated.
+- The initial consolidation tree contained 178 tracked files. After the audit report and exact Alpha-source archives for the README, package metadata, CI workflow and two research-gate documents were added, the audited target tree contains 181 tracked files and is not truncated.
 
 ## Defects found and corrected during this audit
-
-The exact original Alpha blobs for the three deliberately modified root files are retained under `provenance/source-alpha/`; the source snapshot manifest lists their SHA values and archive paths.
 
 1. **CI branch filter omitted the target branch.** The active `.github/workflows/tests.yml` only triggered pushes for Alpha and Publication v0.1.0. It now includes `Publication/Cryptographic-Capabilities/v0.1.1`, so a push to this branch can run the test matrix.
 2. **Package metadata linked to the wrong branch.** `pyproject.toml` Documentation and Changelog URLs pointed to the Publication branch. They now point to this cryptographic-research branch. The package version remains 0.1.0; the v0.1.1 suffix is a branch identifier, not a release.
