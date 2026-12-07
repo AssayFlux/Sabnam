@@ -169,11 +169,11 @@ This is implementation and regression evidence for the named snapshot. It is not
 
 ## 13. Mixed-axis finite endpoint collision census — Alpha
 
-**Benchmark/test snapshot:** `62c3549b1f325c6b2af0ec01021ec2e98fd2d760`  
-**GitHub Actions run:** [47737665699](https://github.com/AssayFlux/Sabnam/actions/runs/47737665699)  
+**Benchmark/test snapshot:** `66b36f80843bc1bb2cec5a5353cd8fc9a9804dad`  
+**GitHub Actions run:** [47738245098](https://github.com/AssayFlux/Sabnam/actions/runs/47738245098)  
 **Result:** PASS on Python 3.10, 3.11, 3.12 and 3.13
 
-The Python 3.12 job collected **233 tests**, all passed. The workflow also ran the new deterministic mixed-axis census over six controls: positive and negative 1/5000 half-angle steps on each of the three Euler axes, at word lengths one, two and three.
+The Python 3.12 job collected **234 tests**, all passed. The workflow also ran the new deterministic mixed-axis census over six controls: positive and negative 1/5000 half-angle steps on each of the three Euler axes, at word lengths one, two and three.
 
 | Length | Words | Adjacent-axis reduced words | Distinct endpoints | Excess colliding words | Maximum multiplicity |
 |---:|---:|---:|---:|---:|---:|
