@@ -83,7 +83,7 @@ The implementation record is [STEP_1_AND_2_IMPLEMENTATION_RECORD.md](research/ST
 
 ## 7. Security boundary
 
-Cryptography is a separate, conditional future direction. A candidate requires a finite bit-level problem, threat model, security definition, concrete parameters, defensible hardness assumption or reduction, classical/quantum attack analysis and independent cryptanalysis. Geometry, complex numbers, SU(2), reversibility and high runtime do not establish cryptographic hardness.
+Cryptography is a separate, conditional exploratory subprogramme on Alpha. The current finite symbolic rolling-path model is a research/attack testbed, not a cryptographic candidate with complete semantic equality. Any future candidate requires a canonical finite bit-level problem, threat model, security definition, concrete parameters, defensible hardness assumption or reduction, classical/quantum attack analysis and independent cryptanalysis. Geometry, complex numbers, SU(2), reversibility and high runtime do not establish cryptographic hardness.
 
 
 ### 7.1 Current exploratory cryptography research
