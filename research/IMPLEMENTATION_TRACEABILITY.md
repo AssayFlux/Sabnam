@@ -225,3 +225,17 @@ Physical specimen validation, specimen-specific traction calibration, measured t
 | Formal endpoint serialization and bounded preimage enumeration | `src/sabnam/rolling_path_words.py` | `tests/test_rolling_path_words.py` | Implemented; syntax-key equality only, semantic arctangent equality unresolved |
 
 The code commit `4e2dbce3ff079224500075c70a64ecacac9f25e9` passed GitHub Actions run [47734672871](https://github.com/AssayFlux/Sabnam/actions/runs/47734672871) on Python 3.10–3.13; Python 3.12 collected and passed 226 tests. This evidence verifies selected implementation behaviour, not global contact-mode completeness or cryptographic security.
+
+## 10. Canonical fixed-point rolling endpoint — 2026-12-07
+
+| Mathematical/computational item | Software | Tests | Status |
+|---|---|---|---|
+| Bounded rational half-angle domain (16-bit numerator/denominator, |t|<1/100) | `src/sabnam/rolling_path_words.py` | `tests/test_rolling_path_words.py` | Enforced by input validation |
+| Maximum 64 coordinate-edge controls | `src/sabnam/rolling_path_words.py` | `tests/test_rolling_path_words.py` | Enforced by finite endpoint API |
+| Fixed 12-term rational arctangent polynomial | `src/sabnam/rolling_path_words.py` | Fixed-point endpoint tests | Exact rational arithmetic |
+| Alternating-series error bound | `src/sabnam/rolling_path_words.py` | Runtime bound guard | Computes exact rational coefficient-weighted bound; rejects if >= half an output unit |
+| Seven-integer 128-fractional-bit endpoint | `src/sabnam/rolling_path_words.py` | `tests/test_rolling_path_words.py` | Canonical deterministic integer tuple |
+| Nearest/ties-to-even quantization | `src/sabnam/rolling_path_words.py` | Fixed-point endpoint tests | Deterministic integer rounding |
+| Bounded finite-endpoint preimage search | `src/sabnam/rolling_path_words.py` | `tests/test_rolling_path_words.py` | Exact equality of finite integer tuples; exhaustive small-instance baseline |
+
+The fixed-point output is an explicitly defined approximation to the exact real mechanical endpoint. Its quantization collisions are part of the function and must be measured. This implementation does not establish a cryptographic hardness assumption.
