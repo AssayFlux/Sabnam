@@ -37,6 +37,10 @@ The exhaustive mixed-axis census in `research/STEP_1_ATTACK_CAMPAIGN_REPORT.md` 
 
 These are finite-instance observations for the specified six-control alphabet and (t=1/5000), not an asymptotic attack or proof that every path family is easy. They are negative evidence against treating this current encoding as a secure one-way map without further work.
 
+## Parameterized finite-problem feasibility
+
+Stage 4's [parameterized problem feasibility report](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md) defines the current equivalent-preimage relation, required security-parameter scaling fields and the fixed-alphabet formal-DP upper bound. It concludes that the current fixed finite endpoint is not an asymptotic family and that growing alphabet dimension alone does not establish hardness. The candidate remains NO-GO.
+
 ## Formal requirements before any primitive
 
 A candidate must specify a bit-level finite domain; public parameters and sampling distributions; secret witness distribution; deterministic or randomized evaluation; canonical encoding and malformed-input handling; accepted-preimage equivalence; correctness; security game; classical and quantum adversary model; resource bounds; leakage assumptions; and either a reduction to a defensible assumption or an explicitly isolated new assumption.
