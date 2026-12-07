@@ -162,6 +162,10 @@ A closed point-contact 2pi spin loop returns exactly to the same SE(3) pose but 
 
 The standard path-lifting theorem gives a unique continuous SU(2) lift for every continuous orientation path once its initial lift is fixed. Point/segment switches therefore cause no spinor reset, including piecewise-C1 switches with angular-velocity corners. The existing chronological left-composition convention is consistent with spatial angular velocity. For unrestricted paths in the fixed-plane contact-pose manifold, pose endpoints plus the spinor sheet classify the two ordinary homotopy classes; finer no-slip-constrained homotopy remains open. The adjoint-only observable factors through SU(2)/{+I,-I} ≅ SO(3), erasing the central sign. Regression tests cover a noncommuting excursion / 2pi loop / reverse excursion and invariance under time partition. See [HYBRID_CONTINUOUS_SPINOR_LIFT_AUDIT.md](HYBRID_CONTINUOUS_SPINOR_LIFT_AUDIT.md). This is a standard mathematical representation result, not a cryptographic primitive.
 
+## 7D. Restricted hybrid homotopy: integer point-mode winding (2026-12-07)
+
+The strict \(C_1\) point-mode orientation domain is an open disk base with \(SO(2)\) fibre, so its fundamental group is \(\mathbb Z\). Exact point no-slip loops with 1 and 3 fibre turns have identical complete pose endpoints and identical SU(2) endpoint \(-I\), but distinct integer winding if the entire homotopy remains in that strict mode. This is a proved finer invariant for the strict point-mode subfamily. It is not yet proved to survive homotopies that cross the segment tie stratum under the full hybrid no-slip constraints. See [RESTRICTED_HYBRID_HOMOTOPY_AUDIT.md](RESTRICTED_HYBRID_HOMOTOPY_AUDIT.md). The full hybrid constrained-homotopy question remains open; no cryptographic candidate is promoted.
+
 ## 7. Hybrid translational-holonomy continuation (2026-12-07)
 
 The segment-stratum translation audit now establishes:
