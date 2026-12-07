@@ -3,62 +3,84 @@
 **Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Repository:** `AssayFlux/Sabnam`  
 **Revision:** 2026-12-07  
-**Current decision:** **NO-GO** for a cryptographic primitive or post-quantum claim.
+**Current cryptographic decision:** **NO-GO** for a primitive or post-quantum claim.  
+**Stage 1:** internal mathematical-opportunity assessment complete — negative.  
+**Stage 2:** blocked; no justified candidate.  
+**Stage 3:** prepare the current negative-cryptanalysis research for publication.
 
 ## Single active plan
 
-The former seven-stage roadmap has been retired. There are exactly **three remaining stages**, governed by [THREE_STAGE_REMAINING_PLAN.md](THREE_STAGE_REMAINING_PLAN.md):
+There are exactly **three remaining stages**, governed by [THREE_STAGE_REMAINING_PLAN.md](THREE_STAGE_REMAINING_PLAN.md):
 
-1. **Stage 1 — Mathematical Opportunity and Independent Review.** Determine whether the original, unchanged SABNAM mathematics supports a naturally scalable and precisely specified computational problem.
-2. **Stage 2 — Cryptographic Feasibility, Adversarial Testing and Go/No-Go.** Conditional on Stage 1 passing, define a security game, test the complete candidate against classical and quantum attacks, establish a defensible assumption or reduction, and obtain independent cryptanalysis.
-3. **Stage 3 — Final Research Validation and Publication.** Publish a cryptographic construction only if Stage 2 reaches GO; otherwise publish the mathematical and negative cryptanalysis results with explicit limitations.
+1. **Stage 1 — Mathematical Opportunity and Independent Review.** Completed as an internal negative opportunity audit. No naturally derived scalable cryptographic problem was identified in the examined SABNAM baseline. External specialist review remains open.
+2. **Stage 2 — Cryptographic Feasibility, Adversarial Testing and Go/No-Go.** Blocked because Stage 1 produced no candidate. Reopen only if a separate justified mathematical development supplies a precise scalable problem and defensible security assumptions.
+3. **Stage 3 — Final Research Validation and Publication.** The present path is a negative-cryptanalysis / mathematical research publication. A cryptographic primitive release is not authorized.
 
-No stage is passed merely because its documentation exists. Stage 2 is blocked until Stage 1 passes. A cryptographic primitive is not an assumed outcome.
+The current negative result is a valid research outcome. A future positive attempt must be a separate research effort after this result is frozen; it must not rewrite the current evidence.
 
-## Completed foundation (historical stage labels retained for traceability)
+## Stage 1 decision
 
-| Completed investigation | Result | Primary evidence |
+The [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md) examines six candidate directions:
+
+- Standard SU(2) conjugation: reversible when its propagator is known; closed orientation loops return the conjugated matrix to its initial state.
+- Contact-axis winding: standard degree of a circle map; the published one-cycle branch has zero winding; other physical branch reachability remains open.
+- Local rolling holonomy: nonzero curvature and path dependence are mathematically supported, but gauge reduction exposes a compact signature and the current finite candidates admit demonstrated equivalent-preimage reconstruction.
+- A new SU(2) connection: not uniquely selected by oloid geometry/contact constraints alone; an additional constitutive or variational selection principle is required.
+- Larger state spaces/matrix algebras: established mathematical extensions, with no derived hardness scaling law.
+- Full hybrid contact mechanics: important open mechanics work, but not a defined cryptographic search relation.
+
+**Internal result:** NO-GO for candidate promotion to Stage 2. This is a bounded finding about the examined baseline, not a universal impossibility theorem. External specialist review of the derivations, topology/reachability and cryptanalysis remains outstanding.
+
+## Completed mathematical and cryptanalytic foundation
+
+| Historical investigation | Result | Primary evidence |
 |---|---|---|
 | Former Stage 1 — local mathematical verification | Scoped local point-contact derivation and independent regression oracle completed; external expert review remains open | [Independent rolling-connection verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md) |
 | Former Stage 2 — global contact/path model | Passed for the prescribed-control kinematic path model only; not a force-driven Coulomb hybrid solver | [Global contact/path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) |
 | Former Stage 3 — information surviving gauge reduction | Scoped information factorization, equivalence and leakage characterized | [Information audit](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md) |
 | Former Stage 4 — parameterized finite problem | Negative feasibility assessment; no mechanics-justified asymptotic hard family established | [Parameterized feasibility](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md) |
-| Former Stage 5 — adversarial cryptanalysis | Complete as a negative assessment; current tested finite candidates are reconstructible on reported instances; security gate not passed | [Adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) |
+| Former Stage 5 — adversarial cryptanalysis | Negative assessment; current tested finite candidates reconstructible on reported instances; security gate not passed | [Adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) |
 
-These labels belong to completed evidence reports only. They are not additional remaining stages.
+These former-stage labels remain in historical reports for provenance only. They are not additional remaining stages.
 
-## Current evidence and decision
+## Current security boundary
 
 The branch documents oloid geometry, rigid-body contact kinematics, a local rolling connection, SU(2) conjugation, finite rolling-path encoding, gauge reduction and adversarial reconstruction.
 
-The current evidence does **not** establish a secure one-way function, hash, encryption scheme, KEM, signature, security reduction, defensible average-case hardness assumption or post-quantum security. The finite candidates tested so far admit equivalent-preimage reconstruction on the documented test sets. Known-propagator SU(2) conjugation is reversible.
+The evidence does **not** establish a secure one-way function, hash, encryption scheme, KEM, signature, formal security reduction, defensible average-case hardness assumption or post-quantum security. The tested finite candidates admit equivalent-preimage reconstruction on the documented attack sets. Known-propagator SU(2) conjugation is reversible. The contact-axis winding descriptor is not a cryptographic secret or hardness assumption.
 
-The negative result applies to the tested candidates and stated interfaces. It does not prove that every possible future construction derived from SABNAM is impossible. Any future candidate must be derived from the original mathematics, not manufactured by adding arbitrary couplings, hidden secrets or replacement formulas.
+The negative result does not prove that every future construction derived from SABNAM is impossible. A future candidate must arise from a justified mathematical development and undergo a new independent attack campaign.
+
+## Stage 3 publication direction
+
+Prepare the current branch as a negative cryptanalysis / mathematical research release:
+- freeze the exact source commit;
+- preserve all Stage 1–5 evidence and the new Stage 1 opportunity audit;
+- reproduce the tests and bounded attack campaigns;
+- clearly distinguish demonstrated attacks from unimplemented attack families;
+- obtain external review where feasible;
+- audit manuscript, references, diagrams, metadata, rights and checksums;
+- deposit to Zenodo only after exact-release readiness checks.
+
+The manuscript must state that no cryptographic primitive or post-quantum capability has been established. Zenodo provides archival DOI assignment, not peer review.
 
 ## Research controls
 
-- Preserve the original equations, chart assumptions, sign conventions and evidence.
-- Define every symbol, input distribution, public/secret boundary and scaling parameter.
-- Distinguish ideal mathematics, finite encoding, symbolic attack models and implementation behaviour.
-- Do not infer hardness from nonlinearity, path dependence, large state spaces, runtime or numerical instability.
-- Do not infer mathematical correctness or security from CI.
-- Preserve attack reports, dated audits and provenance; retire duplicate navigation rather than deleting unique evidence.
-- Keep all work on this branch. No PR, merge, new branch or edits to Alpha / Mathematics Foundation.
+- Preserve the original equations, domains, conventions and negative evidence.
+- No replacement formula, arbitrary coupling, hidden key or unsupported parameter growth.
+- Distinguish ideal mathematics, finite encoding, symbolic attack model and implementation behaviour.
+- Do not infer hardness from nonlinearity, path dependence, state-space size, runtime or numerical instability.
+- CI does not prove mathematical correctness, security, novelty or external review.
+- Preserve unique reports, tests, figures and provenance; consolidate duplicate navigation only.
+- All work remains on this branch. No PR, merge, new branch or edits to Alpha / Mathematics Foundation.
 
 ## Authoritative navigation
 
 - [Three-stage remaining plan](THREE_STAGE_REMAINING_PLAN.md) — sole active forward roadmap.
+- [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md) — candidate-by-candidate negative finding.
 - [Security gate status](SECURITY_GATE_STATUS.md) — current decision and gate ledger.
 - [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) — controlling claim boundaries.
-- [Documentation map](CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) — canonical reading order and evidence locations.
-- [Capabilities index](CRYPTOGRAPHIC_CAPABILITIES_INDEX.md) — claim-to-evidence index.
-- [Stage 5 adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) — negative attack assessment.
+- [Documentation map](CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) — canonical reading order.
+- [Stage 5 adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) — finite attack results.
 
-## Execution log
-
-| Date | Record |
-|---|---|
-| 2026-12-07 | Completed former Stages 1–5 as scoped mathematical, information, feasibility and adversarial research records. Former Stage 5 concluded NO-GO for current finite candidates. |
-| 2026-12-07 | Consolidated all remaining work into the three-stage plan. Stage 1 is the next active research stage; Stage 2 remains blocked pending its exit gate. |
-
-**Final rule:** the outcome may be a secure candidate, a negative result, or an inconclusive result. The research must report whichever outcome the evidence supports.
+**Final rule:** publish the negative result accurately. A later positive construction must earn its own claims with new mathematics, evidence and independent review.
