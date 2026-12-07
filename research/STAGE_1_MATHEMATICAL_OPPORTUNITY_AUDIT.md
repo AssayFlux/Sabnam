@@ -29,7 +29,7 @@ After the bounded Stage 1 decision, continued positive mathematical exploration 
 
 Primary evidence: [hybrid segment-stratum orbit audit](HYBRID_SEGMENT_STRATUM_ORBIT_AUDIT.md) and [hybrid translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md).
 
-This later result is positive mechanics/topology, but it does not define a public/secret computational problem, a scalable hardness family, or a security game. It has not passed a separate cryptographic opportunity review and is not promoted to Stage 2. The original Stage 1 NO-GO for the finite point-contact encoding remains intact. The exact two-component translation integral is still open in closed form.
+This later result is positive mechanics/topology, but it does not define a public/secret computational problem, a scalable hardness family, or a security game. It has not passed a separate cryptographic opportunity review and is not promoted to Stage 2. The original Stage 1 NO-GO for the finite point-contact encoding remains intact. The two-component translation integral has since been evaluated in closed form; its magnitude is \(8\pi\sqrt3/9\) and its direction is fixed by the initial horizontal frame. This remains a geometric endpoint observable, not a hardness basis.
 
 ## 1A. Correction and completed revalidation — finite endpoint orientation defect
 
