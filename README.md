@@ -418,6 +418,7 @@ The current `v0.1.0` tag is a pre-audit tag and is not the final release marker.
 - [Step 4 Exact Flat-Direction Path Reduction](research/STEP_4_FLAT_DIRECTION_REDUCTION.md)
 - [Step 5 Exact Gauge Reduction](research/STEP_5_GAUGE_REDUCTION.md)
 - [Step 6 Gauge-Signature Reconstruction Attack](research/STEP_6_GAUGE_SIGNATURE_RECONSTRUCTION.md)
+- [Step 7 Longer-Path Reconstruction Scaling](research/STEP_7_RECONSTRUCTION_SCALING.md)
 - [Cryptography Research Programme](research/CRYPTOGRAPHY_RESEARCH_PROGRAM_ALPHA.md)
 - [Cryptography Attack Baselines](research/CRYPTOGRAPHY_ATTACK_BASELINES_ALPHA.md)
 - [Figure Catalog and Provenance](paper/FIGURE_CATALOG.md)
