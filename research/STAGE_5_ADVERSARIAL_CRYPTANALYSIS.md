@@ -142,7 +142,7 @@ This conclusion is deliberately scoped:
 - it does not establish a lower bound for growing-dimension families;
 - it does not establish post-quantum security.
 
-**Stage 6 remains BLOCKED.** Do not design a primitive, add a hidden key, invent a coupling or change the formula to evade these attacks. Reopen candidate selection only after the original mathematics supplies a principled parameterized family and that family receives a fresh attack campaign and independent review.
+**Historical roadmap note:** when this report was written, Stage 6 of the former seven-stage plan remained BLOCKED. Under the current three-stage plan, Stage 1 has since completed as an internal negative opportunity assessment, and current Stage 2 (Cryptographic Feasibility) remains BLOCKED because no candidate was justified. See [Stage 1 Mathematical Opportunity Audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md) and [the current three-stage plan](THREE_STAGE_REMAINING_PLAN.md). Do not design a primitive, add a hidden key, invent a coupling or change the formula to evade these attacks.
 
 ## 8. Reproduction sources and evidence
 
