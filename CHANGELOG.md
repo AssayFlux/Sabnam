@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-07 — Exact hybrid point/segment switching geometry
+- Derived the tie-set identity grad(Delta) = -d and the exact directional derivative Delta_dot = w dot (q cross d).
+- Established the necessary first-order condition for C1 point/segment transitions; transversal point-side limits cannot match segment mode without a velocity corner.
+- Derived the local second-order grazing-switch mechanism: a transverse derivative of angular control selects either side while preserving the common segment-compatible twist at the transition.
+- Added regression tests across all four tie arcs and documented the result in the README, Stage 2 path model, switching audit and documentation map.
+- Reconciled older hybrid reports that still described the translation integral as numerically open; the exact elementary translation result is now the canonical status.
+- No cryptographic candidate or security claim is promoted; global multi-switch endpoint classification remains open.
+
 ## 2026-12-07 — Corrected endpoint revalidation completed
 - Exact-head CI run 47782488640 passed all 271 tests on Python 3.10–3.13; worked examples, all finite endpoint attacks, figure generation, wheel/sdist builds and distribution validation passed.
 - Corrected six-control census: 6, 22, 46 and 70 distinct endpoints at lengths 1–4, with maximum multiplicities 1, 2, 12 and 56.
