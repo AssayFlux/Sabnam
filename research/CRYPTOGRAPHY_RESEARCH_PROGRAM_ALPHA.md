@@ -105,7 +105,7 @@ Record search-space size, distinct endpoints, collision multiplicities, exhausti
 
 The bounded one-axis control family is now explicitly broken as a hard-problem candidate. With alphabet `((0,+t),(0,-t))`, (t=1/5000), and word length two, the four words map to two endpoint tuples, each with multiplicity two. The equivalence is exact at the symbolic mechanics level because the path stays on a single coordinate with the other Euler coordinates fixed; it is not a floating-point or quantization artifact. The test is `test_fixed_point_attack_exposes_same_coordinate_endpoint_equivalence`, and the attack record is `research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md`.
 
-This is a negative-control result only. Mixed-axis families need separate exhaustive and structural analysis.
+This is a negative-control result only. The first six-control mixed-axis census (±1/5000 on each Euler axis) produced 6, 22 and 46 distinct endpoints from 6, 36 and 216 words at lengths 1, 2 and 3. Maximum multiplicity reached 12 at length three. Formal symbolic-key and fixed-point distinct counts matched, so no additional quantization merges were observed in this small experiment. These results are recorded in research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md. Mixed-axis families beyond this tiny alphabet need further exhaustive and structural analysis.
 
 ### Immediate warning
 
