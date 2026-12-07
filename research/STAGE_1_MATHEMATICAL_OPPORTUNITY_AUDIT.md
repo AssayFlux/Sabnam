@@ -3,8 +3,8 @@
 **Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Assessment date:** 2026-12-07  
 **Assessment type:** internal mathematical-opportunity review of the unchanged SABNAM baseline  
-**Outcome:** **NO-GO — no defensible cryptographic candidate identified in the present mathematical framework**  
-**Stage disposition:** Stage 1 is complete as a bounded negative opportunity assessment. External specialist review remains outstanding.  
+**Outcome:** **REOPENED — previous NO-GO is provisional pending corrected endpoint revalidation**  
+**Stage disposition:** Stage 1 has been reopened after a finite-endpoint orientation-encoding defect was found. Corrected tests and attack reruns are required. External specialist review remains outstanding.  
 **Formula policy:** the existing SABNAM equations and conventions are preserved; no replacement formula, arbitrary coupling, hidden key or unsupported variable is introduced.
 
 ## 1. Executive decision
@@ -22,6 +22,16 @@ However, the review found no structure that currently satisfies the requirements
 The apparently promising candidates have specific limitations. The matrix-conjugation state is endpoint-dependent and reversible when the propagator is known. The contact-axis winding is the standard degree of a circle map, not a new invariant or a secret; the published one-cycle branch has zero winding. The local translational holonomy is genuinely path-dependent, but its gauge-reduced information is compact and the current finite endpoint admits demonstrated equivalent-preimage reconstruction. Geometry and contact constraints do not select a unique SU(2) connection.
 
 **Conclusion:** no candidate is promoted to Stage 2. This is a negative result about the examined baseline and candidate mechanisms, not a theorem that all future SABNAM-derived cryptography is impossible.
+
+## 1A. Reopening trigger — finite endpoint orientation defect
+
+A deep implementation audit found that the previous finite endpoint's orientation field was not a faithful encoding of the stated Euler rotation. The path tokens define each Euler angle as `theta = 2*atan(t)`, but the old `orientation_quaternion` routine placed `(cos(theta), sin(theta))` in a unit-quaternion slot. Under the standard SU(2)/SO(3) convention, that pair represents a rotation by `2*theta`, not `theta`. The old test checked only unit norm and did not compare the represented rotation against the declared Euler matrix.
+
+The endpoint encoder has therefore been corrected to store the exact rational SO(3) matrix for `Rz(c) Ry(b) Rx(a)`. This is justified by the existing rational half-angle identities and does not change the original mechanics, rolling one-form, gauge decomposition or formula.
+
+**Impact:** previous finite-endpoint collision and reconstruction results were measured against an endpoint whose orientation field was mechanically inconsistent. They remain historical results for that old finite function, but they must not be presented as final attack results against the corrected mechanics-consistent endpoint. The attack suite and all benchmark claims must be rerun against the corrected 9-entry rotation matrix and 288-byte encoding. Until those reruns pass, the finite-map security conclusion is provisional and Stage 1 remains open.
+
+This defect does not invalidate the independently derived local no-slip one-form or its nonzero curvature. It does invalidate treating the old finite orientation serialization as the correct physical endpoint.
 
 ## 2. Decision criteria
 
@@ -162,9 +172,9 @@ The unimplemented lattice, integer-optimization and SAT/SMT attacks remain unimp
 
 ## 6. Stage 1 decision and dependency
 
-**Internal Stage 1 result: NO-GO for candidate promotion.**
+**Internal Stage 1 result: REOPENED — no candidate is promoted while corrected endpoint validation is pending.**
 
-- No naturally derived, scalable cryptographic problem was identified in the examined baseline.
+- The earlier opportunity assessment found no naturally derived, scalable cryptographic problem, but its finite endpoint evidence is being revalidated after the orientation defect.
 - No candidate is ready for Stage 2.
 - Stage 2 remains BLOCKED; do not design a primitive or alter the formula to force progression.
 - The original SABNAM mathematics, local connection and topological descriptor remain valid research subjects within their stated assumptions.
@@ -188,7 +198,7 @@ The negative report must be frozen as an immutable research record. Any later at
 
 ## 8. Recommended next actions
 
-1. Close Stage 1 as an internal negative opportunity assessment and keep Stage 2 blocked.
+1. Rerun the corrected finite-endpoint tests, collision census, gauge-signature reconstruction and generic state-aware DP; keep Stage 1 open until exact-head CI and benchmarks complete.
 2. Obtain external review of the mathematical scope and cryptanalysis, especially the gauge reduction, fixed-alphabet DP bound and topology/reachability statements.
 3. Prepare a standalone negative-cryptanalysis manuscript and reproducibility package for Stage 3.
 4. Audit all claims, figures, references, source snapshots, tests and archive contents at one exact commit.
