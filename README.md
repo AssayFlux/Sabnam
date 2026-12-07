@@ -80,20 +80,6 @@ The figures below are the primary visual guide to the cryptography-oriented rese
 
 <img src="https://raw.githubusercontent.com/AssayFlux/Sabnam/Publication/Cryptographic-Capabilities/v0.1.1/docs/figures/cryptography/03_finite_endpoint_collision_census.svg" alt="Finite endpoint collision census" width="100%" />
 
-**Figure 4 — Animated transport-path research motif**
-
-![Animated schematic of a state moving around a closed transport loop between connected control nodes; conceptual visualization, not a cryptographic protocol](docs/figures/cryptography/cryptographic_research_loop.gif)
-
-| Cryptographic visual asset | Format | What it communicates | Evidence status |
-|---|---|---|---|
-| Research architecture and security gates | SVG | Research layers and the formal gates between mechanics and any future primitive | Research roadmap; no primitive established |
-| Rolling holonomy and path dependence | SVG | Distinct paths, common endpoints and the local curvature result | Mathematical result under the stated chart assumptions; not hardness |
-| Finite endpoint collision census | SVG | Exhaustive small-instance endpoint counts for the specified finite alphabet | Finite negative evidence only |
-| Transport-path research motif | GIF | Animated conceptual view of transport around a closed path | Illustrative animation; not a protocol or security demonstration |
-
-The SVGs are native vector diagrams embedded directly in this README. The GIF is a 12-frame looping schematic. All four assets are maintained in `docs/figures/cryptography/`; their source and interpretation notes are recorded in [`docs/figures/cryptography/README.md`](docs/figures/cryptography/README.md).
-
-**Scientific boundary.** These visuals explain the current research and its limitations. They do not depict a finished encryption scheme, key exchange, signature system, or post-quantum construction. In particular, nonzero curvature and path dependence do not imply one-wayness or computational hardness.
 
 ### 2.2 Oloid 3D visualizations
 
