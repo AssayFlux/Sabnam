@@ -3,7 +3,7 @@
 **Branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Assessment date:** 2026-12-07  
 **Scope:** attack-driven audit of the current finite rolling-path endpoint model and the related SU(2)/translation restrictions  
-**Status:** baseline attack campaign documented; no candidate passes the cryptographic suitability gate  
+**Status:** four-length exhaustive baseline executed; no candidate passes the cryptographic suitability gate  
 **Security claim:** none; no cryptographic primitive or post-quantum security established
 
 ## Executive decision
@@ -49,6 +49,7 @@ The recorded exhaustive results are:
 | 1 | 6 | 6 | 6 | 0 | 1 |
 | 2 | 36 | 30 | 22 | 14 | 2 |
 | 3 | 216 | 126 | 46 | 170 | 12 |
+| 4 | 1,296 | 510 | 70 | 1,226 | 56 |
 
 At lengths one through three, formal symbolic-key counts and fixed-point endpoint counts agreed. No additional quantization merges were observed in this finite sample. This does not prove that the formal symbolic key is a complete equality test for arbitrary real arctangent expressions.
 
@@ -130,7 +131,7 @@ python benchmarks/rolling_path_endpoint_attack.py
 python benchmarks/crypto_word_experiment.py
 ```
 
-The mixed-axis census currently records the validated length-one-through-three results above. The benchmark source has been extended to include length four (1296 words), but that extension must receive a fresh exact-head CI run before its output is treated as verified research evidence.
+The mixed-axis census records validated length-one-through-four results above. The exact-head workflow run for benchmark execution is [47751809171](https://github.com/AssayFlux/Sabnam/actions/runs/47751809171), tested source SHA `9605341c0ea18e8bcfb15bdbc83fc74e89b69c21`. A later documentation-only commit still requires its own exact-head matrix check.
 
 ## Final conclusion
 
