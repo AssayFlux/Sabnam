@@ -70,7 +70,7 @@ The local curvature identities `F_ab = F_bc = 0` imply that a b-coordinate edge 
 
 ## Step 5 exact gauge reduction
 
-The local connection admits the exact decomposition `A = d(Phi) + (sin(c), -cos(c)) da`, with `Phi` given in [STEP_5_GAUGE_REDUCTION.md](STEP_5_GAUGE_REDUCTION.md). The implementation `rolling_path_gauge_signature` groups the exact net angular change in `a` by the current `c`-level. This factors the path integral through a compact weighted signature and motivates an algebraic reconstruction attack. Final-head CI validation is pending; no security claim is made.
+The local connection admits the exact decomposition `A = d(Phi) + (sin(c), -cos(c)) da`, with `Phi` given in [STEP_5_GAUGE_REDUCTION.md](STEP_5_GAUGE_REDUCTION.md). The implementation `rolling_path_gauge_signature` groups the exact net angular change in `a` by the current `c`-level. This factors the path integral through a compact weighted signature and motivates an algebraic reconstruction attack. Exact-head CI run [47754575003](https://github.com/AssayFlux/Sabnam/actions/runs/47754575003) passed across all four supported Python versions; Python 3.12 reported 240 tests passed. No security claim is made.
 
 ## Decision
 
