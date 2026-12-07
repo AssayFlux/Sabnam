@@ -8,6 +8,12 @@ from sabnam.crypto_attacks import (
     exhaustive_preimages as attack_exhaustive_preimages,
     meet_in_middle_preimages,
 )
+from sabnam.rolling_holonomy import (
+    point_contact_connection_coefficients,
+    point_contact_curvature_ac,
+    point_contact_rectangle_holonomy,
+    point_contact_support_point,
+)
 from sabnam.crypto_research import (
     IDENTITY,
     conjugate,
@@ -103,3 +109,24 @@ def test_bounded_generator_order_reports_exact_small_order():
 def test_bounded_generator_order_does_not_claim_infinite_order():
     generator = rational_unit_quaternion((1, 2, 3))
     assert bounded_generator_order(generator, order_limit=2) is None
+
+
+
+def test_point_contact_chart_support_point_and_connection_at_identity():
+    assert point_contact_support_point(0.0, 0.0) == (0.0, 0.5, -1.0)
+    a_a, a_b, a_c = point_contact_connection_coefficients(0.0, 0.0, 0.0)
+    assert a_a == (0.0, -1.0)
+    assert a_b == (1.0, 0.0)
+    assert a_c == (0.5, 0.0)
+
+
+def test_point_contact_curvature_is_nonzero_at_identity():
+    assert point_contact_curvature_ac(0.0) == (-1.0, 0.0)
+
+
+def test_closed_orientation_rectangle_has_nonzero_horizontal_holonomy():
+    epsilon, delta = 0.02, 0.03
+    displacement = point_contact_rectangle_holonomy(epsilon, delta)
+    assert displacement[0] < 0.0
+    assert displacement[1] < 0.0
+    assert abs(displacement[0] + epsilon * delta) < 1e-5
