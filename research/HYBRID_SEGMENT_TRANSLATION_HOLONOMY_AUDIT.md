@@ -129,9 +129,10 @@ Differentiating the explicit tie-set segment vector along the segment vector fie
 \dot\alpha
 =\frac{n\cdot(e\times\dot e)}{\|e\|^2}
 =\frac{q\cdot(d\times\dot d)}{3}
-=4y
+=4y.
 \]
-in normalized unit-radius orbit time. On a quarter-orbit, \(y\) rises from \(0\) to \(1/2\) and returns to \(0\). The quartic first integral gives
+For the algebraic reduction, put \(A=\sqrt{x^2+y^2}\) and \(B=\sqrt{y^2+z^2}\). On the tie set, \(B-A=y\), \(AB=1/2\), \(x^2=A^2-y^2\), and \(z^2=B^2-y^2\); substituting these identities into the differentiated expression gives \(q\cdot(d\times\dot d)=12y\). This is an exact identity on all four sign arcs, not a fitted relation.
+In normalized unit-radius orbit time, on a quarter-orbit, \(y\) rises from \(0\) to \(1/2\) and returns to \(0\). The quartic first integral gives
 \[
 \dot y=\sqrt{Q(y)},\quad Q(y)=2-7y^2-4y^4=(1-4y^2)(2+y^2)
 \]
