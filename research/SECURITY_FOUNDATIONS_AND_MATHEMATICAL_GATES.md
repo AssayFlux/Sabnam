@@ -234,7 +234,7 @@ Do not move to an encryption implementation until these gates have been passed.
 | G1 — Mechanics | Reproduce published oloid geometry, contact set, and no-slip motion | Open |
 | G2 — Coupling | Define a non-arbitrary, frame-consistent internal coupling from geometric data | Open; a translational no-slip one-form is derived locally, but no coupling to the internal matrix state is established |
 | G3 — Mathematics | Prove well-posedness, exact reversibility conditions, and any claimed invariants | Baseline plus a proved nonzero local point-contact translational curvature; global contact-mode analysis remains open |
-| G4 — Discrete model | Define exact finite domains, encodings, parameters, and algorithms | Bounded finite fixed-point endpoint implemented with integer equality and a rational approximation error guard; collision analysis, security game and hardness remain open |
+| G4 — Discrete model | Define exact finite domains, encodings, parameters, and algorithms | Bounded finite endpoint implemented with seven 128-fractional-bit integers and 168-byte signed binary encoding; rational approximation guard tested; one-axis negative-control collision demonstrated; mixed-axis collision analysis, security game and hardness remain open |
 | G5 — Hardness | State a concrete problem and analyze classical and quantum attacks | Not started; generic exhaustive and meet-in-the-middle attack harness exists, but no candidate hardness claim |
 | G6 — Cryptographic security | Specify and prove an appropriate security notion, then obtain independent review | Not started |
 
