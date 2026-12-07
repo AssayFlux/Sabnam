@@ -105,16 +105,17 @@ The oloid images and animation illustrate the geometric model and supplied rende
 ### 3.5 Hybrid segment-contact orbit and translational holonomy
 
 The point/segment support tie also carries a closed segment-contact orbit. Its normalized period is exactly
-[
+\[
 P=2\sqrt2\,K(-1/8),
-]
-where (K(m)) is the complete elliptic integral of the first kind in the parameter convention. The full translation is the exact weighted development integral
-[
+\]
+where \(K(m)\) is the complete elliptic integral of the first kind in the parameter convention. The full translation is the exact weighted development integral
+\[
 \Delta p_\parallel=\oint h(q)R(q)\,dq.
-]
+\]
 The integral is invariant under a cyclic change of starting phase along the same horizontal lift; an independent world-yaw choice rotates the vector. For geometrically similar oloids, the one-cycle displacement scales linearly with radius, reverses sign with traversal direction, and adds linearly over repeated circuits.
 
-The unit-radius reference displacement remains numerical (approximately ((4.65421134,-1.31640976)), norm (4.83679830)); a closed form for these vector components is still open. This translation is part of the full SE(3) endpoint, not an additional independent path-history coordinate. See the [hybrid translational holonomy audit](research/HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md), [orbit benchmark](benchmarks/hybrid_segment_orbit_holonomy.py) and [regression tests](tests/test_hybrid_segment_translation.py). This is a positive geometric result, not a cryptographic primitive.
+The unit-radius reference displacement remains numerical (approximately \((4.65421134,-1.31640976)\), norm \(4.83679830\)); a closed form for these vector components is still open. This translation is part of the full SE(3) endpoint, not an additional independent path-history coordinate. See the [hybrid translational holonomy audit](research/HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md), [orbit benchmark](benchmarks/hybrid_segment_orbit_holonomy.py) and [regression tests](tests/test_hybrid_segment_translation.py). This is a positive geometric result, not a cryptographic primitive.
+
 
 ## 4. Mathematical foundation
 
