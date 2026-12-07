@@ -250,3 +250,10 @@ The fixed-point output is an explicitly defined approximation to the exact real 
 | Search-space and endpoint multiplicity for alphabet `((a,+1/5000),(a,-1/5000))), length 2 | `finite_coordinate_path_preimages` | Four words, two distinct endpoints, multiplicity two each |
 
 The attack is restricted to a single Euler coordinate with the other two fixed. It is a negative-control result, not a proof that mixed-axis endpoint reconstruction is easy.
+
+## 12. Mixed-axis finite endpoint collision census
+
+| Item | Implementation | CI invocation | Status |
+|---|---|---|---|
+| Six-control mixed-axis alphabet with rational half-angle steps | `benchmarks/rolling_path_endpoint_attack.py` | Tests workflow, Python 3.12 only | Deterministic exhaustive census for word lengths 1, 2 and 3 |
+| Endpoint multiplicity and collision counts | `enumerate_finite_coordinate_path_endpoints` | Same benchmark step | Reports total words, distinct endpoint tuples, excess colliding words, maximum multiplicity and histogram |
