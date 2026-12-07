@@ -74,7 +74,21 @@ SU(2)/\{\pm I\}\cong SO(3).
 ]
 Thus the “quotient that identifies the two spinor sheets” is already forced by the existing adjoint-only output. It is mathematically natural for observables that transform only by conjugation. It should not be described as a newly discovered physical gauge symmetry of every SABNAM state: if the model explicitly retains spinorial degrees of freedom, the sign is distinguishable at that enlarged level.
 
-## 6. What remains open
+## 6. Completeness for unrestricted contact-pose path homotopy
+
+There is a useful stronger statement at the level of ordinary continuous paths. Fix two contact poses (T_0,T_1\in\mathcal C_n). Since
+[
+\mathcal C_n\cong SO(3)\times\mathbb R^2
+]
+and \(\mathbb R^2\) is simply connected, the set of homotopy classes of paths from (T_0) to (T_1), with endpoints fixed, is a torsor for
+[
+\pi_1(\mathcal C_n)\cong\mathbb Z_2.
+]
+Equivalently, after fixing the initial spinor lift, the two possible lifted endpoints distinguish the two ordinary path-homotopy classes. Thus the complete pose endpoint together with the fundamental SU(2) sheet is a complete invariant for **unrestricted continuous path homotopy in the contact-pose manifold**. There is no third independent ordinary topological path bit in this space.
+
+This completeness statement does not automatically descend to the admissible no-slip path space: requiring every intermediate path in a homotopy to obey the point/segment control distribution may split either ordinary class into multiple components. That constrained question remains open.
+
+## 8. What remains open
 
 This result settles continuous lift existence and uniqueness; it does **not** settle the finer homotopy classification of closed paths constrained to the no-slip horizontal distribution. In particular, it does not prove that two horizontal loops in the same ordinary π₁ class can be deformed into one another through horizontal loops, nor that all such deformations preserve contact-mode admissibility.
 
@@ -83,7 +97,7 @@ The following remain separate questions:
 2. determine whether any mode-order or holonomy invariant survives after fixing both the complete (SE(3)) endpoint and the SU(2) lift;
 3. derive and test a convergent path-ordered SU(2) integrator for general time-varying controls if such trajectories are needed.
 
-## 7. Cryptographic assessment
+## 9. Cryptographic assessment
 
 The continuous lift is a standard, deterministic path-lifting construction. The sign for a closed orientation loop is the ordinary π₁( SO(3) ) = ℤ₂ class. It is straightforward to track from the path and disappears under the existing adjoint observable. This is a sound mathematical clarification, **not** a hard problem, secret/public separation, scalable security parameter, or cryptographic primitive.
 
