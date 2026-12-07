@@ -156,8 +156,8 @@ The following table is the compact equation index for the repository. Full defin
 | Propagator | \(\dot U=\Omega_s U,\quad U(0)\in SU(2)\) | SU(2) lift for the prescribed angular path. |
 | Conjugation solution | \(X(t)=U(t)X(0)U(t)^\dagger\) | Reversible unitary similarity; preserves spectral invariants. |
 | Connection extension | \(\dot U=-A_q(\dot q)U\) | Conditional path-sensitive framework; \(A\) is not uniquely selected by current assumptions. |
-| Rolling translation one-form | \\(\\mathcal A_R(\\dot R)=-\\Pi_n((\\dot R R^T)^\\vee\\times Rb(R^Tn))\\) | Mechanics-derived horizontal displacement on a smooth point-contact chart. |
-| Local rolling curvature | \\(F_{ac}=(-\\cos c,-\\sin c)^T\\) | Nonzero translational curvature; not a hardness result. |
+| Rolling translation one-form | \(\mathcal A_R(\dot R)=-\Pi_n((\dot R R^T)^\vee\times Rb(R^Tn))\) | Mechanics-derived horizontal displacement on a smooth point-contact chart. |
+| Local rolling curvature | \(F_{ac}=(-\cos c,-\sin c)^T\) | Nonzero translational curvature; not a hardness result. |
 | Connection curvature | \(F_A=dA+A\wedge A\) | Standard curvature of an su(2)-valued connection. |
 | Winding / degree | \(W=\frac{1}{2\pi}\int_0^T\frac{x\dot y-y\dot x}{x^2+y^2}\,dt\) | Integer degree only for a closed, continuous, nonzero planar loop with the stated orientation. |
 | Reduced mechanics | \(\frac{d}{dt}\frac{\partial L}{\partial\dot q}-\frac{\partial L}{\partial q}=Q\) | Standard Euler–Lagrange equation for each separately declared reduced mass model. |
