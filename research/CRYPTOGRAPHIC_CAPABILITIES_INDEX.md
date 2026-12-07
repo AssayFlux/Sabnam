@@ -80,3 +80,10 @@ CI establishes only the software behaviours exercised at the exact commit. It do
 ## Decision
 
 **Current result: Stage 1 complete, internal NO-GO; no primitive claim.** The correction is a positive mathematical/implementation result, not evidence of cryptographic hardness. Stage 3 remains on hold. Any later positive attempt must be a separate research effort and must not rewrite this evidence.
+
+
+## New mechanics-derived hybrid result
+
+The [hybrid segment-stratum audit](HYBRID_SEGMENT_STRATUM_ORBIT_AUDIT.md) establishes a closed one-dimensional tie orbit and a 2π parallel-transport holonomy. The SO(3) endpoint is identity while the continuous SU(2) lift is -I. This is a predictable Z2 geometric phase, not a secret or hardness assumption; it is invisible to the current adjoint matrix-conjugation action. Numerical full-pose and spinor benchmarks and independent tests are linked from the audit.
+
+This result is outside the existing finite point-contact cryptographic candidate. Stage 1 remains NO-GO for that candidate, Stage 2 remains blocked, and Stage 3 remains on hold.
