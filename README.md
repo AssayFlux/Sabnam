@@ -15,7 +15,7 @@
 
 **A mathematical and computational research framework for oloid geometry, rigid-body contact, nonlinear mechanics and matrix transport**
 
-![SABNAM oloid slow-motion 3D animation](docs/figures/oloid/oloid_rolling.gif)
+![SABNAM original project identity animation](Assets/Sabnam.gif)
 
 *An animated project identity asset. The mathematical diagrams and equations below define the actual research models.*
 
@@ -70,15 +70,15 @@ The figures below are the primary visual guide to the cryptography-oriented rese
 
 **Figure 1 — Research architecture and security gates**
 
-![SABNAM cryptographic research architecture: mathematical core, SU(2) transport, finite encoding, cryptanalysis, formal security gates and independent review](docs/figures/cryptography/01_research_architecture.svg)
+<img src="https://raw.githubusercontent.com/AssayFlux/Sabnam/Publication/Cryptographic-Capabilities/v0.1.1/docs/figures/cryptography/01_research_architecture.svg" alt="SABNAM cryptographic research architecture" width="100%" />
 
 **Figure 2 — Rolling holonomy and path dependence**
 
-![Two rolling paths with common endpoints illustrate local path dependence from nonzero connection curvature; the figure explicitly distinguishes this geometric effect from cryptographic hardness](docs/figures/cryptography/02_rolling_holonomy_path_dependence.svg)
+<img src="https://raw.githubusercontent.com/AssayFlux/Sabnam/Publication/Cryptographic-Capabilities/v0.1.1/docs/figures/cryptography/02_rolling_holonomy_path_dependence.svg" alt="Rolling holonomy and path dependence" width="100%" />
 
 **Figure 3 — Finite endpoint collision census**
 
-![Finite endpoint census for word lengths one to three: 6, 22 and 46 distinct endpoints from 6, 36 and 216 words](docs/figures/cryptography/03_finite_endpoint_collision_census.svg)
+<img src="https://raw.githubusercontent.com/AssayFlux/Sabnam/Publication/Cryptographic-Capabilities/v0.1.1/docs/figures/cryptography/03_finite_endpoint_collision_census.svg" alt="Finite endpoint collision census" width="100%" />
 
 **Figure 4 — Animated transport-path research motif**
 
