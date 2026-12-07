@@ -125,6 +125,15 @@ F_{ab}=0,\qquad F_{bc}=0,\qquad
 \]
 In particular, \(F_{ac}(0,0,0)=(-1,0)^T\ne0\). This proves that the derived point-contact translational one-form is not flat on this chart.
 
+The restricted subchart a=0 is flat in the (b,c) directions. There the one-form is exact, with potential
+\[
+\Phi(b,c)=\left(\sin b\cos c+\tfrac12\sin c,\;
+\sin b\sin c+\tfrac12(1-\cos c)\right),
+\qquad \mathcal A|_{a=0}=d\Phi.
+\]
+Thus any path confined to a=0 has displacement determined only by its orientation endpoints. This is an easy negative control: a finite path alphabet restricted to b and c alone cannot exploit the nonzero F_ac curvature. The exact rational potential is implemented in src/sabnam/rolling_holonomy.py and tested.
+
+
 For a positively oriented rectangle in the (a,c)-plane, with b=0 and side lengths epsilon and delta (both in (0,0.1)), the curvature integrates exactly:
 \[
 \boxed{\Delta p_\parallel=(-\epsilon\sin\delta,\;-\epsilon(1-\cos\delta)).}
@@ -203,4 +212,4 @@ The fact that two paths can produce different displacements is a mechanics resul
 
 ## 9. Current conclusion
 
-The current repository's equations imply a mechanics-derived translational one-form on a smooth point-contact chart, and the local calculation above proves its curvature is nonzero there. The exact local rectangle displacement and its rational half-angle encoding are implemented in src/sabnam/rolling_holonomy.py and covered by focused tests. This is a genuine path-dependence result for rolling centre displacement. Segment contact remains a separate constrained mode. The result does not supply a cryptographic primitive, one-way function, or post-quantum property.
+The current repository's equations imply a mechanics-derived translational one-form on a smooth point-contact chart, and the local calculation above proves its curvature is nonzero there. The exact local rectangle displacement, rational half-angle encoding, and flat-subchart potential are implemented in src/sabnam/rolling_holonomy.py and covered by focused tests. This is a genuine path-dependence result for rolling centre displacement. Segment contact remains a separate constrained mode. The result does not supply a cryptographic primitive, one-way function, or post-quantum property.
