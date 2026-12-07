@@ -6,13 +6,13 @@
 **Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Assessment date:** 2026-12-07  
 **Overall decision:** **NO-GO for a cryptographic primitive or post-quantum claim**  
-**Stage 1:** COMPLETE — internal negative opportunity assessment; external specialist review open  
+**Stage 1:** REOPENED — corrected endpoint and attack revalidation pending  
 **Stage 2:** BLOCKED — no justified candidate  
-**Stage 3:** READY for negative-result publication preparation
+**Stage 3:** ON HOLD pending Stage 1 revalidation
 
 ## 1. Current decision
 
-The current mathematical-opportunity review did not identify a naturally derived, scalable cryptographic problem in the examined SABNAM baseline. The tested finite endpoint candidates also admit equivalent-preimage reconstruction on the documented attack sets.
+The earlier mathematical-opportunity review did not identify a naturally derived, scalable cryptographic problem. However, its finite endpoint used an incorrect orientation encoding; the previous finite attack counts are historical and must be rerun against the corrected endpoint before they can support the current decision.
 
 This branch does not establish a secure encryption scheme, KEM, signature, secure hash, one-way function, formal security reduction, defensible average-case hardness assumption or post-quantum security claim.
 
@@ -31,15 +31,15 @@ The full candidate-by-candidate analysis is [STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 | Larger matrix/state dimensions | Standard mathematical extensions; no mechanics-derived hardness scaling | NOT JUSTIFIED |
 | Full hybrid contact mechanics | Global well-posedness remains open; not a defined cryptographic relation | OUT OF SCOPE |
 
-**Stage 1 outcome:** internal NO-GO for candidate promotion. External mathematical and cryptographic review remains outstanding. The internal audit must not be represented as external peer review.
+**Stage 1 outcome:** REOPENED; no candidate is promoted until corrected endpoint validation and attack reruns complete. External mathematical and cryptographic review remains outstanding. The internal audit must not be represented as external peer review.
 
 ## 3. Three-stage ledger
 
 | Stage | Status | Decision |
 |---|---|---|
-| **1 — Mathematical Opportunity and Independent Review** | **COMPLETE — internal negative assessment** | No candidate justified; external review open |
+| **1 — Mathematical Opportunity and Independent Review** | **REOPENED** | Corrected endpoint and attack revalidation pending; external review open |
 | **2 — Cryptographic Feasibility and Go/No-Go** | **BLOCKED** | No Stage 1 candidate to formalize or attack |
-| **3 — Final Research Validation and Publication** | **READY — negative-result preparation** | Prepare mathematical/negative-cryptanalysis release; primitive release not authorized |
+| **3 — Final Research Validation and Publication** | **ON HOLD** | Resume after Stage 1 revalidation; primitive release not authorized |
 
 The sole active plan is [THREE_STAGE_REMAINING_PLAN.md](THREE_STAGE_REMAINING_PLAN.md).
 
@@ -57,11 +57,11 @@ The sole active plan is [THREE_STAGE_REMAINING_PLAN.md](THREE_STAGE_REMAINING_PL
 
 ## 5. Stage 5 measured attack evidence
 
-The six-control census reports 6, 22, 46 and 70 distinct endpoints for lengths one through four, from 6, 36, 216 and 1,296 words. Gauge-signature reconstruction recovered all 70 distinct length-four endpoints and 88/88 reported longer-path deterministic targets. Generic fixed-alphabet DP reports exact reconstructions for the documented 12-control and 18-control cases.
+The six-control census and reconstruction figures in the Stage 5 report refer to the old, mechanically inconsistent orientation field. They are not current evidence until rerun against the corrected endpoint.
 
 The quaternion-only meet-in-the-middle routine is not a full rolling-path endpoint attack. Lattice, integer-optimization and SAT/SMT attacks against the complete endpoint are not claimed as successful. Generic Grover query complexity is not a candidate-specific quantum resource estimate.
 
-These results defeat preimage-resistance claims for the tested finite candidates. They do not establish impossibility for every future mechanics-derived family.
+Do not make a current preimage-resistance decision from those historical counts; the corrected attack campaign is pending. They do not establish impossibility for every future mechanics-derived family.
 
 ## 6. Software validation boundary
 
