@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 from fractions import Fraction
-from itertools import islice
 import json
 import random
 import time
@@ -32,10 +31,19 @@ def run_case(start, alphabet, length, word, max_states):
             "recovered_word": result["word"],
             "verified": result["verified_exact_finite_endpoint"],
         }
+    except RuntimeError as exc:
+        elapsed = time.perf_counter() - started
+        return {
+            "status": "state_cap_reached",
+            "length": length,
+            "elapsed_seconds": round(elapsed, 6),
+            "error_type": type(exc).__name__,
+            "error": str(exc),
+        }
     except Exception as exc:
         elapsed = time.perf_counter() - started
         return {
-            "status": "failed_or_capped",
+            "status": "attack_failure",
             "length": length,
             "elapsed_seconds": round(elapsed, 6),
             "error_type": type(exc).__name__,
@@ -84,6 +92,17 @@ def main() -> None:
             "target_count": len(runs),
             "runs": runs,
         })
+
+    all_runs = [
+        run
+        for group in results
+        for run in group["runs"]
+    ]
+    failures = [run for run in all_runs if run["status"] == "attack_failure"]
+    if failures:
+        raise SystemExit(
+            f"{len(failures)} reconstruction cases failed; inspect benchmark output"
+        )
 
     print(json.dumps({
         "experiment": "gauge_signature_same_length_preimage_reconstruction",
