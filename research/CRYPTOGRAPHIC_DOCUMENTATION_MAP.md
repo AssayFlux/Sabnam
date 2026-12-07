@@ -8,7 +8,7 @@
 
 | 0 | [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) | Controlling statement of assumptions, known weaknesses and prohibited security claims |
 | 0.25 | [Stage 2 global contact and admissible path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) | Passed prescribed-control kinematic path model, support-mode transitions, covariance and test evidence |
-| 0.5 | [Rolling-connection equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) | Equation scope and explicit verification checklist |
+| 0.5 | [Independent rolling-connection verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md) | Completed local support-branch, coefficient, gauge, curvature, holonomy and coordinate-edge derivation |\n| 0.75 | [Rolling-connection equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) | Scope, verification record and remaining external-review boundary |
 
 | Order | Document | Purpose |
 |---:|---|---|
@@ -24,7 +24,7 @@
 |---|---|---|
 | Geometry and contact mechanics | `STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md`, `SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md`, `MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md`, `REGULARIZED_CONTACT_MODEL_AND_WELLPOSEDNESS.md` | `src/sabnam/geometry.py`, contact and dynamics tests |
 | Algebra and transport | `MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md`, `MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md` | `src/sabnam/algebra.py`, `src/sabnam/transport.py`, `tests/test_algebra_transport.py` |
-| Local rolling connection | `MECHANICS_DERIVED_ROLLING_CONNECTION_ALPHA.md`, `STEP_1_MECHANICS_COMPLETION.md` | `src/sabnam/rolling_holonomy.py` |
+| Local rolling connection | `INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md`, `ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md`, `MECHANICS_DERIVED_ROLLING_CONNECTION_ALPHA.md` | `src/sabnam/rolling_holonomy.py`, `tests/test_rolling_connection_independent.py` |
 | Finite endpoint definition | `FINITE_ROLLING_PATH_ENCODING_ALPHA.md`, `QUATERNION_WORD_EXPERIMENT_ALPHA.md` | `src/sabnam/rolling_path_words.py` |
 | Attack baselines | `CRYPTOGRAPHY_ATTACK_BASELINES_ALPHA.md`, `FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md`, `STEP_1_ATTACK_CAMPAIGN_REPORT.md` | `src/sabnam/crypto_attacks.py`, `src/sabnam/crypto_research.py` |
 | Reconstruction attacks | `STEP_2_STATE_AWARE_ATTACK.md` through `STEP_8_GENERIC_DP_PREIMAGE_ATTACK.md` | `src/sabnam/rolling_path_attacks.py`, `benchmarks/rolling_path_*attack.py` |
