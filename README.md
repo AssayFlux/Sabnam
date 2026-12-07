@@ -29,7 +29,7 @@
 
 ## Current cryptographic research status — 2026-12-07
 
-<badge>Research only — NO-GO for a cryptographic primitive</badge>
+**Status: RESEARCH ONLY — NO-GO for a cryptographic primitive.**
 
 This branch is an experimental mathematical and cryptanalytic research snapshot, **not an encryption system, KEM, signature scheme or post-quantum cryptographic implementation**. The current fixed finite rolling-path candidates have successful equivalent-preimage reconstruction attacks. The local rolling connection demonstrates path-dependent holonomy under its stated smooth point-contact assumptions, but that is not a hardness assumption. SU(2) conjugation is efficiently reversible when its propagator is known.
 

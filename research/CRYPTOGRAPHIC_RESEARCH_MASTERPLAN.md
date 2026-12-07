@@ -41,9 +41,10 @@ Tasks are intentionally sequential. A later stage cannot be marked complete mere
 - [x] Reconfirm the target branch and baseline commit.
 - [x] Preserve the no-other-branch / no-new-branch / no-PR boundary.
 - [x] Retain original derivations, attack reports, test reports and source provenance.
-- [ ] Establish one master plan and one documentation map.
-- [ ] Make README, index, branch guide and security gate status point to the same current plan.
-- [ ] Verify links, branch head and CI after the documentation commit.
+- [x] Establish one master plan and one documentation map.
+- [x] Make README, index, branch guide and security gate status point to the same current plan.
+- [x] Verify the updated documents and confirm the push triggered branch CI.
+- [ ] Confirm final CI result for the documentation commit.
 
 ### Stage 1 — Equation-by-equation mathematical audit
 **Status: NOT STARTED.**
@@ -145,7 +146,7 @@ Tasks are intentionally sequential. A later stage cannot be marked complete mere
 | Date | Stage | Result |
 |---|---|---|
 | 2026-12-07 | Baseline inspection | Target branch HEAD confirmed as `72a03a1d7c6543ee8798fe740d462a4c38024c01`; existing attack and gate records reviewed |
-| 2026-12-07 | Documentation consolidation | Pending exact-head commit and link/CI verification |
+| 2026-12-07 | Documentation consolidation | Master plan, document map and four navigation/status documents committed; branch CI triggered (run 47762486732 pending at plan update) |
 
 ## 6. Authoritative documents
 
