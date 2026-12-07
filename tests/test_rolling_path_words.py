@@ -10,6 +10,7 @@ from sabnam.rolling_path_words import (
     FiniteRollingPathEndpoint,
     finite_path_endpoint,
     finite_coordinate_path_preimages,
+    reduce_consecutive_same_axis_controls,
     EulerState,
     coordinate_edge_displacement,
     coordinate_path_preimages,
@@ -191,4 +192,32 @@ def test_finite_endpoint_binary_encoding_round_trips_and_rejects_bad_lengths():
         FiniteRollingPathEndpoint.from_canonical_bytes(encoded[:-1])
     with pytest.raises(TypeError, match="must be bytes"):
         FiniteRollingPathEndpoint.from_canonical_bytes(bytearray(encoded))
+
+def test_consecutive_same_axis_reduction_preserves_exact_symbolic_endpoint():
+    start = (
+        Fraction(1, 4000),
+        Fraction(-1, 5000),
+        Fraction(1, 6000),
+    )
+    controls = (
+        (0, Fraction(1, 5000)),
+        (0, Fraction(-1, 7000)),
+        (1, Fraction(1, 9000)),
+        (1, Fraction(-1, 8000)),
+        (2, Fraction(1, 10000)),
+        (2, Fraction(-1, 11000)),
+    )
+    reduced = reduce_consecutive_same_axis_controls(controls)
+    assert reduced == (
+        (0, Fraction(-1, 7000)),
+        (1, Fraction(-1, 8000)),
+        (2, Fraction(-1, 11000)),
+    )
+    assert path_endpoint(start, controls).formal_key() == path_endpoint(
+        start, reduced
+    ).formal_key()
+    assert all(
+        left[0] != right[0]
+        for left, right in zip(reduced, reduced[1:])
+    )
 
