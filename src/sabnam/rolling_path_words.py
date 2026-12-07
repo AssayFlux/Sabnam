@@ -569,7 +569,7 @@ class FiniteRollingPathEndpoint:
             raise ValueError("canonical endpoint encoding must be exactly 288 bytes")
         values = tuple(
             int.from_bytes(data[offset:offset + 24], "big", signed=True)
-            for offset in range(0, 168, 24)
+            for offset in range(0, 288, 24)
         )
         return cls(values[:9], values[9:11], values[11])
 
