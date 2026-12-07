@@ -15,13 +15,13 @@ from sabnam.rolling_holonomy import (
     point_contact_rectangle_holonomy,
     rational_point_contact_rectangle_holonomy,
     point_contact_support_point,
+    flat_point_contact_subchart_potential,
 )
 from sabnam.rolling_path_words import (
     coordinate_edge_displacement,
     path_endpoint,
     finite_path_endpoint,
     FINITE_ENDPOINT_SCALE,
-    flat_point_contact_subchart_potential,
 )
 
 
