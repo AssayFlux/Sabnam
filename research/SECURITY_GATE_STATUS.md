@@ -16,7 +16,7 @@ The earlier mathematical-opportunity review did not identify a naturally derived
 
 This branch does not establish a secure encryption scheme, KEM, signature, secure hash, one-way function, formal security reduction, defensible average-case hardness assumption or post-quantum security claim.
 
-This is a bounded negative result about the examined baseline and interfaces. It is not a universal impossibility theorem for every possible future construction derived from SABNAM.
+The earlier assessment was bounded to the examined baseline and is not a universal impossibility theorem. Its finite endpoint attack evidence is currently under revalidation after the orientation correction.
 
 ## 2. Stage 1 — mathematical opportunity decision
 
@@ -26,7 +26,7 @@ The full candidate-by-candidate analysis is [STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 |---|---|---|
 | Standard SU(2) conjugation | Standard unitary similarity; reversible when propagator known; closed orientation loop has trivial conjugation holonomy | NO-GO |
 | Contact-axis winding | Standard degree of (S^1\to S^1); published one-cycle branch has zero winding; other physical reachability open | NO-GO as crypto |
-| Local rolling holonomy | Nonzero local curvature/path dependence; gauge-reduced signature and finite reconstruction attacks documented | NO-GO for current finite map |
+| Local rolling holonomy | Nonzero local curvature/path dependence; gauge-reduced signature established; prior finite attacks pending rerun | PENDING |
 | New SU(2) connection | Geometry/contact constraints alone do not select a unique connection | NOT DEFINED |
 | Larger matrix/state dimensions | Standard mathematical extensions; no mechanics-derived hardness scaling | NOT JUSTIFIED |
 | Full hybrid contact mechanics | Global well-posedness remains open; not a defined cryptographic relation | OUT OF SCOPE |
@@ -75,7 +75,7 @@ CI is software evidence only. It does not prove mathematical correctness, securi
 
 ## 7. Publication decision
 
-Proceed with Stage 3 as a negative-cryptanalysis / mathematical research publication after:
+Keep Stage 3 on hold until Stage 1 revalidation is complete. Then reassess publication scope after:
 1. freezing an exact source commit;
 2. reproducing the bounded attack campaigns and tests;
 3. checking the derivations, attack scope and unimplemented-attack disclosures;
