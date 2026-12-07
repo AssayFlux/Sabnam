@@ -76,3 +76,12 @@ def test_segment_stratum_scalar_speed_has_quartic_first_integral(y):
     polynomial = 2.0 - 7.0*y*y - 4.0*y**4
     assert ydot*ydot == pytest.approx(polynomial, abs=3e-13)
     assert polynomial > 0.0
+
+
+
+@pytest.mark.parametrize("sx,sz", [(1,1), (1,-1), (-1,1), (-1,-1)])
+@pytest.mark.parametrize("y", [-0.45, -0.2, 0.0, 0.25, 0.44])
+def test_segment_body_angular_velocity_is_horizontal_to_support_direction(sx, sz, y):
+    q, a, b = _tie_point(y, sx, sz)
+    d = _segment_direction(q, a, b)
+    assert sum(d[i]*q[i] for i in range(3)) == pytest.approx(0.0, abs=3e-14)
