@@ -315,6 +315,9 @@ def test_gauge_reduced_signature_matches_exact_path_endpoint_exhaustively():
         assert translation.canonical_data() == (
             endpoint.horizontal_translation.canonical_data()
         )
+        assert finite_path_endpoint(start, word).key() == finite_path_endpoint(
+            start, word
+        ).key()
         assert len(level_deltas) <= len(word)
 
 
