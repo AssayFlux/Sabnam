@@ -33,6 +33,7 @@ A mathematical and computational research framework for oloid geometry, rigid-bo
 | Oloid geometry and rigid-body kinematics | Mathematical definitions, derivations and implementations exist |
 | Smooth point-contact rolling connection | Local chart model and path-dependent holonomy are documented |
 | Global point/segment kinematic path model | **Stage 2 passed:** support modes, tie transitions, continuity, conditional well-posedness and frame covariance specified and regression-tested; force-driven Coulomb dynamics remain out of scope |
+| Hybrid segment-stratum orbit | Closed tie-curve orbit, elliptic period, SU(2) geometric phase and translational holonomy scaling established; exact translation vector evaluation remains open |
 | Gauge reduction / Stage 3 information audit | Local mathematical factorization and rank bound remain documented; corrected finite-endpoint equivalence and attack revalidation are complete |
 | SU(2) matrix transport | Conjugation is reversible when the propagator is known |
 | Corrected finite rolling-path candidate | Equivalent-preimage attacks still succeed on tested families; no hardness claim |
@@ -66,6 +67,7 @@ These documents are the current navigation and decision authorities for this bra
 | 13 | [Rolling-connection equation audit](research/ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) | Equation scope, sign conventions and review boundary |
 | 14 | [Branch guide](docs/CRYPTOGRAPHIC_CAPABILITIES_BRANCH_GUIDE.md) | Branch boundaries and source snapshots |
 | 15 | [Source-branch reconciliation](research/SOURCE_BRANCH_RECONCILIATION.md) | Consolidation and provenance record |
+| 16 | [Hybrid segment translational holonomy audit](research/HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md) | Exact elliptic orbit period, phase/frame dependence, radius scaling and endpoint reduction |
 
 **Authority rule:** use the assumptions/security-claims document for claim wording, the security-gate document for the current decision, and the three-stage plan for work order. Older dated reports remain historical evidence; they are not silently rewritten as current results.
 
@@ -99,6 +101,20 @@ The collision census is a bounded experiment, not an asymptotic theorem. For the
 ![Oloid rolling visualization](docs/figures/oloid/oloid_rolling.gif)
 
 The oloid images and animation illustrate the geometric model and supplied rendering algorithm. The rolling GIF has not been validated as an exact no-slip trajectory; it is a visualization, not mechanical proof. See the [visualization assets and validation notes](docs/figures/oloid/03_visualization_pipeline.svg) and the [figure asset guide](docs/figures/cryptography/README.md).
+
+### 3.5 Hybrid segment-contact orbit and translational holonomy
+
+The point/segment support tie also carries a closed segment-contact orbit. Its normalized period is exactly
+[
+P=2\sqrt2\,K(-1/8),
+]
+where (K(m)) is the complete elliptic integral of the first kind in the parameter convention. The full translation is the exact weighted development integral
+[
+\Delta p_\parallel=\oint h(q)R(q)\,dq.
+]
+The integral is invariant under a cyclic change of starting phase along the same horizontal lift; an independent world-yaw choice rotates the vector. For geometrically similar oloids, the one-cycle displacement scales linearly with radius, reverses sign with traversal direction, and adds linearly over repeated circuits.
+
+The unit-radius reference displacement remains numerical (approximately ((4.65421134,-1.31640976)), norm (4.83679830)); a closed form for these vector components is still open. This translation is part of the full SE(3) endpoint, not an additional independent path-history coordinate. See the [hybrid translational holonomy audit](research/HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md), [orbit benchmark](benchmarks/hybrid_segment_orbit_holonomy.py) and [regression tests](tests/test_hybrid_segment_translation.py). This is a positive geometric result, not a cryptographic primitive.
 
 ## 4. Mathematical foundation
 
