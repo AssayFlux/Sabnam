@@ -191,7 +191,7 @@ The independent regression module is `tests/test_rolling_connection_independent.
 - all three exact coordinate-edge integrals against independent quadrature;
 - finite-endpoint error against the exact symbolic endpoint.
 
-The tests are numerical regression evidence. The algebraic derivations in §§2–6 are the mathematical argument; the tests detect implementation/sign regressions and do not replace a formal proof assistant or external peer review.
+The independent module contributes 24 parameterized regression cases. At code/test commit `afaca607a4d436ff7b3e00685ae392cbb13622f5`, [CI run 47773865782](https://github.com/AssayFlux/Sabnam/actions/runs/47773865782) passed all 271 repository tests and worked examples on Python 3.10–3.13. The tests are numerical regression evidence. The algebraic derivations in §§2–6 are the mathematical argument; the tests detect implementation/sign regressions and do not replace a formal proof assistant or external peer review.
 
 ## 9. Conclusions and open boundaries
 
