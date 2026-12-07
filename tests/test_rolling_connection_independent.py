@@ -1,0 +1,174 @@
+"""Independent oracle checks for the local point-contact rolling connection.
+
+The oracle reconstructs the Euler-chart spatial angular generators and applies
+no-slip directly to the support point. It does not call the closed-form
+coefficient expressions to produce its expected values.
+"""
+import math
+from fractions import Fraction
+
+import pytest
+
+from sabnam.rolling_holonomy import (
+    point_contact_connection_coefficients,
+    point_contact_curvature_ac,
+    point_contact_rectangle_holonomy,
+    rational_point_contact_rectangle_holonomy,
+    point_contact_support_point,
+)
+
+
+def _dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def _cross(a, b):
+    return (
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0],
+    )
+
+
+def _matvec(m, v):
+    return tuple(_dot(row, v) for row in m)
+
+
+def _rotation(a, b, c):
+    ca, sa = math.cos(a), math.sin(a)
+    cb, sb = math.cos(b), math.sin(b)
+    cc, sc = math.cos(c), math.sin(c)
+    rx = ((1., 0., 0.), (0., ca, -sa), (0., sa, ca))
+    ry = ((cb, 0., sb), (0., 1., 0.), (-sb, 0., cb))
+    rz = ((cc, -sc, 0.), (sc, cc, 0.), (0., 0., 1.))
+
+    def mm(x, y):
+        return tuple(tuple(sum(x[i][k] * y[k][j] for k in range(3))
+                           for j in range(3)) for i in range(3))
+
+    return mm(mm(rz, ry), rx)
+
+
+def _transpose(m):
+    return tuple(tuple(m[j][i] for j in range(3)) for i in range(3))
+
+
+def _independent_no_slip_coefficients(a, b, c):
+    """Compute -omega_i cross (R b*) using Euler generators."""
+    r = _rotation(a, b, c)
+    body_point = point_contact_support_point(a, b)
+    world_point = _matvec(r, body_point)
+
+    # For R=Rz(c) Ry(b) Rx(a), these are vee((partial_i R) R^T).
+    omega_a = (
+        math.cos(c) * math.cos(b),
+        math.sin(c) * math.cos(b),
+        -math.sin(b),
+    )
+    omega_b = (-math.sin(c), math.cos(c), 0.)
+    omega_c = (0., 0., 1.)
+
+    result = []
+    for omega in (omega_a, omega_b, omega_c):
+        velocity = _cross(omega, world_point)
+        result.append((-velocity[0], -velocity[1]))
+    return tuple(result)
+
+
+def _potential(a, b, c):
+    # Unit-radius potential derived by integrating A_b and A_c.
+    return (
+        0.5 * ((2. - math.sin(a)) * math.sin(b) * math.cos(c)
+               + math.cos(a) * math.sin(c)),
+        0.5 * ((2. - math.sin(a)) * math.sin(b) * math.sin(c)
+               - math.cos(a) * math.cos(c)),
+    )
+
+
+def _central_partial(function, args, index, h=1e-6):
+    plus = list(args)
+    minus = list(args)
+    plus[index] += h
+    minus[index] -= h
+    fp, fm = function(*plus), function(*minus)
+    return tuple((x - y) / (2. * h) for x, y in zip(fp, fm))
+
+
+@pytest.mark.parametrize("a,b,c", [
+    (0., 0., 0.), (0.04, -0.06, 0.3), (-0.08, 0.07, -1.1),
+    (0.099, -0.099, 2.2), (-0.03, 0.02, 5.7),
+])
+def test_coefficients_match_direct_spatial_twist_and_no_slip(a, b, c):
+    expected = _independent_no_slip_coefficients(a, b, c)
+    actual = point_contact_connection_coefficients(a, b, c)
+    assert actual == pytest.approx(expected, abs=2e-12)
+
+
+@pytest.mark.parametrize("a,b,c", [
+    (0.02, -0.03, 0.4), (-0.07, 0.06, -0.8), (0.09, -0.09, 2.1),
+])
+def test_support_point_is_strictly_on_circle_two_in_the_chart(a, b, c):
+    r = _rotation(a, b, c)
+    q = _matvec(_transpose(r), (0., 0., 1.))
+    rho1 = math.hypot(q[0], q[1])
+    rho2 = math.hypot(q[1], q[2])
+    m1 = -0.5 * q[1] - rho1
+    m2 = 0.5 * q[1] - rho2
+    assert m2 < m1
+    point = point_contact_support_point(a, b)
+    assert point == pytest.approx((0., 0.5 - math.sin(a), -math.cos(a)))
+
+
+@pytest.mark.parametrize("a,b,c", [
+    (0.03, -0.02, 0.7), (-0.06, 0.05, -1.2), (0.08, -0.07, 2.4),
+])
+def test_gauge_decomposition_by_independent_potential_derivatives(a, b, c):
+    coeffs = point_contact_connection_coefficients(a, b, c)
+    args = (a, b, c)
+    da = _central_partial(_potential, args, 0)
+    db = _central_partial(_potential, args, 1)
+    dc = _central_partial(_potential, args, 2)
+    residual_a = (coeffs[0][0] - da[0], coeffs[0][1] - da[1])
+    expected_gauge = (math.sin(c), -math.cos(c))
+    assert residual_a == pytest.approx(expected_gauge, abs=2e-9)
+    assert coeffs[1] == pytest.approx(db, abs=2e-9)
+    assert coeffs[2] == pytest.approx(dc, abs=2e-9)
+
+
+@pytest.mark.parametrize("c", [-2.1, -0.4, 0., 0.9, 2.7])
+def test_curvature_sign_matches_independent_finite_difference(c):
+    h = 1e-6
+    plus = point_contact_connection_coefficients(h, 0., c)
+    minus = point_contact_connection_coefficients(-h, 0., c)
+    d_a_ac = tuple((plus[2][i] - minus[2][i]) / (2*h) for i in range(2))
+    at_c_plus = point_contact_connection_coefficients(0., 0., c+h)
+    at_c_minus = point_contact_connection_coefficients(0., 0., c-h)
+    d_c_aa = tuple((at_c_plus[0][i] - at_c_minus[0][i]) / (2*h)
+                   for i in range(2))
+    curvature = tuple(d_a_ac[i] - d_c_aa[i] for i in range(2))
+    assert point_contact_curvature_ac(c) == pytest.approx(
+        (-math.cos(c), -math.sin(c)), abs=1e-14
+    )
+    assert curvature == pytest.approx(point_contact_curvature_ac(c), abs=2e-9)
+
+
+@pytest.mark.parametrize("epsilon,delta", [(0.04, 0.03), (0.08, 0.07)])
+def test_rectangle_holonomy_matches_exact_boundary_integral(epsilon, delta):
+    # The exact one-form part dPhi cancels around a closed loop. The remaining
+    # integral is K(c) da on the two a-edges, giving this expression.
+    expected = (-epsilon * math.sin(delta),
+                -epsilon * (1. - math.cos(delta)))
+    assert point_contact_rectangle_holonomy(epsilon, delta) == pytest.approx(
+        expected, abs=1e-15
+    )
+
+
+def test_rational_rectangle_holonomy_is_exact_tan_half_angle_form():
+    epsilon = Fraction(1, 20)
+    t = Fraction(1, 200)
+    result = rational_point_contact_rectangle_holonomy(epsilon, t)
+    denominator = 1 + t*t
+    assert result == (
+        -2 * epsilon * t / denominator,
+        -2 * epsilon * t*t / denominator,
+    )
