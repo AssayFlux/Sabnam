@@ -2,7 +2,7 @@
 
 **Branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Purpose:** isolated research snapshot for SABNAM mathematics, finite endpoint experiments and cryptanalytic feasibility.  
-**Current decision:** Stage 1 internal NO-GO; Stage 2 blocked; Stage 3 negative-result publication preparation.  
+**Current decision:** Stage 1 reopened for endpoint/attack revalidation; Stage 2 blocked; Stage 3 on hold.  
 **Security status:** no cryptographic primitive or post-quantum security claim is established.
 
 ## Branch boundaries
@@ -18,18 +18,18 @@ The branch starts from Alpha commit `9e2561458527710488b8fbc1913f43a93c7a6a08` a
 
 There are exactly three remaining stages. The sole active roadmap is [THREE_STAGE_REMAINING_PLAN.md](../research/THREE_STAGE_REMAINING_PLAN.md).
 
-1. **Stage 1 — Mathematical Opportunity and Independent Review: COMPLETE, internal NO-GO.** Six candidate directions were audited; no naturally derived scalable cryptographic candidate was justified. External specialist review remains open. See [Stage 1 opportunity audit](../research/STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md).
+1. **Stage 1 — Mathematical Opportunity and Independent Review: REOPENED.** A finite endpoint orientation defect was found and corrected; attack reruns are pending. External specialist review remains open. See [Stage 1 opportunity audit](../research/STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md).
 2. **Stage 2 — Cryptographic Feasibility and Go/No-Go: BLOCKED.** No candidate exists to formalize or attack. Do not design a primitive or modify the original formula to evade known attacks.
-3. **Stage 3 — Final Research Validation and Publication: READY for negative-result preparation.** Prepare a negative-cryptanalysis / mathematical research release. A cryptographic primitive release is not authorized.
+3. **Stage 3 — Final Research Validation and Publication: ON HOLD** until Stage 1 is revalidated. A cryptographic primitive release is not authorized.
 
 The former Stages 1–5 are completed evidence records. Their historical numbers remain for traceability and are not the active remaining roadmap.
 
 ## Stage 1 finding
 
-The current internal audit finds:
+The earlier internal audit found the following, but finite-endpoint claims are pending revalidation:
 - standard SU(2) conjugation is reversible when its propagator is known;
 - contact-axis winding is the standard degree of a circle map, and the published one-cycle branch has zero winding;
-- local rolling holonomy is path-dependent, but the gauge-reduced finite endpoint admits demonstrated equivalent-preimage reconstruction;
+- local rolling holonomy is path-dependent; previous finite-endpoint reconstruction results must be rerun after the orientation correction;
 - oloid geometry and contact constraints alone do not select a unique SU(2) connection;
 - larger state spaces/matrix dimensions have no mechanics-derived hardness scaling law;
 - full hybrid contact mechanics remains an open mechanics problem, not a defined cryptographic relation.
