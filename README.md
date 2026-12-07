@@ -225,6 +225,7 @@ This is a local kinematic research testbed. It excludes segment-contact transiti
 | tests/ | Unit, property, regression and independent test-oracle checks. |
 | examples/ | Standalone reproducible mathematical and computational examples. |
 | benchmarks/ | Deterministic benchmark harness and benchmark manifest. |
+| benchmarks/rolling_path_endpoint_attack.py | Exhaustive mixed-axis finite endpoint collision census for small word lengths. |
 | research/ | Mathematical reference, proof audit, novelty audit, numerical assessments and cryptography research gates. |
 | research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md | Exact edge integrals, finite fixed-point endpoint definition and approximation bounds. |
 | research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md | First exact equivalent-path attack and negative-control result. |
