@@ -60,3 +60,27 @@ The benchmark uses the same six-control (pm 1/5000) alphabet and lengths one thr
 The implementation and regression tests have been committed to this branch. **No benchmark outcome or CI pass is claimed until the exact current branch head has been executed.** After validation, the measured DP-state counts and runtime/memory observations should be added here.
 
 Step 2 does not establish one-wayness, average-case hardness, or post-quantum security. Even if this DP is ineffective, that would only mean this specific attack did not scale on the tested domain. The next work is to test stronger state-aware graph searches, algebraic normalization, broader alphabets and parameter sets, and only then investigate a valid state-aware MITM construction.
+
+
+## Measured results — exact-head CI
+
+The benchmark completed on the exact branch head `fb5921a6c1b55174beadc5fe2af2a691aef93c2c` in GitHub Actions run [47752436250](https://github.com/AssayFlux/Sabnam/actions/runs/47752436250). The four-version Python matrix passed. Python 3.12 reported **236 passed** in 3.09 seconds; the state-aware benchmark step also completed successfully.
+
+For the six-control alphabet `(axis, ±1/5000)`:
+
+| Length | Total words | DP states by layer | Final DP states | Distinct finite endpoints | Max endpoint multiplicity |
+|---:|---:|---|---:|---:|---:|
+| 1 | 6 | 1 → 6 | 6 | 6 | 1 |
+| 2 | 36 | 1 → 6 → 22 | 22 | 22 | 2 |
+| 3 | 216 | 1 → 6 → 22 → 46 | 46 | 46 | 12 |
+| 4 | 1,296 | 1 → 6 → 22 → 46 → 70 | 70 | 70 | 56 |
+
+The DP represented all 1,296 length-four words while retaining 70 final formal states. Those 70 states mapped to 70 distinct finite endpoint tuples in this experiment. The count of represented paths was checked internally against (6^L), and the regression test independently compared DP endpoint counts with exhaustive finite enumeration through length three.
+
+### Interpretation
+
+This is a meaningful bounded attack result: the correct state-aware DP compresses the tested length-four search from 1,296 words to 70 merged states, while preserving the full preimage multiplicities. It also independently reproduces the finite endpoint collision census.
+
+It is **not** evidence of polynomial-time reconstruction at larger lengths. The state count may grow rapidly as the alphabet, word length or rational parameter set expands. In particular, this result does not validate an ordinary group MITM, does not resolve semantic identities missed by the formal arctangent syntax, and does not establish one-wayness or post-quantum security.
+
+**Step 2 status:** bounded state-aware DP attack implemented, tested and measured. Continue with parameter/alphabet scaling, memory/time profiling, semantic normalization and stronger graph/optimization attacks before attempting a separately derived state-aware MITM.
