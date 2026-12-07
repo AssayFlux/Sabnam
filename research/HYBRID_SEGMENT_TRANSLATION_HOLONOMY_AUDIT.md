@@ -17,10 +17,10 @@ Established:
 5. The one-cycle translation is already part of the full SE(3) endpoint. It is a genuine translational geometric phase, but not an additional independent coordinate beyond the complete pose.
 
 Not established:
-- a closed form for the two components of the translation vector or its magnitude;
-- an elliptic-integral reduction of the weighted vector development integral;
-- an additional path-history observable after the complete SE(3) endpoint is fixed;
+- a new path-history observable independent of the complete SE(3) endpoint;
 - a cryptographic candidate or hardness assumption.
+
+The translation vector integral is evaluated in §5 in elementary closed form; the elliptic integral is needed for the orbit period, not for the net translation.
 
 ## 2. Exact orbit period
 
