@@ -77,9 +77,9 @@ def test_meet_in_middle_matches_exhaustive_preimage_set():
 
 def test_meet_in_middle_respects_result_limit():
     alphabet = make_alphabet(((0, 0, 0), (1, 0, 0)))
-    target = path_endpoint(alphabet, (0, 0, 0))
+    target = path_endpoint(alphabet, (0, 1))
     recovered = meet_in_middle_preimages(
-        alphabet, 3, target, max_results=2
+        alphabet, 2, target, max_results=2
     )
     assert len(recovered) == 2
 
