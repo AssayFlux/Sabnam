@@ -125,7 +125,7 @@ The exact rational quaternion and contact height are also rounded to the same fi
 \operatorname{rnd}(S x_{12}),\operatorname{rnd}(S y_{12}),
 \operatorname{rnd}(S h)\bigr),
 ]
-where (x_{12},y_{12}) use the specified rational arctangent polynomial. Equality is ordinary equality of these seven integers. Its JSON serialization is deterministic ASCII with a fixed schema.
+where (x_{12},y_{12}) use the specified rational arctangent polynomial. Equality is ordinary equality of these seven integers. Its canonical byte encoding is exactly 168 bytes: seven signed 192-bit two's-complement integers, big-endian, in the order shown above. Values outside the signed 192-bit range are rejected. The JSON-shaped `canonical_data()` form is diagnostic only and is not the canonical byte encoding.
 
 This is a **defined finite approximation map**, not a claim that the rounded values equal the exact real mechanical endpoint. For (|t|<1/100), the alternating-series bound is
 [
