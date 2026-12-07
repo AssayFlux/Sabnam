@@ -2,6 +2,13 @@
 
 All notable SABNAM software and research-documentation changes are recorded here. Version labels identify repository snapshots; they do not imply peer review, mathematical novelty, physical validation, or cryptographic security.
 
+## Unreleased — Alpha rolling-path research
+
+- Derived exact coordinate-edge integrals for the local point-contact translational one-form and added a finite symbolic path endpoint model.
+- Added rational half-angle controls, exact rational orientation quaternions, symbolic arctangent displacement terms, deterministic endpoint serialization and bounded formal-preimage enumeration.
+- Added independent midpoint-quadrature, closed-rectangle, reverse-edge, quaternion-norm and endpoint-reconstruction tests; the code snapshot passed the Python 3.10–3.13 CI matrix.
+- Recorded the incomplete semantic equality of distinct arctangent expressions as an explicit limitation. No cryptographic primitive, hardness claim or post-quantum security result is established.
+
 ## 0.1.0 — Mathematics Foundation (publication candidate)
 
 - Consolidated oloid convex-hull support geometry, exposed-face classification, point/segment no-slip kinematics, and distinct reduced mass models.
