@@ -29,9 +29,13 @@ The full candidate-by-candidate analysis is [STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 | Local rolling holonomy | Nonzero local curvature/path dependence; corrected finite endpoint attacks still reconstruct equivalent preimages on tested families | NO-GO for current finite map |
 | New SU(2) connection | Geometry/contact constraints alone do not select a unique connection | NOT DEFINED |
 | Larger matrix/state dimensions | Standard mathematical extensions; no mechanics-derived hardness scaling | NOT JUSTIFIED |
-| Full hybrid contact mechanics | Global well-posedness remains open; not a defined cryptographic relation | OUT OF SCOPE |
+| Hybrid segment-stratum orbit | One closed tie-set orbit and translational scaling derived; broader hybrid path classification and translation-vector closed form remain open; no security game | NOT A CRYPTO CANDIDATE |
 
 **Stage 1 outcome:** COMPLETE — internal NO-GO for candidate promotion after corrected endpoint validation. No candidate is promoted to Stage 2. External mathematical and cryptographic review remains outstanding. The internal audit must not be represented as external peer review.
+
+## 2A. Later positive mechanics result
+
+The segment-contact tie stratum has a periodic no-slip orbit with exact normalized period \(2\sqrt2 K(-1/8)\). Its translational holonomy is phase-invariant along the same horizontal lift and scales linearly with radius. This is a positive kinematic result only; the translation vector's closed form remains open, and the displacement is already a component of the complete SE(3) endpoint. It does not change the Stage 1 NO-GO or unblock Stage 2. See [hybrid translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md).
 
 ## 3. Three-stage ledger
 
