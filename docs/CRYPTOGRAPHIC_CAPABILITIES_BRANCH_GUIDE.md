@@ -1,55 +1,60 @@
 # Cryptographic Capabilities Branch Guide
 
 **Branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
-**Purpose:** independently organised consolidation of SABNAM's mathematical foundation and cryptography-oriented research.  
-**Status:** research snapshot; no cryptographic primitive or post-quantum security claim is established.
+**Purpose:** isolated research snapshot for SABNAM mathematics, finite endpoint experiments and cryptanalytic feasibility.  
+**Status:** research only; no cryptographic primitive or post-quantum security claim is established.
 
 ## Branch boundaries
 
 The branch starts from Alpha commit `9e2561458527710488b8fbc1913f43a93c7a6a08` and incorporates Publication snapshot `f723ed17b3bcf7cd723f46123cf642fbcc4b31e7`.
 
-- Both source branches are read-only.
-- No pull request, merge, or additional branch is part of this operation.
-- File-level reconciliation is documented in [SOURCE_BRANCH_RECONCILIATION.md](../research/SOURCE_BRANCH_RECONCILIATION.md).
-- Exact source commit and blob provenance is recorded in [SOURCE_SNAPSHOT_MANIFEST.json](../provenance/SOURCE_SNAPSHOT_MANIFEST.json).
+- Source branches are read-only.
+- No pull request, merge or additional branch is part of this work.
+- File-level reconciliation is recorded in [source-branch reconciliation](../research/SOURCE_BRANCH_RECONCILIATION.md).
+- Exact source commit and blob provenance is recorded in [the source snapshot manifest](../provenance/SOURCE_SNAPSHOT_MANIFEST.json).
 
 ## Current operating plan
 
-- [Cryptographic research master plan](../research/CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) is the single ordered execution plan.
-- [Documentation map](../research/CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) identifies canonical references, evidence and preserved history.
-- [Security gate status](../research/SECURITY_GATE_STATUS.md) is the current security decision.
-- The fixed finite candidates are not cryptographically secure; preserve their attack reports as negative evidence.
+There are exactly three remaining stages. The sole active roadmap is [THREE_STAGE_REMAINING_PLAN.md](../research/THREE_STAGE_REMAINING_PLAN.md).
+
+1. **Mathematical Opportunity and Independent Review** — investigate only naturally derived structures in the unchanged SABNAM mathematics.
+2. **Cryptographic Feasibility and Go/No-Go** — conditional on Stage 1 passing; formalize and attack a justified candidate.
+3. **Final Research Validation and Publication** — publish a primitive only after a Stage 2 GO; otherwise publish the mathematical and negative results with explicit limitations.
+
+The former Stages 1–5 are completed evidence records. Former Stage 5 is a negative cryptanalysis assessment, not a passed security gate.
 
 ## Navigation
 
 | Area | Main contents |
 |---|---|
-| Mathematical foundation | `research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md`, mathematical step documents, contact closure, reduced theory, M1–M5 resolution, proof register |
+| Active plan and status | `research/THREE_STAGE_REMAINING_PLAN.md`, `research/CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md`, `research/SECURITY_GATE_STATUS.md` |
+| Mathematical foundation | `research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md`, mathematical step documents, contact closure and reduced theory |
 | Mechanics implementation | `src/sabnam/`, `tests/`, `examples/` |
-| Mechanics-derived holonomy | `src/sabnam/rolling_holonomy.py`, `research/MECHANICS_DERIVED_ROLLING_CONNECTION_ALPHA.md` |
+| Mechanics-derived holonomy | `src/sabnam/rolling_holonomy.py`, `research/INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md` |
 | Finite endpoint experiment | `src/sabnam/rolling_path_words.py`, `research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md` |
-| Cryptographic attack work | `src/sabnam/crypto_attacks.py`, `src/sabnam/crypto_research.py`, `benchmarks/rolling_path_endpoint_attack.py`, `research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md` |
-| Security programme | `research/CRYPTOGRAPHY_RESEARCH_PROGRAM_ALPHA.md`, `research/CRYPTOGRAPHY_ATTACK_BASELINES_ALPHA.md`, `research/SECURITY_FOUNDATIONS_AND_MATHEMATICAL_GATES.md` |
-| Publication materials | `paper/`, `research/PUBLICATION_FOUNDATION_v0.1.0.md`, plus Publication-only manuscripts and metadata |
+| Cryptanalytic work | `src/sabnam/crypto_attacks.py`, `src/sabnam/crypto_research.py`, `benchmarks/`, `research/STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md` |
+| Publication materials | `paper/`, `docs/ZENODO_RELEASE_CHECKLIST.md` |
 | Reproducibility | `.github/workflows/`, `benchmarks/`, `scripts/`, `research/TEST_EXECUTION_REPORT.md` |
 
 ## Evidence and claim discipline
 
-Use [CRYPTOGRAPHIC_CAPABILITIES_INDEX.md](../research/CRYPTOGRAPHIC_CAPABILITIES_INDEX.md) as the claim-status map.
+Use [the capabilities index](../research/CRYPTOGRAPHIC_CAPABILITIES_INDEX.md), [the documentation map](../research/CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) and [the assumptions/security-claims specification](../research/CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md).
 
-- **Established under stated model assumptions:** mathematical identities with derivations and proof records.
-- **Implemented/tested:** selected code behaviours verified by tests; not equivalent to a theorem.
+- **Derived:** mathematical identities under explicitly stated assumptions.
+- **Implemented/tested:** selected code behaviours covered by tests; not equivalent to a theorem.
 - **Finite observation:** result for a specified finite alphabet, parameter and search bound.
-- **Open:** unproved, not independently reviewed, or not yet attacked at meaningful scale.
-- **Negative result:** an attack or structural weakness that must remain visible.
+- **Open:** unproved, unreviewed or not yet tested at meaningful scale.
+- **Negative result:** attack or structural weakness that must remain visible.
 
-SU(2) conjugation is efficiently reversible when its propagator is known. The mechanics-derived rolling connection has local path dependence, but path dependence is not hardness. The finite endpoint experiment has observed many-to-one collisions in small exhaustive instances. There is no defined cryptosystem, security reduction, concrete parameter set, or demonstrated classical/quantum security.
+SU(2) conjugation is efficiently reversible when its propagator is known. Local path dependence is not hardness. The finite endpoint experiments have observed collisions and successful equivalent-preimage reconstruction on reported targets. There is no defined cryptosystem, security reduction, concrete security parameter set or demonstrated classical/quantum security.
 
 ## Working rules
 
-1. Preserve equations and assumptions in the mathematical reference documents.
-2. Define every symbol at first use and maintain consistent conventions.
-3. Do not silently choose between conflicting source documents; preserve variants and record the working copy.
-4. Keep cryptographic experiments separate from established mechanics unless a derivation proves the coupling.
-5. Update tests, benchmarks, claim register, notebook, changelog and this index with every implementation or claim change.
-6. Never label the project post-quantum secure without a precise security game, defensible assumption or reduction, parameter analysis, and independent cryptanalysis.
+1. Preserve the original formula, derivations and assumptions.
+2. Define every symbol and maintain consistent frame/sign conventions.
+3. Do not silently choose between conflicting source documents; retain variants and record the working scope.
+4. Do not add arbitrary couplings, hidden secrets or replacement equations to evade attacks.
+5. Keep cryptographic experiments separate from established mechanics unless a derivation proves the coupling.
+6. Preserve unique reports and provenance; consolidate navigation rather than deleting research evidence.
+7. Update the active three-stage plan, security status, README and documentation map when the decision changes.
+8. Never claim post-quantum security without a precise security game, defensible assumption/reduction, parameter analysis and independent cryptanalysis.
