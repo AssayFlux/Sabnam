@@ -33,7 +33,7 @@ A mathematical and computational research framework for oloid geometry, rigid-bo
 | Oloid geometry and rigid-body kinematics | Mathematical definitions, derivations and implementations exist |
 | Smooth point-contact rolling connection | Local chart model and path-dependent holonomy are documented |
 | Global point/segment kinematic path model | **Stage 2 passed:** support modes, tie transitions, continuity, conditional well-posedness and frame covariance specified and regression-tested; force-driven Coulomb dynamics remain out of scope |
-| Hybrid point/segment path family | Exact tie-curve orbit and translation, local grazing switches, and a Z2 spinor path-class collision established; no cryptographic hardness |
+| Hybrid point/segment path family | Exact tie-curve orbit and translation, local grazing switches, a Z2 spinor path-class collision and continuous SU(2) lifting across switches established; no cryptographic hardness |
 | Gauge reduction / Stage 3 information audit | Local mathematical factorization and rank bound remain documented; corrected finite-endpoint equivalence and attack revalidation are complete |
 | SU(2) matrix transport | Conjugation is reversible when the propagator is known |
 | Corrected finite rolling-path candidate | Equivalent-preimage attacks still succeed on tested families; no hardness claim |
@@ -129,7 +129,9 @@ Thus a segment-compatible twist \(w=\kappa d\) is tangent to the tie curve. A tr
 
 A strict point-contact mode admits a closed \(2\pi\) rotation about the support-plane normal: its full \(SE(3)\) pose returns exactly, while the fundamental \(SU(2)\) lift changes sign. By adjoining this loop to a local grazing excursion from the segment tie set, two hybrid paths can have identical complete \(SE(3)\) endpoints but opposite spinor-lift signs. The contact-pose set is homeomorphic to \(SO(3)\times\mathbb R^2\), so its fundamental group is exactly \(\mathbb Z_2\); both classes have admissible hybrid no-slip representatives. This is the nontrivial \(\mathbb Z_2=\pi_1(SO(3))\) path class. The existing matrix-conjugation transport cannot observe it because \(U\) and \(-U\) act identically by conjugation. It is a positive path-topology result, not a cryptographic hardness result. See the [spinor path-class audit](research/HYBRID_SPINOR_PATH_CLASS_AUDIT.md) and [point-loop regression](tests/test_hybrid_segment_stratum.py).
 
-## 4. Mathematical foundation
+### 3.8 Continuous spinor lifting across hybrid switches
+
+Every continuous orientation path \(R(t)\in SO(3)\) has a unique continuous fundamental \(SU(2)\) lift after its initial lift is fixed. A point/segment switch therefore causes no spinor reset: the lift remains continuous even when angular velocity has a corner. Existing chronological left-composition is consistent with the spatial-angular-velocity convention. The adjoint observable factors through \(SU(2)/\{\pm I\}\cong SO(3)\), so it necessarily erases the central sign. See the [continuous-lift audit](research/HYBRID_CONTINUOUS_SPINOR_LIFT_AUDIT.md). This is standard covering-space structure, not cryptographic hardness.\n\n## 4. Mathematical foundation
 
 SABNAM represents the oloid as the convex hull of two congruent circles in perpendicular planes. A rigid-body pose is T = (R,p) in SE(3), with orientation R in SO(3) and translation p in R³.
 
