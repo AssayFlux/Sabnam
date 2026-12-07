@@ -33,7 +33,7 @@ A mathematical and computational research framework for oloid geometry, rigid-bo
 | Oloid geometry and rigid-body kinematics | Mathematical definitions, derivations and implementations exist |
 | Smooth point-contact rolling connection | Local chart model and path-dependent holonomy are documented |
 | Global point/segment kinematic path model | **Stage 2 passed:** support modes, tie transitions, continuity, conditional well-posedness and frame covariance specified and regression-tested; force-driven Coulomb dynamics remain out of scope |
-| Gauge reduction / Stage 3 information audit | **Stage 3 passed within the local chart and finite endpoint scope:** exact endpoint equivalence, rank bound and public leakage are characterized |
+| Gauge reduction / Stage 3 information audit | Local mathematical factorization and rank bound remain documented; finite endpoint equivalence is under revalidation |
 | SU(2) matrix transport | Conjugation is reversible when the propagator is known |
 | Previous finite rolling-path candidates | Historical equivalent-preimage attacks; revalidation pending after orientation correction |
 | Parameterized finite problem | Stage 4 specification updated to the corrected endpoint; scaling and attack evidence under revalidation |
@@ -81,6 +81,9 @@ The diagrams below are the authored SVG assets stored in this branch and are emb
 ![Rolling holonomy and path dependence under the local point-contact model](docs/figures/cryptography/02_rolling_holonomy_path_dependence.svg)
 
 ### 3.3 Finite endpoint collision census
+
+> Historical figure: this census predates the corrected SO(3) endpoint encoding. Preserve it as a historical record; current collision counts are pending rerun.
+
 
 ![Finite endpoint collision census for the tested six-control alphabet](docs/figures/cryptography/03_finite_endpoint_collision_census.svg)
 
