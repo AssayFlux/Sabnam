@@ -277,7 +277,7 @@ def test_existing_su2_lift_retains_sign_but_adjoint_transport_erases_it():
         for i in range(2) for j in range(2)
     )
 
-def test_spinor_lift_is_continuous_across_piecewise_hybrid_switch_schedule():
+def test_spinor_lift_composition_has_no_reset_at_piecewise_path_boundaries():
     # Q is an arbitrary finite sequence of noncommuting spatial rotations.
     q_steps = ((0.37, 0.0, 0.0), (0.0, -0.21, 0.0), (0.0, 0.0, 0.44))
     axis = (math.sqrt(3.0)/2.0, 0.0, 0.5)
