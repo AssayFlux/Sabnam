@@ -4,9 +4,10 @@ on:
   push:
     branches:
       - 'Publication/Cryptographic-Capabilities/v0.1.1'
-    paths-ignore:
-      - 'docs/figures/oloid/rendered/**'
-      - 'docs/figures/oloid/oloid_rolling.gif'
+    paths:
+      - 'Assets/oloid.py'
+      - 'Assets/oloid_gif_production.py'
+      - '.github/workflows/oloid-visuals.yml'
   workflow_dispatch:
 
 permissions:
