@@ -142,7 +142,23 @@ def main():
         (rotated["translation_displacement"][i]-expected_rotated[i])**2
         for i in range(3)
     ))
+    alpha0 = math.atan2(1.0, math.sqrt(2.0))
+    beta0 = math.asin(7.0/9.0)
+    exact_magnitude = 8.0*math.pi*math.sqrt(3.0)/9.0
+    exact_displacement = (
+        exact_magnitude*math.cos(alpha0-beta0),
+        exact_magnitude*math.sin(alpha0-beta0),
+        0.0,
+    )
+    exact_vector_error = math.sqrt(sum(
+        (fine["translation_displacement"][i]-exact_displacement[i])**2
+        for i in range(3)
+    ))
     print("one-orbit period:", fine["period"])
+    print("exact period: 2*sqrt(2)*K(-1/8)")
+    print("exact translation magnitude:", exact_magnitude)
+    print("exact reference displacement:", exact_displacement)
+    print("20k-step vs exact translation error:", exact_vector_error)
     print("10k-step result:", coarse)
     print("20k-step result:", fine)
     print("yaw-covariance displacement error:", yaw_covariance_error)
