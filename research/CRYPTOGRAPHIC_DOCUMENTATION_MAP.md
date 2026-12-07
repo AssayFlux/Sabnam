@@ -82,4 +82,4 @@ This is mechanics/topology evidence, not a cryptographic candidate. It does not 
 
 ## Hybrid translational holonomy
 
-[Hybrid segment translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md) records the exact complete-elliptic orbit period, starting-phase invariance, yaw covariance, radius scaling, traversal reversal and full-endpoint interpretation. The weighted translation vector integral itself remains open in closed form. Tests: `tests/test_hybrid_segment_translation.py`; benchmark: `benchmarks/hybrid_segment_orbit_holonomy.py`.
+[Hybrid segment translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md) records the exact complete-elliptic orbit period, starting-phase invariance, yaw covariance, radius scaling, traversal reversal and full-endpoint interpretation. The weighted translation vector integral is now evaluated exactly, with magnitude \(8\pi\sqrt3/9\) and frame-dependent direction. Tests: `tests/test_hybrid_segment_translation.py`; benchmark: `benchmarks/hybrid_segment_orbit_holonomy.py`.
