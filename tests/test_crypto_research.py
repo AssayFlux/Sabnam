@@ -7,6 +7,8 @@ from sabnam.crypto_attacks import (
     endpoint_collision_report,
     exhaustive_preimages as attack_exhaustive_preimages,
     meet_in_middle_preimages,
+    recover_two_translation_generator_preimage,
+    translation_endpoint,
 )
 from sabnam.rolling_holonomy import (
     point_contact_connection_coefficients,
@@ -176,3 +178,39 @@ def test_rational_closed_loop_translations_commute():
     assert (first[0] + second[0], first[1] + second[1]) == (
         second[0] + first[0], second[1] + first[1]
     )
+
+
+
+def test_two_generator_translation_attack_recovers_equivalent_word():
+    alphabet = (
+        rational_point_contact_rectangle_holonomy(
+            Fraction(1, 50), Fraction(1, 200)
+        ),
+        rational_point_contact_rectangle_holonomy(
+            Fraction(1, 60), Fraction(1, 240)
+        ),
+    )
+    secret = (1, 0, 1, 1, 0, 1, 1)
+    target = translation_endpoint(alphabet, secret)
+    recovered = recover_two_translation_generator_preimage(
+        alphabet, target, length=len(secret)
+    )
+    assert recovered is not None
+    assert len(recovered) == len(secret)
+    assert translation_endpoint(alphabet, recovered) == target
+
+
+def test_two_generator_translation_attack_without_length():
+    alphabet = (
+        rational_point_contact_rectangle_holonomy(
+            Fraction(1, 50), Fraction(1, 200)
+        ),
+        rational_point_contact_rectangle_holonomy(
+            Fraction(1, 60), Fraction(1, 240)
+        ),
+    )
+    secret = (0, 1, 1, 0, 1)
+    target = translation_endpoint(alphabet, secret)
+    recovered = recover_two_translation_generator_preimage(alphabet, target)
+    assert recovered is not None
+    assert translation_endpoint(alphabet, recovered) == target
