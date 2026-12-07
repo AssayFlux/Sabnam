@@ -125,6 +125,10 @@ On the support tie set, the exact identity \(\nabla_q\Delta=-d\) gives
 \]
 Thus a segment-compatible twist \(w=\kappa d\) is tangent to the tie curve. A transversal point-side velocity cannot be continued into segment mode with a globally \(C^1\) pose; smooth-velocity grazing switches are locally possible through a second-order departure. Pose remains continuous and the mode is always recomputed from the support discriminator. See the [switching audit](research/HYBRID_POINT_SEGMENT_SWITCHING_AUDIT.md), [global Stage 2 model](research/STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md), and regression tests in tests/test_hybrid_segment_stratum.py. This is local kinematic transition geometry, not arbitrary switching reachability or a cryptographic result.
 
+### 3.7 Hybrid spinor path-class collision
+
+A strict point-contact mode admits a closed \(2\pi\) rotation about the support-plane normal: its full \(SE(3)\) pose returns exactly, while the fundamental \(SU(2)\) lift changes sign. By adjoining this loop to a local grazing excursion from the segment tie set, two hybrid paths can have identical complete \(SE(3)\) endpoints but opposite spinor-lift signs. This is the nontrivial \(\mathbb Z_2=\pi_1(SO(3))\) path class. The existing matrix-conjugation transport cannot observe it because \(U\) and \(-U\) act identically by conjugation. It is a positive path-topology result, not a cryptographic hardness result. See the [spinor path-class audit](research/HYBRID_SPINOR_PATH_CLASS_AUDIT.md) and [point-loop regression](tests/test_hybrid_segment_stratum.py).
+
 ## 4. Mathematical foundation
 
 SABNAM represents the oloid as the convex hull of two congruent circles in perpendicular planes. A rigid-body pose is T = (R,p) in SE(3), with orientation R in SO(3) and translation p in R³.
