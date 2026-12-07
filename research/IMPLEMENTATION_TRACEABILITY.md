@@ -239,3 +239,12 @@ The code commit `4e2dbce3ff079224500075c70a64ecacac9f25e9` passed GitHub Actions
 | Bounded finite-endpoint preimage search | `src/sabnam/rolling_path_words.py` | `tests/test_rolling_path_words.py` | Exact equality of finite integer tuples; exhaustive small-instance baseline |
 
 The fixed-point output is an explicitly defined approximation to the exact real mechanical endpoint. Its quantization collisions are part of the function and must be measured. This implementation does not establish a cryptographic hardness assumption.
+
+## 11. Finite endpoint structural attack — 2026-12-07
+
+| Attack claim | Reproduction | Result |
+|---|---|---|
+| One-coordinate length-two words can have equivalent endpoints | `test_fixed_point_attack_exposes_same_coordinate_endpoint_equivalence` | Exact symbolic equality implies identical fixed-point endpoint integers |
+| Search-space and endpoint multiplicity for alphabet `((a,+1/5000),(a,-1/5000))), length 2 | `finite_coordinate_path_preimages` | Four words, two distinct endpoints, multiplicity two each |
+
+The attack is restricted to a single Euler coordinate with the other two fixed. It is a negative-control result, not a proof that mixed-axis endpoint reconstruction is easy.
