@@ -1,3 +1,5 @@
+> **Historical-evidence warning (2026-12-07):** This scaling campaign targeted the previous finite endpoint with the mis-scaled quaternion orientation field. Its finite endpoint measurements must be rerun against the corrected exact SO(3) matrix endpoint before being treated as current evidence. The fixed-alphabet formal-state analysis remains a separate mathematical bound.
+
 # SABNAM Cryptographic Research — Step 7: Longer-Path Reconstruction Scaling
 
 **Branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
