@@ -2,7 +2,7 @@
 
 **Branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Date:** 2026-12-07  
-**Status:** restricted solver and exhaustive small-instance regression test committed; exact-head validation pending  
+**Status:** restricted solver and exhaustive small-instance regression test validated on exact branch head `b2779f1f30460933d8dda386c2bcf99a6ca1254f`  
 **Security claim:** none
 
 ## Attack model
@@ -80,3 +80,8 @@ The regression test attempts recovery for every distinct endpoint at lengths one
 ## Interpretation
 
 If validated, this attack demonstrates efficient equivalent-preimage reconstruction for every tested endpoint in the restricted small domain. It does not prove a general polynomial-time bound for all path lengths, but it would decisively reject this six-control finite map as a one-way candidate on those tested instances. It does not establish the security or insecurity of a substantially different future construction.
+
+
+## Validation result
+
+Exact-head GitHub Actions run [47755354986](https://github.com/AssayFlux/Sabnam/actions/runs/47755354986) completed successfully across Python 3.10, 3.11, 3.12 and 3.13. Python 3.12 reported **241 passed**. The new test successfully reconstructed a same-length preimage for every distinct finite endpoint at lengths 1, 2 and 3: 6 + 22 + 46 = **74 distinct targets**. Every recovered word was re-evaluated and matched the target endpoint's seven fixed-point integers exactly. The Step 2 attack and Step 3 scaling benchmark also passed in the same workflow.
