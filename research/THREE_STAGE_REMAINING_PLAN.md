@@ -152,7 +152,7 @@ The exact horizontal translation integrand has now been derived as a weighted de
 
 ## 7B. Hybrid spinor path-class endpoint collision (2026-12-07)
 
-A closed point-contact 2pi spin loop returns exactly to the same SE(3) pose but lifts to -I in SU(2). Combining this loop with a local grazing excursion from the segment tie set gives two admissible hybrid paths with identical complete pose endpoints and opposite fundamental spinor signs. This establishes a Z2 path-class observable beyond SE(3), but the existing adjoint matrix-conjugation state erases the sign and the bit is topological/easily generated, not a hardness basis. See [HYBRID_SPINOR_PATH_CLASS_AUDIT.md](HYBRID_SPINOR_PATH_CLASS_AUDIT.md). This is not a Stage 1 candidate promotion.
+A closed point-contact 2pi spin loop returns exactly to the same SE(3) pose but lifts to -I in SU(2). Combining this loop with a local grazing excursion from the segment tie set gives two admissible hybrid paths with identical complete pose endpoints and opposite fundamental spinor signs. This establishes a Z2 path-class observable beyond SE(3), but the existing direct SU(2) lift API can retain the sign, while the adjoint matrix-conjugation output erases it and the bit is topological/easily generated, not a hardness basis. See [HYBRID_SPINOR_PATH_CLASS_AUDIT.md](HYBRID_SPINOR_PATH_CLASS_AUDIT.md). This is not a Stage 1 candidate promotion.
 
 ## 7A. Exact point/segment switching geometry (2026-12-07)
 
