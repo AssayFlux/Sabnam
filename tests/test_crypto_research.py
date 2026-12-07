@@ -130,3 +130,24 @@ def test_closed_orientation_rectangle_has_nonzero_horizontal_holonomy():
     assert displacement[0] < 0.0
     assert displacement[1] < 0.0
     assert abs(displacement[0] + epsilon * delta) < 1e-5
+
+
+
+def test_connection_coefficients_differentiate_to_declared_curvature():
+    h = 1e-6
+    c0 = 0.2
+    a_c_plus = point_contact_connection_coefficients(h, 0.0, c0)[2]
+    a_c_minus = point_contact_connection_coefficients(-h, 0.0, c0)[2]
+    a_a_plus = point_contact_connection_coefficients(0.0, 0.0, c0 + h)[0]
+    a_a_minus = point_contact_connection_coefficients(0.0, 0.0, c0 - h)[0]
+    derivative_a = tuple(
+        (a_c_plus[i] - a_c_minus[i]) / (2.0 * h) for i in range(2)
+    )
+    derivative_c = tuple(
+        (a_a_plus[i] - a_a_minus[i]) / (2.0 * h) for i in range(2)
+    )
+    finite_difference = tuple(
+        derivative_a[i] - derivative_c[i] for i in range(2)
+    )
+    expected = point_contact_curvature_ac(c0)
+    assert all(abs(finite_difference[i] - expected[i]) < 1e-6 for i in range(2))
