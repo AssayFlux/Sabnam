@@ -50,11 +50,11 @@ S={(a,+t),(a,-t),(b,+t),(b,-t),(c,+t),(c,-t)},qquad t=1/5000,
 ]
 from the zero start state. The finite endpoint map was exhaustively evaluated at lengths one, two and three.
 
-| Word length | Total words | Distinct finite endpoints | Excess colliding words | Maximum multiplicity |
-|---:|---:|---:|---:|---:|
-| 1 | 6 | 6 | 0 | 1 |
-| 2 | 36 | 22 | 14 | 2 |
-| 3 | 216 | 46 | 170 | 12 |
+| Word length | Total words | Formal-key distinct | Fixed-point distinct | Excess colliding words | Max multiplicity | Extra quantization merges |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 6 | 6 | 6 | 0 | 1 | 0 |
+| 2 | 36 | 22 | 22 | 14 | 2 | 0 |
+| 3 | 216 | 46 | 46 | 170 | 12 | 0 |
 
 At length two, the endpoint multiplicity histogram is 8 singleton buckets and 14 doubleton buckets. At length three it is 8 singleton, 16 triple, 6 quadruple, 8 quintuple and 8 twelvefold buckets. The length-three search space therefore collapses to only 46 distinct finite endpoint tuples.
 
