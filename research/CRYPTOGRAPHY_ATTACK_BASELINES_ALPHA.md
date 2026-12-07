@@ -127,7 +127,11 @@ The regression test `test_fixed_point_attack_exposes_same_coordinate_endpoint_eq
 
 The finite rolling-path implementation and tests passed the full Alpha Python 3.10–3.13 CI matrix at code commit 4e2dbce3ff079224500075c70a64ecacac9f25e9. This verifies the selected edge-integral, rectangle, reversal, quaternion-norm and formal symbolic preimage tests for that earlier code snapshot; it predates the new fixed-point endpoint map.
 
-## 6.1 Reproducible mixed-axis census\n\nRun `python benchmarks/rolling_path_endpoint_attack.py` to exhaustively enumerate the six-control alphabet (±1/5000 on each Euler axis) at word lengths one, two and three. The script reports the search-space size, formal symbolic distinct keys, distinct finite endpoints, additional quantization merges, excess collision count, maximum multiplicity and multiplicity histogram. In the measured run, lengths 1, 2 and 3 yielded respectively 6/6, 22/36 and 46/216 distinct endpoints; maximum multiplicities were 1, 2 and 12. Formal-key and fixed-point distinct counts agreed at all three lengths, so no extra quantization merges were observed in this tiny experiment. The formal key remains syntactic, not a complete real-equality oracle. It is a tiny negative-control census, not a security estimate.\n\n## 7. Next gates
+## 6.1 Reproducible mixed-axis census
+
+Run `python benchmarks/rolling_path_endpoint_attack.py` to exhaustively enumerate the six-control alphabet (±1/5000 on each Euler axis) at word lengths one, two and three. The script reports the search-space size, formal symbolic distinct keys, distinct finite endpoints, additional quantization merges, excess collision count, maximum multiplicity and multiplicity histogram. In the measured run, lengths 1, 2 and 3 yielded respectively 6/6, 22/36 and 46/216 distinct endpoints; maximum multiplicities were 1, 2 and 12. Formal-key and fixed-point distinct counts agreed at all three lengths, so no extra quantization merges were observed in this tiny experiment. The formal key remains syntactic, not a complete real-equality oracle. It is a tiny negative-control census, not a security estimate.
+
+## 7. Next gates
 
 1. Extend the demonstrated one-axis negative control to mixed-axis endpoint counts, multiplicity histograms and reconstruction success.
 2. Implement and benchmark meet-in-the-middle reconstruction; compare it with exhaustive search.
