@@ -102,6 +102,12 @@ The attacker's task is: given the public finite alphabet, start state, word leng
 
 The current code supplies only bounded exhaustive enumeration for this fixed-point equality relation. No meet-in-the-middle or asymptotic security claim is implemented by this change.
 
+## 4.2 First exact structural collision: one-coordinate path family
+
+For start state (0,0,0), alphabet S={(a,+t),(a,-t)} with t=1/5000 and word length two, the four-word search space has exactly two distinct endpoint tuples, each with multiplicity two. In particular, ((a,+t),(a,+t)) and ((a,-t),(a,+t)) have identical exact symbolic endpoints: the path remains on one Euler coordinate with b,c fixed, so the one-form restricted to da is a one-dimensional exact differential and its integral depends only on the initial and final a values. Their fixed-point endpoints therefore agree before quantization.
+
+The regression test `test_fixed_point_attack_exposes_same_coordinate_endpoint_equivalence` checks this pair and verifies the complete two-word preimage set. This is a demonstrated structural weakness of the one-axis restriction, not evidence that every mixed-axis family is efficiently invertible. See [FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md](FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md).
+
 ## 5. Interpretation rules
 
 1. A collision is not automatically a cryptographic break; the actual security game must specify whether any equivalent preimage is acceptable.
@@ -123,7 +129,7 @@ The finite rolling-path implementation and tests passed the full Alpha Python 3.
 
 ## 7. Next gates
 
-1. Publish reproducible endpoint counts, multiplicity histograms and reconstruction success for the fixed-point map.
+1. Extend the demonstrated one-axis negative control to mixed-axis endpoint counts, multiplicity histograms and reconstruction success.
 2. Implement and benchmark meet-in-the-middle reconstruction; compare it with exhaustive search.
 3. Add bounded relation/subgroup analysis with explicit limits and no unsupported infinity claims.
 4. Determine whether the selected rational quaternion generators have exploitable algebraic structure.
