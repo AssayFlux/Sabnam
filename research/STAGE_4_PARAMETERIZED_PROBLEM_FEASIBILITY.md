@@ -47,16 +47,16 @@ This is a well-defined finite relation, but it has no asymptotic security parame
 
 For analysis only, define a family of public instances
 \[
-I_\lambda=(\mathcal A_\lambda,q_{0,\lambda},L_\lambda,\mathsf{Enc}_\lambda),
+I_\lambda=(\mathcal A_\lambda,q_{0,\lambda},L_\lambda,\ell_\lambda,\mathsf{Enc}_\lambda),
 \]
 where:
 - \(\lambda\in\mathbb N\) is the proposed security parameter;
 - \(\mathcal A_\lambda\) is a finite rational coordinate-control alphabet;
 - \(q_{0,\lambda}\) is a valid public initial chart state;
-- \(L_\lambda\) is the maximum word length; and
+- \(L_\lambda\) is the maximum word length, and \(\ell_\lambda\in\{0,\ldots,L_\lambda\}\) is the publicly declared target word length; and
 - \(\mathsf{Enc}_\lambda\) specifies the deterministic endpoint approximation, precision, canonical serialization and overflow/failure rules.
 
-A sampler \(\mathsf{Sample}(1^\lambda)\) must specify how \(I_\lambda\), a word \(W\), and any auxiliary public data are generated. The target is
+A sampler \(\mathsf{Sample}(1^\lambda)\) must specify how \(I_\lambda\), including the public target length \(\ell_\lambda\), a word \(W\) of exactly that length, and any auxiliary public data are generated. The target is
 \[
 y=\mathsf{Enc}_\lambda(E(W)).
 \]
@@ -65,10 +65,10 @@ The equivalent-preimage search relation is
 R_\lambda(I_\lambda,y,W')=1
 \iff
 W'\in\mathcal W(I_\lambda)
-\land |W'|=|W|
+\land |W'|=\ell_\lambda
 \land \mathsf{Enc}_\lambda(E(W'))=y.
 \]
-If variable-length inversion is intended, the length condition must instead be removed explicitly. The choice changes the problem and must not be left implicit.
+If variable-length inversion is intended, the public length field and length condition must instead be removed explicitly. The choice changes the problem and must not be left implicit.
 
 A one-wayness experiment would sample \((I_\lambda,W)\), publish \((I_\lambda,y)\), and give an adversary the task of outputting any \(W'\) accepted by \(R_\lambda\). Success probability must be measured over the declared sampler and adversary randomness. This defines a search experiment only; it does not establish that success is negligible for any adversary.
 
