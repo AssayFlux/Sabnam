@@ -1,5 +1,8 @@
 # Stage 5 — Adversarial Cryptanalysis of the Current Finite SABNAM Map
 
+**Revalidation warning (2026-12-07):** The previous finite endpoint used a mis-scaled quaternion orientation field: it represented twice the declared Euler angle. The implementation has been corrected to an exact rational SO(3) matrix with a 288-byte endpoint. All collision counts and reconstruction results in this report refer to the previous finite endpoint and must be rerun before being treated as evidence against the corrected endpoint. The local gauge reduction remains a separate mathematical identity; the attack verdict is pending revalidation.
+
+
 **Date:** 2026-12-07  
 **Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Stage result:** COMPLETE as a bounded negative cryptanalysis assessment  
