@@ -2,14 +2,14 @@
 
 **Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Last reviewed:** 2026-12-07  
-**Current decision:** Stage 1 internal NO-GO; Stage 2 blocked; Stage 3 negative-publication preparation  
+**Current decision:** Stage 1 reopened for endpoint revalidation; Stage 2 blocked; Stage 3 on hold  
 **Preservation rule:** consolidate navigation but retain unique derivations, attacks, tests and provenance.
 
 ## Read these first
 
 | Order | Document | Authority |
 |---:|---|---|
-| 1 | [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md) | Six candidate directions and internal negative decision |
+| 1 | [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md) | Six candidate directions; finite endpoint revalidation pending |
 | 2 | [Three-stage remaining plan](THREE_STAGE_REMAINING_PLAN.md) | Sole active roadmap and publication tracks |
 | 3 | [Security gate status](SECURITY_GATE_STATUS.md) | Current decision and gate ledger |
 | 4 | [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) | Claim boundaries and permitted wording |
@@ -20,6 +20,8 @@
 
 ## Stage 1 opportunity findings
 
+The earlier negative assessment is retained as historical evidence. The finite endpoint's orientation encoding has been corrected; prior finite attacks must be rerun before the Stage 1 decision is closed.
+
 The current internal audit examined:
 - SU(2) conjugation: standard and reversible when the propagator is known.
 - Contact-axis winding: standard degree descriptor; published one-cycle branch has zero winding; other physical reachability is open.
@@ -28,7 +30,7 @@ The current internal audit examined:
 - State-space/matrix extensions: standard mathematics with no derived hardness scaling.
 - Full hybrid contact dynamics: important open mechanics work, not a defined cryptographic relation.
 
-See [Stage 1 opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md). External specialist review remains open.
+See [Stage 1 opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md). Stage 1 is reopened; external specialist review remains open.
 
 ## Completed foundation records
 
