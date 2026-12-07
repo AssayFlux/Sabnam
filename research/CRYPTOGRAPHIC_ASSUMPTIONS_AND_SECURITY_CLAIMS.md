@@ -7,7 +7,7 @@
 
 ## 1. Purpose and claim discipline
 
-**Revalidation note (2026-12-07):** The old finite endpoint's quaternion orientation field represented twice the declared Euler angle. It has been replaced by an exact rational SO(3) matrix. All previously reported finite attack counts and 88/88 reconstruction results are historical until rerun against the corrected endpoint; do not use them as current evidence yet.
+**Corrected-endpoint revalidation (2026-12-07):** The old quaternion orientation field represented twice the declared Euler angle and was replaced by the exact rational SO(3) matrix. The corrected 12-field/288-byte endpoint passed 271 tests on Python 3.10–3.13 and the complete bounded attack campaign. Corrected results include 70/70 length-four targets and 18/18 deterministic targets at lengths five through eight reconstructed by the gauge-signature method, plus the documented 12-control and 18-control state-aware DP cases. See [the exact revalidation record](ORIENTATION_ENDPOINT_CORRECTION_AND_REVALIDATION.md). These are bounded attack results, not an asymptotic lower bound.
 
 
 This document separates mathematical statements under explicit assumptions, finite computational definitions, measured software/attack observations, and security claims that have not been established. The word *cryptographic* describes this branch's research direction, not a demonstrated security property.
@@ -123,7 +123,7 @@ A larger alphabet, longer word, larger state count, numerical instability, chaot
 ## 7. Current gate decision
 
 - Mathematical local-chart results: retain with hypotheses and reproducibility boundaries.
-- Global force-driven point/segment dynamics closure and arbitrary switching reachability: open. The separate prescribed-control, piecewise-C1 hybrid path-homotopy classification is resolved as Z2; see FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md.
+- Force-driven point/segment dynamics and arbitrary switching reachability: open. The prescribed-control pairwise homotopy question for the specified winding-1 and winding-3 loops is resolved under the piecewise-C1 isolated-transversal-switch convention; it is not a global classification of all hybrid paths or positive-duration segment intervals. See FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md.
 - A uniquely justified internal SU(2) coupling: not established.
 - Parameterized hard problem: not defined.
 - Classical/quantum security: not established.
@@ -131,13 +131,15 @@ A larger alphabet, longer word, larger state count, numerical instability, chaot
 
 ## 8. Current decision and remaining work
 
+The positive pairwise hybrid homotopy theorem does not create a cryptographic candidate. Its exact hypotheses and exclusions are recorded in [FOUNDATION_STATUS_AND_DOCUMENT_CONTROL.md](FOUNDATION_STATUS_AND_DOCUMENT_CONTROL.md).
+
 The internal [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md) examined SU(2) conjugation, contact-axis winding, local rolling holonomy, possible new SU(2) connections, state-space/matrix extensions and full hybrid contact mechanics. It found no naturally derived scalable cryptographic candidate in the examined baseline. External specialist review remains open.
 
 The active forward roadmap is [THREE_STAGE_REMAINING_PLAN.md](THREE_STAGE_REMAINING_PLAN.md):
 
 1. **Stage 1 — Mathematical Opportunity and Independent Review:** COMPLETE as an internal negative opportunity assessment. No candidate is promoted; external specialist review is still outstanding.
 2. **Stage 2 — Cryptographic Feasibility and Go/No-Go:** BLOCKED because no justified candidate exists. Reopen only if a separate, mechanics-derived mathematical development provides a precise scalable problem and defensible security assumptions.
-3. **Stage 3 — Final Research Validation and Publication:** prepare the current negative-cryptanalysis / mathematical research release. A primitive publication is not authorized.
+3. **Stage 3 — Final Research Validation and Publication:** ON HOLD pending explicit publication authorization. A bounded negative-cryptanalysis / mathematical research release may be prepared later; no deposit is authorized now.
 
 The current finite endpoint candidates remain no-go under the documented equivalent-preimage attacks. The contact-axis winding is a standard topological degree, not a secret or hardness assumption; the published one-cycle branch has zero winding. Geometry and contact constraints alone do not select a unique SU(2) connection.
 

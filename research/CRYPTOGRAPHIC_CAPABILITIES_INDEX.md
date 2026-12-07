@@ -1,12 +1,14 @@
 # SABNAM Cryptographic Capabilities Research Index
 
- > **Current decision:** Stage 1 is complete as an internal NO-GO after correcting the endpoint orientation and rerunning attacks. Stage 2 is blocked and Stage 3 is on hold. No secure primitive or post-quantum claim is established.
+ > **Current decision:** mathematical foundation preserved; Stage 1 is complete as an internal NO-GO for the examined finite candidate, Stage 2 is blocked, and Stage 3 is on hold. The pairwise winding-1/3 hybrid homotopy theorem is a positive mechanics/topology result, not a cryptographic primitive.
 
 **Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **SABNAM expansion:** Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
 **Active roadmap:** [Three-stage remaining plan](THREE_STAGE_REMAINING_PLAN.md)
 
 ## Current authority
+
+0. [Foundation status and document control](FOUNDATION_STATUS_AND_DOCUMENT_CONTROL.md) — exact scope of the latest pairwise homotopy theorem and document hierarchy.
 
 1. [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md) — candidate-by-candidate decision.
 2. [Three-stage remaining plan](THREE_STAGE_REMAINING_PLAN.md) — sole forward roadmap.
@@ -16,6 +18,8 @@
 6. [Stage 5 adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) — finite attack assessment.
 
 ## Mathematical foundations
+
+The pairwise full-hybrid homotopy result is recorded in [FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md](FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md). It applies only to the specified winding-1/3 pair under the Stage 2 piecewise-C1 isolated-transversal-switch convention; positive-duration segment intervals are not classified.
 
 | Topic | Main records / implementation |
 |---|---|

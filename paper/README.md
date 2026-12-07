@@ -1,3 +1,5 @@
+> **Research-status note (2026-12-07):** This manuscript directory is a retained publication workspace and its version/branch labels below describe that workspace's provenance. For the current cryptographic-branch decision and exact scope of the latest pairwise hybrid homotopy result, see [Foundation Status and Document Control](../research/FOUNDATION_STATUS_AND_DOCUMENT_CONTROL.md). No primitive or post-quantum claim is established and no deposit is authorized.
+
 # SABNAM paper workspace
 
 **Target software version:** 0.1.0 candidate  
