@@ -184,3 +184,12 @@ The Python 3.12 job collected **234 tests**, all passed. The workflow also ran t
 The benchmark separately counted formal symbolic keys and fixed-point endpoints. Those distinct counts agreed at all three lengths, so the census observed **zero additional quantization merges**. The collisions in this tiny sample were already present at the formal symbolic-key level. This does not prove semantic equality completeness for arbitrary arctangent expressions.
 
 The census is a reproducible small-instance structural attack, not a scaling result or hardness estimate. The one-axis negative control and mixed-axis results both show that the selected small path alphabets are highly many-to-one.
+
+
+## 14. Cryptographic Step 1 attack-campaign documentation — 2026-12-07
+
+The cryptographic branch now contains `research/STEP_1_ATTACK_CAMPAIGN_REPORT.md`, consolidating the reversible SU(2) transport boundary, exact two-generator translation reconstruction, one-axis path-equivalence attack, same-axis normal-form reduction, mixed-axis finite endpoint census, attack coverage gaps and quantum threat-model limitations. The report records the gate decisions C0 partial, C1 failed for current restricted maps, C2 partial, and C3–C6 not passed.
+
+The source of `benchmarks/rolling_path_endpoint_attack.py` was extended from word lengths 1–3 to 1–4. The new length-four case contains 1,296 words for the six-control alphabet. **This edit has not yet been exercised by a fresh exact-head GitHub Actions run.** The previously successful run [47751356586](https://github.com/AssayFlux/Sabnam/actions/runs/47751356586) tested commit `6b4394b5c7c9230807fee9f876f4df1f48cd0d47`, before the length-four extension and Step 1 documentation commits. It must not be cited as verification of the new head.
+
+No new pytest count or length-four collision result is claimed in this addendum. The current validated collision values remain the earlier length-one-through-three results in Section 13. A fresh exact-head CI run is required to complete verification of the updated benchmark and documentation snapshot.
