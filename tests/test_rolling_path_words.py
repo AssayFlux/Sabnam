@@ -374,3 +374,46 @@ def test_gauge_signature_attack_recovers_same_length_preimages_for_all_small_end
             assert len(recovered_word) == length
             assert finite_path_endpoint(start, recovered_word).key() == target.key()
             assert attack["verified_exact_finite_endpoint"] is True
+
+
+def test_generic_state_aware_dp_recovers_preimages_for_wider_fixed_alphabets():
+    from sabnam.rolling_path_reconstruction import (
+        recover_equivalent_preimage_state_dp,
+    )
+
+    zero = Fraction(0)
+    configurations = (
+        (
+            (Fraction(1, 5000), Fraction(1, 7000)),
+            3,
+        ),
+        (
+            (
+                Fraction(1, 5000),
+                Fraction(1, 7000),
+                Fraction(1, 9000),
+            ),
+            3,
+        ),
+    )
+    start = (zero, zero, zero)
+    for steps, length in configurations:
+        alphabet = tuple(
+            (axis, sign * step)
+            for axis in range(3)
+            for step in steps
+            for sign in (1, -1)
+        )
+        word = tuple(alphabet[(index * 5 + 2) % len(alphabet)]
+                     for index in range(length))
+        target = finite_path_endpoint(start, word)
+        attack = recover_equivalent_preimage_state_dp(
+            start, alphabet, length, target
+        )
+        recovered = tuple(
+            (axis, Fraction(parameter[0], parameter[1]))
+            for axis, parameter in attack["recovered_word"]
+        )
+        assert len(recovered) == length
+        assert finite_path_endpoint(start, recovered).key() == target.key()
+        assert attack["verified_exact_finite_endpoint"] is True
