@@ -114,7 +114,7 @@ where \(K(m)\) is the complete elliptic integral of the first kind in the parame
 \]
 The integral is invariant under a cyclic change of starting phase along the same horizontal lift; an independent world-yaw choice rotates the vector. For geometrically similar oloids, the one-cycle displacement scales linearly with radius, reverses sign with traversal direction, and adds linearly over repeated circuits.
 
-The unit-radius reference displacement remains numerical (approximately \((4.65421134,-1.31640976)\), norm \(4.83679830\)); a closed form for these vector components is still open. This translation is part of the full SE(3) endpoint, not an additional independent path-history coordinate. See the [hybrid translational holonomy audit](research/HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md), [orbit benchmark](benchmarks/hybrid_segment_orbit_holonomy.py) and [regression tests](tests/test_hybrid_segment_translation.py). This is a positive geometric result, not a cryptographic primitive.
+The one-cycle displacement now has the exact closed form \(\|\Delta p_\parallel\|=8\pi\sqrt3/9=8\pi/(3\sqrt3)\). For the reference initialization, its vector is \((4.654211338651545,-1.316409759454331,0)\), matching independent full-pose integration. This translation is part of the full SE(3) endpoint, not an additional independent path-history coordinate. See the [hybrid translational holonomy audit](research/HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md), [orbit benchmark](benchmarks/hybrid_segment_orbit_holonomy.py) and [regression tests](tests/test_hybrid_segment_translation.py). This is a positive geometric result, not a cryptographic primitive.
 
 
 ## 4. Mathematical foundation
