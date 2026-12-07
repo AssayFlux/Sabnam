@@ -66,7 +66,7 @@ The bounded scaling benchmark is `benchmarks/rolling_path_dp_scaling.py`; its de
 
 ## Step 4 exact flat-direction reduction
 
-The local curvature identities `F_ab = F_bc = 0` imply that a b-coordinate edge commutes with a/c edges on the declared smooth chart. The exact reducer `reduce_flat_b_coordinate_controls` moves b-axis history to the end, telescopes it, and reduces zero or consecutive same-axis edges while preserving the non-flat a/c order. Exhaustive exact-symbolic regression tests are added; final-head CI validation is pending. See [STEP_4_FLAT_DIRECTION_REDUCTION.md](STEP_4_FLAT_DIRECTION_REDUCTION.md). This exposes another structured equivalent-preimage relation; it is not a security proof.
+The local curvature identities `F_ab = F_bc = 0` imply that a b-coordinate edge commutes with a/c edges on the declared smooth chart. The exact reducer `reduce_flat_b_coordinate_controls` moves b-axis history to the end, telescopes it, and reduces zero or consecutive same-axis edges while preserving the non-flat a/c order. Exhaustive exact-symbolic regression tests passed on exact-head CI run [47753736223](https://github.com/AssayFlux/Sabnam/actions/runs/47753736223); Python 3.12 reported 238 tests passed. The DP state cap is enforced during layer expansion. This exposes another structured equivalent-preimage relation; it is not a security proof. See [STEP_4_FLAT_DIRECTION_REDUCTION.md](STEP_4_FLAT_DIRECTION_REDUCTION.md). This exposes another structured equivalent-preimage relation; it is not a security proof.
 
 ## Decision
 
