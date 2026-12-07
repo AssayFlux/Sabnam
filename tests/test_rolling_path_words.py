@@ -170,3 +170,11 @@ def test_fixed_point_attack_exposes_same_coordinate_endpoint_equivalence():
     assert alternate_positive_preimage in preimages
     assert len(preimages) == 2
 
+def test_finite_endpoint_binary_encoder_rejects_signed_192_bit_overflow():
+    oversized = 1 << 191
+    endpoint = FiniteRollingPathEndpoint(
+        (oversized, 0, 0, 0), (0, 0), 0
+    )
+    with pytest.raises(ValueError, match="192-bit"):
+        endpoint.canonical_bytes()
+
