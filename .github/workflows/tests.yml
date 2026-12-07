@@ -43,6 +43,9 @@ jobs:
       - name: Run reproducible numerical benchmarks
         if: matrix.python-version == '3.12'
         run: python benchmarks/run_benchmarks.py --output benchmark-results/results.json
+      - name: Run rational quaternion cryptography research experiment
+        if: matrix.python-version == '3.12'
+        run: python benchmarks/crypto_word_experiment.py
       - name: Generate manuscript SVG figures
         if: matrix.python-version == '3.12'
         run: python paper/figures/generate_figures.py --benchmark-json benchmark-results/results.json --output-dir benchmark-results/figures
