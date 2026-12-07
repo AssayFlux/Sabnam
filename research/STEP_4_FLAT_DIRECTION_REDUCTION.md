@@ -2,7 +2,7 @@
 
 **Branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Date:** 2026-12-07  
-**Status:** reduction rule and exhaustive regression tests committed; final-head CI validation pending  
+**Status:** reduction rule and exhaustive regression tests committed and validated on exact branch head `a81a21d3627353ce49e2ce203339d049192b530a`  
 **Security claim:** none
 
 ## Mathematical observation
@@ -53,3 +53,10 @@ python -m pytest tests/test_rolling_path_words.py
 ## Decision
 
 This result is further negative evidence against the current path-word representation as a cryptographic one-way candidate. It does not rule out every possible construction derived from the mechanics, but any new candidate must first quotient out this exact equivalence and then survive attacks on the remaining (a/c) path problem.
+
+
+## Validation result
+
+The exact-head workflow [47753736223](https://github.com/AssayFlux/Sabnam/actions/runs/47753736223) completed successfully across Python 3.10, 3.11, 3.12 and 3.13. Python 3.12 reported **238 passed in 3.28 seconds**. The two new exhaustive exact-symbolic equivalence tests passed, covering 1,296 six-control length-four words and 216 words over two rational magnitudes.
+
+The state-aware DP and scaling steps also completed successfully on Python 3.12. The DP layer state cap is now enforced during insertion, before adding a new unique state beyond the configured limit.
