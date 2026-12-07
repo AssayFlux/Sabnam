@@ -1,6 +1,6 @@
 # SABNAM Alpha — Exact Classical Attack Baselines
 
-**Status:** attack harness specification; results pending execution  
+**Status:** attack harness specification; code and selected CI checks implemented, broader attack study pending  
 **Branch:** Alpha  
 **Security status:** no primitive and no post-quantum claim
 
@@ -75,6 +75,17 @@ This is polynomial-time exact reconstruction for the two-generator closed-loop t
 
 **Conclusion:** closed-loop-only translation blocks are broken as a candidate one-way map under this natural equivalent-preimage game. This is a useful negative result and does not constitute an attack on a future, separately specified mixed open-path construction.
 
+
+## 4.2 Finite symbolic rolling-path reconstruction
+
+A second, mechanics-derived path family is implemented in src/sabnam/rolling_path_words.py. Its controls change one Euler coordinate at a time on the local point-contact chart, and each edge is integrated exactly as a rational expression plus named arctangent terms. The endpoint includes the final rational orientation quaternion, horizontal displacement expression and contact height.
+
+The bounded exhaustive routines enumerate a finite control alphabet and return words matching the target's **formal symbolic key**. This is a reproducible first attack baseline, but its equality model is incomplete: distinct arctangent expressions may denote the same real number even when their syntax differs. Therefore a reported lack of formal-key collisions is only a lower bound on semantic collisions, and the current attack may miss equivalent real preimages.
+
+The full derivation, encoding and caveat are in research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md. Tests compare each exact edge formula against independent midpoint quadrature and verify the closed (a,c) rectangle, edge reversal and deterministic endpoint serialization.
+
+**Interpretation:** this finite family is mechanically derived within one smooth chart, but it is not yet a cryptographic computational problem with a complete semantic equality oracle. Resolve that issue before making collision or hardness claims.
+
 ## 5. Interpretation rules
 
 1. A collision is not automatically a cryptographic break; the actual security game must specify whether any equivalent preimage is acceptable.
@@ -89,6 +100,8 @@ This is polynomial-time exact reconstruction for the two-generator closed-loop t
 - Core exact objects: src/sabnam/crypto_research.py
 - Classical attack baselines: src/sabnam/crypto_attacks.py
 - Unit tests: tests/test_crypto_research.py
+- Finite rolling-path model: src/sabnam/rolling_path_words.py
+- Finite rolling-path tests: tests/test_rolling_path_words.py
 
 The new tests are committed, but this document intentionally records their execution status as pending until the Alpha CI workflow reports a result for the relevant commit.
 
