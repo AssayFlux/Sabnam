@@ -4,7 +4,7 @@
 - Derived the tie-set identity grad(Delta) = -d and the exact directional derivative Delta_dot = w dot (q cross d).
 - Established the necessary first-order condition for C1 point/segment transitions; transversal point-side limits cannot match segment mode without a velocity corner.
 - Derived the local second-order grazing-switch mechanism: a transverse derivative of angular control selects either side while preserving the common segment-compatible twist at the transition.
-- Added regression tests across all four tie arcs and documented the result in the README, Stage 2 path model, switching audit and documentation map.
+- Added regression tests across all four tie arcs, including a second-order Taylor check that opposite transverse control derivatives produce opposite grazing-switch sides; documented the result in the README, Stage 2 path model, switching audit and documentation map.
 - Reconciled older hybrid reports that still described the translation integral as numerically open; the exact elementary translation result is now the canonical status.
 - No cryptographic candidate or security claim is promoted; global multi-switch endpoint classification remains open.
 
