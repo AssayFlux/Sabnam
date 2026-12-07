@@ -7,7 +7,7 @@
 **Repository:** `AssayFlux/Sabnam`  
 **Revision:** 2026-12-07  
 **Current cryptographic decision:** NO-GO for a primitive or post-quantum claim  
-**Stage 1 result:** internal NO-GO; no candidate promoted to Stage 2  
+**Stage 1 result:** REOPENED; corrected finite endpoint and attack reruns pending  
 **Publication direction:** prepare the current work as negative cryptanalysis / mathematical research
 
 This is the sole active plan for the remaining work. It replaces the former seven-stage forward roadmap. Historical former Stages 1–5 remain preserved as completed evidence records and are not renumbered.
@@ -31,9 +31,9 @@ The NO-GO applies to the examined baseline and candidate mechanisms. It is not a
 
 ### Stage 1 — Mathematical Opportunity and Independent Review
 
-**Status: COMPLETE as an internal negative opportunity assessment**  
+**Status: REOPENED — endpoint correction and attack revalidation in progress**  
 **External specialist review: OPEN**  
-**Candidate promotion: NO-GO**
+**Candidate promotion: ON HOLD pending revalidation**
 
 The original mathematics was examined without changing the formula. Candidate families assessed:
 1. standard SU(2) conjugation and endpoint transport;
@@ -45,9 +45,9 @@ The original mathematics was examined without changing the formula. Candidate fa
 
 **Finding:** no naturally derived scalable cryptographic problem is currently justified. The detailed candidate-by-candidate analysis is [STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md](STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md).
 
-The internal stage is closed with a negative result. External specialist review of the mathematical scope, gauge reduction, fixed-alphabet DP bound and topology/reachability claims remains outstanding. External review must not be described as completed.
+The earlier internal assessment is retained as historical evidence but is not treated as final until the corrected endpoint and attacks are revalidated. External specialist review of the mathematical scope, gauge reduction, fixed-alphabet DP bound and topology/reachability claims remains outstanding. External review must not be described as completed.
 
-**Stage 1 exit decision:** NO-GO for candidate promotion. Stage 2 remains blocked. This is a valid research outcome, not a failed checklist.
+**Stage 1 exit decision:** PENDING corrected endpoint tests and attack reruns. Stage 2 remains blocked. This is a valid research outcome, not a failed checklist.
 
 ### Stage 2 — Cryptographic Feasibility, Adversarial Testing and Go/No-Go
 
@@ -67,7 +67,7 @@ No arbitrary couplings, hidden keys, extra variables, replacement equations or p
 
 ### Stage 3 — Final Research Validation and Publication
 
-**Status: READY FOR NEGATIVE-RESULT PUBLICATION PREPARATION**  
+**Status: ON HOLD pending Stage 1 revalidation**  
 **Cryptographic primitive release: NOT AUTHORIZED**
 
 The current negative research outcome can proceed through Stage 3 without Stage 2 passing. Stage 3 has two mutually exclusive publication tracks:
@@ -105,9 +105,9 @@ The current negative research outcome can proceed through Stage 3 without Stage 
 
 | Remaining stage | Status | Outcome / dependency |
 |---|---|---|
-| Stage 1 — Mathematical Opportunity and Independent Review | **COMPLETE — internal NO-GO** | No candidate justified; external specialist review remains open |
+| Stage 1 — Mathematical Opportunity and Independent Review | **REOPENED** | Corrected endpoint and attack revalidation pending; external review open |
 | Stage 2 — Cryptographic Feasibility and Go/No-Go | **BLOCKED** | No Stage 1 candidate to formalize or attack |
-| Stage 3 — Final Research Validation and Publication | **READY — negative-result preparation** | Prepare a negative-cryptanalysis publication; primitive publication is not authorized |
+| Stage 3 — Final Research Validation and Publication | **ON HOLD** | Resume after Stage 1 is revalidated; primitive publication is not authorized |
 
 ## 5. Canonical evidence
 
