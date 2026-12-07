@@ -257,3 +257,9 @@ The attack is restricted to a single Euler coordinate with the other two fixed. 
 |---|---|---|---|
 | Six-control mixed-axis alphabet with rational half-angle steps | `benchmarks/rolling_path_endpoint_attack.py` | Tests workflow, Python 3.12 only | Deterministic exhaustive census for word lengths 1, 2 and 3 |
 | Endpoint multiplicity and collision counts | `enumerate_finite_coordinate_path_endpoints` | Same benchmark step | Reports total words, distinct endpoint tuples, excess colliding words, maximum multiplicity and histogram |
+
+## 13. Exact adjacent same-axis path reduction
+
+| Item | Implementation | Test | Status |
+|---|---|---|---|
+| Collapse consecutive controls on the same Euler axis to the final target | `reduce_consecutive_same_axis_controls` in `src/sabnam/rolling_path_words.py` | `test_consecutive_same_axis_reduction_preserves_exact_symbolic_endpoint` | Exact symbolic endpoint equality verified on a mixed coordinate-edge word |
