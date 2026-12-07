@@ -1,0 +1,54 @@
+# SABNAM Alpha — Finite Endpoint Attack Report
+
+**Date:** 2026-12-07  
+**Status:** Small-instance structural attack demonstrated; no hardness claim  
+**Branch:** Alpha  
+**Implementation:** `src/sabnam/rolling_path_words.py`  
+**Test:** `test_fixed_point_attack_exposes_same_coordinate_endpoint_equivalence`
+
+## 1. Purpose
+
+This report records the first explicit reconstruction result against the canonical fixed-point endpoint map. It is a deliberately small negative-control instance, not a security benchmark.
+
+## 2. Attack instance
+
+Start at ((a,b,c)=(0,0,0)). Use the two-control alphabet
+[
+S={(a,+t),(a,-t)},qquad t=1/5000,
+]
+and fix the word length to two. The endpoint includes the final orientation, horizontal centre translation and support-plane height, all encoded by the finite 128-fractional-bit map.
+
+Two distinct words are
+[
+w_1=((a,+t),(a,+t)),qquad
+w_2=((a,-t),(a,+t)).
+]
+Both finish at the same Euler state ((a,b,c)=(2\arctan t,0,0)). Along this one-coordinate subchart, the translational one-form restricted to (da) is an exact one-dimensional differential with fixed (b,c). Therefore the accumulated displacement depends only on the initial and final (a), not on the intermediate waypoint. The exact symbolic endpoints agree, so their fixed-point integer endpoints agree as well.
+
+The complete length-two search space has four words and two distinct endpoint tuples:
+
+| Final coordinate | Number of words | Endpoint multiplicity |
+|---|---:|---:|
+| (a=+2\arctan t) | 2 | 2 |
+| (a=-2\arctan t) | 2 | 2 |
+| **Total** | **4** | **2 distinct endpoints** |
+
+This is an exact structural equivalence, not a collision caused by numerical rounding.
+
+## 3. Interpretation
+
+The result demonstrates that this particular path encoding does not preserve the full control history. The adversary only needs to find an equivalent path, not the original word; the pair above supplies a trivial equivalent-preimage construction for this restricted alphabet.
+
+This does **not** prove that every richer multi-axis path family is easy to invert. It does show that a one-axis path language is a negative control and must not be used as a security candidate. More broadly, the map exposes endpoint orientation and centre translation, so paths with the same endpoint state and line-integral displacement are intentionally equivalent.
+
+## 4. Next attacks
+
+1. Repeat collision and multiplicity measurements for mixed-axis alphabets.
+2. Search for normal forms or path reductions that preserve the complete endpoint.
+3. Compare exhaustive search with meet-in-the-middle and dynamic-programming methods.
+4. Vary word length, alphabet size, rational token bounds and output precision.
+5. Treat quantum search only after classical structure has been measured; no post-quantum claim is supported.
+
+## 5. Conclusion
+
+The finite fixed-point endpoint is now a precisely defined bounded function and its equality relation is executable. A simple one-coordinate family has an explicit two-to-one endpoint map. This is useful negative cryptanalysis: it rules out that restricted family as a hard inverse problem. No cryptographic primitive, reduction or post-quantum security is established.
