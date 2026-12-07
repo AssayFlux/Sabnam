@@ -268,3 +268,15 @@ This rejects the tested six-control finite map as a one-way candidate on all tes
 - Per-target runtime ranged from approximately 4.4 ms at length four to 8.7 ms at length eight; largest observed DP layer had 118 states.
 
 This is decisive negative evidence against preimage resistance for the tested six-control construction. It does not establish a general attack for arbitrary rational alphabets.
+
+
+## Step 8 generic fixed-alphabet DP preimage attack — 2026-12-07
+
+- Exact tested head: `8e434bab67122d3f18c0c0fcd653da3d71fa149d`
+- GitHub Actions: [47756517370](https://github.com/AssayFlux/Sabnam/actions/runs/47756517370) — all Python 3.10, 3.11, 3.12 and 3.13 jobs succeeded.
+- Python 3.12 test suite: **242 passed in 5.01s**.
+- Generic DP attack: 12 controls, length 5, 248,832 possible words, 2,988 final DP states, 3.975s, exact preimage verification passed.
+- Generic DP attack: 18 controls, length 4, 104,976 possible words, 4,914 final DP states, 5.164s, exact preimage verification passed.
+- Gauge-signature same-length preimage benchmark and Step 3 scaling benchmark also passed.
+
+This supports the fixed-alphabet polynomial state-bound argument. It does not cover alphabets whose parameter dimension grows with the security parameter.
