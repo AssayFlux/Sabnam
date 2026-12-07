@@ -2,7 +2,7 @@
 
 **Branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Date:** 2026-12-07  
-**Status:** implementation and regression tests added; execution on the final branch head is pending  
+**Status:** implementation, regression tests and exact-head CI validation complete  
 **Security claim:** none
 
 ## Objective
@@ -45,7 +45,7 @@ python benchmarks/rolling_path_state_dp_attack.py
 
 The regression test compares the DP endpoint counts with the independent exhaustive finite-endpoint census at lengths zero through three. A second test checks that the explicit per-layer state cap is enforced.
 
-The benchmark uses the same six-control (pm 1/5000) alphabet and lengths one through four as Step 1. It records DP states by layer, represented prefix counts, final endpoint multiplicities and collision excess. It has a hard state cap so an unexpectedly large run fails explicitly rather than consuming unbounded resources.
+The benchmark uses the same six-control (pm 1/5000) alphabet and lengths one through four as Step 1. It records DP states by layer, represented prefix counts, final endpoint multiplicities and collision excess. It enforces the per-layer state cap during insertion, before adding a new unique state beyond the configured limit, so an unexpectedly large run aborts without constructing the remainder of that layer.
 
 ## Interpretation rules
 
