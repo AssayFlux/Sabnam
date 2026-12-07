@@ -1,14 +1,14 @@
 # SABNAM Cryptographic Research — Three-Stage Remaining Plan
 
-**Reopening update (2026-12-07):** Stage 1 is reopened after a finite-endpoint orientation encoding defect was discovered. The old finite endpoint represented twice the declared Euler angle in its quaternion field. The implementation has been corrected to an exact rational SO(3) matrix; the finite attack campaign and Stage 1 decision must be rerun before closing the stage. Stage 2 remains blocked pending that result.
+**Revalidation complete (2026-12-07):** The finite endpoint orientation defect has been corrected with an exact rational SO(3) matrix. The corrected endpoint passed the full 271-test Python 3.10–3.13 matrix and the complete finite attack campaign. Stage 1 is now complete as an internal NO-GO for cryptographic candidate promotion; Stage 2 remains blocked. The correction is a positive mathematical/implementation result, not a cryptographic primitive.
 
 
 **Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Repository:** `AssayFlux/Sabnam`  
 **Revision:** 2026-12-07  
 **Current cryptographic decision:** NO-GO for a primitive or post-quantum claim  
-**Stage 1 result:** REOPENED; corrected finite endpoint and attack reruns pending  
-**Publication direction:** prepare the current work as negative cryptanalysis / mathematical research
+**Stage 1 result:** COMPLETE — internal NO-GO after corrected endpoint revalidation  
+**Publication direction:** Stage 3 on hold; continue only with a justified mechanics-derived research direction or, if none emerges, prepare a bounded negative publication
 
 This is the sole active plan for the remaining work. It replaces the former seven-stage forward roadmap. Historical former Stages 1–5 remain preserved as completed evidence records and are not renumbered.
 
@@ -31,11 +31,11 @@ The NO-GO applies to the examined baseline and candidate mechanisms. It is not a
 
 ### Stage 1 — Mathematical Opportunity and Independent Review
 
-**Status: REOPENED — endpoint correction and attack revalidation in progress**  
+**Status: COMPLETE as an internal opportunity assessment**  
 **External specialist review: OPEN**  
-**Candidate promotion: ON HOLD pending revalidation**
+**Candidate promotion: NO-GO**
 
-The original mathematics was examined without changing the formula. Candidate families assessed:
+The original mathematics was examined without changing the formula. The finite endpoint orientation defect was corrected and the full attack campaign rerun successfully. Candidate families assessed:
 1. standard SU(2) conjugation and endpoint transport;
 2. contact-axis winding and topology;
 3. local rolling-connection holonomy and gauge-reduced information;
@@ -47,7 +47,7 @@ The original mathematics was examined without changing the formula. Candidate fa
 
 The earlier internal assessment is retained as historical evidence but is not treated as final until the corrected endpoint and attacks are revalidated. External specialist review of the mathematical scope, gauge reduction, fixed-alphabet DP bound and topology/reachability claims remains outstanding. External review must not be described as completed.
 
-**Stage 1 exit decision:** PENDING corrected endpoint tests and attack reruns. Stage 2 remains blocked. This is a valid research outcome, not a failed checklist.
+**Stage 1 exit decision:** NO-GO for candidate promotion. Corrected endpoint attacks still recover equivalent preimages on all tested families. Stage 2 remains blocked. This is a bounded internal result, not a universal impossibility theorem.
 
 ### Stage 2 — Cryptographic Feasibility, Adversarial Testing and Go/No-Go
 
@@ -67,12 +67,12 @@ No arbitrary couplings, hidden keys, extra variables, replacement equations or p
 
 ### Stage 3 — Final Research Validation and Publication
 
-**Status: ON HOLD pending Stage 1 revalidation**  
+**Status: ON HOLD — user-directed research continuation / publication decision pending**  
 **Cryptographic primitive release: NOT AUTHORIZED**
 
-The current negative research outcome can proceed through Stage 3 without Stage 2 passing. Stage 3 has two mutually exclusive publication tracks:
+Stage 3 is not being started yet. The corrected endpoint is a positive mathematical/implementation result, but the tested finite candidate remains cryptographically unsuitable. If no further mechanics-derived candidate is found, the negative-cryptanalysis publication remains available. Stage 3 has two conditional publication tracks:
 
-**Track A — Current negative-cryptanalysis publication (the present path)**
+**Track A — Bounded negative-cryptanalysis publication (conditional)**
 - freeze the exact branch commit and preserve the original Stage 1–5 reports;
 - prepare a standalone manuscript describing the finite endpoint, threat model, demonstrated equivalent-preimage attacks, structural obstructions, bounded evidence and untested methods;
 - obtain external review where feasible, particularly for the mathematical derivations and attack interpretation;
@@ -107,7 +107,7 @@ The current negative research outcome can proceed through Stage 3 without Stage 
 |---|---|---|
 | Stage 1 — Mathematical Opportunity and Independent Review | **REOPENED** | Corrected endpoint and attack revalidation pending; external review open |
 | Stage 2 — Cryptographic Feasibility and Go/No-Go | **BLOCKED** | No Stage 1 candidate to formalize or attack |
-| Stage 3 — Final Research Validation and Publication | **ON HOLD** | Resume after Stage 1 is revalidated; primitive publication is not authorized |
+| Stage 3 — Final Research Validation and Publication | **ON HOLD** | Await next research direction or negative-publication decision; primitive publication is not authorized |
 
 ## 5. Canonical evidence
 
