@@ -49,7 +49,12 @@ Primitive-specific targets are listed in `research/SECURITY_FOUNDATIONS_AND_MATH
 | Attacks and baselines | `research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md`, `research/CRYPTOGRAPHY_ATTACK_BASELINES_ALPHA.md`, `src/sabnam/crypto_attacks.py` |
 | Programme and security gates | `research/CRYPTOGRAPHY_RESEARCH_PROGRAM_ALPHA.md`, `research/SECURITY_FOUNDATIONS_AND_MATHEMATICAL_GATES.md` |
 | Test evidence | `research/TEST_EXECUTION_REPORT.md`, `research/IMPLEMENTATION_TRACEABILITY.md`, `tests/`, `benchmarks/` |
+| Step 1 attack campaign | `research/STEP_1_ATTACK_CAMPAIGN_REPORT.md` |
+
+## Step 1 attack campaign
+
+The consolidated attack findings, exact restricted-map failures, mixed-axis collision data, quantum threat boundary and C0–C6 gate decisions are recorded in [STEP_1_ATTACK_CAMPAIGN_REPORT.md](STEP_1_ATTACK_CAMPAIGN_REPORT.md). The current restricted maps fail the inverse audit; average-case hardness, a rolling-path state-aware meet-in-the-middle attack and candidate-specific quantum costs remain unestablished. The length-four benchmark extension is committed but requires a fresh exact-head CI run before its output is cited as measured evidence.
 
 ## Decision
 
-**Continue research; do not deploy as cryptography.** Current evidence does not demonstrate one-wayness, average-case hardness, a cryptographic primitive, or post-quantum security.
+**Current result: no-go for a cryptographic primitive; continue mathematical redesign and falsification research only.** Current evidence does not demonstrate one-wayness, average-case hardness, a cryptographic primitive, or post-quantum security.
