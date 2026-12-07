@@ -493,6 +493,31 @@ def finite_path_endpoint(
     return FiniteRollingPathEndpoint(q, translation, height)
 
 
+def reduce_consecutive_same_axis_controls(
+    controls: Sequence[Control],
+) -> tuple[Control, ...]:
+    """Remove redundant intermediate waypoints on consecutive same-axis edges.
+
+    If two consecutive controls change the same Euler coordinate, their
+    one-form integrals telescope to the single edge ending at the second
+    target. Repeating this rewrite gives a normal form with no adjacent
+    equal axes. This is an exact path-equivalence reduction, not a heuristic.
+    """
+    reduced: list[Control] = []
+    for index, control in enumerate(controls):
+        if len(control) != 2:
+            raise ValueError(f"control[{index}] must be (axis, target)")
+        axis, target = control
+        if not isinstance(axis, int) or isinstance(axis, bool) or axis not in (0, 1, 2):
+            raise ValueError(f"control[{index}] axis must be 0, 1, or 2")
+        target = _validate_finite_parameter(target, f"control[{index}] target")
+        if reduced and reduced[-1][0] == axis:
+            reduced[-1] = (axis, target)
+        else:
+            reduced.append((axis, target))
+    return tuple(reduced)
+
+
 def enumerate_finite_coordinate_path_endpoints(
     start: EulerState, alphabet: Sequence[Control], length: int
 ) -> dict[tuple[object, ...], list[tuple[Control, ...]]]:
