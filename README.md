@@ -322,7 +322,7 @@ For the full environment, CI and traceability protocol, see [Computational Repro
 | Original mathematical novelty | Not established; no generally new theorem has passed independent review. |
 | General rigid Coulomb hybrid solver | Not implemented. |
 | Finite mechanics-derived endpoint map | Bounded 128-fractional-bit integer endpoint; canonical 168-byte fixed-width encoding and documented approximation bound. |
-| Fixed-point endpoint collision / reconstruction analysis | One-axis negative-control attack demonstrated; mixed-axis collision, optimized reconstruction and scaling study remain open. |
+| Fixed-point endpoint collision / reconstruction analysis | One-axis negative control broken; six-control mixed-axis census yields 46 endpoints from 216 length-three words; larger attacks remain open. |
 | Cryptographic primitive / hardness proof | Not established. |
 | Post-quantum security | Not established. |
 | Physical specimen validation | Explicitly out of scope. |
