@@ -9,7 +9,7 @@ from collections import Counter
 from fractions import Fraction
 import json
 
-from sabnam.rolling_path_words import enumerate_finite_coordinate_path_endpoints
+from sabnam.rolling_path_words import (\n    enumerate_coordinate_path_endpoints,\n    enumerate_finite_coordinate_path_endpoints,\n)
 
 
 def main() -> None:
@@ -26,14 +26,20 @@ def main() -> None:
         endpoints = enumerate_finite_coordinate_path_endpoints(
             start, alphabet, length
         )
+        formal_endpoints = enumerate_coordinate_path_endpoints(
+            start, alphabet, length
+        )
         multiplicities = Counter(len(words) for words in endpoints.values())
         total_words = len(alphabet) ** length
         distinct_endpoints = len(endpoints)
+        formal_distinct_endpoints = len(formal_endpoints)
         results.append({
             "word_length": length,
             "alphabet_size": len(alphabet),
             "total_words": total_words,
             "distinct_endpoints": distinct_endpoints,
+            "formal_symbolic_distinct_endpoints": formal_distinct_endpoints,
+            "additional_quantization_merges_vs_formal_keys": formal_distinct_endpoints - distinct_endpoints,
             "colliding_words_beyond_first": total_words - distinct_endpoints,
             "maximum_endpoint_multiplicity": max(multiplicities),
             "multiplicity_histogram": {
