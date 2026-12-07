@@ -1,0 +1,55 @@
+# Cryptographic Capabilities Research Index
+
+**Branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
+**Assessment:** exploratory; no cryptographic primitive or post-quantum security established.
+
+## Mathematical foundations
+
+1. **Oloid geometry and support:** `research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md`, `src/sabnam/geometry.py`.
+2. **Rigid-body state and kinematics:** pose (T=(R,p)\in SE(3)), spatial twist, point/segment no-slip constraints; see the three mathematical step documents and `src/sabnam/rolling.py`.
+3. **Mechanics and dynamics:** reduced Lagrangian models, Newton–Euler balance, compliant contact and frictionless impact; see `research/SABNAM_M1_M5_MATHEMATICAL_RESOLUTION.md`, `research/SABNAM_OLOID_REDUCED_LAGRANGIAN.md`, `src/sabnam/dynamics.py`.
+4. **Internal matrix transport:** Pauli decomposition and SU(2) lift/transport; see `src/sabnam/algebra.py`, `src/sabnam/transport.py`.
+5. **Topology:** contact-axis winding/degree for a closed, continuous, nondegenerate planar loop; it is a descriptor, not a secret or hardness assumption.
+
+## Cryptographic research findings
+
+### Reversible transport boundary
+
+For (U\in SU(2)), (X_1=UX_0U^\dagger) implies (X_0=U^\dagger X_1U). This is an efficient inverse when (U) is known. It is not one-way under that information model.
+
+### Mechanics-derived local path dependence
+
+The no-slip rolling connection on the specified smooth point-contact chart has nonzero local curvature (F_{ac}=(-\cos c,-\sin c)^T). This establishes local translational holonomy for that chart and assumptions. It does not establish computational hardness, secrecy, or a cryptographic primitive. The (a=0) subchart is a flat negative control with an endpoint potential.
+
+### Finite endpoint encoding and attacks
+
+The finite map uses a bounded rational half-angle control domain, a fixed polynomial approximation, and fixed-point endpoint encoding. It is a finite approximate computational map, not exact-real mechanics equality. Consult `research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md`.
+
+The exhaustive mixed-axis census in `research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md` reports:
+- length 1: 6 words, 6 distinct endpoints;
+- length 2: 36 words, 22 distinct finite endpoint tuples;
+- length 3: 216 words, 46 distinct finite endpoint tuples.
+
+These are finite-instance observations for the specified six-control alphabet and (t=1/5000), not an asymptotic attack or proof that every path family is easy. They are negative evidence against treating this current encoding as a secure one-way map without further work.
+
+## Formal requirements before any primitive
+
+A candidate must specify a bit-level finite domain; public parameters and sampling distributions; secret witness distribution; deterministic or randomized evaluation; canonical encoding and malformed-input handling; accepted-preimage equivalence; correctness; security game; classical and quantum adversary model; resource bounds; leakage assumptions; and either a reduction to a defensible assumption or an explicitly isolated new assumption.
+
+Primitive-specific targets are listed in `research/SECURITY_FOUNDATIONS_AND_MATHEMATICAL_GATES.md`. Use established cryptography for real-world protection until a candidate survives independent cryptanalysis and review.
+
+## Main files
+
+| Topic | Files |
+|---|---|
+| Mathematical definitions | `research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md`, `research/MATHEMATICAL_STEP_1_STATE_SPACE.md`, `research/MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md`, `research/MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md` |
+| Proof status | `research/MATHEMATICAL_PROOF_AUDIT.md`, `research/PROOF_AND_CLAIM_REGISTER_v0.1.0.md` |
+| Mechanics-derived connection | `research/MECHANICS_DERIVED_ROLLING_CONNECTION_ALPHA.md`, `src/sabnam/rolling_holonomy.py` |
+| Finite path map | `research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md`, `src/sabnam/rolling_path_words.py` |
+| Attacks and baselines | `research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md`, `research/CRYPTOGRAPHY_ATTACK_BASELINES_ALPHA.md`, `src/sabnam/crypto_attacks.py` |
+| Programme and security gates | `research/CRYPTOGRAPHY_RESEARCH_PROGRAM_ALPHA.md`, `research/SECURITY_FOUNDATIONS_AND_MATHEMATICAL_GATES.md` |
+| Test evidence | `research/TEST_EXECUTION_REPORT.md`, `research/IMPLEMENTATION_TRACEABILITY.md`, `tests/`, `benchmarks/` |
+
+## Decision
+
+**Continue research; do not deploy as cryptography.** Current evidence does not demonstrate one-wayness, average-case hardness, a cryptographic primitive, or post-quantum security.

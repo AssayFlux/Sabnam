@@ -1,0 +1,12 @@
+1. Dirnböck H, Stachel H. The development of the oloid. J Geom Graph. 1997;1(2):105-118.
+2. Kuleshov AS, Hubbard M, Peterson DL, Gede G. Motion of the oloid on the horizontal plane. Russ J Nonlinear Dyn. 2011;7(4):825-835. doi:10.20537/nd1104006.
+3. Sobolev YI, Dong R, Tlusty T, Eckmann JP, Granick S, Grzybowski BA. Solid-body trajectoids shaped to roll along desired pathways. Nature. 2023;620(7973):310-315. doi:10.1038/s41586-023-06306-y.
+4. Lynch KM, Park FC. Modern robotics: mechanics, planning, and control. Cambridge: Cambridge University Press; 2017. ISBN:9781107156302.
+5. Rockafellar RT. Convex analysis. Princeton: Princeton University Press; 1970.
+6. Huisman SG. The moment of inertia tensor of an oloid. arXiv [Preprint]. 2026 Mar 16. arXiv:2603.15145.
+7. Cottle RW, Pang JS, Stone RE. The linear complementarity problem. Boston: Academic Press; 1992. ISBN:9780121923501.
+8. Stewart DE, Trinkle JC. An implicit time-stepping scheme for rigid body dynamics with inelastic collisions and Coulomb friction. Int J Numer Methods Eng. 1996;39(15):2673-2691. doi:10.1002/(SICI)1097-0207(19960815)39:15<2673::AID-NME972>3.0.CO;2-I.
+9. Hall BC. Lie groups, Lie algebras, and representations: an elementary introduction. 2nd ed. Cham: Springer; 2015. doi:10.1007/978-3-319-13467-3.
+10. Lee JM. Introduction to smooth manifolds. 2nd ed. New York: Springer; 2012. doi:10.1007/978-1-4419-9982-5.
+11. Kelly SD, Murray RM. Geometric phases and robotic locomotion. J Robot Syst. 1995;12(6):417-431. doi:10.1002/rob.4620120607.
+12. Hairer E, Wanner G, Nørsett SP. Solving ordinary differential equations I: nonstiff problems. 2nd rev ed. Berlin: Springer; 1993. doi:10.1007/978-3-540-78862-1.

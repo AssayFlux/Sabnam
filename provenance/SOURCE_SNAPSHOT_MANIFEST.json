@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.0",
+  "repository": "AssayFlux/Sabnam",
+  "branch": "Publication/Cryptographic-Capabilities/v0.1.1",
+  "sources": [
+    {
+      "branch": "Alpha",
+      "commit": "9e2561458527710488b8fbc1913f43a93c7a6a08",
+      "tracked_files": 133,
+      "role": "complete base snapshot"
+    },
+    {
+      "branch": "Publication/Mathmatics-Foundation/v0.1.0",
+      "commit": "f723ed17b3bcf7cd723f46123cf642fbcc4b31e7",
+      "tracked_files": 127,
+      "role": "read-only snapshot; exact file union"
+    }
+  ],
+  "reconciliation": {
+    "identical_path_and_blob": 87,
+    "publication_only": [
+      {
+        "path": "paper/DEDICATION_AND_AUTHORSHIP_NOTE.md",
+        "blob_sha": "e3ca690a4a02d34689b73f1d64ba6142db31da3f",
+        "size": 377,
+        "stored_at": "paper/DEDICATION_AND_AUTHORSHIP_NOTE.md"
+      },
+      {
+        "path": "paper/SABNAM_Vancouver_Manuscript.md",
+        "blob_sha": "d6660d8ef8b078d67b701bd766850611698cc2cd",
+        "size": 38448,
+        "stored_at": "paper/SABNAM_Vancouver_Manuscript.md"
+      },
+      {
+        "path": "paper/Vancouver_References.txt",
+        "blob_sha": "59fc989b300c8bee26b6146557b6212eaa8eb334",
+        "size": 1694,
+        "stored_at": "paper/Vancouver_References.txt"
+      },
+      {
+        "path": "paper/zenodo-paper-metadata.json",
+        "blob_sha": "b654a5dd6d71e1a34cc8497d2655e68ed3bb7c24",
+        "size": 1726,
+        "stored_at": "paper/zenodo-paper-metadata.json"
+      },
+      {
+        "path": "paper/zenodo-upload-manifest.json",
+        "blob_sha": "d57d0c9d3097ccddaa79dd04f35963ccb0af498d",
+        "size": 1886,
+        "stored_at": "paper/zenodo-upload-manifest.json"
+      },
+      {
+        "path": "research/REPOSITORY_AUDIT_AND_REMEDIATION_2026-12-06.md",
+        "blob_sha": "0c9ee0f970311f05b05348be9a53901706e19440",
+        "size": 4906,
+        "stored_at": "research/REPOSITORY_AUDIT_AND_REMEDIATION_2026-12-06.md"
+      },
+      {
+        "path": "scripts/check_manuscript_bibliography.py",
+        "blob_sha": "98ca4ea35833146f132a36ff939005360a298fbf",
+        "size": 3756,
+        "stored_at": "scripts/check_manuscript_bibliography.py"
+      },
+      {
+        "path": "scripts/check_release_metadata.py",
+        "blob_sha": "d34c0086f05f13c4c0cccf2d9b92ebb27338af20",
+        "size": 1370,
+        "stored_at": "scripts/check_release_metadata.py"
+      }
+    ],
+    "different_same_path": [
+      {
+        "path": ".github/workflows/tests.yml",
+        "alpha_blob_sha": "e0aaa0388cebb89b5df86f18339ceaa8185e2734",
+        "publication_blob_sha": "aca097d627abca1586e14a499bf07966fa3a6d21",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/.github/workflows/tests.yml"
+      },
+      {
+        "path": ".github/workflows/workflow.yml",
+        "alpha_blob_sha": "93fcb2c40da47993460f6b9203a4c829060fcf6f",
+        "publication_blob_sha": "516ef28de2177dae2669415f58f7b4a681471edd",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/.github/workflows/workflow.yml"
+      },
+      {
+        "path": ".zenodo.json",
+        "alpha_blob_sha": "7dc3c28cf014d7d99d98802bba8b64b8b91ff059",
+        "publication_blob_sha": "f5f73b4949fffa6da4ef40200cdb5db1267ac68b",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/.zenodo.json"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "alpha_blob_sha": "0dff6bdbae0879d92312cf69017f29c5b39f4ecf",
+        "publication_blob_sha": "32246b2bd6762ed9c1342a42585923c5cf504822",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/CHANGELOG.md"
+      },
+      {
+        "path": "CITATION.cff",
+        "alpha_blob_sha": "a2b4153af44e3fe7bc6f908792dfa879b8d5c8fa",
+        "publication_blob_sha": "3f8c12cc460587148548f5698353e9fbaa652e3a",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/CITATION.cff"
+      },
+      {
+        "path": "DEDICATION.md",
+        "alpha_blob_sha": "9a95f04daf595d96b33759ff8f6554265c33d65b",
+        "publication_blob_sha": "6879ad7ed42c2fb2a26b0d50055d82b7a8951c25",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/DEDICATION.md"
+      },
+      {
+        "path": "MASTERPLAN.md",
+        "alpha_blob_sha": "9fde702e86f2f0243da64fa720d05cc0efaaf1d6",
+        "publication_blob_sha": "7a29ee8e7a4db1c0ef1a3f1cf66a5f1131bafc84",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/MASTERPLAN.md"
+      },
+      {
+        "path": "NORTH_STAR.md",
+        "alpha_blob_sha": "0a6b759dd9a9a0a593ac85520a9cd901487c04ce",
+        "publication_blob_sha": "0d49da8a1a73203af8ba671bc4a3d8463d494893",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/NORTH_STAR.md"
+      },
+      {
+        "path": "README.md",
+        "alpha_blob_sha": "1c7b01711fdc93ab91f5a9e873ad8996b1f43558",
+        "publication_blob_sha": "edad79c724f1a560e2a0bbf12dc10b9b7f16decd",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/README.md"
+      },
+      {
+        "path": "ROADMAP.md",
+        "alpha_blob_sha": "d7a5e2548aa36485caaba7ad0a1e5defc719ea29",
+        "publication_blob_sha": "f7d9c733768d218907c1972ec3969de9e583e39a",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/ROADMAP.md"
+      },
+      {
+        "path": "docs/SABNAM_RESEARCH_ARCHITECTURE.md",
+        "alpha_blob_sha": "d77733509a5c3a82a269eaeedf361d88ff6774bf",
+        "publication_blob_sha": "ad413f51d544a22fc424f798c47467692cfc7792",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/docs/SABNAM_RESEARCH_ARCHITECTURE.md"
+      },
+      {
+        "path": "docs/ZENODO_RELEASE_CHECKLIST.md",
+        "alpha_blob_sha": "708613e0b51ecf12d04ba32e7519783e4423ce39",
+        "publication_blob_sha": "4cc794522405c198930c7988c5848247b0cf3a40",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/docs/ZENODO_RELEASE_CHECKLIST.md"
+      },
+      {
+        "path": "paper/PUBLICATION_READINESS_CHECKLIST.md",
+        "alpha_blob_sha": "04c73c1d44b6b2138d988d6de850d34a083b875f",
+        "publication_blob_sha": "0ab4ed5ddb962462eb91f709de1fb072663f7ab5",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/paper/PUBLICATION_READINESS_CHECKLIST.md"
+      },
+      {
+        "path": "paper/README.md",
+        "alpha_blob_sha": "50ff5bf91fa69845e6f459a93c9a439cefae7fa1",
+        "publication_blob_sha": "b507beaafb127ba3672580c0b0d36d2f50335e30",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/paper/README.md"
+      },
+      {
+        "path": "paper/README_UPLOAD_GUIDE.md",
+        "alpha_blob_sha": "865dad45571b04e39b1b7b548f00dfd61ac77990",
+        "publication_blob_sha": "d146586d342961dc7a920243875308aa8bfdfb7d",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/paper/README_UPLOAD_GUIDE.md"
+      },
+      {
+        "path": "paper/REPRODUCIBILITY_STATEMENT.md",
+        "alpha_blob_sha": "23ea5186f40fdf5c75e8db93ac0820b0bc42c3b5",
+        "publication_blob_sha": "b32d1c129d68283f267f894d176882d816744675",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/paper/REPRODUCIBILITY_STATEMENT.md"
+      },
+      {
+        "path": "paper/RESULTS_AND_TABLES.md",
+        "alpha_blob_sha": "d8de849ca759223514bae5fb8f95c04d40148375",
+        "publication_blob_sha": "961bec7a5eab57279c009a0581f6f49d87e752f5",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/paper/RESULTS_AND_TABLES.md"
+      },
+      {
+        "path": "paper/SABNAM_mathematical_manuscript_draft.md",
+        "alpha_blob_sha": "505aa389e61ff6e50513be6c192aff4e3a671291",
+        "publication_blob_sha": "792c5ced3360ed20919666a91ebd3252db14678b",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/paper/SABNAM_mathematical_manuscript_draft.md"
+      },
+      {
+        "path": "paper/references.bib",
+        "alpha_blob_sha": "ada4512f6a33b75471179227341636c62271c1ed",
+        "publication_blob_sha": "3d46125216aa790b84bec0cb65f41ae1b01c513f",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/paper/references.bib"
+      },
+      {
+        "path": "research/BIBLIOGRAPHY_VERIFICATION.md",
+        "alpha_blob_sha": "942add05ad042f4c18c22f7ec108883709ff3683",
+        "publication_blob_sha": "adea8c0fb41f41348e3ac9893e9036f791d6e274",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/research/BIBLIOGRAPHY_VERIFICATION.md"
+      },
+      {
+        "path": "research/CRYPTOGRAPHIC_POTENTIAL_ASSESSMENT.md",
+        "alpha_blob_sha": "ce9ce1e7e978b0ae1c74f2547568f68018d0f84a",
+        "publication_blob_sha": "a8bf677095ddf09544e2313afe7ac8caae7d37ae",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/research/CRYPTOGRAPHIC_POTENTIAL_ASSESSMENT.md"
+      },
+      {
+        "path": "research/IMPLEMENTATION_TRACEABILITY.md",
+        "alpha_blob_sha": "e1ccefb9802c4b1dffaba866dee5629e7a6c8d07",
+        "publication_blob_sha": "d2cd06859154f8cfe226849e4662a43e431ac9d5",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/research/IMPLEMENTATION_TRACEABILITY.md"
+      },
+      {
+        "path": "research/NUMERICAL_ASSESSMENT_REPORT.md",
+        "alpha_blob_sha": "2ee7d7fbd46b707e094782225c34d21982311ec0",
+        "publication_blob_sha": "1a2b415159619b3840497e7e85208d468bc84cf3",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/research/NUMERICAL_ASSESSMENT_REPORT.md"
+      },
+      {
+        "path": "research/PUBLICATION_READINESS_ASSESSMENT.md",
+        "alpha_blob_sha": "2a3650d8797b17f589a14cc9f22e8c888da93602",
+        "publication_blob_sha": "d6f78e0c02fed0a38ccc715021b16c0f48360b5a",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/research/PUBLICATION_READINESS_ASSESSMENT.md"
+      },
+      {
+        "path": "research/RELEASE_AUDIT_v0.1.0.md",
+        "alpha_blob_sha": "e93d0a947e2d66ccb8ac4af9b068ef3f078bc46c",
+        "publication_blob_sha": "50d052ce67d63b0340247879efdbe3d96c1db212",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/research/RELEASE_AUDIT_v0.1.0.md"
+      },
+      {
+        "path": "research/REPOSITORY_RELEASE_AUDIT_2026-12-06.md",
+        "alpha_blob_sha": "831589741a9e7ec2f75e208790017cb52618015f",
+        "publication_blob_sha": "3426fd5e1282298641a530f918ac960c357ddc2d",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/research/REPOSITORY_RELEASE_AUDIT_2026-12-06.md"
+      },
+      {
+        "path": "research/RESEARCH_NOTEBOOK.md",
+        "alpha_blob_sha": "c01626549839c91245ebf1319c1f59264091a00f",
+        "publication_blob_sha": "803e4f24663488ab04ae930cd6e2ef733a0f7f12",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/research/RESEARCH_NOTEBOOK.md"
+      },
+      {
+        "path": "research/RESEARCH_PLAN.md",
+        "alpha_blob_sha": "32748965b0882e8e310616282a12a58df71c6106",
+        "publication_blob_sha": "ae7a52a19fb5394bf7683c0882340646e6194384",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/research/RESEARCH_PLAN.md"
+      },
+      {
+        "path": "research/RESEARCH_SCOPE_AND_EVIDENCE_POLICY.md",
+        "alpha_blob_sha": "46417acb5417b3b21861cb9591b2731c1c145be7",
+        "publication_blob_sha": "e32f4f0ee07d28d4f12241d1ca02906c1796a5bd",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/research/RESEARCH_SCOPE_AND_EVIDENCE_POLICY.md"
+      },
+      {
+        "path": "research/SECURITY_FOUNDATIONS.md",
+        "alpha_blob_sha": "1a40e8912e092be6ac3506ac2008a7bb53ec5f0a",
+        "publication_blob_sha": "5c3c56e563aa9f266a9614ebe23cc90bdf3435bf",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/research/SECURITY_FOUNDATIONS.md"
+      },
+      {
+        "path": "research/SECURITY_FOUNDATIONS_AND_MATHEMATICAL_GATES.md",
+        "alpha_blob_sha": "876608a70f03ad655cf51e4a301f642d71fe88b2",
+        "publication_blob_sha": "81bae52a9c0517ff09b39f8632bb502d634c0be7",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/research/SECURITY_FOUNDATIONS_AND_MATHEMATICAL_GATES.md"
+      },
+      {
+        "path": "research/TEST_EXECUTION_REPORT.md",
+        "alpha_blob_sha": "d4a8b73d8d5789ce8e8bf9105985988508a7fd7e",
+        "publication_blob_sha": "2bd11c3d4db7bf688b59f4a53804878943e9539f",
+        "publication_archive_path": "provenance/source-publication-v0.1.0/research/TEST_EXECUTION_REPORT.md"
+      }
+    ],
+    "alpha_only": [
+      {
+        "path": "benchmarks/crypto_word_experiment.py",
+        "blob_sha": "4c085f484a6fb8727a16dbdfda1c24a81662921f"
+      },
+      {
+        "path": "benchmarks/rolling_path_endpoint_attack.py",
+        "blob_sha": "3181bb897835253c25d1a72399d16cd107348ec5"
+      },
+      {
+        "path": "research/CRYPTOGRAPHY_ATTACK_BASELINES_ALPHA.md",
+        "blob_sha": "11a8e702f8334117eb342ed2595c10178455513b"
+      },
+      {
+        "path": "research/CRYPTOGRAPHY_RESEARCH_PROGRAM_ALPHA.md",
+        "blob_sha": "e9c8a1a80437fbeec789e5f588f94612226d720a"
+      },
+      {
+        "path": "research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md",
+        "blob_sha": "68f9e8fccaf7833700dc0344a6c0845efc26ad8a"
+      },
+      {
+        "path": "research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md",
+        "blob_sha": "9ef8e890f84e6022dacabe342b6abff7faeb7684"
+      },
+      {
+        "path": "research/MECHANICS_DERIVED_ROLLING_CONNECTION_ALPHA.md",
+        "blob_sha": "e1551f488c005e690ad8504520fe18bf72f3841b"
+      },
+      {
+        "path": "research/QUATERNION_WORD_EXPERIMENT_ALPHA.md",
+        "blob_sha": "63d192e99a111315d6db05441a17778305d4c60b"
+      },
+      {
+        "path": "src/sabnam/crypto_attacks.py",
+        "blob_sha": "6df3ff21a5a8f983f9ce2fd571e02922c142e441"
+      },
+      {
+        "path": "src/sabnam/crypto_research.py",
+        "blob_sha": "201fec22838aaa5832c836132d1b5a834a94a102"
+      },
+      {
+        "path": "src/sabnam/rolling_holonomy.py",
+        "blob_sha": "5a273bdac9a03e78ecdce3f251932132f156384e"
+      },
+      {
+        "path": "src/sabnam/rolling_path_words.py",
+        "blob_sha": "2b889921b6ac4fea868264af4001112c55c2dc57"
+      },
+      {
+        "path": "tests/test_crypto_research.py",
+        "blob_sha": "081d0a8862ff2225fa2cfab1b12d4d785d232eb4"
+      },
+      {
+        "path": "tests/test_rolling_path_words.py",
+        "blob_sha": "363c013289cdfa281eba2bff8fa5c6d56e40cde7"
+      }
+    ],
+    "alpha_readme_archived_at": "provenance/source-alpha/README.md"
+  },
+  "policy": {
+    "source_branches_modified": false,
+    "pull_requests_created": false,
+    "merges_performed": false,
+    "additional_branches_created": false,
+    "cryptographic_security_claim": false,
+    "note": "File-level union; source histories are not rewritten or represented as a merge commit."
+  }
+}
