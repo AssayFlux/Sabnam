@@ -173,6 +173,19 @@ The following table is the compact equation index for the repository. Full defin
 - The compliant ODE theorem applies to its declared finite-site regularized vector field only.
 - The impact LCP is frictionless and finite-contact; it is not a general rigid Coulomb hybrid solver.
 
+
+### 3.2 Finite local rolling-path research prototype
+
+Alpha now includes a finite family of mechanically derived coordinate-edge paths on one smooth point-contact chart. Rational half-angle parameters give exact rational sine/cosine values; the integrated a-coordinate edge also contains named arctangent terms, which are retained symbolically.
+
+The endpoint record includes the exact rational orientation quaternion, formal horizontal displacement and exact support-plane height. The symbolic format is deterministic, but it is not yet a proved canonical equality representation for real numbers: distinct arctangent expressions may be equal. Collision counts from this prototype must therefore be treated as syntactic lower bounds.
+
+- Derivation and encoding: [Finite Rolling-Path Encoding](research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md)
+- Implementation: [rolling_path_words.py](src/sabnam/rolling_path_words.py)
+- Tests: [test_rolling_path_words.py](tests/test_rolling_path_words.py)
+
+This is a local kinematic research testbed. It excludes segment-contact transitions and does not define a cryptographic primitive, key, ciphertext or post-quantum security claim.
+
 ## 4. Implemented computational models
 
 | Component | Implementation | Current boundary |
@@ -197,12 +210,12 @@ The following table is the compact equation index for the repository. Full defin
 | src/sabnam/dynamics.py | Reduced mechanics, Newton–Euler baseline and pose reconstruction. |
 | src/sabnam/compliant_contact.py | Regularized finite-site compliant-contact ODE. |
 | src/sabnam/rigid_impact.py | Finite-contact frictionless impact LCP. |
-| src/sabnam/transport.py | SU(2) lifts, conjugation and inverse transport. |
+| src/sabnam/transport.py | SU(2) lifts, conjugation and inverse transport. |\n| src/sabnam/rolling_holonomy.py | Local point-contact translational one-form, curvature and rectangle holonomy. |\n| src/sabnam/rolling_path_words.py | Exact symbolic finite coordinate-edge path integration and bounded endpoint search. |
 | src/sabnam/algebra.py | Complex matrix algebra and Pauli coordinates. |
 | tests/ | Unit, property, regression and independent test-oracle checks. |
 | examples/ | Standalone reproducible mathematical and computational examples. |
 | benchmarks/ | Deterministic benchmark harness and benchmark manifest. |
-| research/ | Mathematical reference, proof audit, novelty audit and numerical assessments. |
+| research/ | Mathematical reference, proof audit, novelty audit, numerical assessments and cryptography research gates. |\n| research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md | Finite symbolic path definition, exact edge integrals and equality limitations. |
 | docs/ | Research architecture, diagrams and project documentation. |
 | paper/ | Manuscript draft, bibliography, figure catalog and figure-generation source. |
 | paper/figures/generated/ | Committed generated SVG research figures. |
@@ -323,7 +336,7 @@ The current `v0.1.0` tag is a pre-audit tag and is not the final release marker.
 
 SABNAM is currently a mathematical and computational research framework. The oloid is a mathematical reference geometry. Physical specimen characterization, traction calibration, material measurements and experimental validation are explicitly outside the project's scope.
 
-The current equations do not establish a new mathematical discipline, a unique physically derived SU(2) connection, a general rigid multi-contact Coulomb solver, a cryptographic primitive, a hardness reduction or post-quantum security. Any future cryptographic work would require a finite bit-level problem, a formal adversary model, a defensible hardness assumption or reduction, concrete parameters and independent cryptanalysis. Production systems should use established, reviewed cryptographic standards.
+The current equations do not establish a new mathematical discipline, a unique physically derived SU(2) connection, a general rigid multi-contact Coulomb solver, a cryptographic primitive, a hardness reduction or post-quantum security. Alpha now contains exploratory finite symbolic rolling-path work, but its endpoint equality model is not yet semantically complete and no hardness claim follows. A future primitive would require a canonical finite bit-level problem, formal adversary model, defensible hardness basis, concrete parameters and independent cryptanalysis. Production systems should use established, reviewed cryptographic standards.
 
 ## 11. References
 
