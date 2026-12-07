@@ -348,6 +348,7 @@ def test_gauge_signature_attack_recovers_same_length_preimages_for_all_small_end
     from sabnam.rolling_path_reconstruction import (
         recover_equivalent_preimage_three_c_levels,
     )
+    from sabnam.rolling_path_words import enumerate_finite_coordinate_path_endpoints
 
     zero = Fraction(0)
     t = Fraction(1, 5000)
