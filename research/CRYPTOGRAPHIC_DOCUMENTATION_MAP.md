@@ -10,7 +10,8 @@
 | 0.25 | [Stage 2 global contact and admissible path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) | Passed prescribed-control kinematic path model, support-mode transitions, covariance and test evidence |
 | 0.5 | [Independent rolling-connection verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md) | Completed local support-branch, coefficient, gauge, curvature, holonomy and coordinate-edge derivation |
 | 0.9 | [Stage 3 information surviving gauge reduction](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md) | Exact local endpoint information map, equivalence classes, rank bound and leakage inventory |
-| 1.0 | [Stage 4 parameterized finite-problem feasibility](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md) | Current finite inversion relation, parameterization requirements, fixed-alphabet DP upper bound and NO-GO decision |\n| 1.1 | [Stage 5 adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) | Consolidated classical attacks, MITM scope boundary, generic Grover baseline, untested methods and negative exit decision |
+| 1.0 | [Stage 4 parameterized finite-problem feasibility](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md) | Current finite inversion relation, parameterization requirements, fixed-alphabet DP upper bound and NO-GO decision |
+| 1.1 | [Stage 5 adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) | Consolidated classical attacks, MITM scope boundary, generic Grover baseline, untested methods and negative exit decision |
 | 0.75 | [Rolling-connection equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) | Scope, verification record and remaining external-review boundary |
 
 | Order | Document | Purpose |
@@ -37,7 +38,11 @@
 | Reproducibility | `COMPUTATIONAL_REPRODUCIBILITY.md`, `TEST_EXECUTION_REPORT.md`, `EXPERIMENTAL_VALIDATION_PROTOCOL.md` | `benchmarks/`, `.github/workflows/` |
 | Publication / archive | `PUBLICATION_FOUNDATION_v0.1.0.md`, `PUBLICATION_READINESS_ASSESSMENT.md` | `paper/`, `provenance/`, `docs/ZENODO_RELEASE_CHECKLIST.md` |
 
-## Stage 5 synthesis\n\nThe [Stage 5 adversarial cryptanalysis report](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) is the current synthesis across the eight historical attack reports. It does not replace or delete those reports; it records what is demonstrated, what is not implemented, the quantum-query boundary and why the security exit gate remains failed.\n\n## Step reports: preserve as immutable research history
+## Stage 5 synthesis
+
+The [Stage 5 adversarial cryptanalysis report](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) is the current synthesis across the eight historical attack reports. It does not replace or delete those reports; it records what is demonstrated, what is not implemented, the quantum-query boundary and why the security exit gate remains failed.
+
+## Step reports: preserve as immutable research history
 
 The eight step reports are not obsolete duplicates. They record successive attack designs, assumptions, benchmark bounds and measured results. Read them in order:
 
