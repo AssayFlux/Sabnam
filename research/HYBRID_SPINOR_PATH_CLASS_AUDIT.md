@@ -59,7 +59,7 @@ so
 \]
 The loop is the nontrivial generator of \(\pi_1(SO(3))\).
 
-The regression test test_point_mode_two_pi_spin_loop_has_identity_pose_and_negative_spinor_lift checks the strict point-mode condition, zero full-cycle translation, identity SO(3) endpoint and negative spinor endpoint.
+The regression test test_point_mode_two_pi_spin_loop_has_identity_pose_and_negative_spinor_lift checks the strict point-mode condition, zero full-cycle translation, identity SO(3) endpoint and negative spinor endpoint. The test test_existing_su2_lift_retains_sign_but_adjoint_transport_erases_it checks the existing direct lift API against the adjoint observable.
 
 ## 3. Attach the loop to the hybrid tie set
 
@@ -108,21 +108,21 @@ Thus the \(SE(3)\) endpoint does not determine the fundamental spinor path class
 
 ## 5. What the existing SABNAM matrix transport sees
 
-For the existing matrix-conjugation transport,
+For the existing transport implementation, there are two distinct outputs to distinguish. The direct lift API (`su2_from_rotation_vector` and `compose_lifts` in `src/sabnam/transport.py`) retains the SU(2) element itself, including its sign. In contrast, the matrix observable API applies
 \[
 X\longmapsto UXU^\dagger,
 \]
-the two signs are indistinguishable:
+for which the two signs are indistinguishable:
 \[
 (-U)X(-U)^\dagger=UXU^\dagger.
 \]
-Therefore the construction does not reveal a new bit in the existing adjoint matrix endpoint. To retain the distinction, the model must explicitly carry a fundamental spinor lift (or an equivalent \(\mathbb Z_2\) path-class register). That is a representation/state choice, not a newly derived contact coupling.
+Thus the path class is already representable by the existing direct SU(2) lift, provided the lift itself is retained as part of the endpoint. It is erased if only the adjoint/conjugated matrix is retained. This is a representation/output distinction, not a new contact coupling.
 
 This result sharpens the earlier one-orbit observation: for the isolated segment orbit, the translation determines the signed circuit count and hence its spinor sign. In the full hybrid family, a closed point-mode spin loop can change the spinor sheet without changing the \(SE(3)\) endpoint.
 
 ## 6. Cryptographic boundary and next gate
 
-The surviving quantity is a single topological \(\mathbb Z_2\) class. It is easy to generate by a \(2\pi\) point-mode spin loop and easy to track when the path is known. The endpoint-collision construction establishes path-history non-uniqueness; it does not establish a hard inversion problem, secret/public boundary, sampler with a security parameter, or a security reduction.
+The surviving quantity is a single topological \(\mathbb Z_2\) class. The existing direct SU(2) lift API can retain it, while adjoint matrix transport cannot. It is easy to generate by a \(2\pi\) point-mode spin loop and easy to track when the path is known. The endpoint-collision construction establishes path-history non-uniqueness; it does not establish a hard inversion problem, secret/public boundary, sampler with a security parameter, or a security reduction.
 
 **Decision:** positive mathematical path-class result; no cryptographic candidate is promoted. Stage 1's previous finite point-contact NO-GO remains intact. Stage 2 remains the prescribed-control kinematic model.
 
