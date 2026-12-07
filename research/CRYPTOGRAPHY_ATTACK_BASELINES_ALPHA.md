@@ -88,7 +88,7 @@ The full derivation, encoding and caveat are in research/FINITE_ROLLING_PATH_ENC
 
 ## 4.1 Canonical fixed-point rolling endpoint attack target
 
-The finite path module now exposes `finite_path_endpoint` and `finite_coordinate_path_preimages`. The endpoint consists of seven signed integers on the (2^{-128}) grid: four orientation components, two horizontal translation components and contact height. The input domain is bounded to 64 controls and rational half-angle tokens with at most 16-bit numerator and denominator, each strictly inside ((-1/100,1/100)).
+The finite path module now exposes `finite_path_endpoint` and `finite_coordinate_path_preimages`. The endpoint consists of seven signed integers on the (2^{-128}) grid: four orientation components, two horizontal translation components and contact height. Its canonical encoding is exactly 168 bytes: seven signed 192-bit two's-complement integers in big-endian order; overflow is rejected. The input domain is bounded to 64 controls and rational half-angle tokens with at most 16-bit numerator and denominator, each strictly inside ((-1/100,1/100)).
 
 Arctangent terms are evaluated by the fixed 12-term rational Taylor polynomial, followed by nearest/ties-to-even integer rounding. The implementation computes a rational alternating-series error bound and rejects any endpoint whose translation approximation bound reaches half an output unit. This makes endpoint equality exact integer equality for the specified finite map. It does not make the map equal to the exact real-valued mechanics map.
 
