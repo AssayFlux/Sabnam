@@ -69,7 +69,7 @@ Completed local research steps:
 - Added independent midpoint-quadrature checks, reverse-edge cancellation, rectangle consistency, quaternion norm and bounded formal-preimage tests.
 
 Open gates:
-1. Resolve semantic equality of different arctangent expressions, or replace the symbolic output with a fully specified fixed-point encoding and analyze rounding/collisions.
+1. Measure quantization collisions, endpoint multiplicities and reconstruction complexity for the bounded 128-bit fixed-point endpoint map.
 2. Expand beyond the local smooth point-contact chart without silently crossing segment-contact modes.
 3. Determine whether any justified coupling to the internal matrix state exists; do not invent one to obtain noncommutativity.
 4. Measure exhaustive, meet-in-the-middle, algebraic and optimization attacks on the finite path family.
