@@ -313,3 +313,56 @@ def test_su2_lift_of_two_pi_loop_is_invariant_under_time_partition():
         assert abs(lifted[0][1]) < 2e-13
         assert abs(lifted[1][0]) < 2e-13
 
+def test_strict_point_mode_integer_fiber_winding_exceeds_spinor_parity():
+    # Set the world plane normal equal to q*, with initial R=I, so q=R^T n
+    # stays fixed under rotations about n. The entire path is strict C1 point mode.
+    q = (math.sqrt(3.0)/2.0, 0.0, 0.5)
+    assert _delta(q) < 0.0
+    axis = q
+    a = math.hypot(q[0], q[1])
+    support_point = (-q[0]/a, -0.5-q[1]/a, 0.0)
+    identity_rotation = (1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0)
+    identity = ((1.0+0.0j, 0.0j), (0.0j, 1.0+0.0j))
+    negative_identity = ((-1.0+0.0j, 0.0j), (0.0j, -1.0+0.0j))
+    lifts = {}
+
+    for turns in (1, 3, 5, 2, 4):
+        lift = su2_from_rotation_vector(
+            tuple(2.0*math.pi*turns*v for v in axis)
+        )
+        lifts[turns] = lift
+        expected = negative_identity if turns % 2 else identity
+        assert all(
+            abs(lift[i][j]-expected[i][j]) < 2e-13
+            for i in range(2) for j in range(2)
+        )
+        final_rotation = _rotation_about_axis(axis, 2.0*math.pi*turns)
+        flattened = tuple(value for row in final_rotation for value in row)
+        assert flattened == pytest.approx(identity_rotation, abs=2e-13)
+
+        # Independently integrate the point no-slip translation law for k=1,3.
+        if turns in (1, 3):
+            steps = 4000
+            dtheta = 2.0*math.pi/steps
+            displacement = [0.0, 0.0, 0.0]
+            for j in range(steps):
+                theta = (j+0.5)*dtheta
+                rotation = _rotation_about_axis(axis, turns*theta)
+                rb = tuple(
+                    sum(rotation[i][m]*support_point[m] for m in range(3))
+                    for i in range(3)
+                )
+                velocity_per_angle = tuple(
+                    -turns*v for v in _cross(axis, rb)
+                )
+                for i in range(3):
+                    displacement[i] += velocity_per_angle[i]*dtheta
+            assert displacement == pytest.approx((0.0, 0.0, 0.0), abs=3e-12)
+
+    # k=1 and k=3 are endpoint- and spinor-identical, but have distinct
+    # integer winding in the strict point-mode SO(2) fibre.
+    assert all(
+        abs(lifts[1][i][j]-lifts[3][i][j]) < 2e-13
+        for i in range(2) for j in range(2)
+    )
+
