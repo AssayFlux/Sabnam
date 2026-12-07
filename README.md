@@ -33,7 +33,7 @@ A mathematical and computational research framework for oloid geometry, rigid-bo
 | Oloid geometry and rigid-body kinematics | Mathematical definitions, derivations and implementations exist |
 | Smooth point-contact rolling connection | Local chart model and path-dependent holonomy are documented |
 | Global point/segment kinematic path model | **Stage 2 passed:** support modes, tie transitions, continuity, conditional well-posedness and frame covariance specified and regression-tested; force-driven Coulomb dynamics remain out of scope |
-| Gauge reduction / Stage 3 information audit | Local mathematical factorization and rank bound remain documented; finite endpoint equivalence is under revalidation |
+| Gauge reduction / Stage 3 information audit | Local mathematical factorization and rank bound remain documented; corrected finite-endpoint equivalence and attack revalidation are complete |
 | SU(2) matrix transport | Conjugation is reversible when the propagator is known |
 | Corrected finite rolling-path candidate | Equivalent-preimage attacks still succeed on tested families; no hardness claim |
 | Parameterized finite problem | Corrected endpoint validated; no mechanics-derived asymptotic hardness basis established |
@@ -52,7 +52,7 @@ These documents are the current navigation and decision authorities for this bra
 |---:|---|---|
 | 1 | [Stage 1 mathematical opportunity audit](research/STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md) | Complete internal NO-GO after corrected endpoint and attack revalidation |
 | 1A | [Orientation endpoint correction and revalidation](research/ORIENTATION_ENDPOINT_CORRECTION_AND_REVALIDATION.md) | Exact SO(3) correction, CI and corrected attack results |
-| 2 | [Three-stage remaining plan](research/THREE_STAGE_REMAINING_PLAN.md) | Current work order and negative-publication path |
+| 2 | [Three-stage remaining plan](research/THREE_STAGE_REMAINING_PLAN.md) | Current work order, continued positive research and conditional publication tracks |
 | 3 | [Mathematical assumptions and security claims](research/CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) | Controlling assumptions, known weaknesses and prohibited claims |
 | 4 | [Security gate status](research/SECURITY_GATE_STATUS.md) | Stage 1 complete internal NO-GO, Stage 2 blocked, Stage 3 on hold |
 | 5 | [Cryptographic research master plan](research/CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) | Current research decision and completed-foundation summary |
@@ -218,17 +218,17 @@ A larger alphabet, longer word, larger state space, numerical instability or exp
 
 ## 7. Remaining work — three stages only
 
-The current three-stage plan is governed by the [remaining plan](research/THREE_STAGE_REMAINING_PLAN.md). **Stage 1 has now produced an internal negative opportunity assessment.**
+The current three-stage plan is governed by the [remaining plan](research/THREE_STAGE_REMAINING_PLAN.md). Stage 1 remains an internal NO-GO for the existing finite point-contact candidate; the user has directed continued positive mathematical exploration before any publication freeze.
 
 | Remaining stage | Status | Decision |
 |---|---|---|
 | **1 — Mathematical Opportunity & Independent Review** | **COMPLETE — internal NO-GO** | No naturally derived scalable cryptographic candidate identified; external specialist review remains open |
 | **2 — Cryptographic Feasibility & Go/No-Go** | **BLOCKED** | No candidate to formalize or attack |
-| **3 — Final Research Validation & Publication** | **READY — negative-result preparation** | Prepare a negative-cryptanalysis / mathematical research release; no primitive release is authorized |
+| **3 — Final Research Validation & Publication** | **ON HOLD — continued research** | No negative or positive deposit is authorized; preserve evidence while exploring the hybrid result |
 
 The candidate-by-candidate findings are in [Stage 1 — Mathematical Opportunity Audit](research/STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md). Standard SU(2) conjugation is reversible when its propagator is known; the published contact-axis branch has zero winding; local rolling holonomy is path-dependent but its gauge-reduced finite map admits demonstrated reconstruction; and oloid geometry/contact constraints do not uniquely select a new SU(2) connection.
 
-**Publication direction:** preserve this negative result and prepare it for Zenodo after exact-commit reproducibility, independent review where feasible, and a full manuscript/archive/metadata audit. Any later positive attempt must be a separate research effort and must not rewrite this negative record.
+**Publication direction:** defer any Zenodo freeze or deposit while the user-directed positive research continues. Preserve the negative evidence unchanged. Any future candidate must have its own specification, assumptions and attack campaign; it must not erase or inherit claims from the current finite candidate.
 
 ## 8. Source code, tests and reproducibility
 
@@ -290,7 +290,7 @@ Copyright © 2026 Md Safarujjaman. All rights reserved. See [LICENSE](LICENSE), 
 
 **Last README restructuring:** 2026-12-07  
 **Controlling research decision:** NO-GO for a cryptographic primitive or post-quantum security claim.  
-**Stage 4 result:** the finite relation is specified, but no justified asymptotic hard family emerged. **Stage 5 result:** the documented finite candidates admit equivalent-preimage reconstruction on the reported targets; fixed-alphabet DP has a polynomial-in-length formal-state upper bound; candidate-specific quantum costs and independent external cryptanalysis remain open. Former Stage 5 is complete as a negative assessment, not as a passed security gate. **Remaining roadmap:** three stages, governed by `research/THREE_STAGE_REMAINING_PLAN.md`. **Next milestone:** Stage 1 mathematical opportunity and independent review.
+**Stage 4 result:** the finite relation is specified, but no justified asymptotic hard family emerged. **Stage 5 result:** the documented finite candidates admit equivalent-preimage reconstruction on the reported targets; fixed-alphabet DP has a polynomial-in-length formal-state upper bound; candidate-specific quantum costs and independent external cryptanalysis remain open. Former Stage 5 is complete as a negative assessment, not as a passed security gate. **New positive mechanics result:** the hybrid segment stratum has a 2π geometric holonomy and an SU(2) lift of -I; this is not a cryptographic primitive. **Remaining roadmap:** three stages, governed by `research/THREE_STAGE_REMAINING_PLAN.md`. **Next mathematical task:** derive the exact translational displacement of the hybrid orbit and compare it with the global endpoint information map.
 
 
 ## New exploratory result — hybrid segment geometric phase
