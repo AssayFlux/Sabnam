@@ -83,8 +83,17 @@ The orientation returns to its initial value, but the rolling centre does not. T
 
 This is a genuine mechanics-derived holonomy result, but it is not yet a cryptographic problem. In particular, loops that all return to the same orientation produce pure translations; these translations commute and add. A construction using only such closed-loop blocks is an obvious weak candidate and must be treated as a negative-control attack target, not presented as a cipher.
 
-The rational-quaternion word experiment above is a separate generic algebraic attack testbed. Its current generator alphabet is not derived from oloid rolling controls. The next bridge is to define finite admissible rolling path blocks in the full pose/contact model, then test whether their endpoint map has any nontrivial inverse complexity after the obvious additive and group-structure attacks.
+The rational-quaternion word experiment above is a separate generic algebraic attack testbed. Its current generator alphabet is not derived from oloid rolling controls. The finite local coordinate-edge bridge is now implemented. The next task is to resolve semantic endpoint equality and expand the path domain beyond this smooth point-contact chart before measuring inverse complexity.
 
+
+
+## 3.2 Finite mechanics-derived coordinate-edge path experiment
+
+Alpha now implements a finite family of paths on the smooth point-contact chart. Each control changes one of the Euler coordinates in R=R_z(c)R_y(b)R_x(a), using a rational half-angle parameter t=tan(theta/2). The exact edge integrals are recorded in research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md and implemented in src/sabnam/rolling_path_words.py.
+
+The endpoint record contains the exact rational quaternion lift of the final orientation, the two horizontal displacement expressions, and the exact rational contact height. The a-edge integral necessarily includes named 2 arctan(t) terms; these are retained symbolically rather than approximated with floating point.
+
+This closes the immediate gap between a single rectangle calculation and a finite family of mechanically derived path blocks. It does **not** close the cryptographic finite-encoding gate: the current formal key normalizes repeated identical arctangent tokens but does not prove semantic equality between different arctangent expressions. Collision counts are therefore syntactic lower bounds. The bounded exhaustive preimage routine is a correctness/attack baseline, not a hardness result.
 
 ### Initial adversarial task
 
@@ -126,11 +135,12 @@ For real-world protection, use established, correctly implemented and protocol-r
 ## 7. Next technical sequence
 
 1. Finish subgroup and relation analysis for the illustrative rational-quaternion alphabet; no collisions through length 8 is not a hardness result.
-2. Extend the mechanics-derived finite encoding beyond closed loops, while keeping contact-mode constraints exact.
-3. Determine whether a justified non-abelian internal coupling exists; do not invent an SU(2) connection to obtain noncommutativity.
-4. Specify all finite encodings, precision rules, and leakage before treating the result as a computational problem.
-5. Compare exhaustive, meet-in-the-middle, algebraic and optimization attacks over increasing parameters.
-6. Only if a meaningful hard average-case problem survives, specify a security parameter and quantum adversary model. Do not design encryption before then.
+2. Resolve semantic equality for the symbolic arctangent endpoint representation, or specify and analyze a fixed-point encoding.
+3. Extend the local coordinate-edge family to a justified larger path domain while keeping contact-mode constraints exact.
+4. Determine whether a justified non-abelian internal coupling exists; do not invent an SU(2) connection to obtain noncommutativity.
+5. Specify all finite encodings, precision rules, and leakage before treating the result as a computational problem.
+6. Compare exhaustive, meet-in-the-middle, algebraic and optimization attacks over increasing parameters.
+7. Only if a meaningful hard average-case problem survives, specify a security parameter and quantum adversary model. Do not design encryption before then.
 
 ## 8. Traceability
 
@@ -141,6 +151,9 @@ For real-world protection, use established, correctly implemented and protocol-r
 - Classical attack harness: src/sabnam/crypto_attacks.py
 - Attack specification: research/CRYPTOGRAPHY_ATTACK_BASELINES_ALPHA.md
 - Mechanics-derived holonomy: research/MECHANICS_DERIVED_ROLLING_CONNECTION_ALPHA.md
+- Finite coordinate-edge path encoding: research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md
+- Finite path implementation: src/sabnam/rolling_path_words.py
+- Finite path tests: tests/test_rolling_path_words.py
 - Holonomy implementation: src/sabnam/rolling_holonomy.py
 - Rational quaternion experiment: research/QUATERNION_WORD_EXPERIMENT_ALPHA.md
 - Reproducible word benchmark: benchmarks/crypto_word_experiment.py
