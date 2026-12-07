@@ -402,9 +402,16 @@ class FiniteRollingPathEndpoint:
         }
 
     def canonical_bytes(self) -> bytes:
-        return json.dumps(
-            self.canonical_data(), sort_keys=True, separators=(",", ":")
-        ).encode("ascii")
+        """Return seven signed 192-bit big-endian integers (exactly 168 bytes)."""
+        values = (
+            *self.orientation_q,
+            *self.horizontal_translation_q,
+            self.contact_height_q,
+        )
+        try:
+            return b"".join(value.to_bytes(24, "big", signed=True) for value in values)
+        except OverflowError as exc:
+            raise ValueError("finite endpoint integer exceeds signed 192-bit range") from exc
 
     def key(self) -> tuple[object, ...]:
         return (
