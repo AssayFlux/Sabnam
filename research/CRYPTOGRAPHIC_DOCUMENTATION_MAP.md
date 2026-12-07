@@ -78,3 +78,8 @@ No unique mathematical derivation, attack report, test, figure source, historica
 [Hybrid segment-stratum orbit and geometric-phase audit](HYBRID_SEGMENT_STRATUM_ORBIT_AUDIT.md) records the exact tie-curve parameterization, segment vector field, quartic speed identity, equal-area argument, and SU(2) central sign. The pure-Python full-pose and spinor benchmarks are in `benchmarks/hybrid_segment_orbit_holonomy.py` and `benchmarks/hybrid_segment_spinor_holonomy.py`; regression tests are in `tests/test_hybrid_segment_stratum.py`.
 
 This is mechanics/topology evidence, not a cryptographic candidate. It does not alter the Stage 1 NO-GO for the existing finite point-contact map or unblock Stage 2.
+
+
+## Hybrid translational holonomy
+
+[Hybrid segment translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md) records the exact complete-elliptic orbit period, starting-phase invariance, yaw covariance, radius scaling, traversal reversal and full-endpoint interpretation. The weighted translation vector integral itself remains open in closed form. Tests: `tests/test_hybrid_segment_translation.py`; benchmark: `benchmarks/hybrid_segment_orbit_holonomy.py`.
