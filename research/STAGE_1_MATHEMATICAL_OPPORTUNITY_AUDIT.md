@@ -23,6 +23,10 @@ The apparently promising candidates have specific limitations. The matrix-conjug
 
 **Conclusion:** no candidate is promoted to Stage 2. This is a negative result about the examined baseline and candidate mechanisms, not a theorem that all future SABNAM-derived cryptography is impossible.
 
+## 1C. Hybrid fundamental spinor path class (subsequent exploration; not promoted)
+
+A closed point-contact 2pi rotation about the support-plane normal returns the complete SE(3) pose to itself but changes the fundamental SU(2) lift by -I. A local grazing excursion connects this loop to the segment tie stratum, giving two hybrid paths with identical SE(3) endpoints and opposite spinor signs. This is a genuine Z2 path-class observable if the fundamental lift is retained. It is not observable in the existing adjoint/conjugation transport, and it is efficiently generated/tracked rather than hard to invert. It therefore does not supply a cryptographic candidate or alter the original Stage 1 NO-GO. See [HYBRID_SPINOR_PATH_CLASS_AUDIT.md](HYBRID_SPINOR_PATH_CLASS_AUDIT.md).
+
 ## 1B. Subsequent hybrid segment-stratum exploration (not a Stage 1 promotion)
 
 After the bounded Stage 1 decision, continued positive mathematical exploration derived a closed orbit on the point/segment support tie set. The segment no-slip field is tangent to this one-dimensional stratum; its normalized period is \(2\sqrt2 K(-1/8)\). The horizontal translation has exact phase invariance along a fixed periodic horizontal lift and scales linearly with geometric radius. Reversing traversal reverses the displacement. The translation is part of the full SE(3) endpoint and does not provide an extra independent coordinate once that endpoint is known.
