@@ -23,7 +23,7 @@ from typing import Iterable, Sequence
 
 HalfAngle = Fraction
 EulerState = tuple[HalfAngle, HalfAngle, HalfAngle]
-Quaternion = tuple[Fraction, Fraction, Fraction, Fraction]
+RotationMatrix = tuple[Fraction, Fraction, Fraction, Fraction, Fraction, Fraction, Fraction, Fraction, Fraction]
 Control = tuple[int, HalfAngle]
 
 
@@ -133,13 +133,13 @@ class ExactTranslation:
 class RollingPathEndpoint:
     """Exact symbolic endpoint relative to zero initial horizontal position."""
 
-    orientation: Quaternion
+    orientation: RotationMatrix
     horizontal_translation: ExactTranslation
     contact_height: Fraction
 
     def canonical_data(self) -> dict[str, object]:
         return {
-            "orientation_quaternion": [_fraction_pair(v) for v in self.orientation],
+            "orientation_matrix": [_fraction_pair(v) for v in self.orientation],
             "horizontal_translation": self.horizontal_translation.canonical_data(),
             "contact_height": _fraction_pair(self.contact_height),
         }
@@ -212,36 +212,45 @@ def coordinate_edge_displacement(
     return ExactTranslation(ExactScalar(x), ExactScalar(y))
 
 
-def _quaternion_multiply(left: Quaternion, right: Quaternion) -> Quaternion:
-    a, b, c, d = left
-    e, f, g, h = right
-    return (
-        a*e - b*f - c*g - d*h,
-        a*f + b*e + c*h - d*g,
-        a*g - b*h + c*e + d*f,
-        a*h + b*g - c*f + d*e,
-    )
+def _matrix_multiply(left: RotationMatrix, right: RotationMatrix) -> RotationMatrix:
+    """Multiply two flattened row-major 3x3 matrices exactly."""
+    return tuple(
+        sum(
+            (left[3 * row + k] * right[3 * k + col] for k in range(3)),
+            Fraction(0),
+        )
+        for row in range(3)
+        for col in range(3)
+    )  # type: ignore[return-value]
 
 
-def _axis_quaternion(axis: int, parameter: Fraction) -> Quaternion:
+def _axis_rotation_matrix(axis: int, parameter: Fraction) -> RotationMatrix:
+    """Exact SO(3) coordinate rotation for angle=2*atan(parameter)."""
     sine, cosine = _sin_cos_half_parameter(parameter)
+    zero, one = Fraction(0), Fraction(1)
     if axis == 0:
-        return cosine, sine, Fraction(0), Fraction(0)
+        return (one, zero, zero, zero, cosine, -sine, zero, sine, cosine)
     if axis == 1:
-        return cosine, Fraction(0), sine, Fraction(0)
-    return cosine, Fraction(0), Fraction(0), sine
+        return (cosine, zero, sine, zero, one, zero, -sine, zero, cosine)
+    return (cosine, -sine, zero, sine, cosine, zero, zero, zero, one)
 
 
-def orientation_quaternion(state: EulerState) -> Quaternion:
-    """Exact SU(2) lift of Rz(c) Ry(b) Rx(a), in rational coordinates."""
+def orientation_matrix(state: EulerState) -> RotationMatrix:
+    """Exact rational SO(3) matrix for Rz(c) Ry(b) Rx(a).
+
+    A rational half-angle token makes sin(theta) and cos(theta) rational,
+    but the corresponding unit-quaternion half-angle generally is not
+    rational. Store the exact rotation matrix rather than mislabeling
+    (cos(theta), sin(theta)) as a quaternion.
+    """
     a, b, c = tuple(
         _validate_parameter(value, f"state[{index}]")
         for index, value in enumerate(state)
     )
-    qx = _axis_quaternion(0, a)
-    qy = _axis_quaternion(1, b)
-    qz = _axis_quaternion(2, c)
-    return _quaternion_multiply(_quaternion_multiply(qz, qy), qx)
+    rx = _axis_rotation_matrix(0, a)
+    ry = _axis_rotation_matrix(1, b)
+    rz = _axis_rotation_matrix(2, c)
+    return _matrix_multiply(_matrix_multiply(rz, ry), rx)
 
 
 def contact_height(state: EulerState) -> Fraction:
@@ -273,7 +282,7 @@ def path_endpoint(
         state[axis] = _validate_parameter(target, "target_half_angle")
     final_state = tuple(state)
     return RollingPathEndpoint(
-        orientation_quaternion(final_state),
+        orientation_matrix(final_state),
         displacement,
         contact_height(final_state),
     )
@@ -527,22 +536,22 @@ class FiniteRollingPathEndpoint:
     it is not asserted to be the exact real-valued mechanical endpoint.
     """
 
-    orientation_q: tuple[int, int, int, int]
+    orientation_matrix_q: tuple[int, int, int, int, int, int, int, int, int]
     horizontal_translation_q: tuple[int, int]
     contact_height_q: int
 
     def canonical_data(self) -> dict[str, object]:
         return {
             "fraction_bits": FINITE_ENDPOINT_FRACTION_BITS,
-            "orientation_q": list(self.orientation_q),
+            "orientation_matrix_q": list(self.orientation_matrix_q),
             "horizontal_translation_q": list(self.horizontal_translation_q),
             "contact_height_q": self.contact_height_q,
         }
 
     def canonical_bytes(self) -> bytes:
-        """Return seven signed 192-bit big-endian integers (exactly 168 bytes)."""
+        """Return twelve signed 192-bit big-endian integers (exactly 288 bytes)."""
         values = (
-            *self.orientation_q,
+            *self.orientation_matrix_q,
             *self.horizontal_translation_q,
             self.contact_height_q,
         )
@@ -553,20 +562,20 @@ class FiniteRollingPathEndpoint:
 
     @classmethod
     def from_canonical_bytes(cls, data: bytes) -> "FiniteRollingPathEndpoint":
-        """Decode the canonical 168-byte endpoint representation."""
+        """Decode the canonical 288-byte endpoint representation."""
         if not isinstance(data, bytes):
             raise TypeError("canonical endpoint encoding must be bytes")
-        if len(data) != 168:
-            raise ValueError("canonical endpoint encoding must be exactly 168 bytes")
+        if len(data) != 288:
+            raise ValueError("canonical endpoint encoding must be exactly 288 bytes")
         values = tuple(
             int.from_bytes(data[offset:offset + 24], "big", signed=True)
             for offset in range(0, 168, 24)
         )
-        return cls(values[:4], values[4:6], values[6])
+        return cls(values[:9], values[9:11], values[11])
 
     def key(self) -> tuple[object, ...]:
         return (
-            self.orientation_q,
+            self.orientation_matrix_q,
             self.horizontal_translation_q,
             self.contact_height_q,
         )
@@ -604,7 +613,7 @@ def finite_path_endpoint(
         )
 
     exact = path_endpoint(finite_start, finite_controls)
-    q = tuple(
+    orientation = tuple(
         _round_fraction_ties_to_even(value * FINITE_ENDPOINT_SCALE)
         for value in exact.orientation
     )
@@ -628,7 +637,7 @@ def finite_path_endpoint(
         _round_fraction_ties_to_even(x_approx * FINITE_ENDPOINT_SCALE),
         _round_fraction_ties_to_even(y_approx * FINITE_ENDPOINT_SCALE),
     )
-    return FiniteRollingPathEndpoint(q, translation, height)
+    return FiniteRollingPathEndpoint(orientation, translation, height)
 
 
 def reduce_consecutive_same_axis_controls(
