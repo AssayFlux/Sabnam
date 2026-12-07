@@ -111,7 +111,7 @@ def main() -> None:
         "max_reconstruction_states_per_layer": max_states,
         "results": results,
         "interpretation": (
-            "A recovered case is accepted only after exact 168-byte endpoint "
+            "A recovered case is accepted only after exact 288-byte endpoint "
             "equality. A cap or failure is reported explicitly and is not "
             "treated as evidence of hardness."
         ),
