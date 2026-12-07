@@ -3,8 +3,8 @@
 **Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Assessment date:** 2026-12-07  
 **Assessment type:** internal mathematical-opportunity review of the unchanged SABNAM baseline  
-**Outcome:** **REOPENED — previous NO-GO is provisional pending corrected endpoint revalidation**  
-**Stage disposition:** Stage 1 has been reopened after a finite-endpoint orientation-encoding defect was found. Corrected tests and attack reruns are required. External specialist review remains outstanding.  
+**Outcome:** **NO-GO for cryptographic candidate promotion after corrected endpoint revalidation**  
+**Stage disposition:** Stage 1 is complete as an internal opportunity assessment. The finite endpoint defect was corrected and the full test/attack campaign rerun successfully. External specialist review remains outstanding.  
 **Formula policy:** the existing SABNAM equations and conventions are preserved; no replacement formula, arbitrary coupling, hidden key or unsupported variable is introduced.
 
 ## 1. Executive decision
@@ -23,7 +23,7 @@ The apparently promising candidates have specific limitations. The matrix-conjug
 
 **Conclusion:** no candidate is promoted to Stage 2. This is a negative result about the examined baseline and candidate mechanisms, not a theorem that all future SABNAM-derived cryptography is impossible.
 
-## 1A. Reopening trigger — finite endpoint orientation defect
+## 1A. Correction and completed revalidation — finite endpoint orientation defect
 
 A deep implementation audit found that the previous finite endpoint's orientation field was not a faithful encoding of the stated Euler rotation. The path tokens define each Euler angle as `theta = 2*atan(t)`, but the old `orientation_quaternion` routine placed `(cos(theta), sin(theta))` in a unit-quaternion slot. Under the standard SU(2)/SO(3) convention, that pair represents a rotation by `2*theta`, not `theta`. The old test checked only unit norm and did not compare the represented rotation against the declared Euler matrix.
 
@@ -172,9 +172,9 @@ The unimplemented lattice, integer-optimization and SAT/SMT attacks remain unimp
 
 ## 6. Stage 1 decision and dependency
 
-**Internal Stage 1 result: REOPENED — no candidate is promoted while corrected endpoint validation is pending.**
+**Internal Stage 1 result: COMPLETE — NO-GO for candidate promotion after corrected endpoint validation.**
 
-- The earlier opportunity assessment found no naturally derived, scalable cryptographic problem, but its finite endpoint evidence is being revalidated after the orientation defect.
+- No naturally derived, scalable cryptographic problem was identified. The finite endpoint orientation defect was corrected and the complete attack suite was rerun successfully; the corrected results still do not establish a hard problem.
 - No candidate is ready for Stage 2.
 - Stage 2 remains BLOCKED; do not design a primitive or alter the formula to force progression.
 - The original SABNAM mathematics, local connection and topological descriptor remain valid research subjects within their stated assumptions.
@@ -198,7 +198,7 @@ The negative report must be frozen as an immutable research record. Any later at
 
 ## 8. Recommended next actions
 
-1. Rerun the corrected finite-endpoint tests, collision census, gauge-signature reconstruction and generic state-aware DP; keep Stage 1 open until exact-head CI and benchmarks complete.
+1. Preserve the corrected endpoint implementation and completed exact-head CI/attack report; obtain external specialist review before any stronger mathematical or cryptographic claim.
 2. Obtain external review of the mathematical scope and cryptanalysis, especially the gauge reduction, fixed-alphabet DP bound and topology/reachability statements.
 3. Prepare a standalone negative-cryptanalysis manuscript and reproducibility package for Stage 3.
 4. Audit all claims, figures, references, source snapshots, tests and archive contents at one exact commit.
