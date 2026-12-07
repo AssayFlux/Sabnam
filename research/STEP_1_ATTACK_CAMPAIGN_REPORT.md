@@ -131,7 +131,7 @@ python benchmarks/rolling_path_endpoint_attack.py
 python benchmarks/crypto_word_experiment.py
 ```
 
-The mixed-axis census records validated length-one-through-four results above. The exact-head workflow run for benchmark execution is [47751809171](https://github.com/AssayFlux/Sabnam/actions/runs/47751809171), tested source SHA `9605341c0ea18e8bcfb15bdbc83fc74e89b69c21`. A later documentation-only commit still requires its own exact-head matrix check.
+The mixed-axis census records validated length-one-through-four results above. The exact-head workflow run for benchmark execution is [47751809171](https://github.com/AssayFlux/Sabnam/actions/runs/47751809171), tested source SHA `9605341c0ea18e8bcfb15bdbc83fc74e89b69c21`. The exact-head length-four extension was validated in [workflow 47751933024](https://github.com/AssayFlux/Sabnam/actions/runs/47751933024); the reported length-four results are measured for that tested source head.
 
 ## Final conclusion
 
