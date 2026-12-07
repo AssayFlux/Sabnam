@@ -101,7 +101,8 @@ def _central_partial(function, args, index, h=1e-6):
 def test_coefficients_match_direct_spatial_twist_and_no_slip(a, b, c):
     expected = _independent_no_slip_coefficients(a, b, c)
     actual = point_contact_connection_coefficients(a, b, c)
-    assert actual == pytest.approx(expected, abs=2e-12)
+    flatten = lambda values: tuple(component for row in values for component in row)
+    assert flatten(actual) == pytest.approx(flatten(expected), abs=2e-12)
 
 
 @pytest.mark.parametrize("a,b,c", [
