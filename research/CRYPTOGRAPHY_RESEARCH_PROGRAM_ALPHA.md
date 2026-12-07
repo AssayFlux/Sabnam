@@ -1,0 +1,122 @@
+# SABNAM Cryptography Research Programme — Alpha
+
+**Status:** research foundation and experimental specification  
+**Branch:** Alpha  
+**Security status:** NOT A CRYPTOGRAPHIC PRIMITIVE; NOT POST-QUANTUM
+
+## 1. Purpose
+
+This programme organises the existing SABNAM mathematics into a disciplined cryptography investigation. It does not retrofit a security claim onto the mechanical model. The first deliverable is an exact finite computational object that can be independently implemented and attacked.
+
+The oloid geometry, rigid-body mechanics, Pauli algebra, and SU(2) transport remain distinct layers. Only the transport algebra is used in the first finite experiment. No change to the physical equations is implied.
+
+## 2. Existing mathematical base
+
+### Geometry
+
+The reference body is the convex hull of its two perpendicular generating circles:
+\[
+B=\operatorname{conv}(C_1\cup C_2).
+\]
+The support function, exposed contact face, and signed support gap are documented in the consolidated mathematical reference. They provide deterministic geometric queries, not a hardness assumption.
+
+### Mechanics
+
+The pose is \(T=(R,p)\in SE(3)\), with spatial angular velocity \(\omega_s\):
+\[
+\dot R=\widehat{\omega_s}R.
+\]
+No-slip and segment-contact constraints restrict admissible motion. They do not alone specify a unique trajectory or a computationally hard inverse.
+
+### Internal algebra and transport
+
+The internal state is \(X\in M_2(\mathbb C)\), with Pauli decomposition
+\[
+X=aI_2+w_1\sigma_1+w_2\sigma_2+w_3\sigma_3.
+\]
+For an SU(2) lift \(U\),
+\[
+\dot U=-\frac{i}{2}(\omega_s\cdot\sigma)U,
+\qquad X_1=QX_0Q^\dagger.
+\]
+For known \(Q\), the inverse is \(X_0=Q^\dagger X_1Q\). This exact reversibility is a proved boundary: existing endpoint transport is not a one-way function when its propagator is known.
+
+### Topology
+
+The contact-axis winding number is a standard degree invariant for a closed, nondegenerate loop. It may be useful as a consistency descriptor. It is not presumed secret or hard to compute.
+
+## 3. First finite experiment: exact rational SU(2) path words
+
+Represent SU(2) elements as unit quaternions
+\[
+q=(q_0,q_1,q_2,q_3)\in\mathbb Q^4,
+\qquad \sum_{j=0}^3q_j^2=1.
+\]
+A finite alphabet is generated from a published finite set of rational triples \((a,b,c)\):
+\[
+s=a^2+b^2+c^2,\quad
+q=\left(\frac{1-s}{1+s},\frac{2a}{1+s},
+\frac{2b}{1+s},\frac{2c}{1+s}\right).
+\]
+Each quaternion has rational coordinates and unit norm exactly. Quaternion multiplication is the group operation. A path is a finite word \(w=(i_1,\ldots,i_L)\), and its endpoint is
+\[
+Q(w)=q_{i_L}\cdots q_{i_2}q_{i_1}.
+\]
+
+This is an exact finite computational problem with canonical inputs and outputs. It is a research testbed, **not a proposed cryptosystem**.
+
+### Initial adversarial task
+
+Given the alphabet, length bound \(L\), and endpoint \(Q\), find any word \(w'\) with \(Q(w')=Q\). Success means endpoint equality, not recovery of the original word, because different words may represent the same group element.
+
+Record search-space size, distinct endpoints, collision multiplicities, exhaustive-search work, meet-in-the-middle work and memory, subgroup structure, and compact normal forms.
+
+### Immediate warning
+
+A finite word-reconstruction problem is not automatically hard. A small generated subgroup, exploitable structure, or efficient decomposition defeats the candidate. Generic meet-in-the-middle search can reduce a length-\(L\) search from roughly \(|S|^L\) to roughly \(|S|^{L/2}\) time and memory. Parameter growth, honest evaluation cost, and quantum search costs must be measured.
+
+## 4. Why exact arithmetic comes first
+
+Floating-point matrix arithmetic is unsuitable as a cryptographic definition. It introduces tolerance choices, platform variation, and precision leakage. The first experiment uses exact rational arithmetic and canonical tuples. This makes the problem unambiguous; it does not make it secure.
+
+The reference implementation is src/sabnam/crypto_research.py. It intentionally contains no key generation, encryption, signing, KEM, or claim of one-wayness.
+
+## 5. Research gates
+
+| Gate | Required evidence | Status |
+|---|---|---|
+| R0 — Mathematical inventory | Existing objects and conventions mapped | Initial map recorded |
+| R1 — Exact finite encoding | Canonical finite alphabet and exact group operation | Prototype added |
+| R2 — Correctness | Unit norm, closure, inverse, composition, deterministic encoding tests | Tests added; execution pending |
+| R3 — Structural attack | Subgroup, order, normal-form, collision analysis | Not started |
+| R4 — Classical attack | Exhaustive, meet-in-the-middle, algebraic and optimization baselines | Not started |
+| R5 — Quantum analysis | Quantum search and applicable hidden-structure algorithms | Not started |
+| R6 — Primitive design | Select primitive and formal security game after R0–R5 | Blocked |
+| R7 — Independent review | External cryptanalysis and implementation review | Not started |
+
+A failed gate is a valid research result. Do not conceal a polynomial-time attack or a small generated subgroup.
+
+## 6. Claims prohibited at this stage
+
+Do not claim post-quantum security, a one-way function, trapdoor, hash, commitment, signature, encryption scheme, KEM, hardness theorem, or reduction. Do not claim security based on geometric complexity, chaos, numerical instability, or large state spaces. Do not claim floating-point uncertainty supplies entropy.
+
+For real-world protection, use established, correctly implemented and protocol-reviewed cryptography.
+
+## 7. Next technical sequence
+
+1. Run exact arithmetic tests and independently verify the rational parametrisation.
+2. Enumerate small alphabets and short path lengths; publish collision and subgroup statistics.
+3. Implement exhaustive and meet-in-the-middle reconstruction baselines.
+4. Determine whether the problem reduces to a known finite-group problem with efficient algorithms.
+5. Only if a meaningful hard average-case problem survives, specify a security parameter and quantum adversary model.
+6. Do not design an encryption wrapper around an unvalidated inverse problem.
+
+## 8. Traceability
+
+- Existing definitions: research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md
+- Existing cryptographic limits: research/CRYPTOGRAPHIC_POTENTIAL_ASSESSMENT.md
+- Security requirements: research/SECURITY_FOUNDATIONS_AND_MATHEMATICAL_GATES.md
+- Exact finite experiment: src/sabnam/crypto_research.py
+- Tests: tests/test_crypto_research.py
+
+**Current conclusion:** Alpha now has an organised, falsifiable first experiment for exact finite path transport. It is a research prototype only. No cryptographic security or post-quantum property has been established.
