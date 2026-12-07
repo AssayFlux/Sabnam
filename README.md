@@ -213,14 +213,14 @@ This is a local kinematic research testbed. It excludes segment-contact transiti
 | src/sabnam/dynamics.py | Reduced mechanics, Newton–Euler baseline and pose reconstruction. |
 | src/sabnam/compliant_contact.py | Regularized finite-site compliant-contact ODE. |
 | src/sabnam/rigid_impact.py | Finite-contact frictionless impact LCP. |
-| src/sabnam/transport.py | SU(2) lifts, conjugation and inverse transport. |\n| src/sabnam/rolling_holonomy.py | Local point-contact translational one-form, curvature and rectangle holonomy. |\n| src/sabnam/rolling_path_words.py | Exact symbolic finite coordinate-edge path integration and bounded endpoint search. |
-| src/sabnam/rolling_path_words.py | Exact symbolic finite coordinate-edge path integration and bounded endpoint search. |
+| src/sabnam/transport.py | SU(2) lifts, conjugation and inverse transport. |
 | src/sabnam/rolling_holonomy.py | Local point-contact translational one-form, curvature and rectangle holonomy. |
+| src/sabnam/rolling_path_words.py | Exact symbolic finite coordinate-edge path integration and bounded endpoint search. |
 | src/sabnam/algebra.py | Complex matrix algebra and Pauli coordinates. |
 | tests/ | Unit, property, regression and independent test-oracle checks. |
 | examples/ | Standalone reproducible mathematical and computational examples. |
 | benchmarks/ | Deterministic benchmark harness and benchmark manifest. |
-| research/ | Mathematical reference, proof audit, novelty audit, numerical assessments and cryptography research gates. |\n| research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md | Finite symbolic path definition, exact edge integrals and equality limitations. |
+| research/ | Mathematical reference, proof audit, novelty audit, numerical assessments and cryptography research gates. |
 | research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md | Finite symbolic path definition, exact edge integrals and equality limitations. |
 | docs/ | Research architecture, diagrams and project documentation. |
 | paper/ | Manuscript draft, bibliography, figure catalog and figure-generation source. |
