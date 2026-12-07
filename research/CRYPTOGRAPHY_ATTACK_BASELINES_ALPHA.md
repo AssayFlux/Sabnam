@@ -1,3 +1,5 @@
+> **Historical-evidence warning (2026-12-07):** Finite endpoint attack results in this report refer to the previous mechanically inconsistent quaternion orientation encoding. Revalidate them against the active exact rational SO(3) matrix endpoint before treating them as current results.
+
 # SABNAM Alpha — Exact Classical Attack Baselines
 
 **Status:** attack harness specification; code and selected CI checks implemented, broader attack study pending  
