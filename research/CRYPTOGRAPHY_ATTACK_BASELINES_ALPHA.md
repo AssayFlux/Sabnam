@@ -133,7 +133,7 @@ Run `python benchmarks/rolling_path_endpoint_attack.py` to exhaustively enumerat
 
 ## 7. Next gates
 
-1. Extend the demonstrated one-axis negative control to mixed-axis endpoint counts, multiplicity histograms and reconstruction success.
+1. Extend the six-control mixed-axis census to larger alphabets and word lengths; identify path-reduction normal forms and quantify reconstruction success.
 2. Implement and benchmark meet-in-the-middle reconstruction; compare it with exhaustive search.
 3. Add bounded relation/subgroup analysis with explicit limits and no unsupported infinity claims.
 4. Determine whether the selected rational quaternion generators have exploitable algebraic structure.
