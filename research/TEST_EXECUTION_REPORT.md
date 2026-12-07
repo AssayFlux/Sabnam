@@ -135,7 +135,7 @@ The new tests check:
 - exact rational unit norm of the endpoint orientation quaternion;
 - deterministic endpoint serialization and bounded formal-preimage enumeration.
 
-**Important limitation:** this verifies the implementation of the formal symbolic representation only. Distinct arctangent expressions may denote the same real number; the formal key is not a complete semantic equality oracle. The tests do not establish a cryptographic problem, hardness, or post-quantum security.
+**Historical scope:** this run verified the formal symbolic representation only and predates the bounded fixed-point endpoint map. The later fixed-point implementation, fixed-width binary encoder and structural attack are recorded in Section 11 and must be assessed against their own exact-head CI run. Neither snapshot establishes cryptographic hardness or post-quantum security.
 
 This evidence applies to the code commit above. Later documentation-only commits require their own exact-head CI run before a repository snapshot is treated as fully verified.
 
