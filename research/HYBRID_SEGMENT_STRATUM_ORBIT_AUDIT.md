@@ -213,3 +213,21 @@ Consequently the one-cycle horizontal translation is exactly
 where \(R(q)\) is the horizontal lift determined by the segment no-slip connection. This formula is invariant under reparameterization of the orbit. It reduces the translation problem to a weighted development integral on the sphere, but does not yet evaluate that integral in closed form.
 
 The new regression test test_exact_horizontal_translation_integrand checks the body-frame projection identity on all four sign arcs. The full-pose benchmark evaluates the integral through the coupled ODE and reports the nonzero displacement stated in §7. The numerical vector is not promoted to an exact closed-form constant.
+
+
+## 10. Follow-up: exact translational holonomy evaluation (2026-12-07)
+
+The open integral in §9 has now been evaluated exactly in the companion [Hybrid Segment-Contact Translational Holonomy Audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md).
+
+The normalized orbit period is \(P=2\sqrt2 K(-1/8)\). Differentiating the world-frame segment direction gives the exact angular-rate identity \(\dot\alpha=4y\). This reduces the weighted translation integral to elementary functions and yields
+\[
+\|\Delta p_\parallel\|=\frac{8\pi\sqrt3}{9}.
+\]
+For the reference initial frame \(R_0=R_y(-\pi/4)\), the exact vector is
+\[
+\Delta p_\parallel=
+\left(\frac{40\pi}{27},-\frac{8\pi\sqrt2}{27},0\right).
+\]
+The result scales linearly with oloid radius, is invariant under a phase shift along the same horizontal lift, rotates covariantly under world yaw, and reverses sign under reversed traversal.
+
+This is a positive exact geometric result, not an additional independent path-history coordinate beyond the complete SE(3) endpoint and not a cryptographic hardness basis. The previous point-contact Stage 1 NO-GO remains unchanged; broader hybrid path families have not been promoted to Stage 2.
