@@ -193,7 +193,7 @@ The translation is nonzero in the numerical full-pose integration and is mathema
 \]
 It is therefore a genuine translational geometric phase. However, it is not an extra hidden state: it is exactly the horizontal translation component of the final SE(3) pose. Once the complete pose endpoint is fixed, this displacement supplies no independent path-history coordinate.
 
-For the restricted repeated-orbit family, the endpoint contribution is determined by the signed number of circuits, the radius, and the chosen initial horizontal frame. That structure is not a candidate hardness basis. This conclusion is scoped to the single segment-stratum orbit and does not prove that every possible hybrid point/segment path family has no further observables.
+For the restricted repeated-orbit family, the endpoint contribution is the signed integer circuit count multiplied by a known vector and the radius. It is a linear, directly invertible relation when the geometry and initial frame are public, so it is not a candidate hardness basis. This conclusion is scoped to the single segment-stratum orbit and does not prove that every possible hybrid point/segment path family has no further observables.
 
 The previous Stage 1 NO-GO for the finite point-contact encoding remains unchanged. The new hybrid geometry has still not passed a separate cryptographic opportunity review; Stage 2 remains blocked.
 
