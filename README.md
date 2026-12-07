@@ -317,7 +317,9 @@ For the full environment, CI and traceability protocol, see [Computational Repro
 | Literature and novelty assessment | Preliminary targeted audit; not exhaustive and not independent. |
 | Original mathematical novelty | Not established; no generally new theorem has passed independent review. |
 | General rigid Coulomb hybrid solver | Not implemented. |
-| Finite mechanics-derived endpoint map | Implemented on a bounded domain with exact integer equality and a documented approximation bound. |\n| Fixed-point endpoint collision / reconstruction analysis | Initial bounded preimage tests implemented; systematic collision and scaling study remains open. |\n| Cryptographic primitive / hardness proof | Not established. |
+| Finite mechanics-derived endpoint map | Implemented on a bounded domain with exact integer equality and a documented approximation bound. |
+| Fixed-point endpoint collision / reconstruction analysis | Initial bounded preimage tests implemented; systematic collision and scaling study remains open. |
+| Cryptographic primitive / hardness proof | Not established. |
 | Post-quantum security | Not established. |
 | Physical specimen validation | Explicitly out of scope. |
 | Git release tag | The existing `v0.1.0` tag points to the pre-audit publication snapshot and must be deleted/recreated by the owner only after final publication-head CI passes; it must not tag `Alpha`. |
