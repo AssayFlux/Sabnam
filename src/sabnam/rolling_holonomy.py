@@ -5,6 +5,7 @@ cryptographic code and is not a global model across contact-mode switches.
 """
 from __future__ import annotations
 
+from fractions import Fraction
 from math import cos, isfinite, sin
 
 
@@ -74,3 +75,33 @@ def point_contact_rectangle_holonomy(
     if not (0.0 < epsilon < 0.1 and 0.0 < delta < 0.1):
         raise ValueError("rectangle side lengths must lie strictly between 0 and 0.1")
     return (-epsilon * sin(delta), -epsilon * (1.0 - cos(delta)))
+
+
+
+def rational_point_contact_rectangle_holonomy(
+    epsilon: Fraction, half_angle_parameter: Fraction
+) -> tuple[Fraction, Fraction]:
+    """Return exact rational holonomy for a rationally encoded small loop.
+
+    Set t=tan(delta/2). For rational epsilon and t, the exact displacement
+    is (-2*epsilon*t/(1+t^2), -2*epsilon*t^2/(1+t^2)).
+    The bounds epsilon<1/10 and 0<t<1/100 keep the rectangle in the local
+    chart and delta=2*atan(t)<0.1 radians.
+    """
+    if isinstance(epsilon, bool) or not isinstance(epsilon, (int, Fraction)):
+        raise TypeError("epsilon must be an int or Fraction")
+    if isinstance(half_angle_parameter, bool) or not isinstance(
+        half_angle_parameter, (int, Fraction)
+    ):
+        raise TypeError("half_angle_parameter must be an int or Fraction")
+    epsilon = Fraction(epsilon)
+    t = Fraction(half_angle_parameter)
+    if not (0 < epsilon < Fraction(1, 10)):
+        raise ValueError("epsilon must lie strictly between 0 and 1/10")
+    if not (0 < t < Fraction(1, 100)):
+        raise ValueError("half-angle parameter must lie strictly between 0 and 1/100")
+    denominator = 1 + t * t
+    return (
+        -2 * epsilon * t / denominator,
+        -2 * epsilon * t * t / denominator,
+    )
