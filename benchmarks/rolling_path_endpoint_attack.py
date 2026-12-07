@@ -9,7 +9,10 @@ from collections import Counter
 from fractions import Fraction
 import json
 
-from sabnam.rolling_path_words import (\n    enumerate_coordinate_path_endpoints,\n    enumerate_finite_coordinate_path_endpoints,\n)
+from sabnam.rolling_path_words import (
+    enumerate_coordinate_path_endpoints,
+    enumerate_finite_coordinate_path_endpoints,
+)
 
 
 def main() -> None:
