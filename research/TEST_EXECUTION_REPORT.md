@@ -193,3 +193,16 @@ The cryptographic branch now contains `research/STEP_1_ATTACK_CAMPAIGN_REPORT.md
 The source of `benchmarks/rolling_path_endpoint_attack.py` was extended from word lengths 1–3 to 1–4. The new length-four case contains 1,296 words for the six-control alphabet and completed successfully in the Python 3.12 job of [GitHub Actions run 47751809171](https://github.com/AssayFlux/Sabnam/actions/runs/47751809171), on source SHA `9605341c0ea18e8bcfb15bdbc83fc74e89b69c21`. The four-length census returned 6, 22, 46 and 70 distinct endpoints at lengths one through four; the length-four case had 510 adjacent-axis normal forms, 1,226 excess colliding words, maximum multiplicity 56 and zero additional quantization merges versus formal symbolic keys.
 
 The same run passed the Python 3.12 pytest, worked examples, reproducible numerical benchmarks, quaternion experiment, finite rolling-path endpoint census, SVG generation, artifact upload, package build and Twine validation. Python 3.10, 3.11 and 3.13 matrix jobs also completed their pytest and worked-example steps successfully in the observed run; final all-matrix completion is recorded by the run's conclusion. The subsequent report/figure synchronization commits require a new exact-head run before the updated documentation snapshot is considered fully verified.
+
+
+## Step 2 state-aware rolling-path DP — 2026-12-07
+
+- Exact branch head: `fb5921a6c1b55174beadc5fe2af2a691aef93c2c`
+- GitHub Actions: [47752436250](https://github.com/AssayFlux/Sabnam/actions/runs/47752436250) — all Python 3.10, 3.11, 3.12 and 3.13 jobs succeeded.
+- Python 3.12 test suite: **236 passed in 3.09s**.
+- New state-aware benchmark: passed on Python 3.12.
+- Benchmark lengths 1–4: final DP state counts 6, 22, 46 and 70; corresponding distinct finite endpoint counts 6, 22, 46 and 70.
+- Length-four represented word count: 1,296; maximum finite endpoint multiplicity: 56.
+- The DP's per-layer counts preserve all represented words and merge only equal current Euler states plus equal exact formal accumulated translation.
+
+This validates the bounded implementation and its test comparisons only. It does not establish asymptotic complexity, a security reduction, one-wayness or post-quantum security. The workflow was updated on this branch to run the new state-aware attack benchmark on Python 3.12.
