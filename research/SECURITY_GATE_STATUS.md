@@ -1,22 +1,22 @@
 # SABNAM Cryptographic Security Gate Status
 
-**Revalidation update (2026-12-07):** Stage 1 is reopened. The old finite endpoint orientation field used `(cos(theta), sin(theta))` as a quaternion for `theta=2 atan(t)`, encoding a rotation by `2 theta`. It has been replaced by an exact rational SO(3) matrix. Previous finite endpoint attacks and counts are historical pending rerun; do not rely on them as current evidence until the corrected endpoint campaign passes.
+**Revalidation complete (2026-12-07):** The old quaternion orientation encoded twice the declared Euler angle. It has been replaced by an exact rational SO(3) matrix. The corrected 12-field/288-byte endpoint passed all 271 tests on Python 3.10–3.13 and the full attack campaign. See [orientation endpoint correction and revalidation](ORIENTATION_ENDPOINT_CORRECTION_AND_REVALIDATION.md).
 
 
 **Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Assessment date:** 2026-12-07  
 **Overall decision:** **NO-GO for a cryptographic primitive or post-quantum claim**  
-**Stage 1:** REOPENED — corrected endpoint and attack revalidation pending  
+**Stage 1:** COMPLETE — internal NO-GO after corrected endpoint revalidation  
 **Stage 2:** BLOCKED — no justified candidate  
-**Stage 3:** ON HOLD pending Stage 1 revalidation
+**Stage 3:** ON HOLD — user-directed continuation / publication decision pending
 
 ## 1. Current decision
 
-The earlier mathematical-opportunity review did not identify a naturally derived, scalable cryptographic problem. However, its finite endpoint used an incorrect orientation encoding; the previous finite attack counts are historical and must be rerun against the corrected endpoint before they can support the current decision.
+The corrected endpoint now faithfully encodes the declared Euler rotation, but the current finite candidate still admits equivalent-preimage reconstruction on the tested families. No naturally derived scalable cryptographic problem has been justified.
 
 This branch does not establish a secure encryption scheme, KEM, signature, secure hash, one-way function, formal security reduction, defensible average-case hardness assumption or post-quantum security claim.
 
-The earlier assessment was bounded to the examined baseline and is not a universal impossibility theorem. Its finite endpoint attack evidence is currently under revalidation after the orientation correction.
+This remains a bounded internal assessment, not a universal impossibility theorem. External mathematical and cryptographic review remains outstanding.
 
 ## 2. Stage 1 — mathematical opportunity decision
 
@@ -31,15 +31,15 @@ The full candidate-by-candidate analysis is [STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 | Larger matrix/state dimensions | Standard mathematical extensions; no mechanics-derived hardness scaling | NOT JUSTIFIED |
 | Full hybrid contact mechanics | Global well-posedness remains open; not a defined cryptographic relation | OUT OF SCOPE |
 
-**Stage 1 outcome:** REOPENED; no candidate is promoted until corrected endpoint validation and attack reruns complete. External mathematical and cryptographic review remains outstanding. The internal audit must not be represented as external peer review.
+**Stage 1 outcome:** COMPLETE — internal NO-GO for candidate promotion after corrected endpoint validation. No candidate is promoted to Stage 2. External mathematical and cryptographic review remains outstanding. The internal audit must not be represented as external peer review.
 
 ## 3. Three-stage ledger
 
 | Stage | Status | Decision |
 |---|---|---|
-| **1 — Mathematical Opportunity and Independent Review** | **REOPENED** | Corrected endpoint and attack revalidation pending; external review open |
+| **1 — Mathematical Opportunity and Independent Review** | **COMPLETE — internal NO-GO** | Corrected endpoint and attack campaign passed; external review open |
 | **2 — Cryptographic Feasibility and Go/No-Go** | **BLOCKED** | No Stage 1 candidate to formalize or attack |
-| **3 — Final Research Validation and Publication** | **ON HOLD** | Resume after Stage 1 revalidation; primitive release not authorized |
+| **3 — Final Research Validation and Publication** | **ON HOLD** | Await further research direction or publication decision; primitive release not authorized |
 
 The sole active plan is [THREE_STAGE_REMAINING_PLAN.md](THREE_STAGE_REMAINING_PLAN.md).
 
@@ -75,7 +75,7 @@ CI is software evidence only. It does not prove mathematical correctness, securi
 
 ## 7. Publication decision
 
-Keep Stage 3 on hold until Stage 1 revalidation is complete. Then reassess publication scope after:
+Keep Stage 3 on hold until the next research direction or publication decision is selected. If a negative publication is chosen, reassess readiness after:
 1. freezing an exact source commit;
 2. reproducing the bounded attack campaigns and tests;
 3. checking the derivations, attack scope and unimplemented-attack disclosures;
