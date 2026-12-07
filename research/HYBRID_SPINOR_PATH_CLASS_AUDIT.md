@@ -127,10 +127,10 @@ The surviving quantity is a single topological \(\mathbb Z_2\) class. The pose e
 **Decision:** positive mathematical path-class result; no cryptographic candidate is promoted. Stage 1's previous finite point-contact NO-GO remains intact. Stage 2 remains the prescribed-control kinematic model.
 
 Next work:
-1. classify the fundamental group of the admissible hybrid pose-path space, including whether all point-mode regions and tie transitions connect the same \(\mathbb Z_2\) class;
-2. determine which path classes survive any physically justified quotient or gauge reduction;
-3. test whether the fundamental spinor state is already part of the original SABNAM specification or would be an explicit extension;
-4. only then decide whether a separate Stage 1 opportunity review is justified.
+1. characterize the finer homotopy relation when deformations are required to remain inside the prescribed no-slip control distribution, rather than merely in the full contact-pose manifold;
+2. determine whether any physically justified gauge quotient identifies the two \(\mathbb Z_2\) classes;
+3. verify a continuous SU(2) lift along the full hybrid point/segment trajectory, rather than only the exact closed-loop representatives;
+4. keep the cryptographic decision at NO-GO unless a genuinely different scalable hard problem emerges.
 
 No new formula, arbitrary coupling, hidden state or cryptographic claim has been introduced.
 
