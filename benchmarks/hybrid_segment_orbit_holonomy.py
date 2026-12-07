@@ -30,7 +30,13 @@ def matvec(a, v):
 
 
 def period(simpson_intervals=20000):
-    """P = 2 integral[-pi/2,pi/2] (2+sin(theta)^2/4)^(-1/2) dtheta."""
+    """Numerically evaluate P = 2*sqrt(2)*K(-1/8).
+
+    K(m) is the complete elliptic integral using parameter m:
+    K(m) = integral[0, pi/2] (1-m*sin(theta)^2)^(-1/2) dtheta.
+    The Simpson calculation remains a reproducible numeric cross-check
+    of the exact period derived in the hybrid translation audit.
+    """
     n = simpson_intervals + simpson_intervals % 2
     left, right = -math.pi/2, math.pi/2
     h = (right-left)/n
