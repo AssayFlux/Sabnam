@@ -4,19 +4,19 @@
 **Repository:** `AssayFlux/Sabnam`  
 **Revision:** 2026-12-07  
 **Current cryptographic decision:** **NO-GO** for a primitive or post-quantum claim.  
-**Stage 1:** reopened — corrected finite endpoint and attack revalidation pending.  
+**Stage 1:** complete — internal NO-GO after corrected endpoint revalidation.  
 **Stage 2:** blocked; no justified candidate.  
-**Stage 3:** on hold pending Stage 1 revalidation.
+**Stage 3:** on hold pending user-directed research/publication decision.
 
 ## Single active plan
 
 There are exactly **three remaining stages**, governed by [THREE_STAGE_REMAINING_PLAN.md](THREE_STAGE_REMAINING_PLAN.md):
 
-1. **Stage 1 — Mathematical Opportunity and Independent Review.** Reopened after the finite endpoint orientation defect; corrected tests and attack reruns are pending. External specialist review remains open.
+1. **Stage 1 — Mathematical Opportunity and Independent Review.** Complete as an internal NO-GO after correcting the finite endpoint orientation and rerunning tests/attacks. External specialist review remains open.
 2. **Stage 2 — Cryptographic Feasibility, Adversarial Testing and Go/No-Go.** Blocked because Stage 1 produced no candidate. Reopen only if a separate justified mathematical development supplies a precise scalable problem and defensible security assumptions.
-3. **Stage 3 — Final Research Validation and Publication.** On hold until Stage 1 is revalidated. A cryptographic primitive release is not authorized.
+3. **Stage 3 — Final Research Validation and Publication.** On hold pending the user's decision to continue exploring a justified mechanics-derived candidate or prepare the bounded negative publication. A primitive release is not authorized.
 
-The earlier negative assessment remains preserved, but Stage 1 is reopened while the corrected endpoint is revalidated. Any later positive attempt must preserve the historical record and earn its own evidence.
+The endpoint correction is a positive mathematical/implementation result; the corrected attack campaign still finds no hard finite candidate. Any later positive attempt must preserve this evidence and earn its own independent security claims.
 
 ## Stage 1 decision
 
@@ -24,7 +24,7 @@ The [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 
 - Standard SU(2) conjugation: reversible when its propagator is known; closed orientation loops return the conjugated matrix to its initial state.
 - Contact-axis winding: standard degree of a circle map; the published one-cycle branch has zero winding; other physical branch reachability remains open.
-- Local rolling holonomy: nonzero curvature and path dependence are mathematically supported, but gauge reduction exposes a compact signature and the previous finite endpoint admitted demonstrated reconstruction, but its orientation encoding was mechanically inconsistent and those finite attack results are pending rerun.
+- Local rolling holonomy: nonzero curvature and path dependence are mathematically supported, but gauge reduction exposes a compact signature and the corrected finite endpoint still admits demonstrated equivalent-preimage reconstruction on the tested families.
 - A new SU(2) connection: not uniquely selected by oloid geometry/contact constraints alone; an additional constitutive or variational selection principle is required.
 - Larger state spaces/matrix algebras: established mathematical extensions, with no derived hardness scaling law.
 - Full hybrid contact mechanics: important open mechanics work, but not a defined cryptographic search relation.
@@ -39,7 +39,7 @@ The [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 | Former Stage 2 — global contact/path model | Passed for the prescribed-control kinematic path model only; not a force-driven Coulomb hybrid solver | [Global contact/path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) |
 | Former Stage 3 — information surviving gauge reduction | Scoped information factorization, equivalence and leakage characterized | [Information audit](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md) |
 | Former Stage 4 — parameterized finite problem | Negative feasibility assessment; no mechanics-justified asymptotic hard family established | [Parameterized feasibility](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md) |
-| Former Stage 5 — adversarial cryptanalysis | Historical attack results against the old endpoint; corrected endpoint rerun pending | [Adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) |
+| Former Stage 5 — adversarial cryptanalysis | Corrected endpoint attack results; 88/88 gauge-signature and both state-aware DP cases verified | [Adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) |
 
 These former-stage labels remain in historical reports for provenance only. They are not additional remaining stages.
 
@@ -53,7 +53,7 @@ The negative result does not prove that every future construction derived from S
 
 ## Stage 3 publication direction
 
-Do not advance to publication preparation until Stage 1 revalidation is complete. The prior negative-cryptanalysis materials remain preserved as historical evidence:
+Stage 1 is complete internally. Keep publication preparation on hold pending the next research direction or publication decision. Preserve all corrected and historical evidence:
 - freeze the exact source commit;
 - preserve all Stage 1–5 evidence and the new Stage 1 opportunity audit;
 - reproduce the tests and bounded attack campaigns;
