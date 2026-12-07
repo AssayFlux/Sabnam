@@ -201,6 +201,7 @@ This is a local kinematic research testbed. It excludes segment-contact transiti
 | Rigid impact | Finite-contact frictionless Newton-restitution LCP | Instantaneous impact; not persistent frictional contact. |
 | Matrix transport | Pauli algebra, SU(2) lifts, conjugation and inverse transport | Standard SU(2)/SO(3) action. |
 | Local rolling path experiment | Exact symbolic coordinate-edge integration and finite endpoint enumeration; local chart only. |
+| Local rolling path experiment | Exact symbolic coordinate-edge integration and finite endpoint enumeration; local chart only. |
 | Numerical integration | RK4, adaptive step-doubling and refinement diagnostics | Numerical error depends on smoothness, conditioning and selected tolerances. |
 
 ## 5. Repository map
