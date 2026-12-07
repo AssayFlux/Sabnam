@@ -1,7 +1,7 @@
 > **Cryptographic capabilities research snapshot v0.1.1**  
 > Independent consolidation of the Alpha research snapshot and the v0.1.0 mathematical publication snapshot. This is not the publication branch and makes no claim of a cryptographic primitive or post-quantum security.  
 >  
-> **Branch:** `Publication/Cryptographic-Capabilities/v0.1.1` · **Guide:** [branch guide](docs/CRYPTOGRAPHIC_CAPABILITIES_BRANCH_GUIDE.md) · **Research index:** [cryptographic capabilities index](research/CRYPTOGRAPHIC_CAPABILITIES_INDEX.md) · **Reconciliation:** [source branch reconciliation](research/SOURCE_BRANCH_RECONCILIATION.md)  
+> **Branch:** `Publication/Cryptographic-Capabilities/v0.1.1` · **Guide:** [branch guide](docs/CRYPTOGRAPHIC_CAPABILITIES_BRANCH_GUIDE.md) · **Research index:** [cryptographic capabilities index](research/CRYPTOGRAPHIC_CAPABILITIES_INDEX.md) · **Reconciliation:** [source branch reconciliation](research/SOURCE_BRANCH_RECONCILIATION.md) · **Security gates:** [current gate status](research/SECURITY_GATE_STATUS.md)  
 >  
 > **Provenance:** exact source commits and file blob identifiers are recorded in `provenance/SOURCE_SNAPSHOT_MANIFEST.json`. Publication-only files are retained at their original paths. Where same-path content differed, the Alpha version remains active and the exact Publication version is archived under `provenance/source-publication-v0.1.0/`.  
 >  
