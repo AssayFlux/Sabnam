@@ -41,6 +41,10 @@ The hybrid path family admits a closed point-contact 2pi spin loop with identity
 
 The covering-space path-lifting theorem guarantees a unique continuous SU(2) lift for every continuous orientation path once its initial lift is fixed; point/segment switches do not create a sign reset. The existing adjoint-only output quotients by the centre {+I,-I}, hence factors through SO(3). For unrestricted continuous paths in the contact-pose manifold, the complete pose endpoints plus the spinor sheet classify the two ordinary homotopy classes; finer no-slip-constrained homotopy remains open. This is a mathematical representation boundary, not a security mechanism. See [HYBRID_CONTINUOUS_SPINOR_LIFT_AUDIT.md](HYBRID_CONTINUOUS_SPINOR_LIFT_AUDIT.md). Stage gates remain unchanged.
 
+## 2D. Restricted point-mode winding result
+
+Within the strict \(C_1\) point-mode orientation domain, the path space has an integer \(SO(2)\)-fibre winding invariant. One- and three-turn no-slip loops have the same pose endpoint and SU(2) endpoint but distinct winding if homotopies are confined to that mode. Whether this invariant survives full hybrid tie-crossing no-slip homotopy is unresolved. It is public/topological and not a hardness basis; security gates remain unchanged. See [RESTRICTED_HYBRID_HOMOTOPY_AUDIT.md](RESTRICTED_HYBRID_HOMOTOPY_AUDIT.md).
+
 ## 2A. Later positive mechanics result
 
 The segment-contact tie stratum has a periodic no-slip orbit with exact normalized period \(2\sqrt2 K(-1/8)\). Its translational holonomy is phase-invariant along the same horizontal lift and scales linearly with radius. This is a positive kinematic result only; the translation vector has an exact closed form, and the displacement is already a component of the complete SE(3) endpoint. It does not change the Stage 1 NO-GO or unblock Stage 2. See [hybrid translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md).
