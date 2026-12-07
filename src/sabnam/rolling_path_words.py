@@ -59,7 +59,7 @@ class ExactScalar:
         for parameter, coefficient in self.angle_terms:
             parameter = Fraction(parameter)
             coefficient = Fraction(coefficient)
-            if coefficient:
+            if coefficient and parameter:
                 combined[parameter] = combined.get(parameter, Fraction(0)) + coefficient
         normalized = tuple(
             (parameter, coefficient)
