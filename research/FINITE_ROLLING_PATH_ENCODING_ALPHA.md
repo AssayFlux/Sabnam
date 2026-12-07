@@ -103,6 +103,39 @@ A later finite-bit model must choose and justify either:
 
 Neither choice is automatically cryptographically hard.
 
+## 4.1 Canonical finite fixed-point endpoint
+
+The symbolic endpoint above remains useful for derivation and exact algebraic checks, but it is not used as the equality relation in the new finite model. The implementation now provides `finite_path_endpoint`, which maps the bounded control word to a fixed-size tuple of signed integers.
+
+The finite domain is explicitly bounded:
+
+- At most 64 coordinate-edge controls per word.
+- Each rational half-angle token is reduced by Python's `Fraction` representation, has numerator and denominator of at most 16 bits, and satisfies `|t| < 1/100).
+- The starting chart state obeys the same token restrictions.
+- Each output scalar uses 128 fractional bits, i.e. scale (S=2^{128}).
+- Every arctangent is evaluated using the fixed 12-term rational polynomial
+  [
+  P_{12}(t)=\sum_{k=0}^{11}\frac{(-1)^k t^{2k+1}}{2k+1}.
+  ]
+  The result is rounded to the nearest integer after multiplication by (S), with ties to even.
+
+The exact rational quaternion and contact height are also rounded to the same fixed-point grid. The finite endpoint is therefore the integer tuple
+[
+\bigl(\operatorname{rnd}(S q_0),\ldots,\operatorname{rnd}(S q_3),
+\operatorname{rnd}(S x_{12}),\operatorname{rnd}(S y_{12}),
+\operatorname{rnd}(S h)\bigr),
+]
+where (x_{12},y_{12}) use the specified rational arctangent polynomial. Equality is ordinary equality of these seven integers. Its JSON serialization is deterministic ASCII with a fixed schema.
+
+This is a **defined finite approximation map**, not a claim that the rounded values equal the exact real mechanical endpoint. For (|t|<1/100), the alternating-series bound is
+[
+|\arctan(t)-P_{12}(t)|\leq
+\frac{|t|^{25}}{25}.
+]
+For a path of at most 64 edges, the implementation computes the exact rational sum of the coefficient-weighted remainder bounds and refuses to encode if it is not below (1/(2S)) for either translation coordinate. Thus the arctangent truncation contributes less than half a fixed-point unit; nearest/ties-to-even rounding contributes at most another half unit. The total translation error relative to the exact real endpoint is consequently strictly below one output unit (S^{-1}). Quaternion and height rounding errors are at most (1/(2S)) componentwise.
+
+The approximation and its bounds are part of the function definition. This removes the earlier *semantic equality of symbolic arctangent expressions* blocker for this finite experiment, but introduces quantization collisions by design. Such collisions are not automatically a weakness or a strength; their rate and exploitable structure must be measured. The map is many-to-one even before any cryptographic interpretation, and no hardness follows from fixed-point encoding.
+
 ## 5. Implemented attack baseline
 
 `enumerate_coordinate_path_endpoints` exhaustively enumerates a declared finite control alphabet at a fixed word length. `coordinate_path_preimages` returns all words matching the target's formal endpoint key.
@@ -127,8 +160,9 @@ Passing tests verify these selected implementation properties. They do not prove
 - The model is kinematic and prescribed-path; it does not derive a force-driven trajectory.
 - The translational one-form is abelian-valued. The rational SU(2) orientation lift is recorded as endpoint orientation, not coupled to translation by a new law.
 - The control alphabet and path distribution are not yet security parameters.
-- The endpoint exposes orientation, contact height and horizontal displacement; all are public leakage in any future problem.
+- The endpoint exposes quantized orientation, contact height and horizontal displacement; all are public leakage in any future problem.
+- The fixed-point map is a deterministic finite function, but quantization collisions must be measured and may make reconstruction easier.
 - Exhaustive reconstruction is only the first attack. Meet-in-the-middle, graph algorithms, symbolic identity reduction, optimization and quantum algorithms remain to be studied.
-- A cryptographic primitive remains blocked until a finite semantic equality model, security game, defensible hardness basis, classical/quantum attack analysis and independent cryptanalysis exist.
+- A finite endpoint equality model now exists for the declared bounded domain. A cryptographic primitive remains blocked until collision and reconstruction attacks, a security game, a defensible hardness basis, classical/quantum attack analysis and independent cryptanalysis are completed.
 
-**Conclusion:** Alpha now has a finite family of mechanically derived coordinate-edge paths and exact symbolic local endpoint integration. This is the next mathematical bridge from the no-slip equations to a finite reconstruction experiment. It is a research testbed, not encryption and not post-quantum cryptography.
+**Conclusion:** Alpha now has both an exact symbolic derivation layer and a canonical 128-bit fixed-point endpoint map on a bounded finite path domain. This closes the finite endpoint-equality specification gate for that domain. It does not establish one-wayness, hardness, encryption or post-quantum security.
