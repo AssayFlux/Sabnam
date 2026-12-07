@@ -17,6 +17,7 @@ The independent local rolling-connection oracle and all 271 tests / worked examp
 - [Stage 2 global contact and admissible path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) records the passed kinematic path model and its scope limits.
 - [Stage 3 information-survival audit](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md) records the exact local information factorization, equivalence relations, rank bound and public leakage inventory.
 - [Stage 4 parameterized finite-problem feasibility](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md) defines the current finite inversion relation, required scaling functions and fixed-alphabet DP upper bound; its candidate decision is NO-GO.
+- [Stage 4 parameterized finite-problem feasibility](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md) defines the current finite inversion relation, required scaling functions and fixed-alphabet DP upper bound; its candidate decision is NO-GO.
 - [Independent rolling-connection verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md) records the completed local derivation and regression oracle checks. External expert review remains open. The [equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) retains the scoped assumptions and remaining boundaries.
 
 ## Gate ledger
