@@ -220,7 +220,7 @@ This is a local kinematic research testbed. It excludes segment-contact transiti
 | src/sabnam/rigid_impact.py | Finite-contact frictionless impact LCP. |
 | src/sabnam/transport.py | SU(2) lifts, conjugation and inverse transport. |
 | src/sabnam/rolling_holonomy.py | Local point-contact translational one-form, curvature and rectangle holonomy. |
-| src/sabnam/rolling_path_words.py | Exact symbolic coordinate-edge integration, bounded fixed-point endpoint encoding and preimage search. |
+| src/sabnam/rolling_path_words.py | Exact symbolic coordinate-edge integration, bounded fixed-point endpoint encoding/decoding and preimage search. |
 | src/sabnam/algebra.py | Complex matrix algebra and Pauli coordinates. |
 | tests/ | Unit, property, regression and independent test-oracle checks. |
 | examples/ | Standalone reproducible mathematical and computational examples. |
