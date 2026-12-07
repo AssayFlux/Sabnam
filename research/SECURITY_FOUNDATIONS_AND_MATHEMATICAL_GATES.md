@@ -242,13 +242,11 @@ A failed or equivalent-to-known result is useful research and must be recorded r
 
 ## 8. Immediate next work
 
-1. Reproduce the oloid contact geometry and no-slip equations from Dirnböck–Stachel and Kuleshov et al.; document coordinate and contact conventions.
-2. Implement the geometry independently from the matrix transport.
-3. Validate the existing SU(2)/Pauli transport with tests for lift-sign independence, group composition, inverse transport, and invariant preservation.
-4. Investigate whether a geometrically derived co-moving term \(F\) adds anything not reducible to established connections, representations, rigid-body mechanics, or matrix flows.
-5. Only after a precise mathematical object exists, decide whether it induces a finite computational problem worth cryptographic study.
-
-**Current conclusion:** SABNAM has a coherent reference model and a worthwhile open research question. It does not yet have the mathematical basis for a security primitive. The correct next milestone is a verified mechanics-and-coupling model, followed by a separate finite hardness problem—not encryption code.
+1. Resolve semantic equality for the symbolic arctangent endpoint expressions, or specify a fixed-point output model with explicit rounding and collision analysis.
+2. Reproduce the local path integrals independently and extend the finite control family only within explicitly certified contact-mode charts.
+3. Analyse bounded path reconstruction, including exhaustive, meet-in-the-middle, algebraic and graph-based attacks.
+4. Determine whether any geometry-derived coupling to the internal matrix state is justified; do not introduce an arbitrary SU(2) connection.
+5. Define a security game and quantum adversary model only if a finite semantic problem survives classical attack.
 
 ## References
 
