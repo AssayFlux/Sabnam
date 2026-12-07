@@ -4,17 +4,17 @@
 **Repository:** `AssayFlux/Sabnam`  
 **Revision:** 2026-12-07  
 **Current cryptographic decision:** **NO-GO** for a primitive or post-quantum claim.  
-**Stage 1:** internal mathematical-opportunity assessment complete — negative.  
+**Stage 1:** reopened — corrected finite endpoint and attack revalidation pending.  
 **Stage 2:** blocked; no justified candidate.  
-**Stage 3:** prepare the current negative-cryptanalysis research for publication.
+**Stage 3:** on hold pending Stage 1 revalidation.
 
 ## Single active plan
 
 There are exactly **three remaining stages**, governed by [THREE_STAGE_REMAINING_PLAN.md](THREE_STAGE_REMAINING_PLAN.md):
 
-1. **Stage 1 — Mathematical Opportunity and Independent Review.** Completed as an internal negative opportunity audit. No naturally derived scalable cryptographic problem was identified in the examined SABNAM baseline. External specialist review remains open.
+1. **Stage 1 — Mathematical Opportunity and Independent Review.** Reopened after the finite endpoint orientation defect; corrected tests and attack reruns are pending. External specialist review remains open.
 2. **Stage 2 — Cryptographic Feasibility, Adversarial Testing and Go/No-Go.** Blocked because Stage 1 produced no candidate. Reopen only if a separate justified mathematical development supplies a precise scalable problem and defensible security assumptions.
-3. **Stage 3 — Final Research Validation and Publication.** The present path is a negative-cryptanalysis / mathematical research publication. A cryptographic primitive release is not authorized.
+3. **Stage 3 — Final Research Validation and Publication.** On hold until Stage 1 is revalidated. A cryptographic primitive release is not authorized.
 
 The current negative result is a valid research outcome. A future positive attempt must be a separate research effort after this result is frozen; it must not rewrite the current evidence.
 
@@ -24,12 +24,12 @@ The [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 
 - Standard SU(2) conjugation: reversible when its propagator is known; closed orientation loops return the conjugated matrix to its initial state.
 - Contact-axis winding: standard degree of a circle map; the published one-cycle branch has zero winding; other physical branch reachability remains open.
-- Local rolling holonomy: nonzero curvature and path dependence are mathematically supported, but gauge reduction exposes a compact signature and the current finite candidates admit demonstrated equivalent-preimage reconstruction.
+- Local rolling holonomy: nonzero curvature and path dependence are mathematically supported, but gauge reduction exposes a compact signature and the previous finite endpoint admitted demonstrated reconstruction, but its orientation encoding was mechanically inconsistent and those finite attack results are pending rerun.
 - A new SU(2) connection: not uniquely selected by oloid geometry/contact constraints alone; an additional constitutive or variational selection principle is required.
 - Larger state spaces/matrix algebras: established mathematical extensions, with no derived hardness scaling law.
 - Full hybrid contact mechanics: important open mechanics work, but not a defined cryptographic search relation.
 
-**Internal result:** NO-GO for candidate promotion to Stage 2. This is a bounded finding about the examined baseline, not a universal impossibility theorem. External specialist review of the derivations, topology/reachability and cryptanalysis remains outstanding.
+**Internal result:** pending; no candidate is promoted while corrected endpoint revalidation is open. This is a bounded finding about the examined baseline, not a universal impossibility theorem. External specialist review of the derivations, topology/reachability and cryptanalysis remains outstanding.
 
 ## Completed mathematical and cryptanalytic foundation
 
