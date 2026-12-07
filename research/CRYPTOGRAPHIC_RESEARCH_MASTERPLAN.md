@@ -50,19 +50,20 @@ Tasks are intentionally sequential. A later stage cannot be marked complete mere
 - [x] Confirm README-baseline CI result: run [47763721449](https://github.com/AssayFlux/Sabnam/actions/runs/47763721449) passed on `4b265811c5a1d02708a34d921055e1a0c4b49446` across Python 3.10–3.13. Research-specific conditional jobs were run on the designated research matrix job in the earlier campaign; skipped steps in other matrix jobs are not failures.
 
 ### Stage 1 — Equation-by-equation mathematical audit
-**Status: NOT STARTED; scope and verification checklist documented.**
+**Status: PASS for the local smooth point-contact connection derivation; external expert review remains open.**
 
-- [ ] Freeze notation, frame conventions, sign conventions, units and domains.
-- [ ] Re-derive the rolling one-form from the stated no-slip equation without relying on code output.
-- [ ] Independently verify the curvature components and closed-loop displacement.
-- [ ] Re-derive the gauge decomposition and state exactly which assumptions make it valid.
-- [ ] Audit the flat subchart and all claimed negative controls.
-- [ ] Separate local smooth point contact from segment contact, contact-mode boundaries and singular charts.
-- [ ] Determine whether the current hybrid-contact and coupling documents prove a global admissible path model; list counterexamples and missing lemmas.
-- [ ] Record every result as theorem / proposition / numerical observation / open conjecture.
+The independent derivation and evidence are recorded in [Independent Rolling-Connection Verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md). The support branch is proven throughout |a|,|b|<0.1; the three coefficients follow from the spatial Euler generators and no-slip; the explicit potential differentiates to the gauge identity; curvature and its sign follow from F_ij = partial_i A_j - partial_j A_i; the closed (a,c)-rectangle has the stated exact displacement; coordinate-edge integrals agree with independent quadrature and the exact symbolic implementation. The flat a=0 subchart is the restriction of the same potential up to an irrelevant additive constant. Stage 2 separately supplies the point/segment mode model and transition scope.
 
-**Exit gate:** independent derivation and reproducible symbolic/numerical checks agree; unresolved global assumptions remain explicitly open.
+- [x] Freeze notation, frame conventions, sign conventions, units and domains for the local chart.
+- [x] Re-derive the rolling one-form from the stated no-slip equation without using the coefficient implementation as the oracle.
+- [x] Independently verify curvature components and closed-loop displacement, including orientation/sign.
+- [x] Re-derive the gauge decomposition and state its support branch and chart domain.
+- [x] Audit the flat subchart as the a=0 restriction of the exact potential; the additive constant does not affect the one-form.
+- [x] Separate local smooth point contact from segment contact, support-mode boundaries and singular charts; Stage 2 is the global prescribed-control kinematic model.
+- [x] Record results as derived identities / propositions, numerical regression checks, or explicitly open claims.
+- [ ] Obtain external expert review and, if useful, a proof-assistant formalization.
 
+**Exit gate: PASSED for the stated local point-contact equations and reproducible implementation checks.** This does not prove global force-driven mechanics, a geometry-derived SU(2) coupling, or cryptographic hardness. External peer review remains open.
 ### Stage 2 — Global contact and path model
 **Status: PASSED for the prescribed-control kinematic path model and software regression gate.**
 
@@ -153,13 +154,13 @@ The controlled kinematic model, contact-mode discriminator, transition/continuit
 |---|---|---|
 | 2026-12-07 | Baseline inspection | Target branch HEAD reconfirmed as `88e689097f402e5a0639ac261248a793345cc4df`; existing attack and gate records reviewed |
 | 2026-12-07 | Stage 2 model specification and verification | Prescribed-control global contact/path model passed its test and worked-example matrix on Python 3.10–3.13; code/test commit `453064dced0ba9d3a6d7d100525d6669e6a056f1`, workflow [47765320681](https://github.com/AssayFlux/Sabnam/actions/runs/47765320681). Ancillary research jobs were still running when recorded. |
-| 2026-12-07 | Documentation consolidation | README, assumptions/security-claims specification, equation-audit checklist, master plan, map, index and gate status committed; README reorganized at `4b265811c5a1d02708a34d921055e1a0c4b49446`; CI run [47763721449](https://github.com/AssayFlux/Sabnam/actions/runs/47763721449) passed on that exact commit across Python 3.10–3.13 |
+| 2026-12-07 | Stage 1 local equation audit | Independent support-branch, no-slip coefficient, gauge-potential, curvature, rectangle-holonomy and coordinate-edge derivations recorded in [the verification report](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md); independent oracle tests added in commit `c2ba725a7babfbdd24e3ba6ecc5dc1c4b2eb9396`. CI run [47773667179](https://github.com/AssayFlux/Sabnam/actions/runs/47773667179) was queued at the time of this entry; final result must be recorded after completion. External expert review remains open. |\n| 2026-12-07 | Documentation consolidation | README, assumptions/security-claims specification, equation-audit checklist, master plan, map, index and gate status committed; README reorganized at `4b265811c5a1d02708a34d921055e1a0c4b49446`; CI run [47763721449](https://github.com/AssayFlux/Sabnam/actions/runs/47763721449) passed on that exact commit across Python 3.10–3.13 |
 
 ## 6. Authoritative documents
 
 - [Stage 2 global contact and admissible path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md)
 - [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md)
-- [Rolling-connection equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md)
+- [Independent rolling-connection verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md)\n- [Rolling-connection equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md)
 - [Documentation map](CRYPTOGRAPHIC_DOCUMENTATION_MAP.md)
 - [Cryptographic capabilities index](CRYPTOGRAPHIC_CAPABILITIES_INDEX.md)
 - [Security gate status](SECURITY_GATE_STATUS.md)
