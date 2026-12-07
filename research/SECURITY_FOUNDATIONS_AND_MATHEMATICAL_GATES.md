@@ -242,7 +242,7 @@ A failed or equivalent-to-known result is useful research and must be recorded r
 
 ## 8. Immediate next work
 
-1. Measure collision multiplicities and reconstruction complexity for the canonical fixed-point endpoint map, including quantization-induced collisions.
+1. Extend the six-control mixed-axis census (6, 22 and 46 distinct endpoints from 6, 36 and 216 words at lengths 1–3) to larger alphabets and word lengths; identify path-reduction normal forms and reconstruction attacks.
 2. Reproduce the local path integrals independently and extend the finite control family only within explicitly certified contact-mode charts.
 3. Analyse bounded path reconstruction, including exhaustive, meet-in-the-middle, algebraic and graph-based attacks.
 4. Determine whether any geometry-derived coupling to the internal matrix state is justified; do not introduce an arbitrary SU(2) connection.
