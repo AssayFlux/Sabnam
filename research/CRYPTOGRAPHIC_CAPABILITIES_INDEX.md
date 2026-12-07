@@ -78,7 +78,7 @@ A restricted reconstruction solver is implemented in `src/sabnam/rolling_path_re
 
 ## Step 7 longer-path reconstruction scaling
 
-The reconstruction scaling driver `benchmarks/rolling_path_preimage_reconstruction.py` checks all distinct length-four endpoints and deterministic samples at lengths five through eight. It records same-length witness reconstruction, DP layer sizes and exact finite-endpoint verification, with a 500,000-state cap. The protocol and interpretation are documented in [STEP_7_RECONSTRUCTION_SCALING.md](STEP_7_RECONSTRUCTION_SCALING.md). Exact-head results are pending.
+The reconstruction scaling driver `benchmarks/rolling_path_preimage_reconstruction.py` checks all distinct length-four endpoints and deterministic samples at lengths five through eight. It records same-length witness reconstruction, DP layer sizes and exact finite-endpoint verification, with a 500,000-state cap. The protocol and interpretation are documented in [STEP_7_RECONSTRUCTION_SCALING.md](STEP_7_RECONSTRUCTION_SCALING.md). Exact-head CI run [47755867679](https://github.com/AssayFlux/Sabnam/actions/runs/47755867679) passed. All 70 distinct length-four endpoints and all 18 deterministic samples at lengths five through eight were reconstructed and verified exactly (88/88 total), with no state-cap events.
 
 ## Decision
 
