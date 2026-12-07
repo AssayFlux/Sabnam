@@ -136,7 +136,7 @@ The documented gauge representation is:
 \end{pmatrix} da.
 \]
 
-These statements are restricted to their stated chart, support-point branch, sign convention and assumptions. They show local path dependence; they do not prove cryptographic hardness. The independent derivation is now recorded in [the local equation verification report](research/INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md). It confirms the support branch, three coefficients, gauge potential, curvature sign and closed-loop displacement for the declared local chart. External expert review remains open.
+These statements are restricted to their stated chart, support-point branch, sign convention and assumptions. They show local path dependence; they do not prove cryptographic hardness. The independent derivation is now recorded in [the local equation verification report](research/INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md). It confirms the support branch, three coefficients, gauge potential, curvature sign, closed-loop displacement and coordinate-edge integrals for the declared local chart. Its independent regression oracle passed all 271 tests and worked examples on Python 3.10–3.13 in [CI run 47773865782](https://github.com/AssayFlux/Sabnam/actions/runs/47773865782). External expert review remains open.
 
 ### 4.2 Internal matrix transport
 
