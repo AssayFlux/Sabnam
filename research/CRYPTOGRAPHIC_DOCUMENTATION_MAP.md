@@ -71,3 +71,10 @@ The eight-gate completion dossier is historical and relates to a different mecha
 ## Repository cleanup decision
 
 No unique mathematical derivation, attack report, test, figure source, historical source snapshot or provenance record is designated for deletion. Removing these would erase auditability. Active roadmap navigation is consolidated into one three-stage plan, one master-plan summary, one security status, one candidate audit and this map. Avoid creating further overlapping indexes.
+
+
+## New exploratory hybrid result
+
+[Hybrid segment-stratum orbit and geometric-phase audit](HYBRID_SEGMENT_STRATUM_ORBIT_AUDIT.md) records the exact tie-curve parameterization, segment vector field, quartic speed identity, equal-area argument, and SU(2) central sign. The pure-Python full-pose and spinor benchmarks are in `benchmarks/hybrid_segment_orbit_holonomy.py` and `benchmarks/hybrid_segment_spinor_holonomy.py`; regression tests are in `tests/test_hybrid_segment_stratum.py`.
+
+This is mechanics/topology evidence, not a cryptographic candidate. It does not alter the Stage 1 NO-GO for the existing finite point-contact map or unblock Stage 2.
