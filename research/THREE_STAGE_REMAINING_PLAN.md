@@ -105,7 +105,7 @@ Stage 3 is not being started yet. The corrected endpoint is a positive mathemati
 
 | Remaining stage | Status | Outcome / dependency |
 |---|---|---|
-| Stage 1 — Mathematical Opportunity and Independent Review | **REOPENED** | Corrected endpoint and attack revalidation pending; external review open |
+| Stage 1 — Mathematical Opportunity and Independent Review | **COMPLETE — internal NO-GO** | Corrected endpoint and attack campaign passed; external review open |
 | Stage 2 — Cryptographic Feasibility and Go/No-Go | **BLOCKED** | No Stage 1 candidate to formalize or attack |
 | Stage 3 — Final Research Validation and Publication | **ON HOLD** | Await next research direction or negative-publication decision; primitive publication is not authorized |
 
