@@ -46,7 +46,7 @@ The maintained development branch is `Alpha`; the Zenodo deposit source is the s
 
 ## Alpha cryptography research update — 2026-12-07
 
-Alpha now contains a bounded finite rolling-path endpoint experiment with a canonical 168-byte encoding, a rational approximation-error guard, and exhaustive small-instance attack tooling. The initial six-control mixed-axis census produced 6, 22 and 46 distinct endpoints from 6, 36 and 216 words at lengths 1–3. This is preliminary negative cryptanalysis, not a security result. No cryptographic primitive, hardness reduction or post-quantum security is established.
+Alpha now contains a bounded finite rolling-path endpoint experiment with a canonical 168-byte encoding, a rational approximation-error guard, and exhaustive small-instance attack tooling. The six-control mixed-axis census produced 6, 22 and 46 distinct endpoints from 6, 36 and 216 words at lengths 1–3; adjacent-axis reduction leaves 6, 30 and 126 normal forms. The 234-test Python 3.10–3.13 CI matrix passed on the research snapshot. This is preliminary negative cryptanalysis, not a security result. No cryptographic primitive, hardness reduction or post-quantum security is established.
 
 - [Finite rolling-path encoding specification](../research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md)
 - [Finite endpoint attack report](../research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md)
