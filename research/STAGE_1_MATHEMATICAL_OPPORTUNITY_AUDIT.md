@@ -218,4 +218,5 @@ If a later positive candidate is explored, preserve this corrected Stage 1 asses
 - [Independent rolling-connection verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md)
 - [Stage 3 — Information surviving gauge reduction](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md)
 - [Stage 4 — Parameterized finite-problem feasibility](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md)
+- [Orientation endpoint correction and revalidation](ORIENTATION_ENDPOINT_CORRECTION_AND_REVALIDATION.md)
 - [Stage 5 — Adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md)
