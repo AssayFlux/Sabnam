@@ -203,7 +203,7 @@ This is a local kinematic research testbed. It excludes segment-contact transiti
 | Compliant contact | Finite-site penalty/damping normal force and regularized sliding friction | Regularized ODE; not exact set-valued rigid Coulomb contact. |
 | Rigid impact | Finite-contact frictionless Newton-restitution LCP | Instantaneous impact; not persistent frictional contact. |
 | Matrix transport | Pauli algebra, SU(2) lifts, conjugation and inverse transport | Standard SU(2)/SO(3) action. |
-| Local rolling path experiment | Exact symbolic coordinate-edge integration and finite endpoint enumeration; local chart only. |
+| Local rolling path experiment | Exact symbolic coordinate-edge integration plus a bounded 128-bit fixed-point endpoint map; local chart only. |
 | Numerical integration | RK4, adaptive step-doubling and refinement diagnostics | Numerical error depends on smoothness, conditioning and selected tolerances. |
 
 ## 5. Repository map
@@ -218,13 +218,13 @@ This is a local kinematic research testbed. It excludes segment-contact transiti
 | src/sabnam/rigid_impact.py | Finite-contact frictionless impact LCP. |
 | src/sabnam/transport.py | SU(2) lifts, conjugation and inverse transport. |
 | src/sabnam/rolling_holonomy.py | Local point-contact translational one-form, curvature and rectangle holonomy. |
-| src/sabnam/rolling_path_words.py | Exact symbolic finite coordinate-edge path integration and bounded endpoint search. |
+| src/sabnam/rolling_path_words.py | Exact symbolic coordinate-edge integration, bounded fixed-point endpoint encoding and preimage search. |
 | src/sabnam/algebra.py | Complex matrix algebra and Pauli coordinates. |
 | tests/ | Unit, property, regression and independent test-oracle checks. |
 | examples/ | Standalone reproducible mathematical and computational examples. |
 | benchmarks/ | Deterministic benchmark harness and benchmark manifest. |
 | research/ | Mathematical reference, proof audit, novelty audit, numerical assessments and cryptography research gates. |
-| research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md | Finite symbolic path definition, exact edge integrals and equality limitations. |
+| research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md | Exact edge integrals, finite fixed-point endpoint definition and approximation bounds. |
 | docs/ | Research architecture, diagrams and project documentation. |
 | paper/ | Manuscript draft, bibliography, figure catalog and figure-generation source. |
 | paper/figures/generated/ | Committed generated SVG research figures. |
@@ -317,7 +317,7 @@ For the full environment, CI and traceability protocol, see [Computational Repro
 | Literature and novelty assessment | Preliminary targeted audit; not exhaustive and not independent. |
 | Original mathematical novelty | Not established; no generally new theorem has passed independent review. |
 | General rigid Coulomb hybrid solver | Not implemented. |
-| Cryptographic primitive / hardness proof | Not established. |
+| Finite mechanics-derived endpoint map | Implemented on a bounded domain with exact integer equality and a documented approximation bound. |\n| Fixed-point endpoint collision / reconstruction analysis | Initial bounded preimage tests implemented; systematic collision and scaling study remains open. |\n| Cryptographic primitive / hardness proof | Not established. |
 | Post-quantum security | Not established. |
 | Physical specimen validation | Explicitly out of scope. |
 | Git release tag | The existing `v0.1.0` tag points to the pre-audit publication snapshot and must be deleted/recreated by the owner only after final publication-head CI passes; it must not tag `Alpha`. |
