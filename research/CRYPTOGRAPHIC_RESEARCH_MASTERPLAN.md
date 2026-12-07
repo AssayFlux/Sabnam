@@ -27,7 +27,7 @@ The [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 - Local rolling holonomy: nonzero curvature and path dependence are mathematically supported, but gauge reduction exposes a compact signature and the corrected finite endpoint still admits demonstrated equivalent-preimage reconstruction on the tested families.
 - A new SU(2) connection: not uniquely selected by oloid geometry/contact constraints alone; an additional constitutive or variational selection principle is required.
 - Larger state spaces/matrix algebras: established mathematical extensions, with no derived hardness scaling law.
-- Full hybrid contact mechanics: a closed segment-stratum orbit, elliptic period, SU(2) geometric phase and translational holonomy scaling are now derived for one constrained stratum; the translation vector's closed form and the broader hybrid path classification remain open. The result is not a cryptographic search relation.
+- Full hybrid contact mechanics: a closed segment-stratum orbit, elliptic period, SU(2) geometric phase and translational holonomy scaling are now derived for one constrained stratum; the translation vector has an exact elementary closed form and local point/segment switching geometry is now derived; global multi-switch classification remains open. The result is not a cryptographic search relation.
 
 **Internal result:** NO-GO for candidate promotion after corrected endpoint revalidation. No candidate is promoted to Stage 2. This is a bounded finding about the examined baseline, not a universal impossibility theorem. External specialist review of the derivations, topology/reachability and cryptanalysis remains outstanding.
 
