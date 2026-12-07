@@ -11,6 +11,11 @@ The target branch HEAD at the documentation baseline is `72a03a1d7c6543ee8798fe7
 
 This is implementation and reproducibility evidence only. It does not pass G1–G6 and does not change the NO-GO decision.
 
+## Controlling assumptions and verification records
+
+- [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) is the current statement of mathematical scope, threat-model requirements and allowed/prohibited claims.
+- [Rolling-connection equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) records the equations to be checked. Its independent symbolic rerun is still pending; do not treat the checklist as a completed proof.
+
 ## Gate ledger
 
 | Gate | Requirement | Evidence so far | Status |

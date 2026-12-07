@@ -31,14 +31,47 @@
 
 **Status: RESEARCH ONLY — NO-GO for a cryptographic primitive.**
 
-This branch is an experimental mathematical and cryptanalytic research snapshot, **not an encryption system, KEM, signature scheme or post-quantum cryptographic implementation**. The current fixed finite rolling-path candidates have successful equivalent-preimage reconstruction attacks. The local rolling connection demonstrates path-dependent holonomy under its stated smooth point-contact assumptions, but that is not a hardness assumption. SU(2) conjugation is efficiently reversible when its propagator is known.
+This branch is a mathematical and cryptanalytic research snapshot. It is not an encryption system, KEM, signature scheme or post-quantum cryptographic implementation. The tested fixed finite rolling-path candidates admit equivalent-preimage reconstruction. The local rolling connection reports path-dependent holonomy under its smooth point-contact assumptions; that is not a hardness assumption. SU(2) conjugation is reversible when its propagator is known.
 
-- **Start here:** [Cryptographic research master plan](research/CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md)
-- **Documentation map:** [research document navigation](research/CRYPTOGRAPHIC_DOCUMENTATION_MAP.md)
-- **Current security gates:** [SECURITY_GATE_STATUS.md](research/SECURITY_GATE_STATUS.md)
-- **Evidence index:** [CRYPTOGRAPHIC_CAPABILITIES_INDEX.md](research/CRYPTOGRAPHIC_CAPABILITIES_INDEX.md)
+### Start here
 
-The latest recorded exact-head CI run is [47756959880](https://github.com/AssayFlux/Sabnam/actions/runs/47756959880). Its software tests and configured research benchmarks passed; this does **not** establish mathematical correctness, preimage resistance, a security reduction or quantum resistance. The next work is an equation-by-equation audit and a complete contact-mode model, not a cosmetic change to the formula.
+1. [Cryptographic research master plan](research/CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) — ordered work, dependencies, exit gates and execution log.
+2. [Mathematical assumptions and security claims](research/CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) — definitions, assumptions, known weaknesses, permitted claims and threat-model requirements.
+3. [Security gate status](research/SECURITY_GATE_STATUS.md) — current GO/NO-GO decision and evidence.
+4. [Cryptographic documentation map](research/CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) — canonical documents, code, tests, figures and preserved history.
+5. [Rolling-connection equation audit](research/ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) — equations and the independent-verification checklist.
+6. [Capabilities index](research/CRYPTOGRAPHIC_CAPABILITIES_INDEX.md) — claim-to-evidence navigation.
+7. [Branch guide](docs/CRYPTOGRAPHIC_CAPABILITIES_BRANCH_GUIDE.md) — scope and branch boundaries.
+
+### Current situation at a glance
+
+| Area | Current state |
+|---|---|
+| Oloid geometry / SE(3) / contact mechanics | Mathematical and computational research exists; global hybrid closure remains open |
+| Local rolling connection | Local point-contact chart and path-dependent curvature are documented |
+| Gauge reduction | A compact local signature is documented and exploited by reconstruction attacks |
+| SU(2) transport | Known-propagator conjugation is reversible |
+| Fixed finite rolling-path candidates | Equivalent-preimage reconstruction attacks succeed on tested cases |
+| Parameterized hard problem | Not yet defined |
+| Classical security | Not established |
+| Quantum / post-quantum security | Not established |
+| Cryptographic primitive | Not ready; NO-GO |
+| Research-software publication | May be prepared with accurate negative results and limitations |
+
+### What is already in this branch
+
+- Original mathematical reference and mechanics derivations.
+- Finite rolling-path encoding and implementation.
+- Attack baselines and the eight-step reconstruction campaign.
+- Security gate assessments, proof/claim registers and reproducibility records.
+- Cryptography SVG diagrams, manuscript figures and Zenodo metadata/checklists.
+- Source snapshots and manifests preserving Alpha and Mathematics Foundation provenance.
+
+### What happens next
+
+The immediate work is documentation and mathematical-model closure, not inventing a replacement formula. First freeze the current equations and assumptions; then complete the point/segment hybrid contact model; characterize what information survives gauge reduction; only then define a parameterized problem and run new classical and candidate-specific quantum attacks. A primitive design remains blocked until a defensible hard problem and independent review exist.
+
+**Integrity note:** old attack reports, mathematical derivations, test logs and source snapshots are retained as evidence. They are not deleted merely because a newer summary exists. Tests and CI validate only the software paths actually exercised; they do not prove cryptographic security.
 
 ## 1. Project at a glance
 

@@ -3,7 +3,7 @@
 **Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Repository:** `AssayFlux/Sabnam`  
 **Plan revision:** 2026-12-07  
-**Baseline HEAD:** `72a03a1d7c6543ee8798fe740d462a4c38024c01`  
+**Documentation baseline HEAD:** `88e689097f402e5a0639ac261248a793345cc4df`  
 **Execution policy:** this branch only; no pull request, merge, branch creation, or edits to Alpha / Mathematics Foundation.
 
 ## 1. Current decision
@@ -36,7 +36,7 @@ The current results justify continuing mathematical investigation, not relabelli
 Tasks are intentionally sequential. A later stage cannot be marked complete merely because its document exists.
 
 ### Stage 0 — Branch governance and documentation consolidation
-**Status: IN PROGRESS in this commit; target: complete after exact-head verification.**
+**Status: IN PROGRESS — final README and assumptions package being committed.**
 
 - [x] Reconfirm the target branch and baseline commit.
 - [x] Preserve the no-other-branch / no-new-branch / no-PR boundary.
@@ -44,10 +44,13 @@ Tasks are intentionally sequential. A later stage cannot be marked complete mere
 - [x] Establish one master plan and one documentation map.
 - [x] Make README, index, branch guide and security gate status point to the same current plan.
 - [x] Verify the updated documents and confirm the push triggered branch CI.
-- [ ] Confirm final CI result for the documentation commit.
+- [x] Create a single mathematical assumptions and security-claims specification.
+- [x] Add an explicit equation-audit scope and verification checklist without overstating completion.
+- [x] Expand README into the branch's complete research-status and navigation entry point.
+- [ ] Confirm final CI result for this documentation package.
 
 ### Stage 1 — Equation-by-equation mathematical audit
-**Status: NOT STARTED.**
+**Status: NOT STARTED; scope and verification checklist documented.**
 
 - [ ] Freeze notation, frame conventions, sign conventions, units and domains.
 - [ ] Re-derive the rolling one-form from the stated no-slip equation without relying on code output.
@@ -145,11 +148,13 @@ Tasks are intentionally sequential. A later stage cannot be marked complete mere
 
 | Date | Stage | Result |
 |---|---|---|
-| 2026-12-07 | Baseline inspection | Target branch HEAD confirmed as `72a03a1d7c6543ee8798fe740d462a4c38024c01`; existing attack and gate records reviewed |
-| 2026-12-07 | Documentation consolidation | Master plan, document map and four navigation/status documents committed; branch CI triggered (run 47762486732 pending at plan update) |
+| 2026-12-07 | Baseline inspection | Target branch HEAD reconfirmed as `88e689097f402e5a0639ac261248a793345cc4df`; existing attack and gate records reviewed |
+| 2026-12-07 | Documentation consolidation | Master plan and document map committed; final README, assumptions specification and verification checklist are included in the current documentation pass |
 
 ## 6. Authoritative documents
 
+- [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md)
+- [Rolling-connection equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md)
 - [Documentation map](CRYPTOGRAPHIC_DOCUMENTATION_MAP.md)
 - [Cryptographic capabilities index](CRYPTOGRAPHIC_CAPABILITIES_INDEX.md)
 - [Security gate status](SECURITY_GATE_STATUS.md)

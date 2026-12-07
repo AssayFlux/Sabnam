@@ -6,6 +6,9 @@
 
 ## Read these first
 
+| 0 | [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) | Controlling statement of assumptions, known weaknesses and prohibited security claims |
+| 0.5 | [Rolling-connection equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) | Equation scope and explicit verification checklist |
+
 | Order | Document | Purpose |
 |---:|---|---|
 | 1 | [Master plan](CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) | Ordered work, exit gates and execution log |

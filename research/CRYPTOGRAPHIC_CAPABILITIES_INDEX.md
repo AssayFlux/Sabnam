@@ -1,3 +1,5 @@
+**Current research specification:** [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md). The local equation verification checklist is [here](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md); it is pending independent symbolic rerun.
+
 > **Current authority (2026-12-07):** [Master plan](CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) · [Documentation map](CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) · [Security gate status](SECURITY_GATE_STATUS.md). Overall decision: **NO-GO for a cryptographic primitive or post-quantum claim**. The current fixed finite candidates are defeated by equivalent-preimage reconstruction; the broader mechanics-derived research question remains open.
 
 # Cryptographic Capabilities Research Index
