@@ -46,6 +46,7 @@ The sole active plan is [THREE_STAGE_REMAINING_PLAN.md](THREE_STAGE_REMAINING_PL
 ## 4. Evidence anchors
 
 - [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md) — six candidate directions and the internal negative decision.
+- [Orientation endpoint correction and revalidation](ORIENTATION_ENDPOINT_CORRECTION_AND_REVALIDATION.md) — corrected exact SO(3) endpoint and successful exact-head attack reruns.
 - [Three-stage remaining plan](THREE_STAGE_REMAINING_PLAN.md) — current dependencies and publication tracks.
 - [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) — claim boundaries.
 - [Stage 2 global contact/path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) — prescribed-control kinematic model and limitations.
