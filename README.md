@@ -86,6 +86,9 @@ flowchart TD
     I --> J["Orientation path"]
     J --> K["SU(2) lift U(t)"]
     K --> L["Matrix state X(t)=U X₀ U†"]
+    J --> P["No-slip translational one-form A"]
+    P --> Q["Horizontal path integral / holonomy"]
+    Q --> R["Finite symbolic coordinate-edge paths (local chart)"]
     G --> M["Closed contact-axis loop"]
     M --> N["Winding / degree, when defined"]
 ~~~
