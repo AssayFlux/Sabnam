@@ -63,7 +63,7 @@ def main() -> None:
     print(json.dumps({
         "experiment": "finite_rolling_path_endpoint_collision_census",
         "fraction_bits": 128,
-        "canonical_endpoint_bytes": 168,
+        "canonical_endpoint_bytes": 288,
         "alphabet": [
             [axis, [parameter.numerator, parameter.denominator]]
             for axis, parameter in alphabet
