@@ -161,6 +161,42 @@ The implementation src/sabnam/rolling_holonomy.py includes this exact encoding f
 
 This creates a finite, exact test object, but also exposes an immediate weakness: when all blocks are closed orientation loops based at the same orientation, each block is a pure translation. Their composition is vector addition in the abelian group R^2 (or Q^2 under this encoding). Such a restricted endpoint map is not a plausible standalone cryptographic foundation; it is a negative control that the attack programme should break easily.
 
+
+### 4.3 Exact finite coordinate-edge paths
+
+The local one-form can be integrated along any edge on which exactly one Euler coordinate changes. Encode each coordinate by a rational half-angle token t=tan(theta/2), so sin(theta) and cos(theta) are rational while theta=2 arctan(t) is retained symbolically.
+
+For an a-edge from a_0 to a_1 at fixed b,c, write Delta a=a_1-a_0, Delta s_a=sin(a_1)-sin(a_0), and Delta c_a=cos(a_1)-cos(a_0). Direct integration gives
+\\[
+\\begin{aligned}
+\\Delta x_a&=\\sin c\\left(\\Delta a+\\tfrac12\\Delta c_a\\right)
+-\\tfrac12\\sin b\\cos c\\,\\Delta s_a,\\\\
+\\Delta y_a&=-\\cos c\\left(\\Delta a+\\tfrac12\\Delta c_a\\right)
+-\\tfrac12\\sin b\\sin c\\,\\Delta s_a.
+\\end{aligned}
+\\]
+For a b-edge,
+\\[
+\\Delta p_b=\\tfrac12(2-\\sin a)(\\sin b_1-\\sin b_0)
+(\\cos c,\\sin c).
+\\]
+For a c-edge,
+\\[
+\\begin{aligned}
+\\Delta x_c&=\\sin b(\\tfrac12\\sin a-1)(-\\Delta c_c)
++\\tfrac12\\cos a\\,\\Delta s_c,\\\\
+\\Delta y_c&=\\sin b(1-\\tfrac12\\sin a)\\Delta s_c
+-\\tfrac12\\cos a\\,\\Delta c_c.
+\\end{aligned}
+\\]
+All trigonometric endpoint values are rational for rational half-angle tokens. The a-edge also contains the exact formal angle difference 2 arctan(t_1)-2 arctan(t_0). Thus a finite path has a horizontal displacement represented by rational constants plus rational linear combinations of named arctangent terms.
+
+The implementation in src/sabnam/rolling_path_words.py composes these edges, computes the exact rational quaternion for R_z(c)R_y(b)R_x(a), and records the unit-radius contact height p_z=cos(b)(1-sin(a)/2). Its deterministic endpoint encoding contains orientation, horizontal displacement and contact height.
+
+**Equality caveat:** the symbolic format combines repeated identical arctangent tokens, but does not prove that two different token expressions cannot denote the same real number. Its formal-key collision search can therefore miss semantic collisions. A future finite-bit problem must supply either a proved canonical equality representation or a stated fixed-point quantization and its error/collision analysis.
+
+This is a finite local path family, not a global rolling solver. It excludes segment-contact modes, mode transitions and any coupling to the internal matrix state. The full specification is research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md; tests are in tests/test_rolling_path_words.py.
+
 ## 5. Segment contact is a constrained mode
 
 When the support face is a segment with body endpoints b_0 and b_1, no-slip at both endpoints requires
