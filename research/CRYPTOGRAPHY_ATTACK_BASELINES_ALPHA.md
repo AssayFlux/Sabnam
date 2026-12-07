@@ -86,7 +86,7 @@ The full derivation, encoding and caveat are in research/FINITE_ROLLING_PATH_ENC
 
 **Interpretation:** the bounded fixed-point model now has a complete integer equality relation. It is a finite computational problem, but not yet a cryptographic candidate: collision structure, efficient reconstruction, average-case distributions and quantum attacks remain open.
 
-## 4.1 Canonical fixed-point rolling endpoint attack target
+## 4.3 Canonical fixed-point rolling endpoint attack target
 
 The finite path module now exposes `finite_path_endpoint` and `finite_coordinate_path_preimages`. The endpoint consists of seven signed integers on the (2^{-128}) grid: four orientation components, two horizontal translation components and contact height. Its canonical encoding is exactly 168 bytes: seven signed 192-bit two's-complement integers in big-endian order; overflow is rejected. The input domain is bounded to 64 controls and rational half-angle tokens with at most 16-bit numerator and denominator, each strictly inside ((-1/100,1/100)).
 
@@ -104,7 +104,7 @@ The current code supplies only bounded exhaustive enumeration for this fixed-poi
 
 The implementation also exposes `reduce_consecutive_same_axis_controls`, which removes intermediate waypoints from consecutive edges on the same Euler axis. The equality is exact because the one-form restricted to that coordinate line is integrated additively with the other coordinates fixed. A regression test verifies that a mixed-axis word and its reduced form have identical formal symbolic endpoints. This provides an explicit path-reduction rule for the attacker's normal-form search.
 
-## 4.2 First exact structural collision: one-coordinate path family
+## 4.4 First exact structural collision: one-coordinate path family
 
 For start state (0,0,0), alphabet S={(a,+t),(a,-t)} with t=1/5000 and word length two, the four-word search space has exactly two distinct endpoint tuples, each with multiplicity two. In particular, ((a,+t),(a,+t)) and ((a,-t),(a,+t)) have identical exact symbolic endpoints: the path remains on one Euler coordinate with b,c fixed, so the one-form restricted to da is a one-dimensional exact differential and its integral depends only on the initial and final a values. Their fixed-point endpoints therefore agree before quantization.
 
