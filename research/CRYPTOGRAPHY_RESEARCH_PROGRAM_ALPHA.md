@@ -108,9 +108,9 @@ The exact mathematical core is src/sabnam/crypto_research.py. The classical atta
 |---|---|---|
 | R0 — Mathematical inventory | Existing objects and conventions mapped | Initial map recorded |
 | R1 — Exact finite encoding | Canonical finite alphabet and exact group operation | Prototype added |
-| R2 — Correctness | Unit norm, closure, inverse, composition, deterministic encoding tests | Full Alpha CI passed on Python 3.10–3.13, including quaternion, rational-holonomy, and attack tests |
+| R2 — Correctness | Unit norm, closure, inverse, composition, deterministic encoding tests | Full Alpha CI passed on Python 3.10–3.13; the rational quaternion benchmark also executed successfully on Python 3.12 |
 | R3 — Structural attack | Subgroup, order, normal-form, collision analysis | Three illustrative generators proved infinite-order; no positive-word collisions through length 8; full subgroup/normal-form analysis pending |
-| R4 — Classical attack | Exhaustive, meet-in-the-middle, algebraic and optimization baselines | Exact exhaustive/MITM and two-generator translation inversion attacks implemented and tested; scaling study pending |
+| R4 — Classical attack | Exhaustive, meet-in-the-middle, algebraic and optimization baselines | Exact exhaustive/MITM and two-generator translation inversion attacks implemented and tested; short-word experiment and benchmark run in CI; larger scaling study pending |
 | R5 — Quantum analysis | Quantum search and applicable hidden-structure algorithms | Not started |
 | R6 — Primitive design | Select primitive and formal security game after R0–R5 | Blocked |
 | R7 — Independent review | External cryptanalysis and implementation review | Not started |
