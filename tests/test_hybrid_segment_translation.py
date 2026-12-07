@@ -15,9 +15,11 @@ def _simpson(f, a, b, n=20000):
 
 
 def _period_from_quartic():
+    # Substitute y = sin(theta)/2 before quadrature to remove endpoint
+    # square-root singularities in the original y-integral.
     return 4*_simpson(
-        lambda y: 1/math.sqrt(2-7*y*y-4*y**4),
-        -0.5, 0.5,
+        lambda theta: 1/math.sqrt(8+math.sin(theta)**2),
+        -math.pi/2, math.pi/2,
     )
 
 
