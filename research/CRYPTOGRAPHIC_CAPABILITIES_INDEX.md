@@ -1,6 +1,6 @@
 # SABNAM Cryptographic Capabilities Research Index
 
-> **Current decision:** NO-GO for a cryptographic primitive or post-quantum claim. The current finite candidates are reconstructible on the documented attack sets. This branch remains mathematical and cryptanalytic research, not a cryptosystem.
+> **Current decision:** Stage 1 found no justified cryptographic candidate in the examined baseline. Stage 2 is blocked. Stage 3 is preparing a negative-cryptanalysis / mathematical research publication. No secure primitive or post-quantum claim is established.
 
 **Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **SABNAM expansion:** Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
@@ -8,12 +8,12 @@
 
 ## Current authority
 
-1. [Three-stage remaining plan](THREE_STAGE_REMAINING_PLAN.md) — sole forward roadmap.
-2. [Security gate status](SECURITY_GATE_STATUS.md) — current decision and evidence ledger.
-3. [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) — controlling scope and claim wording.
-4. [Cryptographic documentation map](CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) — complete evidence navigation.
-5. [Cryptographic research master plan](CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) — completed foundation summary.
-6. [Stage 5 adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) — negative assessment of tested finite candidates.
+1. [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md) — candidate-by-candidate decision.
+2. [Three-stage remaining plan](THREE_STAGE_REMAINING_PLAN.md) — sole forward roadmap.
+3. [Security gate status](SECURITY_GATE_STATUS.md) — current decision and evidence ledger.
+4. [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) — controlling claim wording.
+5. [Cryptographic documentation map](CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) — complete evidence navigation.
+6. [Stage 5 adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) — finite attack assessment.
 
 ## Mathematical foundations
 
@@ -24,19 +24,20 @@
 | Mechanics and dynamics | `SABNAM_M1_M5_MATHEMATICAL_RESOLUTION.md`, `SABNAM_OLOID_REDUCED_LAGRANGIAN.md`, `src/sabnam/dynamics.py` |
 | Internal matrix transport | `MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md`, `src/sabnam/algebra.py`, `src/sabnam/transport.py` |
 | Local rolling connection | `INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md`, `src/sabnam/rolling_holonomy.py` |
-| Topology | Contact-axis winding/degree for the stated nondegenerate closed-loop domain; descriptor only, not a secret or hardness assumption |
+| Contact-axis winding | `SABNAM_CONTACT_REDUCED_THEORY.md`, `src/sabnam/rolling.py`; standard degree descriptor, published branch has zero winding |
 
-## Cryptographic findings
+## Stage 1 candidate findings
 
-### Reversible transport
+- **SU(2) conjugation:** explicit inverse when the propagator is known; closed orientation loops have trivial conjugation holonomy.
+- **Contact-axis winding:** standard degree of (S^1\to S^1), not a secret or hardness assumption; published one-cycle branch has zero winding.
+- **Local rolling holonomy:** genuine local path dependence, but the declared gauge-reduced signature and finite reconstruction attacks defeat the current finite candidate.
+- **New SU(2) connection:** geometry/contact constraints alone do not uniquely select a connection.
+- **Larger matrix/state spaces:** no mechanics-derived hardness scaling law is established.
+- **Full hybrid contact dynamics:** global well-posedness remains open; it is not a defined cryptographic search problem.
 
-For (U\in SU(2)), (X_1=UX_0U^\dagger) implies (X_0=U^\dagger X_1U). If (U) is known, this is efficiently reversible and is not one-way under that information model.
+Full reasoning and scope: [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md).
 
-### Local path dependence
-
-The documented smooth point-contact chart has nonzero local curvature (F_{ac}=(-\cos c,-\sin c)^T). This establishes local translational holonomy under the stated assumptions. It does not establish computational hardness, secrecy or a cryptographic primitive.
-
-### Finite endpoint and attack evidence
+## Finite endpoint and attack evidence
 
 The finite rolling-path experiment is a bounded approximate computational encoding, not exact-real mechanics equality. The six-control exhaustive census reports:
 - length 1: 6 words, 6 distinct endpoints;
@@ -46,19 +47,18 @@ The finite rolling-path experiment is a bounded approximate computational encodi
 
 Gauge-signature reconstruction recovered all 70 distinct length-four endpoints and 88/88 reported longer-path deterministic targets. Generic fixed-alphabet DP recovered the documented 12-control length-five and 18-control length-four targets. See the [Stage 5 adversarial cryptanalysis report](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) and [Stage 4 feasibility report](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md).
 
-These are bounded, specified attack results. They defeat preimage-resistance claims for the tested finite candidates. They do not prove every future SABNAM-derived family insecure.
+These bounded results defeat preimage-resistance claims for the tested finite candidates. They do not prove every future SABNAM-derived family insecure.
 
 ## Completed foundation records
 
 The former Stages 1–5 are closed evidence records, not remaining roadmap stages:
-
 - [Local independent equation verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md)
-- [Stage 2 — global contact/path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md)
-- [Stage 3 — information surviving gauge reduction](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md)
-- [Stage 4 — parameterized finite-problem feasibility](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md)
-- [Stage 5 — adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md)
+- [Former Stage 2 — global contact/path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md)
+- [Former Stage 3 — information surviving gauge reduction](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md)
+- [Former Stage 4 — parameterized finite-problem feasibility](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md)
+- [Former Stage 5 — adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md)
 
-## Required conditions before any primitive
+## Required conditions before any future primitive
 
 A future candidate must define an exact public interface, any legitimate secret witness, a sampling distribution, a precise security game, success event, security parameter, scaling family, leakage model, correctness/failure behaviour, and classical/quantum resource costs. It must survive complete-map attacks and independent cryptanalysis, and have a defensible reduction or explicitly stated assumption.
 
@@ -75,8 +75,8 @@ A larger alphabet, longer word, bigger state space, chaotic appearance, floating
 | Benchmarks | `benchmarks/` |
 | CI | `.github/workflows/` |
 
-CI establishes only the software behaviours actually exercised at the exact commit. It does not establish mathematical correctness, novelty or cryptographic security.
+CI establishes only the software behaviours exercised at the exact commit. It does not establish mathematical correctness, novelty or cryptographic security.
 
 ## Decision
 
-**Current result: NO-GO for a cryptographic primitive.** Continue only with the three-stage plan, beginning with mathematical opportunity and independent review. Preserve the formula and negative evidence; do not introduce an arbitrary replacement construction.
+**Current result: NO-GO for a cryptographic primitive.** Prepare the negative mathematical/cryptanalytic result for Stage 3. Any later positive attempt must be a separate research effort and must not rewrite this evidence.
