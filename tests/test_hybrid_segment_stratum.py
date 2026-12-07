@@ -98,3 +98,22 @@ def test_proper_half_turn_exchanges_the_two_support_branches(q):
     transformed = (z, -y, x)  # rotation by pi about (1,0,1)
     assert _delta(transformed) == pytest.approx(-_delta(q), abs=3e-14)
     assert (transformed[2], -transformed[1], transformed[0]) == pytest.approx(q)
+
+
+
+@pytest.mark.parametrize("sx,sz", [(1,1), (1,-1), (-1,1), (-1,-1)])
+@pytest.mark.parametrize("y", [-0.43, -0.18, 0.0, 0.27, 0.46])
+def test_exact_horizontal_translation_integrand(sx, sz, y):
+    q, a, b = _tie_point(y, sx, sz)
+    x, _, z = q
+    b1 = (-x/a, -0.5-y/a, 0.0)
+    d = _segment_direction(q, a, b)
+    h = -0.5*math.sqrt(2.0+y*y)
+    assert sum(q[i]*b1[i] for i in range(3)) == pytest.approx(h, abs=3e-14)
+    d_cross_b1 = _cross(d, b1)
+    projected = tuple(
+        d_cross_b1[i] - sum(q[j]*d_cross_b1[j] for j in range(3))*q[i]
+        for i in range(3)
+    )
+    expected = tuple(h*v for v in _cross(d, q))
+    assert projected == pytest.approx(expected, abs=4e-14)
