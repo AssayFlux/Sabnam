@@ -83,7 +83,7 @@ The exact full-cycle vector derived below is
 \end{pmatrix},
 \qquad \beta_0=\arcsin(7/9).
 \]
-This gives \((4.654211338651545,-1.316409759454331,0)\), matching the independent full-pose integration.
+This simplifies exactly to \((40\pi/27,-8\pi\sqrt2/27,0)\), i.e. \((4.654211338651545,-1.316409759454331,0)\), matching the independent full-pose integration.
 
 ## 4. Radius scaling
 
