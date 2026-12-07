@@ -7,7 +7,7 @@
 
 ## Latest exact-head software validation
 
-Stage 2 code/test commit `453064dced0ba9d3a6d7d100525d6669e6a056f1` passed the complete test suite and worked examples on Python 3.10, 3.11, 3.12 and 3.13 in GitHub Actions run [47765320681](https://github.com/AssayFlux/Sabnam/actions/runs/47765320681). The designated research campaign in the Python 3.12 job was still running when this status was recorded; those ancillary campaigns are not required for Stage 2. The earlier README baseline run [47763721449](https://github.com/AssayFlux/Sabnam/actions/runs/47763721449) remains the evidence for the prior documentation snapshot. CI validates tested software workflows only; it does not establish mathematical correctness or cryptographic security.
+Stage 2 code/test commit `453064dced0ba9d3a6d7d100525d6669e6a056f1` passed the complete test suite and worked examples on Python 3.10, 3.11, 3.12 and 3.13 in GitHub Actions run [47765320681](https://github.com/AssayFlux/Sabnam/actions/runs/47765320681). The designated Python 3.12 research campaign, SVG generation, distribution build and distribution validation in that same run also completed successfully. The earlier README baseline run [47763721449](https://github.com/AssayFlux/Sabnam/actions/runs/47763721449) remains the evidence for the prior documentation snapshot. CI validates tested software workflows only; it does not establish mathematical correctness or cryptographic security.
 
 This is implementation and reproducibility evidence only. It does not pass G1–G6 and does not change the NO-GO decision.
 
