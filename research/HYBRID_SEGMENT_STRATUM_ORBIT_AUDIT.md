@@ -178,3 +178,38 @@ A separate pure-Python quaternion integration is provided in `benchmarks/hybrid_
 Therefore the already-defined SABNAM matrix-conjugation transport cannot read out this \(\mathbb Z_2\) sign. Exposing it requires an actual spinor/fundamental-representation state, not the adjoint matrix observable. No new coupling has been introduced.
 
 **Cryptographic boundary:** the sign is determined by the public geometry and the number of completed cycles. It is efficiently predictable and is not a secret, one-way map, hardness assumption, or cryptographic primitive. It is a positive mechanics-derived topological transport result and a candidate observable for further mathematical study only.
+
+
+## 9. Exact reduction of the translational holonomy integrand
+
+The numerical translation can be reduced to a compact exact line integral. Let \(h(q)=q\cdot b_1=q\cdot b_2\) be the common support value, and decompose
+\[
+b_1=hq+t,\qquad t\cdot q=0.
+\]
+Since \(d=b_2-b_1\) also satisfies \(d\cdot q=0\), both \(d\) and \(t\) lie in the tangent plane \(q^\perp\). Therefore \(d\times t\) is parallel to \(q\), and
+\[
+\Pi_{q^\perp}(d\times b_1)
+=\Pi_{q^\perp}(d\times(hq+t))
+=h(d\times q).
+\]
+For arbitrary scalar rate \(\kappa\), the no-slip equations give
+\[
+\dot p=-\kappa R(d\times b_1),\qquad
+\dot q=-\kappa(d\times q).
+\]
+Projecting onto the fixed support plane \(n^\perp\), using \(Rq=n\), yields the exact identity
+\[
+\boxed{\Pi_{n^\perp}\dot p=h(q)R\dot q.}
+\]
+The support value on the tie set simplifies to
+\[
+h(q)=m_1(q)=m_2(q)=-\frac12\sqrt{2+y^2}.
+\]
+Consequently the one-cycle horizontal translation is exactly
+\[
+\boxed{\Delta p_\parallel
+=\oint_{\text{tie curve}}h(q)R(q)\,dq,}
+\]
+where \(R(q)\) is the horizontal lift determined by the segment no-slip connection. This formula is invariant under reparameterization of the orbit. It reduces the translation problem to a weighted development integral on the sphere, but does not yet evaluate that integral in closed form.
+
+The new regression test test_exact_horizontal_translation_integrand checks the body-frame projection identity on all four sign arcs. The full-pose benchmark evaluates the integral through the coupled ODE and reports the nonzero displacement stated in §7. The numerical vector is not promoted to an exact closed-form constant.
