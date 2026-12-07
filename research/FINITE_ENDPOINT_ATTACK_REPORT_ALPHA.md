@@ -68,6 +68,6 @@ The benchmark also compares the number of distinct formal symbolic keys with the
 4. Vary word length, alphabet size, rational token bounds and output precision.
 5. Treat quantum search only after classical structure has been measured; no post-quantum claim is supported.
 
-## 6. Conclusion
+## 6. Reproduction\n\nRun `python benchmarks/rolling_path_endpoint_attack.py` from the repository root. The measured census and test execution are recorded in [TEST_EXECUTION_REPORT.md](TEST_EXECUTION_REPORT.md), Section 13, from GitHub Actions run [47737665699](https://github.com/AssayFlux/Sabnam/actions/runs/47737665699). The benchmark compares formal symbolic keys with fixed-point endpoint tuples and reports any additional quantization merges.\n\n## 7. Conclusion
 
 The finite fixed-point endpoint is now a precisely defined bounded function and its equality relation is executable. A simple one-coordinate family has an explicit two-to-one endpoint map. This is useful negative cryptanalysis: it rules out that restricted family as a hard inverse problem. No cryptographic primitive, reduction or post-quantum security is established.
