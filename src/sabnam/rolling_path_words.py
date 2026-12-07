@@ -317,3 +317,190 @@ def coordinate_path_preimages(
     """Return all bounded words matching the target's formal endpoint key."""
     endpoints = enumerate_coordinate_path_endpoints(start, alphabet, length)
     return endpoints.get(target.formal_key(), [])
+
+# Fixed finite endpoint model -------------------------------------------------
+
+FINITE_ENDPOINT_FRACTION_BITS = 128
+FINITE_ENDPOINT_SCALE = 1 << FINITE_ENDPOINT_FRACTION_BITS
+FINITE_ENDPOINT_MAX_WORD_LENGTH = 64
+FINITE_ENDPOINT_MAX_PARAMETER_BITS = 16
+FINITE_ENDPOINT_ATAN_TERMS = 12
+
+
+def _round_fraction_ties_to_even(value: Fraction) -> int:
+    """Round an exact rational to the nearest integer, ties to even."""
+    value = Fraction(value)
+    quotient, remainder = divmod(abs(value.numerator), value.denominator)
+    twice = 2 * remainder
+    if twice > value.denominator or (
+        twice == value.denominator and quotient % 2 == 1
+    ):
+        quotient += 1
+    return quotient if value >= 0 else -quotient
+
+
+def _validate_finite_parameter(value: Fraction, name: str) -> Fraction:
+    value = _validate_parameter(value, name)
+    if value.numerator.bit_length() > FINITE_ENDPOINT_MAX_PARAMETER_BITS:
+        raise ValueError(
+            f"{name} numerator exceeds {FINITE_ENDPOINT_MAX_PARAMETER_BITS} bits"
+        )
+    if value.denominator.bit_length() > FINITE_ENDPOINT_MAX_PARAMETER_BITS:
+        raise ValueError(
+            f"{name} denominator exceeds {FINITE_ENDPOINT_MAX_PARAMETER_BITS} bits"
+        )
+    return value
+
+
+def _atan_taylor_rational(parameter: Fraction) -> Fraction:
+    """Fixed 12-term rational Taylor approximation to atan(parameter)."""
+    t = Fraction(parameter)
+    total = Fraction(0)
+    power = t
+    square = t * t
+    for index in range(FINITE_ENDPOINT_ATAN_TERMS):
+        total += (power if index % 2 == 0 else -power) / (2 * index + 1)
+        power *= square
+    return total
+
+
+def _finite_scalar_approximation(value: ExactScalar) -> tuple[Fraction, Fraction]:
+    """Return a rational approximation and a rigorous absolute error bound."""
+    approximation = Fraction(value.rational)
+    error_bound = Fraction(0)
+    terms = FINITE_ENDPOINT_ATAN_TERMS
+    for parameter, coefficient in value.angle_terms:
+        t = abs(Fraction(parameter))
+        approximation += coefficient * 2 * _atan_taylor_rational(parameter)
+        # Alternating-series remainder: |atan(t)-P_N(t)| <= t^(2N+1)/(2N+1).
+        error_bound += (
+            abs(coefficient) * 2 * t ** (2 * terms + 1) / (2 * terms + 1)
+        )
+    return approximation, error_bound
+
+
+@dataclass(frozen=True)
+class FiniteRollingPathEndpoint:
+    """Canonical fixed-point endpoint for the declared finite path model.
+
+    Every scalar is a signed integer in units of 2^-128. The endpoint is a
+    finite bit string. It represents the explicitly specified truncated
+    rational-arctangent evaluation followed by nearest/ties-to-even rounding;
+    it is not asserted to be the exact real-valued mechanical endpoint.
+    """
+
+    orientation_q: tuple[int, int, int, int]
+    horizontal_translation_q: tuple[int, int]
+    contact_height_q: int
+
+    def canonical_data(self) -> dict[str, object]:
+        return {
+            "fraction_bits": FINITE_ENDPOINT_FRACTION_BITS,
+            "orientation_q": list(self.orientation_q),
+            "horizontal_translation_q": list(self.horizontal_translation_q),
+            "contact_height_q": self.contact_height_q,
+        }
+
+    def canonical_bytes(self) -> bytes:
+        return json.dumps(
+            self.canonical_data(), sort_keys=True, separators=(",", ":")
+        ).encode("ascii")
+
+    def key(self) -> tuple[object, ...]:
+        return (
+            self.orientation_q,
+            self.horizontal_translation_q,
+            self.contact_height_q,
+        )
+
+
+def finite_path_endpoint(
+    start: EulerState, controls: Sequence[Control]
+) -> FiniteRollingPathEndpoint:
+    """Map a bounded rational control word to a canonical finite endpoint.
+
+    Domain: at most 64 controls; every start/target half-angle is a reduced
+    rational with numerator and denominator at most 16 bits and absolute
+    value below 1/100. All arithmetic before the final integer rounding is
+    exact rational arithmetic. Arctangents use the specified 12-term Taylor
+    polynomial. The returned integers therefore define a deterministic
+    finite map, not an exact-real equality oracle.
+    """
+    if len(controls) > FINITE_ENDPOINT_MAX_WORD_LENGTH:
+        raise ValueError(
+            f"word length exceeds {FINITE_ENDPOINT_MAX_WORD_LENGTH}"
+        )
+    finite_start = tuple(
+        _validate_finite_parameter(value, f"start[{index}]")
+        for index, value in enumerate(start)
+    )
+    finite_controls: list[Control] = []
+    for index, control in enumerate(controls):
+        if len(control) != 2:
+            raise ValueError(f"control[{index}] must be (axis, target)")
+        axis, target = control
+        if not isinstance(axis, int) or isinstance(axis, bool) or axis not in (0, 1, 2):
+            raise ValueError(f"control[{index}] axis must be 0, 1, or 2")
+        finite_controls.append(
+            (axis, _validate_finite_parameter(target, f"control[{index}] target"))
+        )
+
+    exact = path_endpoint(finite_start, finite_controls)
+    q = tuple(
+        _round_fraction_ties_to_even(value * FINITE_ENDPOINT_SCALE)
+        for value in exact.orientation
+    )
+    height = _round_fraction_ties_to_even(
+        exact.contact_height * FINITE_ENDPOINT_SCALE
+    )
+    x_approx, x_error = _finite_scalar_approximation(
+        exact.horizontal_translation.x
+    )
+    y_approx, y_error = _finite_scalar_approximation(
+        exact.horizontal_translation.y
+    )
+    # The domain bound makes the Taylor remainder far smaller than one
+    # fixed-point unit. Keep this assertion as a guard against future changes.
+    maximum_error = Fraction(1, 2 * FINITE_ENDPOINT_SCALE)
+    if x_error >= maximum_error or y_error >= maximum_error:
+        raise ArithmeticError(
+            "arctangent approximation error is not below half an output unit"
+        )
+    translation = (
+        _round_fraction_ties_to_even(x_approx * FINITE_ENDPOINT_SCALE),
+        _round_fraction_ties_to_even(y_approx * FINITE_ENDPOINT_SCALE),
+    )
+    return FiniteRollingPathEndpoint(q, translation, height)
+
+
+def enumerate_finite_coordinate_path_endpoints(
+    start: EulerState, alphabet: Sequence[Control], length: int
+) -> dict[tuple[object, ...], list[tuple[Control, ...]]]:
+    """Exhaustively enumerate canonical fixed-point endpoints for small tests."""
+    if not isinstance(length, int) or isinstance(length, bool) or not (
+        0 <= length <= FINITE_ENDPOINT_MAX_WORD_LENGTH
+    ):
+        raise ValueError("length must be between 0 and 64")
+    normalized = tuple(
+        (axis, _validate_finite_parameter(parameter, "alphabet parameter"))
+        for axis, parameter in alphabet
+    )
+    if not normalized:
+        raise ValueError("control alphabet must not be empty")
+    endpoints: dict[tuple[object, ...], list[tuple[Control, ...]]] = {}
+    for word in product(normalized, repeat=length):
+        endpoint = finite_path_endpoint(start, word)
+        endpoints.setdefault(endpoint.key(), []).append(tuple(word))
+    return endpoints
+
+
+def finite_coordinate_path_preimages(
+    start: EulerState,
+    alphabet: Sequence[Control],
+    length: int,
+    target: FiniteRollingPathEndpoint,
+) -> list[tuple[Control, ...]]:
+    """Return all bounded words with the same canonical finite endpoint."""
+    endpoints = enumerate_finite_coordinate_path_endpoints(start, alphabet, length)
+    return endpoints.get(target.key(), [])
+
