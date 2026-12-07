@@ -1,6 +1,6 @@
 # Stage 4 — Parameterized Finite Problem Definition and Feasibility
 
-**Revalidation note (2026-12-07):** A later deep audit found the previous finite endpoint orientation quaternion encoded twice the declared Euler angle. The implementation now uses an exact rational SO(3) matrix and a 288-byte endpoint. All attack and benchmark claims from the previous seven-field/168-byte encoding are historical until rerun against this corrected endpoint. The abstract gauge-reduction and fixed-alphabet formal-state analysis are unaffected; finite endpoint counts and attack results require revalidation.
+**Revalidation completed (2026-12-07):** The previous finite endpoint orientation quaternion encoded twice the declared Euler angle. The corrected exact rational SO(3) matrix endpoint (12 signed integers, 288 bytes) has now passed the complete exact-head test and attack workflow. See [orientation endpoint correction and revalidation](ORIENTATION_ENDPOINT_CORRECTION_AND_REVALIDATION.md). The finite counts and attack results below refer to the corrected endpoint.
 
 
 **Date:** 2026-12-07  
