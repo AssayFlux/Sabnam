@@ -67,7 +67,23 @@ Its integral over one period is invariant under a phase shift \(s\mapsto s+s_0\)
 \]
 Thus the vector is independent of the chosen starting phase when the initial orientation is the corresponding point on the same horizontal lift. An independent choice of initial world yaw \(Z_\alpha\) left-multiplies the lift by \(Z_\alpha\), so the horizontal displacement rotates by \(Z_\alpha\). Its magnitude is yaw-invariant.
 
-Numerical DOP853 cross-checks at several phase points and sign arcs gave the same displacement norm, approximately \(4.83679830464\) for unit radius, while components changed with the chosen initial yaw/frame. These are convergence-checked numerical observations, not the proof of phase invariance; the proof is the periodic-integrand argument above.
+For an explicit reference frame, choose the \(y=0\), \(q_0=(1/\sqrt2,0,1/\sqrt2)\) crossing with \(R_0=R_y(-\pi/4)\). The initial world segment direction is
+\[
+e_0=R_0d(q_0)=(\sqrt2,1,0),
+\qquad \alpha_0=\arg(e_0)=\arctan(1/\sqrt2).
+\]
+The exact full-cycle vector derived below is
+\[
+\Delta p_\parallel=
+\frac{8\pi\sqrt3}{9}
+\begin{pmatrix}
+\cos(\alpha_0-\beta_0)\\
+\sin(\alpha_0-\beta_0)\\
+0
+\end{pmatrix},
+\qquad \beta_0=\arcsin(7/9).
+\]
+This gives \((4.654211338651545,-1.316409759454331,0)\), matching the independent full-pose integration.
 
 ## 4. Radius scaling
 
@@ -102,6 +118,73 @@ The SO(3) lift returns to its initial orientation after one circuit. Therefore i
 \]
 For \(N\) reverse circuits the sign is negative. A mixed sequence depends only on the signed net circuit count within this one-dimensional orbit model. This is a highly structured and easily described endpoint relation.
 
+## 5. Exact one-cycle translation
+
+The closed form follows by tracking the world direction of the contact segment. Set \(e=Rd\), so \(\|e\|=\sqrt3\) and \(e\perp n\). Since \(\dot R=R\widehat d\) and \(d\times d=0\),
+\[
+\dot e=R\dot d.
+\]
+Differentiating the explicit tie-set segment vector along the segment vector field gives the planar angular-rate identity
+\[
+\dot\alpha
+=\frac{n\cdot(e\times\dot e)}{\|e\|^2}
+=\frac{q\cdot(d\times\dot d)}{3}
+=4y
+\]
+in normalized unit-radius orbit time. On a quarter-orbit, \(y\) rises from \(0\) to \(1/2\) and returns to \(0\). The quartic first integral gives
+\[
+\dot y=\sqrt{Q(y)},\quad Q(y)=2-7y^2-4y^4=(1-4y^2)(2+y^2)
+\]
+on the rising half. Integrating \(d\alpha/dy=4y/\sqrt{Q(y)}\) yields
+\[
+\alpha(y)-\alpha_0=\beta(y)-\beta_0,\quad
+\beta(y)=\arcsin\!\left(\frac{8y^2+7}{9}\right),\quad
+\beta_0=\arcsin(7/9).
+\]
+On the falling half the angle continues increasing, giving
+\[
+\alpha_{\downarrow}(y)-\alpha_0
+=2\left(\frac\pi2-\beta_0\right)-(\beta(y)-\beta_0).
+\]
+The two halves therefore combine as
+\[
+e^{i(\alpha_\uparrow-\alpha_0)}
++e^{i(\alpha_\downarrow-\alpha_0)}
+=2i e^{i(\beta(y)-\beta_0)}\cos(\beta(y)-\pi/2)
+=2i e^{i(\beta(y)-\beta_0)}\sin\beta(y).
+\]
+Because \(R\,dq=n\times e\,ds\), the quarter-cycle horizontal translation is the complex-plane integral of \(i h e^{i\alpha}\sqrt3\,ds\). Substituting the two half-arcs gives
+\[
+\Delta p_{\rm quarter}
+=-2\sqrt3\,e^{i(\alpha_0-\beta_0)}
+\int_0^{1/2}\frac{h(y)\sin\beta(y)}{\sqrt{Q(y)}}\,dy.
+\]
+Now \(h(y)=-\tfrac12\sqrt{2+y^2}\), \(\sin\beta=(8y^2+7)/9\), and \(Q=(1-4y^2)(2+y^2)\), so
+\[
+\int_0^{1/2}\frac{h(y)\sin\beta(y)}{\sqrt{Q(y)}}\,dy
+=-\frac1{18}\int_0^{1/2}\frac{8y^2+7}{\sqrt{1-4y^2}}\,dy
+=-\frac\pi9.
+\]
+Thus
+\[
+\boxed{\Delta p_{\rm quarter}
+=\frac{2\pi\sqrt3}{9}e^{i(\alpha_0-\beta_0)}}.
+\]
+The four symmetry-related quarters have the same world-plane displacement. Therefore the exact full-cycle result is
+\[
+\boxed{\Delta p_\parallel
+=\frac{8\pi\sqrt3}{9}
+\begin{pmatrix}
+\cos(\alpha_0-\beta_0)\\
+\sin(\alpha_0-\beta_0)\\
+0
+\end{pmatrix}},
+\qquad
+\boxed{\|\Delta p_\parallel\|=\frac{8\pi\sqrt3}{9}
+=\frac{8\pi}{3\sqrt3}}.
+\]
+Numerically the exact magnitude is \(4.836798304624581\ldots\), agreeing with the prior RK4/DOP853 integrations to their numerical accuracy. The translation integral is therefore elementary for this one-dimensional segment-stratum orbit; elliptic integrals are needed for the period, not for the net translation.
+
 ## 6. What survives endpoint/gauge reduction?
 
 The translation is nonzero in the numerical full-pose integration and is mathematically represented by the exact integral
@@ -121,6 +204,6 @@ The previous Stage 1 NO-GO for the finite point-contact encoding remains unchang
 - Existing spinor benchmark: \`benchmarks/hybrid_segment_spinor_holonomy.py\`.
 - New regression coverage: \`tests/test_hybrid_segment_translation.py\`.
 
-The next mathematical step is to reduce the two-component weighted development integral itself, not merely the orbit period, to standard elliptic integrals or prove that a simpler closed form is unavailable in the relevant function class. Until then, the displacement components and norm remain numerical constants for the unit-radius reference initialization.
+The one-cycle translation integral is now evaluated exactly in elementary constants. Remaining work is to independently verify the angular-rate identity and four-quarter symmetry symbolically, extend the endpoint comparison to more general hybrid point/segment switching paths, and determine whether any additional observable survives when the complete SE(3) endpoint is fixed.
 
 No original SABNAM formula was replaced. No arbitrary coupling, secret, new state variable or security parameter was introduced.
