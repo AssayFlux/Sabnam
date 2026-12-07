@@ -319,3 +319,74 @@ def recover_equivalent_preimage_three_c_levels(
             "general attack for arbitrary rational alphabets."
         ),
     }
+
+
+def recover_equivalent_preimage_state_dp(
+    start: EulerState,
+    alphabet: Sequence[Control],
+    length: int,
+    target: FiniteRollingPathEndpoint,
+    *,
+    max_states_per_layer: int = 1_000_000,
+) -> dict[str, object]:
+    """Generic same-length preimage search for any fixed finite alphabet.
+
+    This uses the state-aware exact-formal DP from rolling_path_attacks. It
+    merges only equal current Euler states and equal exact formal accumulated
+    translations, then compares one representative per final DP state with
+    the requested fixed-point endpoint. It does not require the three-level
+    gauge linear system, but its state-space dimension grows with the number
+    of distinct arctangent parameters in the fixed alphabet.
+    """
+    from .rolling_path_attacks import state_aware_dp_endpoint_census
+
+    initial, controls = _normalise_inputs(start, alphabet, length)
+    if not isinstance(target, FiniteRollingPathEndpoint):
+        raise TypeError("target must be a FiniteRollingPathEndpoint")
+    if not isinstance(max_states_per_layer, int) or max_states_per_layer < 1:
+        raise ValueError("max_states_per_layer must be a positive integer")
+
+    census = state_aware_dp_endpoint_census(
+        initial,
+        controls,
+        length,
+        max_states_per_layer=max_states_per_layer,
+    )
+    target_repr = repr(target.key())
+    match = next(
+        (
+            entry for entry in census["endpoint_witnesses"]
+            if entry["endpoint_key"] == target_repr
+        ),
+        None,
+    )
+    if match is None:
+        raise ValueError("target endpoint is not reachable from the declared input")
+    word = tuple(
+        (axis, Fraction(parameter[0], parameter[1]))
+        for axis, parameter in match["word"]
+    )
+    if len(word) != length:
+        raise AssertionError("generic DP returned a witness of the wrong length")
+    if finite_path_endpoint(initial, word).key() != target.key():
+        raise AssertionError("generic DP witness failed exact finite-endpoint verification")
+    return {
+        "attack": "generic state-aware exact-formal DP preimage search",
+        "length": length,
+        "alphabet_size": len(controls),
+        "dp_states_by_layer": census["dp_states_by_layer"],
+        "final_dp_states": census["final_dp_states"],
+        "distinct_finite_endpoints": census["distinct_finite_endpoints"],
+        "recovered_word": [
+            [axis, [parameter.numerator, parameter.denominator]]
+            for axis, parameter in word
+        ],
+        "verified_exact_finite_endpoint": True,
+        "warning": (
+            "The algorithm is polynomial in path length for a fixed finite "
+            "alphabet and fixed formal parameter set, but the polynomial "
+            "degree grows with the number of independent formal coefficients. "
+            "This is not a uniform bound when the alphabet grows with the "
+            "security parameter."
+        ),
+    }
