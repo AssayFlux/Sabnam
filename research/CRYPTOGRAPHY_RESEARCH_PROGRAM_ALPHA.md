@@ -65,6 +65,27 @@ Q(w)=q_{i_L}\cdots q_{i_2}q_{i_1}.
 
 This is an exact finite computational problem with canonical inputs and outputs. It is a research testbed, **not a proposed cryptosystem**.
 
+## 3.1 Mechanics-derived path dependence now established locally
+
+A separate result is now derived from the actual oloid no-slip equations. On a smooth point-contact chart with
+\[
+R(a,b,c)=R_z(c)R_y(b)R_x(a),\qquad n=e_3,
+\]
+the horizontal translational one-form has curvature
+\[
+F_{ac}=(-\cos c,-\sin c)^T.
+\]
+For a small closed orientation rectangle in the (a,c)-plane with b=0, the exact horizontal displacement is
+\[
+\Delta p_\parallel=(-\epsilon\sin\delta,-\epsilon(1-\cos\delta)).
+\]
+The orientation returns to its initial value, but the rolling centre does not. The derivation and local chart assumptions are recorded in research/MECHANICS_DERIVED_ROLLING_CONNECTION_ALPHA.md; the reference implementation is src/sabnam/rolling_holonomy.py.
+
+This is a genuine mechanics-derived holonomy result, but it is not yet a cryptographic problem. In particular, loops that all return to the same orientation produce pure translations; these translations commute and add. A construction using only such closed-loop blocks is an obvious weak candidate and must be treated as a negative-control attack target, not presented as a cipher.
+
+The rational-quaternion word experiment above is a separate generic algebraic attack testbed. Its current generator alphabet is not derived from oloid rolling controls. The next bridge is to define finite admissible rolling path blocks in the full pose/contact model, then test whether their endpoint map has any nontrivial inverse complexity after the obvious additive and group-structure attacks.
+
+
 ### Initial adversarial task
 
 Given the alphabet, length bound \(L\), and endpoint \(Q\), find any word \(w'\) with \(Q(w')=Q\). Success means endpoint equality, not recovery of the original word, because different words may represent the same group element.
@@ -87,9 +108,9 @@ The exact mathematical core is src/sabnam/crypto_research.py. The classical atta
 |---|---|---|
 | R0 — Mathematical inventory | Existing objects and conventions mapped | Initial map recorded |
 | R1 — Exact finite encoding | Canonical finite alphabet and exact group operation | Prototype added |
-| R2 — Correctness | Unit norm, closure, inverse, composition, deterministic encoding tests | Tests added; execution pending |
-| R3 — Structural attack | Subgroup, order, normal-form, collision analysis | Bounded-order and collision diagnostics implemented; analysis pending |
-| R4 — Classical attack | Exhaustive, meet-in-the-middle, algebraic and optimization baselines | Exact exhaustive and meet-in-the-middle baselines implemented; CI validation pending |
+| R2 — Correctness | Unit norm, closure, inverse, composition, deterministic encoding tests | Full Alpha CI passed on Python 3.10–3.13, including the new attack and holonomy tests |
+| R3 — Structural attack | Subgroup, order, normal-form, collision analysis | Bounded-order and collision diagnostics implemented and tested; subgroup classification pending |
+| R4 — Classical attack | Exhaustive, meet-in-the-middle, algebraic and optimization baselines | Exact exhaustive and meet-in-the-middle baselines implemented and tested; scaling study pending |
 | R5 — Quantum analysis | Quantum search and applicable hidden-structure algorithms | Not started |
 | R6 — Primitive design | Select primitive and formal security game after R0–R5 | Blocked |
 | R7 — Independent review | External cryptanalysis and implementation review | Not started |
@@ -104,12 +125,12 @@ For real-world protection, use established, correctly implemented and protocol-r
 
 ## 7. Next technical sequence
 
-1. Obtain a passing full Alpha CI run for the exact arithmetic and attack tests.
-2. Enumerate deliberately selected nontrivial rational generator sets and publish collision and subgroup statistics.
-3. Compare exhaustive and meet-in-the-middle work and memory over increasing word lengths.
-4. Determine whether the selected groups admit compact normal forms or efficient reconstruction.
-5. Only if a meaningful hard average-case problem survives, specify a security parameter and quantum adversary model.
-6. Do not design an encryption wrapper around an unvalidated inverse problem.
+1. Derive finite admissible rolling path blocks from the full no-slip/contact model, not arbitrary SU(2) increments.
+2. Include exact rational or explicitly fixed-point encodings and document all leakage.
+3. Attack the closed-loop translation-only case as a negative control; its additive structure should be easy to expose.
+4. Study mixed open-path and contact-mode blocks as transformations of the full pose, and classify the generated subgroup.
+5. Compare exhaustive, meet-in-the-middle, algebraic and optimization attacks over increasing parameters.
+6. Only if a meaningful hard average-case problem survives, specify a security parameter and quantum adversary model. Do not design encryption before then.
 
 ## 8. Traceability
 
