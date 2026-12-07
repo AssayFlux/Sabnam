@@ -53,7 +53,8 @@ These documents are the current navigation and decision authorities for this bra
 | 1 | [Mathematical assumptions and security claims](research/CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) | Controlling assumptions, known weaknesses and prohibited claims |
 | 2 | [Security gate status](research/SECURITY_GATE_STATUS.md) | Current NO-GO decision and open mathematical/security gates |
 | 3 | [Three-stage remaining plan](research/THREE_STAGE_REMAINING_PLAN.md) | Sole active plan for all remaining work |
-| 4 | [Cryptographic research master plan](research/CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) | Current research decision and completed-foundation summary |\n| 5 | [Stage 5 adversarial cryptanalysis](research/STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) | Consolidated attacks, quantum-query boundary, untested methods and negative assessment |
+| 4 | [Cryptographic research master plan](research/CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) | Current research decision and completed-foundation summary |
+| 5 | [Stage 5 adversarial cryptanalysis](research/STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) | Consolidated attacks, quantum-query boundary, untested methods and negative assessment |
 | 6 | [Cryptographic documentation map](research/CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) | Derivations, implementation, attacks, tests, figures and provenance |
 | 7 | [Cryptographic capabilities index](research/CRYPTOGRAPHIC_CAPABILITIES_INDEX.md) | Claim-to-evidence index for the research programme |
 | 8 | [Stage 4 parameterized finite-problem feasibility](research/STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md) | Finite inversion relation, scaling requirements and fixed-alphabet DP bound |
@@ -64,7 +65,7 @@ These documents are the current navigation and decision authorities for this bra
 | 13 | [Branch guide](docs/CRYPTOGRAPHIC_CAPABILITIES_BRANCH_GUIDE.md) | Branch boundaries and source snapshots |
 | 14 | [Source-branch reconciliation](research/SOURCE_BRANCH_RECONCILIATION.md) | Consolidation and provenance record |
 
-**Authority rule:** use the assumptions/security-claims document for claim wording, the security-gate document for the current decision, and the master plan for work order. Older dated reports remain historical evidence; they are not silently rewritten as current results.
+**Authority rule:** use the assumptions/security-claims document for claim wording, the security-gate document for the current decision, and the three-stage plan for work order. Older dated reports remain historical evidence; they are not silently rewritten as current results.
 
 ## 3. Research architecture and visual overview
 
@@ -189,7 +190,7 @@ The consolidated Stage 5 adversarial assessment is [here](research/STAGE_5_ADVER
 7. [Step 7 — Reconstruction scaling](research/STEP_7_RECONSTRUCTION_SCALING.md)
 8. [Step 8 — Generic fixed-alphabet DP attack](research/STEP_8_GENERIC_DP_PREIMAGE_ATTACK.md)
 
-**Stage 5 synthesis:** [Adversarial cryptanalysis report](research/STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md). Stage 5 is complete as a negative assessment; its security exit gate is not passed and Stage 6 remains blocked.
+**Stage 5 synthesis:** [Adversarial cryptanalysis report](research/STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md). Stage 5 is complete as a negative assessment; its security exit gate is not passed and the new Stage 2 remains blocked pending the new Stage 1 exit gate.
 
 Also consult the [finite endpoint attack report](research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md), [attack baselines](research/CRYPTOGRAPHY_ATTACK_BASELINES_ALPHA.md) and [finite rolling-path encoding specification](research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md).
 
