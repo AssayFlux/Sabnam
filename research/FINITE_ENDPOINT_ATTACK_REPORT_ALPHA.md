@@ -12,28 +12,29 @@ This report records the first explicit reconstruction result against the canonic
 
 ## 2. Attack instance
 
-Start at ((a,b,c)=(0,0,0)). Use the two-control alphabet
-[
-S={(a,+t),(a,-t)},qquad t=1/5000,
-]
+Start at \((a,b,c)=(0,0,0)\). Use the two-control alphabet
+\[
+S=\{(a,+t),(a,-t)\},\qquad t=1/5000,
+\]
 and fix the word length to two. The endpoint includes the final orientation, horizontal centre translation and support-plane height, all encoded by the finite 128-fractional-bit map.
 
 Two distinct words are
-[
-w_1=((a,+t),(a,+t)),qquad
+\[
+w_1=((a,+t),(a,+t)),\qquad
 w_2=((a,-t),(a,+t)).
-]
-Both finish at the same Euler state ((a,b,c)=(2\arctan t,0,0)). Along this one-coordinate subchart, the translational one-form restricted to (da) is an exact one-dimensional differential with fixed (b,c). Therefore the accumulated displacement depends only on the initial and final (a), not on the intermediate waypoint. The exact symbolic endpoints agree, so their fixed-point integer endpoints agree as well.
+\]
+Both finish at the same Euler state \((a,b,c)=(2\arctan t,0,0)\). Along this one-coordinate subchart, the translational one-form restricted to \(da\) is an exact one-dimensional differential with fixed \(b,c\). Therefore the accumulated displacement depends only on the initial and final \(a\), not on the intermediate waypoint. The exact symbolic endpoints agree, so their fixed-point integer endpoints agree as well.
 
 The complete length-two search space has four words and two distinct endpoint tuples:
 
 | Final coordinate | Number of words | Endpoint multiplicity |
 |---|---:|---:|
-| (a=+2\arctan t) | 2 | 2 |
-| (a=-2\arctan t) | 2 | 2 |
+| \(a=+2\arctan t\) | 2 | 2 |
+| \(a=-2\arctan t\) | 2 | 2 |
 | **Total** | **4** | **2 distinct endpoints** |
 
 This is an exact structural equivalence, not a collision caused by numerical rounding.
+
 
 ## 3. Interpretation
 
