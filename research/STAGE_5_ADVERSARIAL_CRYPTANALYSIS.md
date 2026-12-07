@@ -20,25 +20,25 @@ The accepted attack objective is the equivalent-preimage relation: given the pub
 The tested interface exposes, or assumes public, the following information: the finite rational control alphabet, initial chart state, target word length, endpoint serialization and deterministic evaluation rules. The endpoint is a bounded approximation with fixed-point rounding; equality in the attack game is equality of the complete serialized finite endpoint, not equality of ideal real-valued mechanics.
 
 The local connection has the documented gauge decomposition
-[
+\[
 \mathcal A=d\Phi+
 \begin{pmatrix}\sin c\\-\cos c\end{pmatrix}da.
-]
+\]
 Consequently, the path integral factors through the final potential contribution and weighted net changes in (a) grouped by (c)-level. The full ordered edge history is not independently represented in the translational signature. The final orientation and public endpoint fields add constraints, but do not restore the lost edge history in the tested families.
 
 The SU(2) conjugation operation is independently reversible when its propagator is known:
-[
+\[
 X_1=UX_0U^\dagger
 \quad\Longrightarrow\quad
 X_0=U^\dagger X_1U.
-]
+\]
 No mechanics-derived hidden SU(2) coupling or secret-key model is present.
 
 ## 3. Classical attack results
 
 ### 3.1 Exhaustive collision and normal-form census
 
-For the six-control mixed-axis alphabet ((a,\pm t),(b,\pm t),(c,\pm t)), (t=1/5000), the exhaustive finite-endpoint census reports:
+For the six-control mixed-axis alphabet \((a,\pm t),(b,\pm t),(c,\pm t)\), with \(t=1/5000\), the exhaustive finite-endpoint census reports:
 
 | Word length | Candidate words | Distinct finite endpoints |
 |---:|---:|---:|
@@ -51,7 +51,7 @@ At length four the maximum observed endpoint multiplicity is 56. The census also
 
 ### 3.2 Gauge-signature algebraic reconstruction
 
-For the restricted three-(c)-level family ({-t,0,+t}), the endpoint equations yield a rational (3\times3) linear system for the net (a)-increments accumulated at each (c)-level. Its determinant is nonzero for the tested nonzero (t). The attack recovers those level sums, decodes the final Euler state, and then constructs a same-length witness using a bounded layered DP.
+For the restricted three-\(c\)-level family \(\{-t,0,+t\}\), the endpoint equations yield a rational \(3\times3\) linear system for the net \(a\)-increments accumulated at each \(c\)-level. Its determinant is nonzero for the tested nonzero (t). The attack recovers those level sums, decodes the final Euler state, and then constructs a same-length witness using a bounded layered DP.
 
 The implementation propagates the finite endpoint's fixed-point rounding uncertainty through the rational inverse and rejects ambiguous integer-count recovery. A candidate is accepted only after re-evaluation by the actual finite endpoint function and equality of all seven serialized integer fields.
 
@@ -76,7 +76,7 @@ Two wider fixed-alphabet benchmarks were reported:
 
 These results show successful equivalent-preimage construction on the reported targets; they are not exhaustive coverage of either full word space.
 
-For every **fixed** finite rational alphabet, the formal coefficient-vector argument in Stage 4 gives a polynomial-in-(L) state upper bound (O(L^{2d})), where (d) depends on the fixed alphabet's independent rational parameters. This is not a uniform polynomial bound when the alphabet dimension grows with a security parameter. It is an upper bound for the specified formal-state DP model, not a lower bound against all algorithms.
+For every **fixed** finite rational alphabet, the formal coefficient-vector argument in Stage 4 gives a polynomial-in-\(L\) state upper bound \(O(L^{2d})\), where (d) depends on the fixed alphabet's independent rational parameters. This is not a uniform polynomial bound when the alphabet dimension grows with a security parameter. It is an upper bound for the specified formal-state DP model, not a lower bound against all algorithms.
 
 ### 3.4 Meet-in-the-middle: model boundary
 
@@ -101,11 +101,11 @@ A formal average-case or multi-target success probability cannot be calculated f
 
 ## 5. Quantum analysis — bounded conclusion only
 
-For a finite search space of (N=|\mathcal A|^\ell) legal words and a target with (M) accepted preimages, ideal unstructured quantum search provides the generic Grover query baseline of order
-[
+For a finite search space of \(N=|\mathcal A|^\ell\) legal words and a target with \(M\) accepted preimages, ideal unstructured quantum search provides the generic Grover query baseline of order
+\[
 O\!\left(\sqrt{N/M}\right)
-]
-oracle evaluations, compared with (O(N/M)) classical trial evaluations in the idealized uniform-search model.
+\]
+oracle evaluations, compared with \(O(N/M)\) classical trial evaluations in the idealized uniform-search model.
 
 This is a generic query-complexity observation, **not** a candidate-specific quantum attack or a security estimate. A real resource estimate would require a reversible circuit for the exact fixed-point endpoint evaluator, including rational arithmetic, the prescribed arctangent approximation, rounding, canonical comparison, workspace/uncomputation, logical qubit count, gate count/depth and error-correction overhead. None of those circuit/resource estimates has been produced for this candidate.
 
@@ -155,6 +155,6 @@ This conclusion is deliberately scoped:
 - Drivers: `benchmarks/rolling_path_preimage_reconstruction.py`, `benchmarks/rolling_path_generic_preimage_attack.py`, `benchmarks/rolling_path_dp_scaling.py`
 - Regression coverage: `tests/test_rolling_path_words.py`
 - Attack-specific historical workflow runs: [Step 6](https://github.com/AssayFlux/Sabnam/actions/runs/47755354986), [Step 7](https://github.com/AssayFlux/Sabnam/actions/runs/47755867679), [Step 8](https://github.com/AssayFlux/Sabnam/actions/runs/47756517370).
-- Current branch-head software matrix: [workflow 47775328665](https://github.com/AssayFlux/Sabnam/actions/runs/47775328665), successful on Python 3.10–3.13 at commit `14724d5684722dd9dd7abee88c75f84ab34b8b36`. This is general software-test evidence; it does not replace attack-specific experiments or prove security.
+- Pre-Stage-5 branch software baseline: [workflow 47775328665](https://github.com/AssayFlux/Sabnam/actions/runs/47775328665), successful on Python 3.10–3.13 at commit `14724d5684722dd9dd7abee88c75f84ab34b8b36`. This is general software-test evidence; it does not replace attack-specific experiments or prove security.
 
 No source code or original mathematical formula is changed by this Stage 5 assessment. The report consolidates existing attack evidence, identifies unrun attack families and sets the correct NO-GO boundary.
