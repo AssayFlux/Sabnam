@@ -173,7 +173,7 @@ This is implementation and regression evidence for the named snapshot. It is not
 **GitHub Actions run:** [47737665699](https://github.com/AssayFlux/Sabnam/actions/runs/47737665699)  
 **Result:** PASS on Python 3.10, 3.11, 3.12 and 3.13
 
-The Python 3.12 job collected **233 tests**, all passed. The workflow also ran the new deterministic mixed-axis census over the six controls ((a,b,c)in{+1/5000,-1/5000}) at word lengths one, two and three.
+The Python 3.12 job collected **233 tests**, all passed. The workflow also ran the new deterministic mixed-axis census over six controls: positive and negative 1/5000 half-angle steps on each of the three Euler axes, at word lengths one, two and three.
 
 | Length | Words | Distinct endpoints | Excess colliding words | Maximum multiplicity |
 |---:|---:|---:|---:|---:|
