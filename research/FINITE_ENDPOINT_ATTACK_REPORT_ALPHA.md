@@ -42,7 +42,25 @@ The result demonstrates that this particular path encoding does not preserve the
 
 This does **not** prove that every richer multi-axis path family is easy to invert. It does show that a one-axis path language is a negative control and must not be used as a security candidate. More broadly, the map exposes endpoint orientation and centre translation, so paths with the same endpoint state and line-integral displacement are intentionally equivalent.
 
-## 4. Next attacks
+## 4. Mixed-axis exhaustive collision census
+
+The deterministic benchmark `benchmarks/rolling_path_endpoint_attack.py` uses the six-control alphabet
+[
+S={(a,+t),(a,-t),(b,+t),(b,-t),(c,+t),(c,-t)},qquad t=1/5000,
+]
+from the zero start state. The finite endpoint map was exhaustively evaluated at lengths one, two and three.
+
+| Word length | Total words | Distinct finite endpoints | Excess colliding words | Maximum multiplicity |
+|---:|---:|---:|---:|---:|
+| 1 | 6 | 6 | 0 | 1 |
+| 2 | 36 | 22 | 14 | 2 |
+| 3 | 216 | 46 | 170 | 12 |
+
+At length two, the endpoint multiplicity histogram is 8 singleton buckets and 14 doubleton buckets. At length three it is 8 singleton, 16 triple, 6 quadruple, 8 quintuple and 8 twelvefold buckets. The length-three search space therefore collapses to only 46 distinct finite endpoint tuples.
+
+These are measured finite-map collisions for this tiny alphabet. The count does not distinguish exact symbolic endpoint equivalence from additional fixed-point quantization merges; the benchmark is being extended to report both separately. The result is a strong warning that this small mixed-axis family has substantial many-to-one structure. It is not an asymptotic attack or a conclusion about every possible path alphabet.
+
+## 5. Next attacks
 
 1. Repeat collision and multiplicity measurements for mixed-axis alphabets.
 2. Search for normal forms or path reductions that preserve the complete endpoint.
@@ -50,6 +68,6 @@ This does **not** prove that every richer multi-axis path family is easy to inve
 4. Vary word length, alphabet size, rational token bounds and output precision.
 5. Treat quantum search only after classical structure has been measured; no post-quantum claim is supported.
 
-## 5. Conclusion
+## 6. Conclusion
 
 The finite fixed-point endpoint is now a precisely defined bounded function and its equality relation is executable. A simple one-coordinate family has an explicit two-to-one endpoint map. This is useful negative cryptanalysis: it rules out that restricted family as a hard inverse problem. No cryptographic primitive, reduction or post-quantum security is established.
