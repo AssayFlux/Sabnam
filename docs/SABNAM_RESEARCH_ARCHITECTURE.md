@@ -81,7 +81,8 @@ flowchart TD
     E --> F["Exact rational trig values + symbolic 2 atan(t) terms"]
     F --> G["Endpoint: orientation quaternion + translation + contact height"]
     G --> H["Bounded formal-preimage enumeration"]
-    H --> I["Attack baseline; fixed-point integer equality"]\n    I --> J["168-byte endpoint; collision and reconstruction attacks"]
+    H --> I["Attack baseline; fixed-point integer equality"]
+    I --> J["168-byte endpoint; collision and reconstruction attacks"]
 ```
 
 The finite path implementation is local to the certified smooth point-contact chart. It does not cover segment-contact mode transitions. The exact symbolic arctangent expression remains noncanonical. A separate bounded endpoint function uses a fixed 12-term rational polynomial and 128-bit quantization, with exact seven-integer equality and a 168-byte fixed-width encoding. Quantization collisions and reconstruction attacks remain open.
