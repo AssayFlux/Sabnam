@@ -119,3 +119,22 @@ The v0.1.0 tag was reset by the owner to the pre-audit publication head `f2ba7b9
 **Exact Alpha commit:** `af8263edf3ec5d49cc091c1c5d427e0c3f1122de`  
 **GitHub Actions:** [run 47621904036](https://github.com/AssayFlux/Sabnam/actions/runs/47621904036)  
 **Result:** all four Python matrix jobs (3.10, 3.11, 3.12 and 3.13) succeeded after synchronizing package, citation, Zenodo and release-checklist metadata. This is development-branch verification only; it is not publication-branch release evidence.
+
+## 10. Finite symbolic rolling-path research test — Alpha
+
+**Code commit tested:** `4e2dbce3ff079224500075c70a64ecacac9f25e9`  
+**GitHub Actions run:** [47734672871](https://github.com/AssayFlux/Sabnam/actions/runs/47734672871)  
+**Result:** PASS on Python 3.10, 3.11, 3.12 and 3.13
+
+The new module `src/sabnam/rolling_path_words.py` and tests `tests/test_rolling_path_words.py` define exact symbolic coordinate-edge integrations on the local smooth point-contact chart. All four matrix jobs passed. The Python 3.12 job collected **226 tests**, all passed, and also completed the worked examples, deterministic numerical benchmarks, rational-quaternion research benchmark, SVG generation, distribution build and Twine validation.
+
+The new tests check:
+- exact a-, b- and c-coordinate edge integrals against independent midpoint quadrature;
+- exact symbolic agreement of the closed (a,c) rectangle with the curvature-derived holonomy;
+- cancellation of an edge followed by its reverse;
+- exact rational unit norm of the endpoint orientation quaternion;
+- deterministic endpoint serialization and bounded formal-preimage enumeration.
+
+**Important limitation:** this verifies the implementation of the formal symbolic representation only. Distinct arctangent expressions may denote the same real number; the formal key is not a complete semantic equality oracle. The tests do not establish a cryptographic problem, hardness, or post-quantum security.
+
+This evidence applies to the code commit above. Later documentation-only commits require their own exact-head CI run before a repository snapshot is treated as fully verified.
