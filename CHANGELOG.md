@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-07 — Corrected endpoint revalidation completed
+- Exact-head CI run 47782488640 passed all 271 tests on Python 3.10–3.13; worked examples, all finite endpoint attacks, figure generation, wheel/sdist builds and distribution validation passed.
+- Corrected six-control census: 6, 22, 46 and 70 distinct endpoints at lengths 1–4, with maximum multiplicities 1, 2, 12 and 56.
+- Gauge-signature reconstruction verified 88/88 targets (all 70 distinct length-four targets plus 18 deterministic samples at lengths five through eight).
+- Generic state-aware DP verified preimages for 12 controls/length five (248,832 words; 2,988 final states) and 18 controls/length four (104,976 words; 4,914 final states).
+- Stage 1 is closed as an internal NO-GO for cryptographic candidate promotion. The corrected orientation is a positive mathematical/implementation result; the finite candidate still has no defensible hardness basis. Stage 3 remains on hold pending the next research/publication decision.
+
+
 ## 2026-12-07 — Finite endpoint orientation correction and Stage 1 reopening
 - Deep audit found that the prior endpoint encoded Euler angle theta as quaternion (cos(theta), sin(theta)), which represents SO(3) rotation 2*theta under the standard convention.
 - Replaced the incorrect quaternion endpoint field with the exact rational 3x3 rotation matrix for Rz(c) Ry(b) Rx(a), preserving the original Euler angles and rolling equations.
