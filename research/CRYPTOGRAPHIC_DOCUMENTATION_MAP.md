@@ -85,7 +85,7 @@ This is mechanics/topology evidence, not a cryptographic candidate. It does not 
 
 ## Continuous SU(2) lift across hybrid switches
 
-[Continuous SU(2) lifting audit](HYBRID_CONTINUOUS_SPINOR_LIFT_AUDIT.md) applies the standard path-lifting theorem to every continuous hybrid orientation path, explains why no spinor reset occurs at a point/segment switch, and records the chronological multiplication convention. It also identifies the adjoint-only quotient \(SU(2)/\{\pm I\}\cong SO(3)\). Regressions check a noncommuting excursion/2pi-loop/reverse-excursion schedule and invariance under time partition.
+[Continuous SU(2) lifting audit](HYBRID_CONTINUOUS_SPINOR_LIFT_AUDIT.md) applies the standard path-lifting theorem to every continuous hybrid orientation path, explains why no spinor reset occurs at a point/segment switch, and records the chronological multiplication convention. It also proves that pose endpoints plus the spinor sheet classify the two unrestricted contact-pose path-homotopy classes; finer no-slip-constrained homotopy remains open. The adjoint-only quotient is \(SU(2)/\{\pm I\}\cong SO(3)\). Regressions check a noncommuting excursion/2pi-loop/reverse-excursion schedule and invariance under time partition.
 
 ## Hybrid point/segment switching
 [Hybrid point/segment switching audit](HYBRID_POINT_SEGMENT_SWITCHING_AUDIT.md) derives the exact tie-set gradient, the directional derivative of the support discriminator, the necessary first-order condition for C1 switching, and the local second-order grazing-switch mechanism. Regression checks are in tests/test_hybrid_segment_stratum.py.
