@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-07 — Finite endpoint orientation correction and Stage 1 reopening
+- Deep audit found that the prior endpoint encoded Euler angle theta as quaternion (cos(theta), sin(theta)), which represents SO(3) rotation 2*theta under the standard convention.
+- Replaced the incorrect quaternion endpoint field with the exact rational 3x3 rotation matrix for Rz(c) Ry(b) Rx(a), preserving the original Euler angles and rolling equations.
+- Expanded the finite endpoint from 7 to 12 signed 192-bit integers (168 to 288 bytes) and updated the decoder and reconstruction code.
+- Added exact matrix orthogonality, determinant and closed-form rotation tests. The initial CI run caught a stale 168-byte decoder loop; that range was corrected. Full exact-head CI and attack reruns remain pending.
+- Reopened Stage 1 and marked prior finite endpoint attack counts as historical until revalidated against the corrected mechanics-consistent endpoint.
+
+
 ## 2026-12-07 — Stage 1 mathematical opportunity audit
 - Added a candidate-by-candidate audit of the unchanged SABNAM mathematics: SU(2) conjugation, contact-axis winding, local rolling holonomy, possible SU(2) connection selection, state-space extensions and hybrid contact mechanics.
 - Recorded an internal NO-GO: no naturally derived scalable cryptographic candidate is currently justified; external specialist review remains open.
