@@ -170,7 +170,7 @@ The following table is the compact equation index for the repository. Full defin
 - No-slip equations constrain an instantaneous twist; they do not determine a force-driven trajectory.
 - The reduced Lagrangian models use different mass distributions and must not be merged.
 - SU(2) conjugation is established representation theory; reversibility is not cryptographic one-wayness.
-- A connection can be written mathematically, but the current geometry does not select a unique physically meaningful connection.
+- The no-slip equations derive a translational one-form on a local point-contact chart; they do not select a unique su(2)-valued internal connection or coupling.
 - The winding formula requires a valid closed loop; it is not defined for every contact path.
 - The compliant ODE theorem applies to its declared finite-site regularized vector field only.
 - The impact LCP is frictionless and finite-contact; it is not a general rigid Coulomb hybrid solver.
