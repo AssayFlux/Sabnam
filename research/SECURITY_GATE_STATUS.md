@@ -26,7 +26,7 @@ The full candidate-by-candidate analysis is [STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 |---|---|---|
 | Standard SU(2) conjugation | Standard unitary similarity; reversible when propagator known; closed orientation loop has trivial conjugation holonomy | NO-GO |
 | Contact-axis winding | Standard degree of (S^1\to S^1); published one-cycle branch has zero winding; other physical reachability open | NO-GO as crypto |
-| Local rolling holonomy | Nonzero local curvature/path dependence; gauge-reduced signature established; prior finite attacks pending rerun | PENDING |
+| Local rolling holonomy | Nonzero local curvature/path dependence; corrected finite endpoint attacks still reconstruct equivalent preimages on tested families | NO-GO for current finite map |
 | New SU(2) connection | Geometry/contact constraints alone do not select a unique connection | NOT DEFINED |
 | Larger matrix/state dimensions | Standard mathematical extensions; no mechanics-derived hardness scaling | NOT JUSTIFIED |
 | Full hybrid contact mechanics | Global well-posedness remains open; not a defined cryptographic relation | OUT OF SCOPE |
