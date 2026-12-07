@@ -1,65 +1,61 @@
 # SABNAM Cryptographic Security Gate Status
 
-**Branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
+**Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Assessment date:** 2026-12-07  
 **Overall decision:** **NO-GO for a cryptographic primitive or post-quantum claim**  
-**Scope:** current local rolling-connection model, SU(2) transport and finite rolling-path endpoint constructions
+**Active roadmap:** exactly three remaining stages — [Three-stage plan](THREE_STAGE_REMAINING_PLAN.md)
 
-## Latest exact-head software validation
+## 1. Current decision
 
-Stage 2 code/test commit `453064dced0ba9d3a6d7d100525d6669e6a056f1` passed the complete test suite and worked examples on Python 3.10, 3.11, 3.12 and 3.13 in GitHub Actions run [47765320681](https://github.com/AssayFlux/Sabnam/actions/runs/47765320681). The designated Python 3.12 research campaign, SVG generation, distribution build and distribution validation in that same run also completed successfully. The earlier README baseline run [47763721449](https://github.com/AssayFlux/Sabnam/actions/runs/47763721449) remains the evidence for the prior documentation snapshot. CI validates tested software workflows only; it does not establish mathematical correctness or cryptographic security.
+The former Stages 1–5 are completed evidence records. Former Stage 5 is a negative adversarial assessment: the current tested finite candidates admit equivalent-preimage reconstruction on the reported targets. Its security exit gate did not pass.
 
-The independent local rolling-connection oracle and all 271 tests / worked examples also passed on Python 3.10–3.13 at code/test commit `afaca607a4d436ff7b3e00685ae392cbb13622f5`, workflow [47773865782](https://github.com/AssayFlux/Sabnam/actions/runs/47773865782). This is scoped equation-consistency and software evidence, not external peer review or a formal proof certificate. It does not pass G1–G6 and does not change the NO-GO decision.
+No encryption scheme, KEM, signature, secure hash, one-way function, formal security reduction, defensible average-case hardness assumption or post-quantum security claim is established.
 
-## Controlling assumptions and verification records
+The negative result applies to the tested finite candidates and stated interfaces. It does not prove that every possible future construction derived from SABNAM is impossible.
 
-- [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) is the current statement of mathematical scope, threat-model requirements and allowed/prohibited claims.
-- [Stage 2 global contact and admissible path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) records the passed kinematic path model and its scope limits.
-- [Stage 3 information-survival audit](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md) records the exact local information factorization, equivalence relations, rank bound and public leakage inventory.
-- [Stage 4 parameterized finite-problem feasibility](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md) defines the current finite inversion relation, required scaling functions and fixed-alphabet DP upper bound; its candidate decision is NO-GO.\n- [Stage 5 adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) consolidates exact finite reconstruction evidence, attack-model boundaries, the generic quantum-query baseline and the uncompleted independent-review/resource-estimate work.
-- [Stage 4 parameterized finite-problem feasibility](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md) defines the current finite inversion relation, required scaling functions and fixed-alphabet DP upper bound; its candidate decision is NO-GO.
-- [Independent rolling-connection verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md) records the completed local derivation and regression oracle checks. External expert review remains open. The [equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) retains the scoped assumptions and remaining boundaries.
+## 2. Evidence anchors
 
-## Gate ledger
+- [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) — controlling mathematical scope and prohibited claims.
+- [Three-stage remaining plan](THREE_STAGE_REMAINING_PLAN.md) — sole active forward roadmap.
+- [Stage 2 global contact/path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) — prescribed-control kinematic model and limitations.
+- [Stage 3 information audit](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md) — information factorization and public leakage.
+- [Stage 4 feasibility audit](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md) — finite relation, scaling requirements and fixed-alphabet DP bound.
+- [Stage 5 adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) — demonstrated attacks, untested methods and negative decision.
+- [Independent rolling-connection verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md) — scoped independent derivation and regression evidence.
 
-| Gate | Requirement | Evidence so far | Status |
+## 3. Current gate ledger
+
+| Gate | Requirement | Evidence / limitation | Status |
 |---|---|---|---|
-| G1 — Mechanics | Reproduce the oloid contact geometry and admissible rolling law across relevant contact modes | Global prescribed-control kinematic path model now specifies point/segment support modes, tie transitions, no-slip compatibility, continuity and covariance; tests pass on Python 3.10–3.13. Force-driven Coulomb hybrid dynamics remain outside the model. | Partial; kinematic Stage 2 passed, force-driven dynamics not passed |
-| G2 — Geometric/internal coupling | Derive a non-arbitrary, frame-consistent coupling to the internal matrix state | SU(2) conjugation remains reversible; no new physically justified internal coupling is established | Not passed |
-| G3 — Mathematics | Prove well-posedness, invariants, reversibility and global assumptions | Local support branch, no-slip coefficients, gauge potential, curvature and closed-loop displacement independently re-derived; Stage 2 kinematic path model and Stage 3 local information/equivalence analysis are documented. External expert review and force-driven hybrid dynamics remain open | Partial; scoped Stages 1–3 passed, broader mechanics/review open |
-| G4 — Finite computational model | Specify exact finite domains, encoding, parameters, algorithms and failure behavior | Current bounded 168-byte/64-edge endpoint is specified; Stage 4 defines the equivalent-preimage abstraction, sampler requirements, scaling variables and asymptotic limitations. No justified parameterized implementation family exists. | Partial; current finite relation specified, asymptotic family not established |
-| G5 — Hardness | Establish a defensible hard problem and resist classical/quantum reconstruction | Stage 5 confirms exact equivalent-preimage reconstruction on the reported six-control, 12-control and 18-control targets; fixed-alphabet formal DP has a polynomial-in-length state upper bound. Generic Grover query baseline is recorded, but no candidate-specific quantum circuit/resource estimate or growing-dimension hardness basis exists. | Failed for current candidates; Stage 5 negative assessment complete, security exit gate not passed |
-| G6 — Cryptographic security | Define and justify a primitive-specific security notion; obtain independent cryptanalysis | No encryption/KEM/signature scheme, reduction, IND-CCA argument, implementation review or independent audit | Not started |
+| Mathematical baseline | Explicit equations, domains, conventions and assumptions | Local point-contact connection independently re-derived; prescribed-control global point/segment path model documented; external expert review remains open | Scoped complete; broader review open |
+| Information boundary | Identify what endpoint data preserves and leaks | Gauge factorization, equivalence classes and rank/leakage analysis recorded | Complete within declared scope |
+| Finite problem | Define exact finite interface and a defensible scaling family | Current finite interface is specified; no mechanics-justified asymptotic hard family emerged | NO-GO for current candidate |
+| Classical attacks | Challenge complete endpoint against reconstruction and related attacks | Gauge reconstruction and state-aware DP recover documented targets; other attack families are explicitly labelled unimplemented where appropriate | Failed for tested candidates |
+| Quantum security | Candidate-specific quantum cost and security margin | Only generic Grover query baseline is available; no candidate-specific reversible circuit/resource estimate or defensible hard family | Not established |
+| Independent review | Independent mathematical and cryptographic scrutiny | Internal independent derivation/regression work exists; external specialist review and independent cryptanalysis remain open | Open |
 
-## Measured attack evidence
+## 4. Three remaining stages
 
-- Six controls ((axis,pm1/5000)): all 70 distinct length-four endpoints were reconstructed with same-length witnesses; deterministic samples at lengths five through eight also all succeeded (88/88 total).
-- Generic state-aware DP: one target was reconstructed and exactly verified for a 12-control length-five alphabet (248,832 possible words; 2,988 final DP states) and an 18-control length-four alphabet (104,976 possible words; 4,914 final DP states).
-- The gauge identity reduces the path-dependent translation to weighted net a-angle changes grouped by c-level; the exact rank/leakage and equivalence analysis is in [Stage 3](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md).
-- For every fixed finite rational alphabet, the exact-formal DP state space is polynomially bounded in path length; the degree grows with the number of independent formal parameters.
+| Stage | Current status | Security relevance |
+|---|---|---|
+| **1 — Mathematical Opportunity and Independent Review** | NOT STARTED | Determine whether unchanged SABNAM mathematics supports a naturally scalable, well-defined computational problem |
+| **2 — Cryptographic Feasibility and Go/No-Go** | BLOCKED pending Stage 1 | Formalize and attack a justified candidate; require a reduction or explicit assumption and independent cryptanalysis |
+| **3 — Final Research Validation and Publication** | NOT STARTED | Publish a primitive only after Stage 2 GO; otherwise publish the mathematical and negative results accurately |
 
-These are attacks against the currently specified finite path constructions. They do not prove that every possible future mechanics-derived construction is insecure.
+## 5. Stage 5 negative assessment
 
-## What must change before a security gate can pass
+The documented six-control census has 6, 22, 46 and 70 distinct endpoints for lengths one through four, from 6, 36, 216 and 1,296 words. Gauge-signature reconstruction recovered all 70 distinct length-four endpoints and 88/88 reported longer-path deterministic targets. Generic fixed-alphabet DP reports exact reconstructions for the documented 12-control and 18-control cases.
 
-1. **Do not patch the current fixed-alphabet map and relabel it secure.** Its path history factors through a low-dimensional exact signature.
-2. Define a new parameterized family in which the public parameters, alphabet, output size, path length and security parameter grow under an explicit rule. A fixed 168-byte output and maximum length 64 are not a cryptographic asymptotic family.
-3. State the exact key/public-parameter generation, input distribution, equivalent-preimage relation, and adversary interface.
-4. Re-run gauge, DP, algebraic, lattice, optimization, classical and quantum attacks against that new family.
-5. Only if it survives, define a primitive-specific security notion and obtain independent cryptographic review.
+The quaternion-only meet-in-the-middle routine is not a full rolling-path endpoint attack. Lattice, integer-optimization and SAT/SMT attacks against the complete endpoint are not claimed as successful. Generic Grover query complexity is not a candidate-specific quantum resource estimate.
 
-A growing alphabet is not itself a hardness assumption. It merely avoids the fixed-dimension argument; it does not establish one-wayness.
+These results defeat preimage-resistance claims for the tested finite candidates. They do not establish impossibility for every future mechanics-derived family.
 
-## Stage 5 adversarial cryptanalysis decision
+## 6. Software validation boundary
 
-Stage 5 is complete as a negative assessment of the current finite candidates. The report distinguishes demonstrated full-map attacks (gauge reconstruction and state-aware DP) from the separate quaternion-only MITM baseline, and does not claim unrun lattice, optimization, SAT/SMT or full-map MITM attacks as successful. It records a generic Grover query bound but no candidate-specific quantum circuit or resource estimate. The absence of a declared sampler prevents average-case or multi-target success estimates.
+Historical CI runs are tied to their exact commits. The independent local rolling-connection regression campaign passed all 271 tests and worked examples on Python 3.10–3.13 at commit `afaca607a4d436ff7b3e00685ae392cbb13622f5`, workflow [47773865782](https://github.com/AssayFlux/Sabnam/actions/runs/47773865782). The Stage 2 kinematic model test/example matrix passed on Python 3.10–3.13 at commit `453064dced0ba9d3a6d7d100525d6669e6a056f1`, workflow [47765320681](https://github.com/AssayFlux/Sabnam/actions/runs/47765320681).
 
-The reported reconstruction results defeat preimage-resistance claims for the tested finite constructions. They do not prove every possible future mechanics-derived family insecure. External independent cryptanalysis remains open. **Stage 5 security exit gate is NOT PASSED; Stage 6 remains BLOCKED.**
+These are historical, scoped software records. CI does not prove mathematical correctness, security, novelty or post-quantum resistance. Check the exact current branch head and its own workflow before reporting current CI status.
 
-## Publication decision
+## 7. Decision rule
 
-The current branch is suitable for publishing a reproducible **mathematical and cryptanalytic research report**, including negative results and limitations. It is **not** ready to be published as a new cryptographic primitive, encryption method, key exchange or post-quantum system. A Zenodo deposit must describe the current work accurately and must not claim security that has not been established.
-
-## Next research direction
-
-Stages 4 and 5 are complete as negative feasibility/cryptanalysis assessments. The current fixed finite candidates are not preimage resistant on the reported attack sets; no defensible asymptotic hard family or post-quantum claim is established. Stage 5's security exit gate is not passed. Reopen candidate selection only if the original mechanics independently justifies a parameterized growth rule and independent cryptanalysis is obtained; do not treat growing alphabet size or DP state growth as hardness.
+Do not begin primitive design while the current decision is NO-GO. Reconsider only if Stage 1 identifies a naturally derived scalable family that survives independent review. Stage 2 must then establish a precise security game, complete attack campaign, defensible assumption/reduction, candidate-specific quantum analysis and independent cryptanalysis. Otherwise the valid endpoint is a mathematical/cryptanalytic publication without a cryptographic-security claim.
