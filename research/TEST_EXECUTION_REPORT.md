@@ -138,3 +138,17 @@ The new tests check:
 **Important limitation:** this verifies the implementation of the formal symbolic representation only. Distinct arctangent expressions may denote the same real number; the formal key is not a complete semantic equality oracle. The tests do not establish a cryptographic problem, hardness, or post-quantum security.
 
 This evidence applies to the code commit above. Later documentation-only commits require their own exact-head CI run before a repository snapshot is treated as fully verified.
+
+## 11. Bounded fixed-point endpoint and structural attack — Alpha
+
+**Code/test commit:** `0537077cfc1f3a27fdf99181fa229393314e1026`  
+**GitHub Actions run:** [47736550034](https://github.com/AssayFlux/Sabnam/actions/runs/47736550034)  
+**Result:** PASS on Python 3.10, 3.11, 3.12 and 3.13
+
+The finite endpoint implementation defines a bounded input domain (at most 64 controls; reduced rational half-angle numerator and denominator each at most 16 bits; `|t|<1/100)), a fixed 12-term rational arctangent polynomial, a 128-fractional-bit output grid and nearest/ties-to-even rounding. An exact rational alternating-series remainder guard rejects any translation approximation whose bound reaches half an output unit. The seven-integer endpoint equality relation is therefore deterministic and finite.
+
+The Python 3.12 job collected **231 tests**, all passed. The four Python matrix jobs succeeded.
+
+The added tests verify fixed-point integer fields, deterministic serialization, input-bound rejection, bounded preimage equality and a structural equivalent-path attack. In the one-coordinate alphabet `((a,+1/5000),(a,-1/5000))) at length two, four words map to two distinct endpoints with multiplicity two each. The two positive-final-angle words have exactly equal symbolic endpoints; the collision is not caused by quantization.
+
+**Interpretation:** the bounded finite equality specification is implemented and tested. The one-axis negative control is demonstrably weak. Mixed-axis collision structure, meet-in-the-middle attacks, scaling and quantum analysis remain open. This evidence does not establish a cryptographic primitive or post-quantum security.
