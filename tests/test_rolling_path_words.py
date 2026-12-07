@@ -178,3 +178,17 @@ def test_finite_endpoint_binary_encoder_rejects_signed_192_bit_overflow():
     with pytest.raises(ValueError, match="192-bit"):
         endpoint.canonical_bytes()
 
+def test_finite_endpoint_binary_encoding_round_trips_and_rejects_bad_lengths():
+    zero = Fraction(0)
+    endpoint = finite_path_endpoint(
+        (zero, zero, zero),
+        ((0, Fraction(1, 3000)), (2, Fraction(-1, 4000))),
+    )
+    encoded = endpoint.canonical_bytes()
+    decoded = FiniteRollingPathEndpoint.from_canonical_bytes(encoded)
+    assert decoded == endpoint
+    with pytest.raises(ValueError, match="exactly 168 bytes"):
+        FiniteRollingPathEndpoint.from_canonical_bytes(encoded[:-1])
+    with pytest.raises(TypeError, match="must be bytes"):
+        FiniteRollingPathEndpoint.from_canonical_bytes(bytearray(encoded))
+
