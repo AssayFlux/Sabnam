@@ -1,7 +1,7 @@
 # Stage 2 — Global Contact and Admissible Path Model
 
-**Controlled branch:** \`Publication/Cryptographic-Capabilities/v0.1.1\`  
-**Repository:** \`AssayFlux/Sabnam\`  
+**Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
+**Repository:** `AssayFlux/Sabnam`  
 **Date:** 2026-12-07  
 **Status:** **PASSED** for the prescribed-control kinematic path model and software regression gate; not a force-driven hybrid dynamics theorem.
 
@@ -15,7 +15,7 @@ No existing rolling or transport formula is replaced. The local point-contact co
 
 ## 2. Geometry and contact state
 
-Let the radius-\`r\` oloid be \(B_r=\operatorname{conv}(C_1\cup C_2)\), where
+Let the radius-`r` oloid be \(B_r=\operatorname{conv}(C_1\cup C_2)\), where
 \[
 C_1=\{(x,y,0):x^2+(y+r/2)^2=r^2\},\quad
 C_2=\{(0,y,z):(y-r/2)^2+z^2=r^2\}.
@@ -136,7 +136,7 @@ This model does not claim a force-driven rigid contact solver, Coulomb friction 
 
 ## 10. Exact-commit verification record
 
-Code/test commit: \`453064dced0ba9d3a6d7d100525d6669e6a056f1\`.
+Code/test commit: `453064dced0ba9d3a6d7d100525d6669e6a056f1`.
 
 GitHub Actions run [47765320681](https://github.com/AssayFlux/Sabnam/actions/runs/47765320681) completed the full test suite and worked examples successfully on Python 3.10, 3.11, 3.12 and 3.13. The added Stage 2 tests passed in each matrix job. The designated Python 3.12 research-campaign steps were still running when this status record was prepared; they are not part of the Stage 2 exit gate.
 

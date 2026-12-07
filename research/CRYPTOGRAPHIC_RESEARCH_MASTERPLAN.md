@@ -3,7 +3,7 @@
 **Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Repository:** `AssayFlux/Sabnam`  
 **Plan revision:** 2026-12-07  
-**Audited README baseline HEAD:** `4b265811c5a1d02708a34d921055e1a0c4b49446`  
+**Stage 2 code/test baseline:** `453064dced0ba9d3a6d7d100525d6669e6a056f1`  
 **Execution policy:** this branch only; no pull request, merge, branch creation, or edits to Alpha / Mathematics Foundation.
 
 ## 1. Current decision
