@@ -550,12 +550,12 @@ A control changes exactly one of a,b,c to a new rational half-angle token. The p
 
 The a-edge integral is
 \[
-\\begin{aligned}
-\\Delta x_a&=\\sin c(\\Delta a+\\tfrac12\\Delta\\cos a)
--\\tfrac12\\sin b\\cos c\\,\\Delta\\sin a,\\\\
-\\Delta y_a&=-\\cos c(\\Delta a+\\tfrac12\\Delta\\cos a)
--\\tfrac12\\sin b\\sin c\\,\\Delta\\sin a.
-\\end{aligned}
+\begin{aligned}
+\Delta x_a&=\sin c(\Delta a+\tfrac12\Delta\cos a)
+-\tfrac12\sin b\cos c\,\Delta\sin a,\\
+\Delta y_a&=-\cos c(\Delta a+\tfrac12\Delta\cos a)
+-\tfrac12\sin b\sin c\,\Delta\sin a.
+\end{aligned}
 \]
 The b- and c-edge integrals are rational for rational half-angle endpoints. The a-edge includes named arctangent terms. The exact derivation and equality caveat are in research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md.
 
