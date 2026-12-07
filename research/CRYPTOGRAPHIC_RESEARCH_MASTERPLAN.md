@@ -110,17 +110,21 @@ The complete analysis is in [Stage 4 — Parameterized Finite Problem Definition
 **Exit gate: PASSED as a complete specification/feasibility audit with a negative candidate decision.** No justified asymptotic family or hardness basis emerges from the existing formula and interface. Stage 5 may continue as cryptanalysis; Stage 6 remains blocked.
 
 ### Stage 5 — Adversarial cryptanalysis
-**Status: NEXT for the current finite family and explicitly labelled research variants; Stage 4 found no candidate eligible for primitive design.**
+**Status: COMPLETE as a negative assessment of the current finite candidates; security exit gate NOT PASSED.** See [Stage 5 Adversarial Cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md).
 
-- [ ] Re-run exhaustive collision and normal-form analysis.
-- [ ] Run state-aware DP, meet-in-the-middle, algebraic elimination and gauge-reduction attacks.
-- [ ] Investigate lattice, optimization, SAT/SMT and hybrid attacks where mathematically applicable.
-- [ ] Analyze chosen-target, chosen-witness, multi-target and distribution-specific attacks.
-- [ ] Measure time, memory, success probability and parameter scaling; publish failed as well as successful attacks.
-- [ ] Develop candidate-specific quantum algorithms and resource estimates; generic statements about quantum computers are insufficient.
+- [x] Reconcile the exhaustive six-control collision census and normal-form evidence with the exact finite endpoint definition.
+- [x] Audit the gauge-signature algebraic attack and its exact same-length witness verification.
+- [x] Audit the generic state-aware DP attack, including the 12-control and 18-control benchmark targets.
+- [x] Audit longer-path reconstruction evidence (all 70 distinct length-four targets and 18 deterministic samples through length eight).
+- [x] Evaluate the repository's quaternion-only MITM routine and explicitly separate it from the full state-dependent rolling endpoint; do not mislabel it as a full-map attack.
+- [x] Evaluate the applicability and evidence status of lattice, optimization, SAT/SMT and hybrid methods; no validated full-map solver is claimed for these families.
+- [x] Define the chosen-witness/chosen-target/multi-target boundary and record why no average-case probability is available without a sampler.
+- [x] Record the generic Grover query baseline and the missing reversible-circuit/resource analysis.
+- [x] Measure and preserve the reported attack time/state counts, exact verification outcomes and scope limits.
 - [ ] Obtain independent cryptanalysis from reviewers who did not implement the candidate.
+- [ ] Produce candidate-specific quantum circuit and resource estimates for a justified parameterized family; no such family currently exists.
 
-**Exit gate:** no known attack invalidates the proposed security level, with reproducible evidence and clearly bounded uncertainty. This is necessary, not sufficient.
+**Exit gate: NOT PASSED.** The tested finite candidates are reconstructible, no defensible security parameter/family survives Stage 4, and external review plus candidate-specific quantum resources remain open. Stage 5 is complete as a negative research assessment only; it does not authorize Stage 6.
 
 ### Stage 6 — Primitive design (only if a defensible hard problem survives)
 **Status: BLOCKED.**
@@ -158,7 +162,7 @@ The complete analysis is in [Stage 4 — Parameterized Finite Problem Definition
 | Date | Stage | Result |
 |---|---|---|
 | 2026-12-07 | Baseline inspection | Target branch HEAD reconfirmed as `88e689097f402e5a0639ac261248a793345cc4df`; existing attack and gate records reviewed |
-| 2026-12-07 | Stage 4 parameterized finite-problem feasibility audit | Completed current interface specification, equivalent-preimage game, required scaling parameters and fixed-alphabet DP upper bound; no defensible asymptotic hard family emerged; cryptographic candidate remains NO-GO. |
+| 2026-12-07 | Stage 5 adversarial cryptanalysis | Consolidated exhaustive collisions, gauge reconstruction, generic state-aware DP, wider-alphabet targets, full-map/MITM model boundary and generic Grover query baseline in [Stage 5 report](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md). Stage 5 is complete as a negative assessment; security exit gate NOT PASSED. Lattice/SAT/SMT, candidate-specific quantum resources and independent external review remain open; Stage 6 stays blocked. Exact-head software matrix [47775328665](https://github.com/AssayFlux/Sabnam/actions/runs/47775328665) passed Python 3.10–3.13 on `14724d5684722dd9dd7abee88c75f84ab34b8b36`. |\n| 2026-12-07 | Stage 4 parameterized finite-problem feasibility audit | Completed current interface specification, equivalent-preimage game, required scaling parameters and fixed-alphabet DP upper bound; no defensible asymptotic hard family emerged; cryptographic candidate remains NO-GO. |
 | 2026-12-07 | Stage 3 information-survival audit | Completed local endpoint factorization, equivalence, rank and leakage analysis; scoped PASS, fixed-alphabet candidates remain NO-GO. |
 | 2026-12-07 | Stage 2 model specification and verification | Prescribed-control global contact/path model passed its test and worked-example matrix on Python 3.10–3.13; code/test commit `453064dced0ba9d3a6d7d100525d6669e6a056f1`, workflow [47765320681](https://github.com/AssayFlux/Sabnam/actions/runs/47765320681). Ancillary research jobs were still running when recorded. |
 | 2026-12-07 | Stage 3 information-survival audit | Exact gauge factorization, ideal and finite equivalence relations, rank bound, three-level determinant, public leakage inventory and scope limitations recorded in [Stage 3 report](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md); current fixed-alphabet candidates remain NO-GO. |
@@ -168,7 +172,7 @@ The complete analysis is in [Stage 4 — Parameterized Finite Problem Definition
 ## 6. Authoritative documents
 
 - [Stage 2 global contact and admissible path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md)
-- [Stage 3 information surviving gauge reduction](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md)
+- [Stage 3 information surviving gauge reduction](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md)\n- [Stage 4 parameterized finite-problem feasibility](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md)\n- [Stage 5 adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md)
 - [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md)
 - [Independent rolling-connection verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md)\n- [Rolling-connection equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md)
 - [Documentation map](CRYPTOGRAPHIC_DOCUMENTATION_MAP.md)
