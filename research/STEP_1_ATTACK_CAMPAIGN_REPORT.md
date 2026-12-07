@@ -1,3 +1,5 @@
+> **Historical-evidence warning (2026-12-07):** This report's finite-endpoint details and attack measurements refer to the earlier seven-field/168-byte endpoint whose orientation quaternion encoded twice the declared Euler angle. The active implementation now stores the exact rational SO(3) rotation matrix in a 12-field/288-byte endpoint. Treat prior finite-endpoint collision counts, test results and reconstruction campaigns as historical until rerun against the corrected implementation. The underlying local rolling one-form and gauge identity are not changed by this correction.
+
 # SABNAM Cryptographic Research — Step 1 Attack Campaign and Gate Report
 
 **Branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
