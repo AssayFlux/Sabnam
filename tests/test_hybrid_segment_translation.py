@@ -44,6 +44,63 @@ def test_period_matches_reference_value():
     )
 
 
+def _tie_point(y, sx, sz):
+    root = math.sqrt(2+y*y)
+    a, b = (root-y)/2, (root+y)/2
+    return (
+        sx*math.sqrt(max(0.0, a*a-y*y)),
+        y,
+        sz*math.sqrt(max(0.0, b*b-y*y)),
+    )
+
+
+def _segment_direction(q):
+    x, y, z = q
+    a, b = math.hypot(x, y), math.hypot(y, z)
+    return (x/a, 1+y/a-y/b, -z/b)
+
+
+def test_segment_world_direction_angular_rate_is_four_y():
+    eps = 1e-6
+    for y in (-0.4, -0.2, 0.2, 0.4):
+        for sx, sz in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+            q = _tie_point(y, sx, sz)
+            d = _segment_direction(q)
+            qdot = (
+                -(d[1]*q[2]-d[2]*q[1]),
+                -(d[2]*q[0]-d[0]*q[2]),
+                -(d[0]*q[1]-d[1]*q[0]),
+            )
+            qp = tuple(q[i]+eps*qdot[i] for i in range(3))
+            qm = tuple(q[i]-eps*qdot[i] for i in range(3))
+            dp, dm = _segment_direction(qp), _segment_direction(qm)
+            ddot = tuple((dp[i]-dm[i])/(2*eps) for i in range(3))
+            cross = (
+                d[1]*ddot[2]-d[2]*ddot[1],
+                d[2]*ddot[0]-d[0]*ddot[2],
+                d[0]*ddot[1]-d[1]*ddot[0],
+            )
+            rate = sum(q[i]*cross[i] for i in range(3))/3
+            assert rate == pytest.approx(4*y, abs=2e-8)
+
+
+def test_closed_form_translation_magnitude_and_reference_vector():
+    magnitude = 8*math.pi*math.sqrt(3)/9
+    assert magnitude == pytest.approx(4.836798304624581, abs=1e-14)
+
+    alpha0 = math.atan2(1.0, math.sqrt(2.0))
+    beta0 = math.asin(7.0/9.0)
+    vector = (
+        magnitude*math.cos(alpha0-beta0),
+        magnitude*math.sin(alpha0-beta0),
+        0.0,
+    )
+    assert vector == pytest.approx(
+        (4.654211338651545, -1.316409759454331, 0.0),
+        abs=2e-14,
+    )
+
+
 def test_translation_rate_has_exact_linear_radius_factor():
     # For similar bodies d(r)=r*d1 and b(r)=r*b1.
     # With normalized time ds/dt=kappa*r, dp/ds=-r R(d1 x b1).
