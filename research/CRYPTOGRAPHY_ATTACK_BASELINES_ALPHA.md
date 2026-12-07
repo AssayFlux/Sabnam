@@ -140,3 +140,16 @@ Run `python benchmarks/rolling_path_endpoint_attack.py` to exhaustively enumerat
 3. Add bounded relation/subgroup analysis with explicit limits and no unsupported infinity claims.
 4. Determine whether the selected rational quaternion generators have exploitable algebraic structure.
 5. Reject or redesign any candidate if a compact normal form or efficient reconstruction is found.
+
+
+## 8. Consolidated Step 1 attack-campaign decision
+
+The branch-level attack assessment is now consolidated in [STEP_1_ATTACK_CAMPAIGN_REPORT.md](STEP_1_ATTACK_CAMPAIGN_REPORT.md). The report separates the exact rational quaternion-word MITM from the finite rolling-coordinate path map. The former uses a group product and has a valid inverse-endpoint join; the latter is state-dependent, so that same join cannot be assumed valid without a new derivation.
+
+The current restricted maps fail the inverse audit: known-propagator SU(2) conjugation is directly reversible, two-generator closed-loop translations admit exact rational count recovery, and consecutive same-axis coordinate edges telescope. The mixed-axis six-control finite endpoint census records 6, 22 and 46 distinct endpoints from 6, 36 and 216 words at lengths one, two and three. These results reject those restricted maps as current one-way candidates; they do not prove every future path family is easy.
+
+The finite endpoint attack benchmark has been extended in source to include length four (6^4 = 1296 words). This new length-four execution is not yet covered by a fresh exact-head CI run, so no length-four result is asserted. The prior validated run is SHA-specific and does not verify the new benchmark edit.
+
+Quantum note: generic Grover search is a relevant baseline for an unstructured preimage space, but no candidate-specific quantum circuit, resource estimate or reduction has been produced. No claim about Shor applicability or post-quantum resistance is supported.
+
+**Gate result:** current restricted candidates do not pass C1 (inverse audit); C2 is partial; C3–C6 are not passed. Do not call the current construction a primitive or deploy it for protection.
