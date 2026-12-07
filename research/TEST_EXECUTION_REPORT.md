@@ -244,3 +244,14 @@ The flat-direction reduction is supported by the local identities (F_{ab}=F_{bc}
 - State-aware DP attack and DP scaling benchmark passed on Python 3.12.
 
 The exact decomposition `A = d(Phi) + (sin(c), -cos(c)) da` factors the path-dependent translation through weighted a-angle increments grouped by c-level. This is a structural characterization, not a hardness proof.
+
+
+## Step 6 gauge-signature preimage reconstruction — 2026-12-07
+
+- Exact tested head: `b2779f1f30460933d8dda386c2bcf99a6ca1254f`
+- GitHub Actions: [47755354986](https://github.com/AssayFlux/Sabnam/actions/runs/47755354986) — all Python 3.10, 3.11, 3.12 and 3.13 jobs succeeded.
+- Python 3.12 test suite: **241 passed**.
+- The reconstruction solver found and exactly verified same-length preimages for every distinct finite endpoint at lengths 1, 2 and 3 in the six-control `±1/5000` alphabet: 74 targets total.
+- The bounded state-aware DP benchmark and Step 3 scaling benchmark both passed.
+
+This rejects the tested six-control finite map as a one-way candidate on all tested lengths. It does not establish a universal attack against arbitrary rational alphabets or every length.
