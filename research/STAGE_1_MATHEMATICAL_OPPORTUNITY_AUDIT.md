@@ -29,9 +29,11 @@ A deep implementation audit found that the previous finite endpoint's orientatio
 
 The endpoint encoder has therefore been corrected to store the exact rational SO(3) matrix for `Rz(c) Ry(b) Rx(a)`. This is justified by the existing rational half-angle identities and does not change the original mechanics, rolling one-form, gauge decomposition or formula.
 
-**Impact:** previous finite-endpoint collision and reconstruction results were measured against an endpoint whose orientation field was mechanically inconsistent. They remain historical results for that old finite function, but they must not be presented as final attack results against the corrected mechanics-consistent endpoint. The attack suite and all benchmark claims must be rerun against the corrected 9-entry rotation matrix and 288-byte encoding. Until those reruns pass, the finite-map security conclusion is provisional and Stage 1 remains open.
+**Impact and resolution:** the endpoint encoder now stores the exact rational SO(3) matrix for `Rz(c) Ry(b) Rx(a)`. The endpoint contains nine rotation-matrix entries, two translation entries and one contact-height entry: twelve signed 192-bit integers and 288 canonical bytes. The decoder and reconstruction code were updated.
 
-This defect does not invalidate the independently derived local no-slip one-form or its nonzero curvature. It does invalidate treating the old finite orientation serialization as the correct physical endpoint.
+The complete corrected endpoint campaign passed on commit `35f6194a5a690025d01320e7e694fe0863b9d542`, CI run [47782488640](https://github.com/AssayFlux/Sabnam/actions/runs/47782488640). All 271 tests passed on Python 3.10–3.13. The corrected six-control census retained 6, 22, 46 and 70 distinct endpoints at lengths 1–4. Gauge-signature reconstruction succeeded on all 70 distinct length-four targets and 18/18 deterministic samples at lengths five through eight (88/88 total), each verified against the complete 288-byte endpoint. The 12-control/length-five and 18-control/length-four state-aware DP cases also produced verified equivalent preimages.
+
+**Conclusion:** the encoding defect is solved, but it does not create cryptographic hardness. The local no-slip one-form and nonzero curvature remain valid; the corrected finite map still admits the documented equivalent-preimage attacks on the tested families. See [orientation endpoint correction and revalidation](ORIENTATION_ENDPOINT_CORRECTION_AND_REVALIDATION.md).
 
 ## 2. Decision criteria
 
@@ -184,7 +186,7 @@ This is a bounded negative conclusion about the examined structures and evidence
 
 ## 7. Publication decision
 
-The current branch can be prepared for a Zenodo deposit as a **negative cryptanalysis / mathematical research report**, provided the final release audit verifies the exact archived source, reproducibility, references, figures, rights and metadata.
+The correction is a positive mathematical/implementation result, but the corrected finite endpoint still fails the tested equivalent-preimage objective. This branch is **not being deposited to Zenodo yet**. Keep Stage 3 on hold while the user decides whether to continue exploring another mechanics-derived candidate or freeze the bounded negative result for publication.
 
 The publication must state clearly:
 - the exact finite endpoint and threat model examined;
@@ -194,13 +196,13 @@ The publication must state clearly:
 - that no secure cryptographic primitive or post-quantum capability has been established;
 - that the negative result does not prove universal impossibility for all future SABNAM-derived approaches.
 
-The negative report must be frozen as an immutable research record. Any later attempt to resolve the issues must be a separate, explicitly scoped research effort with a new specification, assumptions and attack campaign. It must not rewrite this report, erase the original negative result, or be presented as though it had been part of the current experiment. No separate branch is created by this report.
+If a later positive candidate is explored, preserve this corrected Stage 1 assessment as an immutable evidence record. Any new candidate must have its own mechanics-derived specification, assumptions and attack campaign. Do not alter the original formula, invent a coupling or erase the negative findings. No separate branch is created by this report.
 
 ## 8. Recommended next actions
 
 1. Preserve the corrected endpoint implementation and completed exact-head CI/attack report; obtain external specialist review before any stronger mathematical or cryptographic claim.
 2. Obtain external review of the mathematical scope and cryptanalysis, especially the gauge reduction, fixed-alphabet DP bound and topology/reachability statements.
-3. Prepare a standalone negative-cryptanalysis manuscript and reproducibility package for Stage 3.
+3. Keep Stage 3 on hold until the next research direction is selected; if no further justified candidate emerges, prepare the bounded negative-cryptanalysis manuscript.
 4. Audit all claims, figures, references, source snapshots, tests and archive contents at one exact commit.
 5. Deposit to Zenodo only after the publication-readiness checks pass. Do not invent a DOI; Zenodo assigns it on publication.
 6. Treat any later positive-design attempt as a separate research path after the negative report is frozen.
