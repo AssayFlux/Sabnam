@@ -95,6 +95,24 @@ The accompanying figures use a **symbolic radius R** so that the mathematics rem
 | [02 — Segment contact and no-slip twist](docs/figures/oloid/02_segment_contact_twist.svg) | Contact segment direction d, angular-velocity alignment, and spatial translational constraint | SVG | Constraint schematic; reference segment length √3 R |
 | [03 — Visualization and validation pipeline](docs/figures/oloid/03_visualization_pipeline.svg) | Static geometry, rolling trajectory validation, animation and provenance stages | SVG | Workflow diagram; explicitly distinguishes rendering from physical validation |
 | Static rendering tool | Customizable 3D stills and vector diagrams | [Python source](Assets/oloid.py) | Imported from Alpha; unit-radius source implementation |
+
+**Figure 4 — Oloid construction and exact dimensions**
+
+![Dimensioned oloid construction showing the perpendicular generating circles, symbolic radius R, centre separation R, and 2R × 3R × 2R bounding extents](docs/figures/oloid/01_oloid_construction_dimensions.svg)
+
+*The generating-circle construction and its analytic dimensions. All lengths are expressed in units of the symbolic radius R.*
+
+**Figure 5 — Segment contact and no-slip twist**
+
+![Oloid segment contact with contact endpoints, segment direction, angular velocity alignment, and spatial no-slip constraint](docs/figures/oloid/02_segment_contact_twist.svg)
+
+*The segment-contact kinematic constraint: angular velocity is parallel to the contact segment and the spatial translational velocity satisfies the no-slip condition along the segment.*
+
+**Figure 6 — Visualization and scientific validation pipeline**
+
+![Oloid visualization pipeline from geometry and static rendering through rolling-model validation, animation, and provenance](docs/figures/oloid/03_visualization_pipeline.svg)
+
+*The rendering workflow separates visual output from scientific validation: a smooth animation is illustrative until its trajectory is checked against the authoritative rolling equations and contact residuals.*
 | Rolling animation tool | Slow-motion 3D rolling and surface-pattern animation | [Python source](Assets/oloid_gif_production.py) | Imported from Alpha; rolling residual validation is still required |
 
 **Scale convention and measurements.** The generating circles are
