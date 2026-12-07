@@ -82,7 +82,7 @@ Stage 3 is not being started yet. The corrected endpoint is a positive mathemati
 - state explicitly that no secure primitive, one-way function, KEM, signature, secure hash or post-quantum capability has been established.
 
 **Track B — Future positive candidate (not part of this release)**
-- only after the negative report is frozen, any future attempt to resolve the identified issues must be a separate research effort with its own specification, assumptions, code/evidence provenance and attack campaign;
+- exploratory work toward a positive mechanics-derived result may continue before any publication freeze, as the user has directed; if it yields a cryptographic candidate, that candidate must have its own specification, assumptions, code/evidence provenance and attack campaign;
 - it must not rewrite or erase this negative result;
 - it must not inherit security claims from the present branch;
 - no separate branch is created by this plan; any future repository separation requires an explicit later decision.
@@ -125,3 +125,26 @@ Stage 3 is not being started yet. The corrected endpoint is a positive mathemati
 | Documentation navigation | [Documentation map](CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) |
 
 Historical former-stage numbers are retained only for traceability to completed evidence. The active forward plan has exactly the three stages above.
+
+
+## 6. Research-continuation addendum (2026-12-07)
+
+The user has explicitly directed continued attempts to obtain positive mathematical results before deciding whether to freeze or publish a bounded negative report. Accordingly, Track B exploration is active now; it does not erase or rewrite the existing Stage 1–5 evidence, and it does not authorize publication.
+
+A new mechanics-derived result has been established outside the current finite point-contact cryptographic candidate:
+- the global point/segment tie set has an exact four-arc closed-curve parameterization on the support-direction sphere;
+- the segment no-slip vector field is tangent to this curve and has a one-dimensional periodic orbit;
+- the segment angular velocity is horizontal relative to the support direction;
+- the tie curve bisects the sphere into equal-area regions by a proper rotation that exchanges the two support branches;
+- standard parallel-transport holonomy gives a 2π rotation in SO(3), whose continuous SU(2) lift is -I for one circuit.
+
+Primary record: [Hybrid segment-stratum orbit and geometric-phase audit](HYBRID_SEGMENT_STRATUM_ORBIT_AUDIT.md).
+
+This is a positive mechanics/topology result, **not** a cryptographic primitive. The central sign is predictable from public geometry and is invisible to the existing adjoint matrix-conjugation observable. The full SE(3) numerical integration additionally suggests a nonzero horizontal translation after one circuit; its exact integral and dependence on the starting point still require proof.
+
+The current stage gates remain unchanged:
+- Stage 1 remains internally NO-GO for the existing finite point-contact candidate; the new hybrid object has not yet passed a separate cryptographic opportunity review.
+- Stage 2 remains blocked until a justified candidate, scalable family and defensible hardness basis exist.
+- Stage 3 remains on hold; no negative or positive Zenodo deposit is authorized.
+
+The next mathematical task is to derive the exact translational displacement over one full segment-stratum circuit, determine its dependence on the starting point and radius, and then evaluate whether any resulting observable survives a properly defined global/hybrid endpoint reduction. No arbitrary coupling, hidden key, or security parameter may be added.
