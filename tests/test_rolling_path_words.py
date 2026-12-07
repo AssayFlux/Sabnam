@@ -221,3 +221,34 @@ def test_consecutive_same_axis_reduction_preserves_exact_symbolic_endpoint():
         for left, right in zip(reduced, reduced[1:])
     )
 
+
+
+def test_state_aware_dp_matches_exhaustive_finite_endpoint_census():
+    from sabnam.rolling_path_attacks import state_aware_dp_endpoint_census
+    from sabnam.rolling_path_words import enumerate_finite_coordinate_path_endpoints
+
+    zero = Fraction(0)
+    t = Fraction(1, 5000)
+    alphabet = ((0, t), (0, -t), (1, t), (1, -t), (2, t), (2, -t))
+    for length in (0, 1, 2, 3):
+        exhaustive = enumerate_finite_coordinate_path_endpoints(
+            (zero, zero, zero), alphabet, length
+        )
+        result = state_aware_dp_endpoint_census(
+            (zero, zero, zero), alphabet, length
+        )
+        assert result["total_words"] == len(alphabet) ** length
+        assert result["distinct_finite_endpoints"] == len(exhaustive)
+        assert result["collision_excess"] == len(alphabet) ** length - len(exhaustive)
+
+
+def test_state_aware_dp_respects_layer_state_cap():
+    from sabnam.rolling_path_attacks import state_aware_dp_endpoint_census
+
+    zero = Fraction(0)
+    t = Fraction(1, 5000)
+    alphabet = ((0, t), (1, t), (2, t), (0, -t), (1, -t), (2, -t))
+    with pytest.raises(RuntimeError, match="state cap"):
+        state_aware_dp_endpoint_census(
+            (zero, zero, zero), alphabet, 3, max_states_per_layer=1
+        )
