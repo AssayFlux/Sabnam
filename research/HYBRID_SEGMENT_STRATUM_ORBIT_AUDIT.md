@@ -119,3 +119,25 @@ These tests are numerical regression checks of the derived identities. They do n
 - **Next gate:** derive and independently verify the full (SE(3)) displacement after one closed support-direction orbit, including dependence on the initial yaw/fiber coordinate and the scalar traversal. Only if a well-defined path observable survives endpoint/gauge reduction should a new Stage 1 review be opened.
 
 No previous reports or negative evidence are replaced.
+
+
+## 7. Follow-up: full SE(3) orbit experiment (2026-12-07)
+
+The full segment-mode lift was integrated numerically:
+\[
+\dot R=R\widehat d,\qquad
+\dot p=-R(d\times b_1),\qquad
+\dot q=-d\times q,
+\]
+with \(\kappa=1\), initial \(q_0=(1/\sqrt2,0,1/\sqrt2)\), \(R_0=R_y(-\pi/4)\), and the initial contact height set by the support function. A pure-Python RK4 reproduction is committed at `benchmarks/hybrid_segment_orbit_holonomy.py`.
+
+At 10,000 and 20,000 RK4 steps over the Simpson-evaluated period, the numerical results agree to the displayed precision:
+- period: \(P\approx4.313031294999276\);
+- final support direction returns to \(q_0\) (20k-step Euclidean error about \(3.4\times10^{-14}\));
+- final orientation returns to \(R_0\) (maximum matrix-entry residual about \(3.4\times10^{-14}\));
+- net translation is approximately \((4.6542113386516,-1.3164097594543,0)\);
+- maximum sampled contact-gap drift is about \(6.8\times10^{-15}\).
+
+Repeating the 10k-step integration with initial world yaw \(0.4\) rad rotates the horizontal displacement by the same yaw; the covariance residual is about \(1.1\times10^{-14}\). This is strong numerical evidence for a pure-translation one-cycle displacement for the selected initial condition and expected world-frame covariance.
+
+**Qualification:** this is not an exact proof that rotational closure holds for every starting point on the tie curve, nor a closed-form evaluation of the translation. Closure of \(q=R^Tn\) alone does not imply closure of \(R\). The exact one-cycle holonomy and its dependence on starting point, yaw, radius and traversal direction remain open. The previous point-contact cryptographic NO-GO is unchanged.
