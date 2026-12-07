@@ -225,6 +225,7 @@ This is a local kinematic research testbed. It excludes segment-contact transiti
 | benchmarks/ | Deterministic benchmark harness and benchmark manifest. |
 | research/ | Mathematical reference, proof audit, novelty audit, numerical assessments and cryptography research gates. |
 | research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md | Exact edge integrals, finite fixed-point endpoint definition and approximation bounds. |
+| research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md | First exact equivalent-path attack and negative-control result. |
 | docs/ | Research architecture, diagrams and project documentation. |
 | paper/ | Manuscript draft, bibliography, figure catalog and figure-generation source. |
 | paper/figures/generated/ | Committed generated SVG research figures. |
