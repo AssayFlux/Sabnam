@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 — Cryptographic roadmap consolidation
+- Replaced the former seven-stage forward roadmap with one canonical three-stage remaining plan: mathematical opportunity and independent review; cryptographic feasibility and Go/No-Go; final validation and publication.
+- Synchronized the cryptography README, master plan, security-gate status, assumptions/security-claims specification, documentation map, capabilities index and branch guide.
+- Retained unique mathematical derivations, attack reports, tests, figures and source provenance. Historical former-stage reports remain evidence records, not active future milestones.
+- Preserved the current NO-GO decision for a cryptographic primitive and all explicit limitations on post-quantum claims.
+
 All notable SABNAM software and research-documentation changes are recorded here. Version labels identify repository snapshots; they do not imply peer review, mathematical novelty, physical validation, or cryptographic security.
 
 ## Unreleased — Alpha rolling-path research
