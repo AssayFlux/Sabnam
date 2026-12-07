@@ -291,3 +291,15 @@ Copyright © 2026 Md Safarujjaman. All rights reserved. See [LICENSE](LICENSE), 
 **Last README restructuring:** 2026-12-07  
 **Controlling research decision:** NO-GO for a cryptographic primitive or post-quantum security claim.  
 **Stage 4 result:** the finite relation is specified, but no justified asymptotic hard family emerged. **Stage 5 result:** the documented finite candidates admit equivalent-preimage reconstruction on the reported targets; fixed-alphabet DP has a polynomial-in-length formal-state upper bound; candidate-specific quantum costs and independent external cryptanalysis remain open. Former Stage 5 is complete as a negative assessment, not as a passed security gate. **Remaining roadmap:** three stages, governed by `research/THREE_STAGE_REMAINING_PLAN.md`. **Next milestone:** Stage 1 mathematical opportunity and independent review.
+
+
+## New exploratory result — hybrid segment geometric phase
+
+A new mechanics-derived result has been obtained outside the current finite point-contact cryptographic candidate. The point/segment support tie is a closed curve on the support-direction sphere; the segment no-slip lift is horizontal, and the tie curve bisects the sphere into equal-area regions. Its standard parallel-transport holonomy is therefore a 2π rotation: identity in SO(3), but the central sign -I in the continuous SU(2) lift.
+
+- [Hybrid segment-stratum orbit and geometric-phase audit](research/HYBRID_SEGMENT_STRATUM_ORBIT_AUDIT.md)
+- [Full SE(3) orbit integration](benchmarks/hybrid_segment_orbit_holonomy.py)
+- [SU(2) spinor-lift integration](benchmarks/hybrid_segment_spinor_holonomy.py)
+- [Independent geometric regression tests](tests/test_hybrid_segment_stratum.py)
+
+This is a positive geometric/topological result, not a cryptographic primitive. The sign is predictable from public geometry and disappears under the existing adjoint matrix-conjugation observable. The existing finite candidate remains NO-GO; Stage 2 remains blocked and Stage 3 remains on hold.
