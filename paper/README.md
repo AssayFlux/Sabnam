@@ -1,68 +1,28 @@
-> **Research-status note (2026-12-07):** This manuscript directory is a retained publication workspace and its version/branch labels below describe that workspace's provenance. For the current cryptographic-branch decision and exact scope of the latest pairwise hybrid homotopy result, see [Foundation Status and Document Control](../research/FOUNDATION_STATUS_AND_DOCUMENT_CONTROL.md). No primitive or post-quantum claim is established and no deposit is authorized.
+# SABNAM v0.1.1 — Cryptographic Research Manuscript
 
-# SABNAM paper workspace
+**Branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
+**Manuscript:** [SABNAM v0.1.1 manuscript](SABNAM_v0.1.1_Manuscript.md)  
+**Status:** research preprint; not peer reviewed; no cryptographic primitive or post-quantum claim.
 
-**Target software version:** 0.1.0 candidate  
-**Branch:** Alpha  
-**Publication status:** research-software manuscript draft; not peer reviewed
+## Publication contents
 
-## Main manuscript and source documents
+- `SABNAM_v0.1.1_Manuscript.md` — complete manuscript source, Vancouver citations and references
+- `Vancouver_References.md` — standalone numbered bibliography
+- `references.bib` — BibTeX reference data
+- `Zenodo_Metadata.md` — proposed metadata; no DOI is pre-assigned
+- `PUBLICATION_READINESS_CHECKLIST.md` — author/deposit checklist
+- `../RIGHTS_AND_REUSE.md` — governing project rights notice
 
-- [SABNAM mathematical manuscript draft](SABNAM_mathematical_manuscript_draft.md)
-- [v0.1.0 software research note](SABNAM_v0.1.0_software_note.md)
-- [Results and tables](RESULTS_AND_TABLES.md)
-- [Reproducibility statement](REPRODUCIBILITY_STATEMENT.md)
-- [Figure catalog](FIGURE_CATALOG.md)
-- [Publication readiness checklist](PUBLICATION_READINESS_CHECKLIST.md)
-- [Bibliography](references.bib)
-- [Generated support-face figure](figures/generated/figure_01_support_face_modes.svg)
-- [Generated segment-twist figure](figures/generated/figure_02_segment_twist.svg)
-- [Generated compliant-refinement figure](figures/generated/figure_03_compliant_refinement.svg)
-- [Figure provenance manifest](figures/generated/figure_manifest.json)
-- [Complete mathematical reference](../research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md)
-- [Test execution report](../research/TEST_EXECUTION_REPORT.md)
-- [Numerical assessment report](../research/NUMERICAL_ASSESSMENT_REPORT.md)
-- [Mathematical proof audit](../research/MATHEMATICAL_PROOF_AUDIT.md)
-- [Literature and novelty audit](../research/LITERATURE_AND_NOVELTY_AUDIT.md)
-- [Publication readiness assessment](../research/PUBLICATION_READINESS_ASSESSMENT.md)
-- [Independent reviewer packet](../research/INDEPENDENT_REVIEW_PACKET.md)
-- [Independent review response log](../research/INDEPENDENT_REVIEW_RESPONSE_LOG.md)
+## Scope
 
-## Current evidence
+The manuscript documents the mathematical foundation, the corrected pairwise hybrid homotopy theorem, and bounded negative cryptanalysis of the finite rolling-path endpoint candidate. It records the exact evidence boundaries and unimplemented attacks. It does not claim a secure primitive, hardness reduction, average-case security, quantum resistance or post-quantum security.
 
-The v0.1.0 candidate implementation snapshot 2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23 passed GitHub Actions run 47605894403 on Python 3.10–3.13. Python 3.12 passed 196 tests, all 14 worked examples, the numerical benchmark campaign, SVG generation, source/wheel builds and Twine validation. The benchmark JSON and generated figures are archived in artifact 15969017279; the built source distribution and wheel are archived in artifact 15968918133.
+The v0.1.0 mathematical-foundations paper remains a separate prior work and is not replaced by this manuscript.
 
-The numerical study includes a fourth-order diagnostic for one smooth compliant-contact trajectory, a three-stiffness analytic RK4 sweep, and a rotated high-condition-number inertia accuracy loss. The paper explicitly limits these results to the tested parameter families.
+## Reproducibility
 
-## Publication boundary
+The corrected endpoint campaign is associated with code/test commit `35f6194a5a690025d01320e7e694fe0863b9d542` and workflow run 47782488640. The documentation head before this manuscript commit was `426f7f3ef3bfd0b7fc4e6261b8d1c474f6343f16`; its workflow run 47809957471 completed successfully. Do not imply the documentation-only CI run re-executed all historical cryptanalysis.
 
-The manuscript is a mathematical/computational research-software study, not a peer-reviewed original-theory paper. No generally new theorem has been established. SU(2)/Pauli/adjoint action, spatial twists and circle-map degree are established mathematics. The compliant ODE theorem is model-specific; the impact solver is finite-contact and frictionless. No cryptographic security claim is asserted. Physical specimen validation is explicitly out of scope.
+## Rights and deposit
 
-A historical Git tag v0.1.0 points to an earlier source snapshot. The current candidate has not been tagged or published; no DOI or journal submission exists. Independent mathematical proof review and novelty assessment remain external requirements.
-
-
-## Current archive and rights policy — 2026-12-06
-
-The maintained development branch is `Alpha`; the Zenodo deposit source is the separate `Publication/Mathmatics-Foundation/v0.1.0` branch after its exact-head verification. Copyright © 2026 Md Safarujjaman. All rights reserved. No general reproduction, modification, redistribution or commercial-use license is granted. See the repository `LICENSE` and `RIGHTS_AND_REUSE.md`. The project is not MIT-licensed or OSI-approved open source. Physical-object testing is explicitly out of scope.
-
-
-## Alpha cryptography research update — 2026-12-07
-
-Alpha now contains a bounded finite rolling-path endpoint experiment with a canonical 168-byte encoding, a rational approximation-error guard, and exhaustive small-instance attack tooling. The six-control mixed-axis census produced 6, 22 and 46 distinct endpoints from 6, 36 and 216 words at lengths 1–3; adjacent-axis reduction leaves 6, 30 and 126 normal forms. The 234-test Python 3.10–3.13 CI matrix passed on the research snapshot. This is preliminary negative cryptanalysis, not a security result. No cryptographic primitive, hardness reduction or post-quantum security is established.
-
-- [Finite rolling-path encoding specification](../research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md)
-- [Finite endpoint attack report](../research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md)
-- [Cryptography research programme](../research/CRYPTOGRAPHY_RESEARCH_PROGRAM_ALPHA.md)
-- [Attack baselines and census tooling](../research/CRYPTOGRAPHY_ATTACK_BASELINES_ALPHA.md)
-- [Current Alpha test execution evidence](../research/TEST_EXECUTION_REPORT.md)
-
-This development work is not part of the canonical v0.1.0 publication snapshot and does not modify the Publication branch.
-
-## Shared research records
-
-- [Cryptographic potential assessment](../research/CRYPTOGRAPHIC_POTENTIAL_ASSESSMENT.md)
-- [Proof and claim register](../research/PROOF_AND_CLAIM_REGISTER_v0.1.0.md)
-- [Bibliography verification](../research/BIBLIOGRAPHY_VERIFICATION.md)
-- [Mathematical foundation dossier](../research/PUBLICATION_FOUNDATION_v0.1.0.md)
-
-These shared research records are now present on Alpha as well as the canonical publication branch. The Vancouver manuscript and release-specific materials remain maintained on the publication branch.
+Copyright © 2026 Md Safarujjaman. All rights reserved. Public reading access does not grant general reuse rights. The Zenodo rights selection must match the root `RIGHTS_AND_REUSE.md`. Do not choose a Creative Commons or permissive software licence without an explicit rights-policy change. Zenodo is an archive, not peer review.
