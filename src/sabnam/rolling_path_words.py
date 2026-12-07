@@ -413,6 +413,19 @@ class FiniteRollingPathEndpoint:
         except OverflowError as exc:
             raise ValueError("finite endpoint integer exceeds signed 192-bit range") from exc
 
+    @classmethod
+    def from_canonical_bytes(cls, data: bytes) -> "FiniteRollingPathEndpoint":
+        """Decode the canonical 168-byte endpoint representation."""
+        if not isinstance(data, bytes):
+            raise TypeError("canonical endpoint encoding must be bytes")
+        if len(data) != 168:
+            raise ValueError("canonical endpoint encoding must be exactly 168 bytes")
+        values = tuple(
+            int.from_bytes(data[offset:offset + 24], "big", signed=True)
+            for offset in range(0, 168, 24)
+        )
+        return cls(values[:4], values[4:6], values[6])
+
     def key(self) -> tuple[object, ...]:
         return (
             self.orientation_q,
