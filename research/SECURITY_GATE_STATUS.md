@@ -109,3 +109,8 @@ Do not begin primitive design on this branch while Stage 2 is blocked. Reopen it
 ## 2E. Full-hybrid constrained homotopy endpoint closure
 
 A deeper audit makes explicit that any proposed tie-stratum homotopy between the strict point-mode winding-1 and winding-3 loops must preserve the full translational endpoint for every intermediate path. The segment orbit has nonzero exact displacement, so orientation-space homotopy or local grazing alone is insufficient; point-interval contributions must cancel the full vector integral continuously. Neither a constructive family nor a global obstruction has been established. The full-hybrid classification remains open. This is a mechanics/topology question and does not change Stage 1 NO-GO or Stage 2 BLOCKED. See [endpoint-closure audit](FULL_HYBRID_CONSTRAINED_HOMOTOPY_ENDPOINT_CLOSURE_AUDIT.md).
+
+
+## 2F. Full-hybrid homotopy resolved within the prescribed-control model
+
+A constructive argument now joins strict point-mode winding 1 and 3 while preserving the complete pose endpoint throughout a two-parameter family. The proof combines a based 4pi contraction, admissible hybridization of tie crossings using the segment field and grazing folds, and exact two-direction translational holonomy correction by strict point-mode rectangles. Hence the integer is restricted-mode only; full hybrid constrained path classes are Z2 under the documented piecewise-C1 switch convention. See [the constructive classification](FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md). This does not change Stage 1 internal NO-GO or Stage 2 BLOCKED: the remaining parity is public/easy to compute and supplies no cryptographic hardness.

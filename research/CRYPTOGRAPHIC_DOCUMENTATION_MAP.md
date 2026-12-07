@@ -102,3 +102,8 @@ This is mechanics/topology evidence, not a cryptographic candidate. It does not 
 ## Full-hybrid constrained homotopy and endpoint closure
 
 [Full-hybrid endpoint-closure audit](FULL_HYBRID_CONSTRAINED_HOMOTOPY_ENDPOINT_CLOSURE_AUDIT.md) sharpens the open comparison between strict point-mode winding 1 and 3. It records the fixed-pose two-parameter homotopy requirements, the exact point/segment translation integral that must vanish for every intermediate path, why the nonzero segment-orbit displacement matters, and the proof obligations for a construction or obstruction. The full-hybrid answer remains open; no cryptographic candidate is promoted.
+
+
+## Full-hybrid constrained homotopy: constructive classification
+
+[Full-hybrid constrained homotopy classification](FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md) gives a constructive positive answer to the winding-1 versus winding-3 question under the prescribed-control, piecewise-C1 hybrid model. It supplies an explicit based 4pi contraction, a tie-crossing hybridization argument using segment-flow arcs and grazing folds, and an exact two-vector point-mode rectangle correction for all intermediate planar translation error. The strict-mode Z invariant therefore collapses to the full-hybrid Z2 spinor class. Tests: tests/test_hybrid_homotopy_translation_correction.py. This is not a cryptographic candidate.
