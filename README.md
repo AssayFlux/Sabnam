@@ -80,6 +80,33 @@ The work is organized into connected but distinct mathematical layers:
 
 The first two are explanatory mathematical schematics. The third is generated from the deterministic numerical benchmark output. None of these figures represents a physical measurement.
 
+### 2.1.1 Oloid visualization assets and dimensioned figures
+
+The Alpha visualization tools have been copied byte-for-byte into this research branch and are retained as the upstream rendering implementations:
+
+- [Static 3D oloid generator](Assets/oloid.py) — vector SVG and PNG output, orthographic or perspective views, generating-circle visibility, rulings, transparency and turntable views.
+- [Rolling 3D animation generator](Assets/oloid_gif_production.py) — rolling animation, slow-motion timing, customizable surface patterns, camera and lighting; exports GIF, animated WebP, APNG and PNG frames.
+
+The accompanying figures use a **symbolic radius R** so that the mathematics remains scale-independent. The normalized convention is R = 1. A dimensional rendering uses a declared scale factor s with length unit U, so every coordinate and length becomes s times its normalized value and R_phys = s U. Areas scale as s² and volumes as s³. The imported scripts currently contain a unit-radius implementation constant; do not interpret their output pixels as physical measurements or silently label them in metres. The SVG dimension annotations are symbolic and remain valid for any positive R.
+
+| Asset / figure | What it shows | Format | Scientific status |
+|---|---|---|---|
+| [01 — Oloid construction and exact dimensions](docs/figures/oloid/01_oloid_construction_dimensions.svg) | Perpendicular generating circles, radius R, centre separation R, and bounding extents 2R × 3R × 2R | SVG | Analytic coordinate construction; not a measured specimen |
+| [02 — Segment contact and no-slip twist](docs/figures/oloid/02_segment_contact_twist.svg) | Contact segment direction d, angular-velocity alignment, and spatial translational constraint | SVG | Constraint schematic; reference segment length √3 R |
+| [03 — Visualization and validation pipeline](docs/figures/oloid/03_visualization_pipeline.svg) | Static geometry, rolling trajectory validation, animation and provenance stages | SVG | Workflow diagram; explicitly distinguishes rendering from physical validation |
+| Static rendering tool | Customizable 3D stills and vector diagrams | [Python source](Assets/oloid.py) | Imported from Alpha; unit-radius source implementation |
+| Rolling animation tool | Slow-motion 3D rolling and surface-pattern animation | [Python source](Assets/oloid_gif_production.py) | Imported from Alpha; rolling residual validation is still required |
+
+**Scale convention and measurements.** The generating circles are
+\[
+C_1(t)=(R\cos t,-R/2+R\sin t,0),\qquad
+C_2(t)=(0,R/2+R\cos t,R\sin t).
+\]
+Their centres are separated by R. The combined convex hull has coordinate extents Δx = 2R, Δy = 3R, Δz = 2R. The segment-contact reference length is √3 R. These are geometric model quantities, not physical specimen measurements.
+
+**Animation validation gate.** A smooth-looking GIF is not proof of no-slip motion. Before using a rendered trajectory as evidence, compare its pose and translation against the repository's authoritative rolling model and report maximum contact-gap and no-slip residuals, time-step sensitivity, and the exact simulation parameters. Until that check is complete, use the animation as an illustrative visualization only.
+
+
 ### 2.2 Geometry-to-state dependency
 
 ~~~mermaid
