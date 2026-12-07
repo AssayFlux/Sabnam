@@ -2,7 +2,7 @@
 
 **Branch:** \`Publication/Cryptographic-Capabilities/v0.1.1\`  
 **Date:** 2026-12-07  
-**Status:** documentation scope recorded; independent symbolic rerun remains pending.
+**Status:** independent derivation and regression oracle checks completed for the declared local chart; external expert review remains open.
 
 ## 1. What is being audited
 
@@ -59,16 +59,18 @@ These are local-chart claims. The precise support-point branch, chart domain, or
 
 ## 3. Verification status
 
-This file records the scope and equations to be independently checked. It does **not** claim a fresh symbolic proof or an independent reproduction of every coefficient. The prior branch documents and implementations remain the evidence sources until the checks below are executed and recorded.
+The independent derivation and regression evidence are recorded in [Independent Rolling-Connection Verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md).
 
-- [ ] Re-derive the active support point and chart validity bounds from the oloid support function.
-- [ ] Substitute the no-slip constraint and confirm all three one-form coefficients.
-- [ ] Differentiate the stated \(\Phi\) and verify each component of the gauge identity.
-- [ ] Differentiate the one-form and verify all curvature components and sign conventions.
-- [ ] Integrate a closed \((a,c)\)-rectangle and compare with the exact displacement and implementation.
-- [ ] Compare coordinate-edge integrals with the finite encoding implementation.
-- [ ] Record exact software versions, commands, outputs and independent review.
+- [x] Re-derive the active support point and chart validity bounds from the oloid support function. The entire declared chart |a|,|b|<0.1 selects circle 2 strictly.
+- [x] Substitute the no-slip constraint and confirm all three one-form coefficients from the spatial Euler generators.
+- [x] Differentiate the explicit Phi and verify each component of the gauge identity.
+- [x] Differentiate the one-form and verify all curvature components and sign conventions using F_ij = partial_i A_j - partial_j A_i.
+- [x] Integrate a closed (a,c)-rectangle and compare with the exact displacement and rational half-angle expression.
+- [x] Compare coordinate-edge integrals with independent quadrature and the exact symbolic / finite endpoint implementation, with finite approximation error kept distinct from exact-real equality.
+- [x] Add an independent regression oracle in tests/test_rolling_connection_independent.py; its exact-commit CI result is recorded in the master plan.
+- [ ] Obtain external expert review and, if required, formal proof-assistant verification.
 
+The independent calculation confirms the local equations. It is not a formal proof-assistant certificate or external peer review.
 ## 4. Known boundaries
 
 1. Segment contact is not the same chart as unique point contact.
@@ -79,4 +81,4 @@ This file records the scope and equations to be independently checked. It does *
 
 ## 5. Decision
 
-Preserve the existing formula. Do not change it or add arbitrary terms to evade reconstruction attacks. Complete the checklist above before marking the local equation audit independently verified. Continue to treat the current finite candidates as broken for preimage-resistance purposes.
+Preserve the existing formula. Do not change it or add arbitrary terms to evade reconstruction attacks. Preserve the existing formula. The local equation audit is complete for its stated chart; external review and all global/cryptographic boundaries below remain open. Continue to treat the current finite candidates as broken for preimage-resistance purposes.
