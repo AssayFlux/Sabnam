@@ -141,3 +141,40 @@ At 10,000 and 20,000 RK4 steps over the Simpson-evaluated period, the numerical 
 Repeating the 10k-step integration with initial world yaw \(0.4\) rad rotates the horizontal displacement by the same yaw; the covariance residual is about \(1.1\times10^{-14}\). This is strong numerical evidence for a pure-translation one-cycle displacement for the selected initial condition and expected world-frame covariance.
 
 **Qualification:** this is not an exact proof that rotational closure holds for every starting point on the tie curve, nor a closed-form evaluation of the translation. Closure of \(q=R^Tn\) alone does not imply closure of \(R\). The exact one-cycle holonomy and its dependence on starting point, yaw, radius and traversal direction remain open. The previous point-contact cryptographic NO-GO is unchanged.
+
+
+## 8. Geometric phase and SU(2) lift (2026-12-07)
+
+The segment angular-velocity axis is exactly horizontal relative to the support direction:
+\[
+d\cdot q=0.
+\]
+Indeed, using \(x^2=A^2-y^2\), \(z^2=B^2-y^2\), \(B-A=y\), and \(AB=1/2\),
+\[
+d\cdot q
+=\frac{x^2}{A}+y(1+2y^2)-\frac{z^2}{B}
+=A-B+y+2y^3+y^2\left(\frac1B-\frac1A\right)=0.
+\]
+Thus \(\dot R=R\widehat d\), \(q=R^Tn\), and \(\dot q=-d\times q\) describe the horizontal (parallel-transport) lift of the support-direction curve for the standard connection \(d\cdot q=0\) on the unit sphere.
+
+The tie curve is a single simple closed curve: its four sign arcs \((\varepsilon_x,\varepsilon_z)\) join pairwise at \(y=\pm1/2\) to form one four-edge cycle. The proper rotation
+\[
+S(x,y,z)=(z,-y,x)
+\]
+has determinant +1 and exchanges the two support values, hence sends \(\Delta=m_1-m_2\) to \(-\Delta\). It therefore exchanges the two regions bounded by the tie curve while preserving spherical area. Since the total sphere area is \(4\pi\), each region has area \(2\pi\).
+
+For the unit sphere, Gauss-Bonnet / the standard parallel-transport holonomy theorem gives a rotation by the enclosed solid angle modulo \(2\pi\). The one-cycle rotational holonomy is therefore \(2\pi\) (up to orientation), which is the identity in \(SO(3)\). Its continuous lift to \(SU(2)\), however, is the central element
+\[
+\boxed{U_{\mathrm{cycle}}=-I.}
+\]
+This is a topological \(\mathbb Z_2\) sign for one traversal; reversing the loop gives the same central sign, and repeating it \(N\) times gives \((-I)^N\).
+
+A separate pure-Python quaternion integration is provided in `benchmarks/hybrid_segment_spinor_holonomy.py`. For 10k, 20k and 40k RK4 steps it numerically returns the final unit quaternion as the negative of its initial value, while the support direction closes. This is a numerical cross-check of the exact geometric argument above.
+
+**Representation boundary:** the sign is visible in the fundamental spinor lift, but it disappears under the adjoint action on a matrix:
+\[
+(-U)X(-U)^\dagger=UXU^\dagger.
+\]
+Therefore the already-defined SABNAM matrix-conjugation transport cannot read out this \(\mathbb Z_2\) sign. Exposing it requires an actual spinor/fundamental-representation state, not the adjoint matrix observable. No new coupling has been introduced.
+
+**Cryptographic boundary:** the sign is determined by the public geometry and the number of completed cycles. It is efficiently predictable and is not a secret, one-way map, hardness assumption, or cryptographic primitive. It is a positive mechanics-derived topological transport result and a candidate observable for further mathematical study only.
