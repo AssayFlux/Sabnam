@@ -380,6 +380,71 @@ def reduce_flat_b_coordinate_controls(
     return tuple(reduced)
 
 
+def rolling_path_gauge_signature(
+    start: EulerState,
+    controls: Sequence[Control],
+) -> tuple[EulerState, ExactTranslation, dict[Fraction, ExactScalar]]:
+    """Evaluate the exact gauge-reduced path signature on the local chart.
+
+    The local one-form obeys the identity
+        A = d(Phi) + (sin(c), -cos(c)) da,
+    where
+        Phi_x = (1 - sin(a)/2) sin(b) cos(c) + cos(a) sin(c)/2,
+        Phi_y = (1 - sin(a)/2) sin(b) sin(c) - cos(a) cos(c)/2.
+
+    Therefore the path-dependent remainder is the sum, over each c value
+    visited by an a-edge, of (sin(c), -cos(c)) times the net angular change
+    in a accumulated at that c value. All values are represented exactly
+    using rational half-angle parameters and ExactScalar arctangent terms.
+    """
+    if len(start) != 3:
+        raise ValueError("start must contain (a,b,c) half-angle parameters")
+    initial: EulerState = tuple(
+        _validate_parameter(value, f"start[{index}]")
+        for index, value in enumerate(start)
+    )
+    state = list(initial)
+    level_deltas: dict[Fraction, ExactScalar] = {}
+
+    for index, control in enumerate(controls):
+        if len(control) != 2:
+            raise ValueError(f"control[{index}] must be (axis, target)")
+        axis, raw_target = control
+        if not isinstance(axis, int) or isinstance(axis, bool) or axis not in (0, 1, 2):
+            raise ValueError(f"control[{index}] axis must be 0, 1, or 2")
+        target = _validate_parameter(raw_target, f"control[{index}] target")
+        if axis == 0:
+            c_level = state[2]
+            delta = ExactScalar.angle_difference(state[0], target)
+            level_deltas[c_level] = level_deltas.get(
+                c_level, ExactScalar()
+            ) + delta
+        state[axis] = target
+
+    final: EulerState = tuple(state)
+
+    def potential(euler_state: EulerState) -> ExactTranslation:
+        a_s, a_c = _sin_cos_half_parameter(euler_state[0])
+        b_s, _ = _sin_cos_half_parameter(euler_state[1])
+        c_s, c_c = _sin_cos_half_parameter(euler_state[2])
+        common = 1 - a_s / 2
+        return ExactTranslation(
+            ExactScalar(common * b_s * c_c + a_c * c_s / 2),
+            ExactScalar(common * b_s * c_s - a_c * c_c / 2),
+        )
+
+    remainder = ExactTranslation()
+    for c_level, delta_a in level_deltas.items():
+        c_s, c_c = _sin_cos_half_parameter(c_level)
+        remainder = remainder + ExactTranslation(
+            delta_a.scale(c_s),
+            delta_a.scale(-c_c),
+        )
+
+    translation = potential(final) - potential(initial) + remainder
+    return final, translation, level_deltas
+
+
 # Fixed finite endpoint model -------------------------------------------------
 
 FINITE_ENDPOINT_FRACTION_BITS = 128
