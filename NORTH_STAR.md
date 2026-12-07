@@ -130,7 +130,7 @@ See the literature audit, worked examples and repository audit for the current e
 
 The no-slip equations now yield a local translational one-form on a smooth point-contact chart, with nonzero curvature in the (a,c) directions. Alpha implements exact symbolic coordinate-edge integrals and finite path endpoint records containing orientation, horizontal translation and contact height.
 
-This advances the mechanics-to-computation bridge, but it does not create a cryptographic primitive. The arctangent endpoint representation is deterministic syntax, not a proved canonical representation of real values; semantic equality remains open. Segment-contact transitions and a justified coupling to the internal matrix state are also open.
+This advances the mechanics-to-computation bridge, but it does not create a cryptographic primitive. The exact symbolic arctangent representation remains noncanonical; a separate bounded finite map now specifies a 12-term rational arctangent polynomial and 128-bit fixed-point integer equality with an explicit remainder guard. Quantization collisions and reconstruction complexity are the next attack gates. Segment-contact transitions and a justified coupling to the internal matrix state are also open.
 
 The active programme is [FINITE_ROLLING_PATH_ENCODING_ALPHA.md](research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md). The north-star requirement remains unchanged: prove what follows, attack what is proposed, and make no novelty or security claim without evidence.
 
