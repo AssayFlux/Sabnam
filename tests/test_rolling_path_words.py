@@ -153,3 +153,19 @@ def test_finite_endpoint_fixed_point_values_are_bounded_and_stable():
     assert abs(endpoint.contact_height_q) < 2 * FINITE_ENDPOINT_SCALE
     assert abs(endpoint.orientation_q[0]) <= FINITE_ENDPOINT_SCALE
 
+def test_fixed_point_attack_exposes_same_coordinate_endpoint_equivalence():
+    zero = Fraction(0)
+    t = Fraction(1, 5000)
+    alphabet = ((0, t), (0, -t))
+    positive_endpoint_word = ((0, t), (0, t))
+    alternate_positive_preimage = ((0, -t), (0, t))
+    target = finite_path_endpoint(
+        (zero, zero, zero), positive_endpoint_word
+    )
+    preimages = finite_coordinate_path_preimages(
+        (zero, zero, zero), alphabet, 2, target
+    )
+    assert positive_endpoint_word in preimages
+    assert alternate_positive_preimage in preimages
+    assert len(preimages) == 2
+
