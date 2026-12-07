@@ -83,6 +83,10 @@ This is mechanics/topology evidence, not a cryptographic candidate. It does not 
 ## Hybrid spinor path class
 [Hybrid spinor path-class audit](HYBRID_SPINOR_PATH_CLASS_AUDIT.md) constructs a closed point-contact 2pi loop with identity SE(3) endpoint and negative fundamental SU(2) lift, then combines it with the segment orbit to obtain equal pose endpoints and opposite spinor signs; it also classifies the contact-pose set as having fundamental group Z2 with both classes represented by admissible hybrid loops. The existing direct SU(2) lift API retains the sign if the lift is kept as output; adjoint matrix conjugation erases it. Regression: tests/test_hybrid_segment_stratum.py.
 
+## Restricted hybrid homotopy: integer winding
+
+[Restricted hybrid homotopy audit](RESTRICTED_HYBRID_HOMOTOPY_AUDIT.md) proves that the strict \(C_1\) point-mode orientation domain is an open disk base with \(SO(2)\) fibre, hence has \(\pi_1\cong\mathbb Z\). It constructs no-slip closed loops with winding 1 and 3 that share complete pose endpoints and SU(2) endpoint \(-I\). This finer integer is invariant only for homotopies staying in the strict point mode. Whether it survives full hybrid tie-crossing no-slip homotopy is unresolved. Regression: \`tests/test_hybrid_segment_stratum.py\`.
+
 ## Continuous SU(2) lift across hybrid switches
 
 [Continuous SU(2) lifting audit](HYBRID_CONTINUOUS_SPINOR_LIFT_AUDIT.md) applies the standard path-lifting theorem to every continuous hybrid orientation path, explains why no spinor reset occurs at a point/segment switch, and records the chronological multiplication convention. It also proves that pose endpoints plus the spinor sheet classify the two unrestricted contact-pose path-homotopy classes; finer no-slip-constrained homotopy remains open. The adjoint-only quotient is \(SU(2)/\{\pm I\}\cong SO(3)\). Regressions check a noncommuting excursion/2pi-loop/reverse-excursion schedule and invariance under time partition.
