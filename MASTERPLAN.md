@@ -83,14 +83,14 @@ The implementation record is [STEP_1_AND_2_IMPLEMENTATION_RECORD.md](research/ST
 
 ## 7. Security boundary
 
-Cryptography is a separate, conditional exploratory subprogramme on Alpha. The current finite symbolic rolling-path model is a research/attack testbed, not a cryptographic candidate with complete semantic equality. Any future candidate requires a canonical finite bit-level problem, threat model, security definition, concrete parameters, defensible hardness assumption or reduction, classical/quantum attack analysis and independent cryptanalysis. Geometry, complex numbers, SU(2), reversibility and high runtime do not establish cryptographic hardness.
+Cryptography is a separate, conditional exploratory subprogramme on Alpha. The finite symbolic rolling-path model remains a derivation layer; a separate bounded fixed-point endpoint function now provides canonical integer equality for a finite approximate map. Quantization collisions and reconstruction complexity remain to be attacked. Any future candidate requires a canonical finite bit-level problem, threat model, security definition, concrete parameters, defensible hardness assumption or reduction, classical/quantum attack analysis and independent cryptanalysis. Geometry, complex numbers, SU(2), reversibility and high runtime do not establish cryptographic hardness.
 
 
 ### 7.1 Current exploratory cryptography research
 
 Alpha contains a mechanically derived local translational one-form and a finite coordinate-edge path prototype. This is a research/attack testbed only. Its symbolic endpoint includes named arctangent terms and does not yet have a proved complete real-equality procedure. It must not be described as a canonical cryptographic encoding or a hard inverse problem.
 
-The controlling records are [the cryptography research programme](research/CRYPTOGRAPHY_RESEARCH_PROGRAM_ALPHA.md) and [the finite rolling-path encoding specification](research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md). The immediate gate is semantic equality or a justified fixed-point encoding, followed by attack analysis—not encryption implementation.
+The controlling records are [the cryptography research programme](research/CRYPTOGRAPHY_RESEARCH_PROGRAM_ALPHA.md) and [the finite rolling-path encoding specification](research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md). The immediate gate is collision and reconstruction analysis of the fixed-point map, followed by structural and meet-in-the-middle attacks—not encryption implementation.
 
 ## 8. Publication integrity
 
