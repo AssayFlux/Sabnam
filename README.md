@@ -342,7 +342,7 @@ This is a positive geometric/topological result, not a cryptographic primitive. 
 
 ### 3.10 Full-hybrid constrained homotopy: endpoint-closure audit
 
-A follow-up audit isolates the missing condition in the open question of whether the strict point-mode loops with fibre winding 1 and 3 are homotopic through admissible hybrid no-slip paths. Orientation topology alone is insufficient: every intermediate path must also satisfy the exact three-component zero-translation integral. The segment-stratum orbit has nonzero exact displacement \(8\pi\sqrt3/9\) at unit radius, so any proposed segment excursion must be compensated by point-mode intervals throughout the homotopy. Existing local grazing-switch results do not prove global existence or impossibility. The full-hybrid answer remains **open**, with explicit proof obligations and legitimate analytic routes recorded in the [endpoint-closure audit](research/FULL_HYBRID_CONSTRAINED_HOMOTOPY_ENDPOINT_CLOSURE_AUDIT.md). No cryptographic candidate is promoted.
+This was the interim endpoint-closure audit: it identified the exact translation condition that a valid hybrid homotopy must satisfy. Its open conclusion is superseded by §3.11 and the [constructive classification report](research/FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md), which supplies exact translation correctors and resolves the winding-1 versus winding-3 question under the documented piecewise-C1 model.
 
 
 ### 3.11 Full-hybrid constrained homotopy: constructive resolution

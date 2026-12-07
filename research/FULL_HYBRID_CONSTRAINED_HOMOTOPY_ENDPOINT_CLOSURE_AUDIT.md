@@ -113,3 +113,8 @@ These are alternative proof strategies, not claims that any one will succeed.
 Neither the integer winding nor the spinor parity is secret or computationally hard. The full-hybrid question is a mathematical classification problem, not a candidate cryptographic hardness assumption. This audit does not change the existing Stage 1 internal NO-GO, does not unblock Stage 2, and does not establish post-quantum security.
 
 No original SABNAM mechanics formula was changed. No hidden variable, arbitrary coupling, secret, or security parameter was introduced.
+
+
+## 9. Superseding constructive result (2026-12-07)
+
+The open conclusion in this report was the status at the time of this audit. It is superseded by [FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md](FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md), which gives a constructive hybridized based contraction and exact two-direction translation correction using strict point-mode rectangles. The current internal conclusion is that winding 1 and 3 are homotopic in the full prescribed-control, piecewise-C1 hybrid model, while remaining distinct under strict point-mode-only homotopies.

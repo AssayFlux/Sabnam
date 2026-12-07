@@ -183,7 +183,7 @@ The weighted vector integral is now evaluated in closed form: \(\|\Delta p_\para
 
 ## 7E. Full-hybrid constrained homotopy: endpoint-closure audit (2026-12-07)
 
-The follow-up audit shows why the integer-winding question cannot be settled by ordinary orientation topology. Any intermediate hybrid path must satisfy both the point/segment angular-velocity constraints and the exact vector closure condition \(\int_0^1v_s(t)dt=0\). A complete segment-stratum orbit carries nonzero exact translation \(8\pi\sqrt3/9\) at unit radius; other intervals would have to cancel it continuously throughout a proposed homotopy. Local grazing feasibility does not establish such a global family, and no invariant excluding it has been proved. The \(k=1\) versus \(k=3\) full-hybrid question therefore remains unresolved. See [FULL_HYBRID_CONSTRAINED_HOMOTOPY_ENDPOINT_CLOSURE_AUDIT.md](FULL_HYBRID_CONSTRAINED_HOMOTOPY_ENDPOINT_CLOSURE_AUDIT.md). Stage gates and the original formula are unchanged.
+This was the interim audit of the fixed-translation endpoint obligation. Its unresolved status is superseded by §7F: exact two-direction point-mode rectangle holonomies now cancel the intermediate translation error, and the tie crossings are handled by segment-flow arcs and the local grazing fold rule. The constructive classification is recorded in [FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md](FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md).
 
 
 ## 7F. Full-hybrid constrained homotopy: constructive classification (2026-12-07)

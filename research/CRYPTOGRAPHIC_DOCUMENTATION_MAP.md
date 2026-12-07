@@ -101,7 +101,7 @@ This is mechanics/topology evidence, not a cryptographic candidate. It does not 
 
 ## Full-hybrid constrained homotopy and endpoint closure
 
-[Full-hybrid endpoint-closure audit](FULL_HYBRID_CONSTRAINED_HOMOTOPY_ENDPOINT_CLOSURE_AUDIT.md) sharpens the open comparison between strict point-mode winding 1 and 3. It records the fixed-pose two-parameter homotopy requirements, the exact point/segment translation integral that must vanish for every intermediate path, why the nonzero segment-orbit displacement matters, and the proof obligations for a construction or obstruction. The full-hybrid answer remains open; no cryptographic candidate is promoted.
+[Full-hybrid endpoint-closure audit](FULL_HYBRID_CONSTRAINED_HOMOTOPY_ENDPOINT_CLOSURE_AUDIT.md) is the interim record of the missing translation-closure obligation. Its open status is superseded by [the constructive classification](FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md), which proves exact translation correction and resolves the full-hybrid winding comparison under the stated switch convention.
 
 
 ## Full-hybrid constrained homotopy: constructive classification

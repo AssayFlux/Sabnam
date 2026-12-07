@@ -3,6 +3,8 @@ import math
 
 import pytest
 
+from sabnam.rolling_holonomy import point_contact_rectangle_holonomy
+
 
 def _dot(a, b):
     return sum(x * y for x, y in zip(a, b))
@@ -56,13 +58,14 @@ def test_two_exact_point_mode_rectangle_holonomies_span_translation_plane(epsilo
     (0.03, 0.04), (0.07, 0.08), (-0.05, 0.06), (0.001, 0.02)
 ])
 def test_rectangle_holonomy_exact_vector_formula(alpha, delta):
-    displacement = (
-        alpha * (0.0 - math.sin(delta)),
-        alpha * (-1.0 - (-math.cos(delta))),
-    )
     expected = (-alpha * math.sin(delta),
                 alpha * (math.cos(delta) - 1.0))
-    assert displacement == pytest.approx(expected, abs=2e-16)
+    if alpha > 0.0:
+        actual = point_contact_rectangle_holonomy(alpha, delta)
+    else:
+        forward = point_contact_rectangle_holonomy(-alpha, delta)
+        actual = (-forward[0], -forward[1])
+    assert actual == pytest.approx(expected, abs=2e-16)
 
 
 def test_branch_exchange_is_a_proper_half_turn_and_maps_base_to_strict_opposite_mode():
@@ -78,6 +81,15 @@ def test_branch_exchange_is_a_proper_half_turn_and_maps_base_to_strict_opposite_
     q = (1.0, 0.0, 0.0)
     Sq = tuple(sum(S[i][j] * q[j] for j in range(3)) for i in range(3))
     assert Sq == pytest.approx((0.0, 0.0, 1.0))
+
+    def delta(q):
+        x, y, z = q
+        A = math.hypot(x, y)
+        B = math.hypot(y, z)
+        return B - A - y
+
+    assert delta(q) == pytest.approx(-1.0)
+    assert delta(Sq) == pytest.approx(1.0)
 
 
 def test_translation_correction_coefficients_solve_exact_two_dimensional_linear_system():

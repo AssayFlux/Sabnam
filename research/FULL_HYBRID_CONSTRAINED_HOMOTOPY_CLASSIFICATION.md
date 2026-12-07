@@ -185,6 +185,8 @@ for all \(s\). Append:
 - \(N\) copies of the rectangle \(\Gamma_{\alpha(s)/N,\epsilon}\);
 - \(N\) copies of the rectangle \(\Gamma_{\beta(s)/N,2\epsilon}\).
 
+If either coefficient is negative, traverse the corresponding rectangle in the reverse direction; if it is zero, use the constant path. This is the signed version of the existing positive-side-length rectangle formula. The change-of-basepoint path \(Q\) transports these local correctors to the original base pose as \(Q\circ\Gamma\circ Q^{-1}\); the forward and reverse pieces cancel their own translations, leaving the same exact correction vector.
+
 Every rectangle stays in the certified local chart (\(b=0\), \(|a|<0.1\), \(|c|\le 2\epsilon<0.1\)); by the symmetry it stays strictly in original \(C_1\) mode. Every rectangle returns to the same orientation. Their total translation is exactly
 \[
 N\frac{\alpha(s)}N v_1+
