@@ -10,7 +10,7 @@
 
 **NO-GO for deployment or publication as a cryptographic primitive.** The branch is a mathematical and cryptanalytic research programme. No encryption scheme, KEM, signature scheme, security reduction, defensible average-case hardness assumption, or post-quantum security claim is established.
 
-The current results justify continuing mathematical investigation, not relabelling the existing finite map as secure.
+The current results justify continuing mathematical investigation, not relabelling the existing finite map as secure. Stage 4 is complete as a negative feasibility assessment: no justified asymptotic hard family emerges from the current finite map.
 
 ## 2. What is established, and what is not
 
