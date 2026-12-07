@@ -255,3 +255,16 @@ The exact decomposition `A = d(Phi) + (sin(c), -cos(c)) da` factors the path-dep
 - The bounded state-aware DP benchmark and Step 3 scaling benchmark both passed.
 
 This rejects the tested six-control finite map as a one-way candidate on all tested lengths. It does not establish a universal attack against arbitrary rational alphabets or every length.
+
+
+## Step 7 longer-path preimage reconstruction — 2026-12-07
+
+- Exact tested head: `ada06d2ae8b8a7e683cf681f2a3f82536e1563eb`
+- GitHub Actions: [47755867679](https://github.com/AssayFlux/Sabnam/actions/runs/47755867679) — all Python 3.10, 3.11, 3.12 and 3.13 jobs succeeded.
+- Python 3.12 test suite: **241 passed**.
+- All 70 distinct finite endpoints at length four were reconstructed with same-length witnesses.
+- Deterministic samples at lengths five through eight: 18/18 reconstructed.
+- Total: **88/88** successful exact finite-endpoint reconstructions; no state-cap events.
+- Per-target runtime ranged from approximately 4.4 ms at length four to 8.7 ms at length eight; largest observed DP layer had 118 states.
+
+This is decisive negative evidence against preimage resistance for the tested six-control construction. It does not establish a general attack for arbitrary rational alphabets.
