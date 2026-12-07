@@ -37,6 +37,10 @@ The full candidate-by-candidate analysis is [STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 
 The hybrid path family admits a closed point-contact 2pi spin loop with identity SE(3) endpoint and fundamental spinor lift -I. Composing it with a local grazing excursion produces identical SE(3) endpoints with opposite spinor signs. The direct SU(2) lift API can retain the sign, but adjoint matrix conjugation erases it; the contact-pose set has fundamental group Z2 with both classes represented by admissible hybrid loops; this is not a cryptographic hardness basis. This does not change Stage 1's NO-GO or unblock Stage 2. See [HYBRID_SPINOR_PATH_CLASS_AUDIT.md](HYBRID_SPINOR_PATH_CLASS_AUDIT.md).
 
+## 2C. Continuous SU(2) lift across hybrid switches
+
+The covering-space path-lifting theorem guarantees a unique continuous SU(2) lift for every continuous orientation path once its initial lift is fixed; point/segment switches do not create a sign reset. The existing adjoint-only output quotients by the centre {+I,-I}, hence factors through SO(3). This is a mathematical representation boundary, not a security mechanism. See [HYBRID_CONTINUOUS_SPINOR_LIFT_AUDIT.md](HYBRID_CONTINUOUS_SPINOR_LIFT_AUDIT.md). Stage gates remain unchanged.
+
 ## 2A. Later positive mechanics result
 
 The segment-contact tie stratum has a periodic no-slip orbit with exact normalized period \(2\sqrt2 K(-1/8)\). Its translational holonomy is phase-invariant along the same horizontal lift and scales linearly with radius. This is a positive kinematic result only; the translation vector has an exact closed form, and the displacement is already a component of the complete SE(3) endpoint. It does not change the Stage 1 NO-GO or unblock Stage 2. See [hybrid translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md).
