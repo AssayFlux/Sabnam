@@ -109,6 +109,7 @@ def test_fixed_point_endpoint_is_canonical_finite_integer_record():
     assert all(isinstance(value, int) for value in endpoint.horizontal_translation_q)
     assert isinstance(endpoint.contact_height_q, int)
     assert endpoint.canonical_data()["fraction_bits"] == FINITE_ENDPOINT_FRACTION_BITS
+    assert len(endpoint.canonical_bytes()) == 7 * 24
     assert endpoint.canonical_bytes() == finite_path_endpoint(
         (zero, zero, zero), word
     ).canonical_bytes()
