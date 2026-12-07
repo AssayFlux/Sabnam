@@ -95,20 +95,22 @@ The complete information map, endpoint kernel/equivalence relation, rank/leakage
 **Exit gate: PASSED within the declared local path family and finite endpoint interface.** This characterizes information and equivalence classes; it does not establish hardness. Current fixed-alphabet candidates remain NO-GO.
 
 ### Stage 4 — Parameterized finite problem definition
-**Status: NOT STARTED; conditional on Stages 1–3.**
+**Status: PASS as a negative feasibility assessment; no cryptographic candidate passes.**
 
-- [ ] Define security parameter (lambda), public parameters, sampling distribution and valid inputs.
-- [ ] Specify bit-level canonical encoding, arithmetic precision, rounding, malformed-input behavior and output length.
-- [ ] Define the secret witness and accepted-preimage equivalence relation.
-- [ ] Define evaluation and verification algorithms with correctness conditions.
-- [ ] State asymptotic and concrete resource bounds.
-- [ ] Prove that parameters grow as claimed; do not equate a larger alphabet with hardness.
-- [ ] Define an average-case target distribution and explain why it is not attacker-selectable or degenerate.
+The complete analysis is in [Stage 4 — Parameterized Finite Problem Definition and Feasibility](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md).
 
-**Exit gate:** an independently implementable finite problem statement with no unspecified symbols or hidden real-number assumptions.
+- [x] Record the current exact finite interface: 64-edge cap, bounded rational tokens, fixed 12-term arctangent approximation, 128 fractional bits and 168-byte canonical output.
+- [x] Define the parameterized endpoint-inversion abstraction, public instance, sampling requirement and equivalent-preimage relation without claiming security.
+- [x] Identify required scaling functions for alphabet size, independent rational dimension, path length, token bit length, precision and output size.
+- [x] Derive the fixed-alphabet exact-formal DP state upper bound (O(L^{2d})), with degree dependent on the fixed alphabet.
+- [x] Explain why growing dimension avoids only that fixed-dimension argument and does not establish a lower bound or hardness.
+- [x] Evaluate length-only, precision-only, token-width, growing-alphabet and secret-instance variants.
+- [x] Preserve measured gauge/DP attack evidence and explicitly retain the NO-GO decision.
+
+**Exit gate: PASSED as a complete specification/feasibility audit with a negative candidate decision.** No justified asymptotic family or hardness basis emerges from the existing formula and interface. Stage 5 may continue as cryptanalysis; Stage 6 remains blocked.
 
 ### Stage 5 — Adversarial cryptanalysis
-**Status: NOT STARTED for any redesigned family; existing fixed-family attacks are recorded.**
+**Status: NEXT for the current finite family and explicitly labelled research variants; Stage 4 found no candidate eligible for primitive design.**
 
 - [ ] Re-run exhaustive collision and normal-form analysis.
 - [ ] Run state-aware DP, meet-in-the-middle, algebraic elimination and gauge-reduction attacks.
@@ -156,6 +158,8 @@ The complete information map, endpoint kernel/equivalence relation, rank/leakage
 | Date | Stage | Result |
 |---|---|---|
 | 2026-12-07 | Baseline inspection | Target branch HEAD reconfirmed as `88e689097f402e5a0639ac261248a793345cc4df`; existing attack and gate records reviewed |
+| 2026-12-07 | Stage 4 parameterized finite-problem feasibility audit | Completed current interface specification, equivalent-preimage game, required scaling parameters and fixed-alphabet DP upper bound; no defensible asymptotic hard family emerged; cryptographic candidate remains NO-GO. |
+| 2026-12-07 | Stage 3 information-survival audit | Completed local endpoint factorization, equivalence, rank and leakage analysis; scoped PASS, fixed-alphabet candidates remain NO-GO. |
 | 2026-12-07 | Stage 2 model specification and verification | Prescribed-control global contact/path model passed its test and worked-example matrix on Python 3.10–3.13; code/test commit `453064dced0ba9d3a6d7d100525d6669e6a056f1`, workflow [47765320681](https://github.com/AssayFlux/Sabnam/actions/runs/47765320681). Ancillary research jobs were still running when recorded. |
 | 2026-12-07 | Stage 3 information-survival audit | Exact gauge factorization, ideal and finite equivalence relations, rank bound, three-level determinant, public leakage inventory and scope limitations recorded in [Stage 3 report](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md); current fixed-alphabet candidates remain NO-GO. |
 | 2026-12-07 | Stage 1 local equation audit | Independent support-branch, no-slip coefficient, gauge-potential, curvature, rectangle-holonomy and coordinate-edge derivations recorded in [the verification report](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md); independent oracle tests added and finalized in code/test commit `afaca607a4d436ff7b3e00685ae392cbb13622f5`. GitHub Actions run [47773865782](https://github.com/AssayFlux/Sabnam/actions/runs/47773865782) passed all 271 tests and worked examples on Python 3.10, 3.11, 3.12 and 3.13. The run's ancillary research/build jobs are tracked separately; they do not alter the local-equation result. External expert review remains open. |
