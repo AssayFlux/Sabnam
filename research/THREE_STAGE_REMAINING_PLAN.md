@@ -148,3 +148,18 @@ The current stage gates remain unchanged:
 - Stage 3 remains on hold; no negative or positive Zenodo deposit is authorized.
 
 The exact horizontal translation integrand has now been derived as a weighted development integral over the tie curve. The next mathematical task is to evaluate that integral in closed form if possible, establish its dependence on the starting point and radius, and determine whether any resulting observable survives a properly defined global/hybrid endpoint reduction. No arbitrary coupling, hidden key, or security parameter may be added.
+
+
+## 7. Hybrid translational-holonomy continuation (2026-12-07)
+
+The segment-stratum translation audit now establishes:
+- normalized orbit period (P=2\sqrt2 K(-1/8)), with (K) the complete elliptic integral in the parameter convention;
+- phase invariance of the one-cycle translation when the initial orientation is taken from the same periodic horizontal lift;
+- covariance under independent initial world yaw;
+- exact linear scaling Δp(r)=rΔp(1) for geometrically similar oloid radii;
+- sign reversal under reversed traversal and additive displacement over repeated circuits;
+- the translation is part of the full SE(3) endpoint, not a separate path-history coordinate.
+
+Primary record: [Hybrid segment translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md). Regression coverage: `tests/test_hybrid_segment_translation.py`.
+
+The vector integral ∮ h(q)R(q)dq is still not evaluated in closed form; its unit-radius components remain numerical. This is a positive kinematic/geometric-phase result only. It does not create a new cryptographic candidate, does not change the existing Stage 1 internal NO-GO, and does not unblock Stage 2.
