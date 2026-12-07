@@ -126,13 +126,12 @@ A larger alphabet, longer word, larger state count, numerical instability, chaot
 - Classical/quantum security: not established.
 - Primitive design and Zenodo publication as a secure cryptosystem: blocked.
 
-## 8. Next work, in dependency order
+## 8. Remaining work — three stages only
 
-1. Freeze the existing formula and notation.
-2. Complete a rigorous global contact-mode and path-admissibility model.
-3. Characterize the exact information surviving gauge reduction and all public-output leakage.
-4. Only if a justified family remains, define its parameterized finite problem and threat model.
-5. Re-run classical attacks and obtain candidate-specific quantum resource analysis.
-6. Consider a primitive only after a defensible hard problem and independent review exist.
+The sole active forward roadmap is [THREE_STAGE_REMAINING_PLAN.md](THREE_STAGE_REMAINING_PLAN.md). The former Stages 1–5 remain completed evidence records; they are not additional future milestones.
 
-**Research integrity rule:** preserve attack reports, negative results, provenance and test records. A document being old is not sufficient reason to delete it.
+1. **Stage 1 — Mathematical Opportunity and Independent Review:** freeze the verified formula and conventions; investigate whether the unchanged mathematics supports a naturally scalable, precisely defined computational problem; prepare and obtain independent specialist review. Do not add arbitrary couplings, secrets, variables or replacement equations.
+2. **Stage 2 — Cryptographic Feasibility and Go/No-Go:** blocked until Stage 1 passes. If a candidate is justified, define its security game and sampler, attack the complete construction classically and quantumly, establish a defensible reduction or explicit assumption, and obtain independent cryptanalysis.
+3. **Stage 3 — Final Research Validation and Publication:** publish a cryptographic construction only after a Stage 2 GO. Otherwise publish the mathematical framework, reproducible methods and negative/inconclusive results without claiming a secure primitive.
+
+**Research integrity rule:** preserve attack reports, negative results, provenance and test records. Retire obsolete navigation, not unique evidence. A document being old is not sufficient reason to delete it.
