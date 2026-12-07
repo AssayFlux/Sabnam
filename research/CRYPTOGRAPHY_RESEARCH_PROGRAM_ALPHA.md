@@ -83,7 +83,7 @@ The orientation returns to its initial value, but the rolling centre does not. T
 
 This is a genuine mechanics-derived holonomy result, but it is not yet a cryptographic problem. In particular, loops that all return to the same orientation produce pure translations; these translations commute and add. A construction using only such closed-loop blocks is an obvious weak candidate and must be treated as a negative-control attack target, not presented as a cipher.
 
-The rational-quaternion word experiment above is a separate generic algebraic attack testbed. Its current generator alphabet is not derived from oloid rolling controls. The finite local coordinate-edge bridge is now implemented. The next task is to resolve semantic endpoint equality and expand the path domain beyond this smooth point-contact chart before measuring inverse complexity.
+The rational-quaternion word experiment above is a separate generic algebraic attack testbed. Its current generator alphabet is not derived from oloid rolling controls. The finite local coordinate-edge bridge is now implemented. A canonical fixed-point endpoint map is now specified for a bounded finite domain. The next task is to measure quantization collisions and attack endpoint reconstruction on that exact finite map, then expand the path domain beyond this smooth point-contact chart.
 
 
 
@@ -93,7 +93,7 @@ Alpha now implements a finite family of paths on the smooth point-contact chart.
 
 The endpoint record contains the exact rational quaternion lift of the final orientation, the two horizontal displacement expressions, and the exact rational contact height. The a-edge integral necessarily includes named 2 arctan(t) terms; these are retained symbolically rather than approximated with floating point.
 
-This closes the immediate gap between a single rectangle calculation and a finite family of mechanically derived path blocks. It does **not** close the cryptographic finite-encoding gate: the current formal key normalizes repeated identical arctangent tokens but does not prove semantic equality between different arctangent expressions. Collision counts are therefore syntactic lower bounds. The bounded exhaustive preimage routine is a correctness/attack baseline, not a hardness result.
+This closes the gap between a single rectangle calculation and a finite family of mechanically derived path blocks. The exact symbolic endpoint remains noncanonical as a real-number expression, but the new finite endpoint map uses a specified 12-term rational arctangent polynomial, 128-bit fixed-point rounding, ties-to-even, and explicit input/word bounds. Equality in that finite model is exact integer-tuple equality. Quantization collisions are part of the defined map and must be measured. The bounded exhaustive preimage routine is an attack baseline, not a hardness result.
 
 ### Initial adversarial task
 
@@ -135,7 +135,7 @@ For real-world protection, use established, correctly implemented and protocol-r
 ## 7. Next technical sequence
 
 1. Finish subgroup and relation analysis for the illustrative rational-quaternion alphabet; no collisions through length 8 is not a hardness result.
-2. Resolve semantic equality for the symbolic arctangent endpoint representation, or specify and analyze a fixed-point encoding.
+2. Measure collision multiplicities and endpoint reconstruction on the canonical 128-bit fixed-point map, including quantization-induced collisions.
 3. Extend the local coordinate-edge family to a justified larger path domain while keeping contact-mode constraints exact.
 4. Determine whether a justified non-abelian internal coupling exists; do not invent an SU(2) connection to obtain noncommutativity.
 5. Specify all finite encodings, precision rules, and leakage before treating the result as a computational problem.
@@ -159,4 +159,4 @@ For real-world protection, use established, correctly implemented and protocol-r
 - Reproducible word benchmark: benchmarks/crypto_word_experiment.py
 - Tests: tests/test_crypto_research.py
 
-**Current conclusion:** Alpha now has (i) an exact rational quaternion word testbed with classical attack baselines, (ii) mechanics-derived local rolling holonomy, and (iii) finite symbolic coordinate-edge path blocks with exact local integration. The symbolic arctangent equality model is not semantically complete, so collision statistics are syntactic lower bounds. No cryptographic security or post-quantum property has been established.
+**Current conclusion:** Alpha now has (i) an exact rational quaternion word testbed with classical attack baselines, (ii) mechanics-derived local rolling holonomy, and (iii) finite symbolic coordinate-edge path blocks with exact local integration. The fixed-point endpoint map now has exact integer equality on a bounded input domain; quantization collisions and reconstruction complexity remain to be measured. No cryptographic security or post-quantum property has been established.
