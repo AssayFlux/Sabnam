@@ -15,6 +15,7 @@ The independent local rolling-connection oracle and all 271 tests / worked examp
 
 - [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) is the current statement of mathematical scope, threat-model requirements and allowed/prohibited claims.
 - [Stage 2 global contact and admissible path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) records the passed kinematic path model and its scope limits.
+- [Stage 3 information-survival audit](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md) records the exact local information factorization, equivalence relations, rank bound and public leakage inventory.
 - [Independent rolling-connection verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md) records the completed local derivation and regression oracle checks. External expert review remains open. The [equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) retains the scoped assumptions and remaining boundaries.
 
 ## Gate ledger
@@ -23,16 +24,16 @@ The independent local rolling-connection oracle and all 271 tests / worked examp
 |---|---|---|---|
 | G1 — Mechanics | Reproduce the oloid contact geometry and admissible rolling law across relevant contact modes | Global prescribed-control kinematic path model now specifies point/segment support modes, tie transitions, no-slip compatibility, continuity and covariance; tests pass on Python 3.10–3.13. Force-driven Coulomb hybrid dynamics remain outside the model. | Partial; kinematic Stage 2 passed, force-driven dynamics not passed |
 | G2 — Geometric/internal coupling | Derive a non-arbitrary, frame-consistent coupling to the internal matrix state | SU(2) conjugation remains reversible; no new physically justified internal coupling is established | Not passed |
-| G3 — Mathematics | Prove well-posedness, invariants, reversibility and global assumptions | Local support branch, no-slip coefficients, gauge potential, curvature and closed-loop displacement independently re-derived and regression-checked; Stage 2 prescribed-control kinematic model is specified. External expert review and force-driven hybrid dynamics remain open | Partial; local equation subgate passed |
+| G3 — Mathematics | Prove well-posedness, invariants, reversibility and global assumptions | Local support branch, no-slip coefficients, gauge potential, curvature and closed-loop displacement independently re-derived; Stage 2 kinematic path model and Stage 3 local information/equivalence analysis are documented. External expert review and force-driven hybrid dynamics remain open | Partial; scoped Stages 1–3 passed, broader mechanics/review open |
 | G4 — Finite computational model | Specify exact finite domains, encoding, parameters, algorithms and failure behavior | Bounded 168-byte approximate endpoint and exact integer equality are implemented; no parameterized cryptosystem interface or security parameter exists | Partial; specification only |
-| G5 — Hardness | Establish a defensible hard problem and resist classical/quantum reconstruction | Fixed six-control family has a gauge-based same-length preimage algorithm; generic fixed-alphabet exact-formal DP has a polynomial state bound; wider fixed alphabets also admit measured reconstruction | Failed for current fixed-alphabet candidates; no hardness basis for a different family |
+| G5 — Hardness | Establish a defensible hard problem and resist classical/quantum reconstruction | Stage 3 identifies the surviving endpoint information as final state plus two weighted level-sums; the tested three-level map is algebraically invertible at the signature level, and existing gauge/DP attacks reconstruct tested finite endpoints | Failed for current fixed-alphabet candidates; no hardness basis for a different family |
 | G6 — Cryptographic security | Define and justify a primitive-specific security notion; obtain independent cryptanalysis | No encryption/KEM/signature scheme, reduction, IND-CCA argument, implementation review or independent audit | Not started |
 
 ## Measured attack evidence
 
 - Six controls ((axis,pm1/5000)): all 70 distinct length-four endpoints were reconstructed with same-length witnesses; deterministic samples at lengths five through eight also all succeeded (88/88 total).
 - Generic state-aware DP: one target was reconstructed and exactly verified for a 12-control length-five alphabet (248,832 possible words; 2,988 final DP states) and an 18-control length-four alphabet (104,976 possible words; 4,914 final DP states).
-- The gauge identity reduces the path-dependent translation to weighted net a-angle changes grouped by c-level.
+- The gauge identity reduces the path-dependent translation to weighted net a-angle changes grouped by c-level; the exact rank/leakage and equivalence analysis is in [Stage 3](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md).
 - For every fixed finite rational alphabet, the exact-formal DP state space is polynomially bounded in path length; the degree grows with the number of independent formal parameters.
 
 These are attacks against the currently specified finite path constructions. They do not prove that every possible future mechanics-derived construction is insecure.
