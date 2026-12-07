@@ -2,7 +2,10 @@
 
 All notable SABNAM software and research-documentation changes are recorded here. Version labels identify repository snapshots; they do not imply peer review, mathematical novelty, physical validation, or cryptographic security.
 
-## Unreleased — Alpha rolling-path research\n- Added a bounded finite endpoint map with 16-bit rational half-angle inputs, a 64-control word limit, a 12-term exact-rational arctangent polynomial, a 128-bit fixed-point output grid and nearest/ties-to-even rounding.\n- Added a rigorous alternating-series remainder guard and finite integer-tuple equality/preimage tests. This closes the symbolic-equality specification gap for the bounded approximate map; quantization-collision analysis and cryptographic hardness remain open.\n
+## Unreleased — Alpha rolling-path research
+- Added a bounded finite endpoint map with 16-bit rational half-angle inputs, a 64-control word limit, a 12-term exact-rational arctangent polynomial, a 128-bit fixed-point output grid and nearest/ties-to-even rounding.
+- Added a rigorous alternating-series remainder guard and finite integer-tuple equality/preimage tests. This closes the symbolic-equality specification gap for the bounded approximate map; quantization-collision analysis and cryptographic hardness remain open.
+
 
 - Derived exact coordinate-edge integrals for the local point-contact translational one-form and added a finite symbolic path endpoint model.
 - Added rational half-angle controls, exact rational orientation quaternions, symbolic arctangent displacement terms, deterministic endpoint serialization and bounded formal-preimage enumeration.
