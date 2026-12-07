@@ -206,3 +206,17 @@ The same run passed the Python 3.12 pytest, worked examples, reproducible numeri
 - The DP's per-layer counts preserve all represented words and merge only equal current Euler states plus equal exact formal accumulated translation.
 
 This validates the bounded implementation and its test comparisons only. It does not establish asymptotic complexity, a security reduction, one-wayness or post-quantum security. The workflow was updated on this branch to run the new state-aware attack benchmark on Python 3.12.
+
+
+## Step 3 DP scaling sweep — 2026-12-07
+
+- Exact tested head: `6538f37a0a495e1c2fd48297a13874c324e76a6a`
+- GitHub Actions: [47753209894](https://github.com/AssayFlux/Sabnam/actions/runs/47753209894) — all four Python jobs succeeded.
+- Python 3.12 test suite: **236 passed in 1.51s**.
+- Step 2 state-aware DP benchmark: passed.
+- Step 3 scaling benchmark: passed; results archived as `rolling-path-dp-scaling.json` in the workflow research artifact.
+- Six controls, length 7: 279,936 words, 142 final DP states, 0.846s, 512 KB peak traced allocation.
+- Twelve controls, length 5: 248,832 words, 2,988 final states, 10.937s, 10.72 MB peak traced allocation.
+- Eighteen controls, length 4: 104,976 words, 4,914 final states, 14.357s, 15.51 MB peak traced allocation.
+
+The wider-alphabet experiments show substantially less compression and higher resource costs than the six-control baseline. These bounded measurements do not establish an asymptotic law or security.
