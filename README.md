@@ -1,7 +1,4 @@
-<div alig
-| Rolli
-| Local rolling path experiment | Exact symbolic coordinate-edge integration and finite endpoint enumeration; local chart only. |ng translation one-form | Mechanics-derived horizontal displacement on a smooth point-contact chart. |
-| Local rolling curvature | Nonzero translational curvature in the (a,c) directions; not a hardness result. |n="center">
+<div align="center">
 
 # SABNAM
 
@@ -159,6 +156,8 @@ The following table is the compact equation index for the repository. Full defin
 | Propagator | \(\dot U=\Omega_s U,\quad U(0)\in SU(2)\) | SU(2) lift for the prescribed angular path. |
 | Conjugation solution | \(X(t)=U(t)X(0)U(t)^\dagger\) | Reversible unitary similarity; preserves spectral invariants. |
 | Connection extension | \(\dot U=-A_q(\dot q)U\) | Conditional path-sensitive framework; \(A\) is not uniquely selected by current assumptions. |
+| Rolling translation one-form | Mechanics-derived horizontal displacement on a smooth point-contact chart. |
+| Local rolling curvature | Nonzero translational curvature in the (a,c) directions; not a hardness result. |
 | Connection curvature | \(F_A=dA+A\wedge A\) | Standard curvature of an su(2)-valued connection. |
 | Winding / degree | \(W=\frac{1}{2\pi}\int_0^T\frac{x\dot y-y\dot x}{x^2+y^2}\,dt\) | Integer degree only for a closed, continuous, nonzero planar loop with the stated orientation. |
 | Reduced mechanics | \(\frac{d}{dt}\frac{\partial L}{\partial\dot q}-\frac{\partial L}{\partial q}=Q\) | Standard Euler–Lagrange equation for each separately declared reduced mass model. |
@@ -201,6 +200,7 @@ This is a local kinematic research testbed. It excludes segment-contact transiti
 | Compliant contact | Finite-site penalty/damping normal force and regularized sliding friction | Regularized ODE; not exact set-valued rigid Coulomb contact. |
 | Rigid impact | Finite-contact frictionless Newton-restitution LCP | Instantaneous impact; not persistent frictional contact. |
 | Matrix transport | Pauli algebra, SU(2) lifts, conjugation and inverse transport | Standard SU(2)/SO(3) action. |
+| Local rolling path experiment | Exact symbolic coordinate-edge integration and finite endpoint enumeration; local chart only. |
 | Numerical integration | RK4, adaptive step-doubling and refinement diagnostics | Numerical error depends on smoothness, conditioning and selected tolerances. |
 
 ## 5. Repository map
@@ -214,11 +214,14 @@ This is a local kinematic research testbed. It excludes segment-contact transiti
 | src/sabnam/compliant_contact.py | Regularized finite-site compliant-contact ODE. |
 | src/sabnam/rigid_impact.py | Finite-contact frictionless impact LCP. |
 | src/sabnam/transport.py | SU(2) lifts, conjugation and inverse transport. |\n| src/sabnam/rolling_holonomy.py | Local point-contact translational one-form, curvature and rectangle holonomy. |\n| src/sabnam/rolling_path_words.py | Exact symbolic finite coordinate-edge path integration and bounded endpoint search. |
+| src/sabnam/rolling_path_words.py | Exact symbolic finite coordinate-edge path integration and bounded endpoint search. |
+| src/sabnam/rolling_holonomy.py | Local point-contact translational one-form, curvature and rectangle holonomy. |
 | src/sabnam/algebra.py | Complex matrix algebra and Pauli coordinates. |
 | tests/ | Unit, property, regression and independent test-oracle checks. |
 | examples/ | Standalone reproducible mathematical and computational examples. |
 | benchmarks/ | Deterministic benchmark harness and benchmark manifest. |
 | research/ | Mathematical reference, proof audit, novelty audit, numerical assessments and cryptography research gates. |\n| research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md | Finite symbolic path definition, exact edge integrals and equality limitations. |
+| research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md | Finite symbolic path definition, exact edge integrals and equality limitations. |
 | docs/ | Research architecture, diagrams and project documentation. |
 | paper/ | Manuscript draft, bibliography, figure catalog and figure-generation source. |
 | paper/figures/generated/ | Committed generated SVG research figures. |
