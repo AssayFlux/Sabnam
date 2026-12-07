@@ -528,3 +528,49 @@ No specimen properties, friction/contact measurements, raw calibrated trajectori
 ### Decision
 
 Stage 2 is not passed. The next decisive input is a traceable specimen/data bundle, followed by independent review. Do not replace missing measurements with synthetic values or claim a physical coupling based on an arbitrary connection.
+
+---
+
+## Entry 009 — Finite symbolic coordinate-edge rolling paths
+
+**Date:** 2026-12-07  
+**Status:** Exact local derivation implemented and CI-tested; cryptographic suitability not established
+
+### 1. Question
+
+Can the mechanics-derived point-contact translational one-form be integrated over a finite family of paths, rather than only one closed rectangle, while keeping the endpoint calculation exact?
+
+### 2. Definition and encoding
+
+Use the local chart R=R_z(c)R_y(b)R_x(a), with rational half-angle parameters t=tan(theta/2). Then sin(theta)=2t/(1+t^2) and cos(theta)=(1-t^2)/(1+t^2) are rational, while theta=2 arctan(t) is retained as a named exact term.
+
+A control changes exactly one of a,b,c to a new rational half-angle token. The path endpoint records the rational SU(2) quaternion for the final orientation, exact symbolic horizontal displacement, and exact rational support-plane height.
+
+### 3. Derivation
+
+The a-edge integral is
+\[
+\\begin{aligned}
+\\Delta x_a&=\\sin c(\\Delta a+\\tfrac12\\Delta\\cos a)
+-\\tfrac12\\sin b\\cos c\\,\\Delta\\sin a,\\\\
+\\Delta y_a&=-\\cos c(\\Delta a+\\tfrac12\\Delta\\cos a)
+-\\tfrac12\\sin b\\sin c\\,\\Delta\\sin a.
+\\end{aligned}
+\]
+The b- and c-edge integrals are rational for rational half-angle endpoints. The a-edge includes named arctangent terms. The exact derivation and equality caveat are in research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md.
+
+### 4. Implementation and tests
+
+- Implementation: src/sabnam/rolling_path_words.py
+- Tests: tests/test_rolling_path_words.py
+- The tests compare all three exact coordinate-edge integrals against independent midpoint quadrature, verify the closed (a,c) rectangle against the curvature holonomy, check edge reversal, exact quaternion norm, deterministic serialization and bounded formal-preimage enumeration.
+- GitHub Actions run 47734672871 passed on Python 3.10, 3.11, 3.12 and 3.13.
+
+### 5. Limitation discovered
+
+The endpoint expression is deterministic syntax but is not a proved canonical representation of real numbers. Distinct arctangent expressions can denote the same real value. The formal-key attack can miss semantic collisions, so its collision counts are only lower bounds. This must be resolved or replaced by a fully specified fixed-point model before a cryptographic problem is claimed.
+
+### 6. Conclusion
+
+A finite local mechanics-derived path family is now implemented. It is a mathematical and attack testbed only. No one-wayness, hardness reduction, cryptographic primitive or post-quantum security is established.
+
