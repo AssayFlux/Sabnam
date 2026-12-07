@@ -80,6 +80,9 @@ No unique mathematical derivation, attack report, test, figure source, historica
 This is mechanics/topology evidence, not a cryptographic candidate. It does not alter the Stage 1 NO-GO for the existing finite point-contact map or unblock Stage 2.
 
 
+## Hybrid spinor path class
+[Hybrid spinor path-class audit](HYBRID_SPINOR_PATH_CLASS_AUDIT.md) constructs a closed point-contact 2pi loop with identity SE(3) endpoint and negative fundamental SU(2) lift, then combines it with the segment orbit to obtain equal pose endpoints and opposite spinor signs. This survives only in a fundamental spinor lift; existing adjoint matrix conjugation erases the sign. Regression: tests/test_hybrid_segment_stratum.py.
+
 ## Hybrid point/segment switching
 [Hybrid point/segment switching audit](HYBRID_POINT_SEGMENT_SWITCHING_AUDIT.md) derives the exact tie-set gradient, the directional derivative of the support discriminator, the necessary first-order condition for C1 switching, and the local second-order grazing-switch mechanism. Regression checks are in tests/test_hybrid_segment_stratum.py.
 
