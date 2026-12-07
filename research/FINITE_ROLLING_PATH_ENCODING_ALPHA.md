@@ -141,6 +141,17 @@ The approximation and its bounds are part of the function definition. This remov
 which is far below \(1/(2S)\approx1.47\times10^{-39}\). Also, using \(|\Delta\theta|<0.2\), \(|\Delta\sin|,|\Delta\cos|\le2\), and trigonometric magnitudes at most one, each coordinate-edge translation component is below 4 in magnitude; the 64-edge sum is below 256. Orientation components and contact height have magnitude below 2. Therefore every valid-domain output fits comfortably in signed 192-bit fields, and the overflow check is a defensive invariant. Such collisions are not automatically a weakness or a strength; their rate and exploitable structure must be measured. The map is many-to-one even before any cryptographic interpretation, and no hardness follows from fixed-point encoding.
 
 
+## 4.2 Exact adjacent same-axis reduction
+
+If two consecutive coordinate-edge controls change the same Euler coordinate, with the other two coordinates fixed, their line integrals telescope:
+[
+int_{	heta_0}^{	heta_1} A_j,d	heta_j+
+int_{	heta_1}^{	heta_2} A_j,d	heta_j
+=
+int_{	heta_0}^{	heta_2} A_j,d	heta_j.
+]
+The intermediate waypoint can therefore be removed without changing the exact symbolic endpoint. The function `reduce_consecutive_same_axis_controls` repeatedly applies this rewrite and returns a word with no adjacent equal axes. This is an exact local path-equivalence reduction, not a heuristic. It does not claim a unique normal form under all possible path identities.
+
 ## 5. Implemented attack baseline
 
 `enumerate_coordinate_path_endpoints` exhaustively enumerates a declared finite control alphabet at a fixed word length. `coordinate_path_preimages` returns all words matching the target's formal endpoint key.
