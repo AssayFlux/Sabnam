@@ -103,12 +103,12 @@ The full derivation, encoding and caveat are in research/FINITE_ROLLING_PATH_ENC
 - Finite rolling-path model: src/sabnam/rolling_path_words.py
 - Finite rolling-path tests: tests/test_rolling_path_words.py
 
-The new tests are committed, but this document intentionally records their execution status as pending until the Alpha CI workflow reports a result for the relevant commit.
+The finite rolling-path implementation and tests passed the full Alpha Python 3.10–3.13 CI matrix at code commit 4e2dbce3ff079224500075c70a64ecacac9f25e9. This verifies the selected edge-integral, rectangle, reversal, quaternion-norm and formal-preimage tests; it does not resolve semantic equality of arctangent expressions.
 
 ## 7. Next gates
 
-1. Run the full Alpha test workflow.
-2. Publish a small reproducible table of exhaustive versus meet-in-the-middle work, endpoint counts and collisions.
-3. Add a bounded relation/subgroup analysis with explicit limits and no unsupported infinity claims.
+1. Resolve semantic equality for arctangent expressions or specify a fixed-point endpoint encoding.
+2. Publish reproducible exhaustive versus meet-in-the-middle work, endpoint counts and collisions for the finite rolling-path graph.
+3. Add bounded relation/subgroup analysis with explicit limits and no unsupported infinity claims.
 4. Determine whether the selected rational quaternion generators have exploitable algebraic structure.
-5. Reject or redesign the candidate if a compact normal form or efficient reconstruction is found.
+5. Reject or redesign any candidate if a compact normal form or efficient reconstruction is found.
