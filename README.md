@@ -338,3 +338,8 @@ A new mechanics-derived result has been obtained outside the current finite poin
 - [Independent geometric regression tests](tests/test_hybrid_segment_stratum.py)
 
 This is a positive geometric/topological result, not a cryptographic primitive. The sign is predictable from public geometry and disappears under the existing adjoint matrix-conjugation observable. The existing finite candidate remains NO-GO; Stage 2 remains blocked and Stage 3 remains on hold.
+
+
+### 3.10 Full-hybrid constrained homotopy: endpoint-closure audit
+
+A follow-up audit isolates the missing condition in the open question of whether the strict point-mode loops with fibre winding 1 and 3 are homotopic through admissible hybrid no-slip paths. Orientation topology alone is insufficient: every intermediate path must also satisfy the exact three-component zero-translation integral. The segment-stratum orbit has nonzero exact displacement \(8\pi\sqrt3/9\) at unit radius, so any proposed segment excursion must be compensated by point-mode intervals throughout the homotopy. Existing local grazing-switch results do not prove global existence or impossibility. The full-hybrid answer remains **open**, with explicit proof obligations and legitimate analytic routes recorded in the [endpoint-closure audit](research/FULL_HYBRID_CONSTRAINED_HOMOTOPY_ENDPOINT_CLOSURE_AUDIT.md). No cryptographic candidate is promoted.

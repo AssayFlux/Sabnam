@@ -104,3 +104,8 @@ The release must state that no secure primitive or post-quantum capability has b
 ## 8. Decision rule
 
 Do not begin primitive design on this branch while Stage 2 is blocked. Reopen it only if a future, separately justified mathematical development supplies a scalable candidate that survives independent review. Otherwise the valid publication outcome is the negative mathematical/cryptanalytic result.
+
+
+## 2E. Full-hybrid constrained homotopy endpoint closure
+
+A deeper audit makes explicit that any proposed tie-stratum homotopy between the strict point-mode winding-1 and winding-3 loops must preserve the full translational endpoint for every intermediate path. The segment orbit has nonzero exact displacement, so orientation-space homotopy or local grazing alone is insufficient; point-interval contributions must cancel the full vector integral continuously. Neither a constructive family nor a global obstruction has been established. The full-hybrid classification remains open. This is a mechanics/topology question and does not change Stage 1 NO-GO or Stage 2 BLOCKED. See [endpoint-closure audit](FULL_HYBRID_CONSTRAINED_HOMOTOPY_ENDPOINT_CLOSURE_AUDIT.md).

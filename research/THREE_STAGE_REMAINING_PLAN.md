@@ -179,3 +179,8 @@ The segment-stratum translation audit now establishes:
 Primary record: [Hybrid segment translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md). Regression coverage: \`tests/test_hybrid_segment_translation.py\`.
 
 The weighted vector integral is now evaluated in closed form: \(\|\Delta p_\parallel\|=8\pi\sqrt3/9\), with its direction fixed by the initial horizontal frame. The reference vector agrees with independent full-pose integration. This is a positive kinematic/geometric-phase result only. It does not create a new cryptographic candidate, does not change the existing Stage 1 internal NO-GO, and does not unblock Stage 2.
+
+
+## 7E. Full-hybrid constrained homotopy: endpoint-closure audit (2026-12-07)
+
+The follow-up audit shows why the integer-winding question cannot be settled by ordinary orientation topology. Any intermediate hybrid path must satisfy both the point/segment angular-velocity constraints and the exact vector closure condition \(\int_0^1v_s(t)dt=0\). A complete segment-stratum orbit carries nonzero exact translation \(8\pi\sqrt3/9\) at unit radius; other intervals would have to cancel it continuously throughout a proposed homotopy. Local grazing feasibility does not establish such a global family, and no invariant excluding it has been proved. The \(k=1\) versus \(k=3\) full-hybrid question therefore remains unresolved. See [FULL_HYBRID_CONSTRAINED_HOMOTOPY_ENDPOINT_CLOSURE_AUDIT.md](FULL_HYBRID_CONSTRAINED_HOMOTOPY_ENDPOINT_CLOSURE_AUDIT.md). Stage gates and the original formula are unchanged.
