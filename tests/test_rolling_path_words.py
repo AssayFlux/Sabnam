@@ -323,13 +323,18 @@ def test_gauge_signature_groups_a_increments_by_current_c_level():
     t = Fraction(1, 5000)
     # These paths have the same final Euler state and the same total a-change
     # at each c level, but use different ordering of the a/c operations.
-    first = ((0, t), (2, t), (0, -t), (2, -t), (0, t))
-    second = ((2, t), (0, t), (0, -t), (2, -t), (0, t))
+    first = (
+        (0, t), (0, -t), (2, t), (2, zero), (2, -t), (0, t)
+    )
+    second = (
+        (0, t), (2, t), (2, zero), (0, -t), (2, -t), (0, t)
+    )
     start = (zero, zero, zero)
     final_1, translation_1, levels_1 = rolling_path_gauge_signature(start, first)
     final_2, translation_2, levels_2 = rolling_path_gauge_signature(start, second)
-    if final_1 == final_2 and levels_1 == levels_2:
-        assert translation_1.canonical_data() == translation_2.canonical_data()
-        assert path_endpoint(start, first).formal_key() == path_endpoint(
-            start, second
-        ).formal_key()
+    assert final_1 == final_2
+    assert levels_1 == levels_2
+    assert translation_1.canonical_data() == translation_2.canonical_data()
+    assert path_endpoint(start, first).formal_key() == path_endpoint(
+        start, second
+    ).formal_key()
