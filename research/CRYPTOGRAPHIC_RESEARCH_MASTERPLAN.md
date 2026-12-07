@@ -29,7 +29,7 @@ The [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 - Larger state spaces/matrix algebras: established mathematical extensions, with no derived hardness scaling law.
 - Full hybrid contact mechanics: important open mechanics work, but not a defined cryptographic search relation.
 
-**Internal result:** pending; no candidate is promoted while corrected endpoint revalidation is open. This is a bounded finding about the examined baseline, not a universal impossibility theorem. External specialist review of the derivations, topology/reachability and cryptanalysis remains outstanding.
+**Internal result:** NO-GO for candidate promotion after corrected endpoint revalidation. No candidate is promoted to Stage 2. This is a bounded finding about the examined baseline, not a universal impossibility theorem. External specialist review of the derivations, topology/reachability and cryptanalysis remains outstanding.
 
 ## Completed mathematical and cryptanalytic foundation
 
