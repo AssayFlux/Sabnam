@@ -1,4 +1,7 @@
-<div align="center">
+<div alig
+| Rolli
+| Local rolling path experiment | Exact symbolic coordinate-edge integration and finite endpoint enumeration; local chart only. |ng translation one-form | Mechanics-derived horizontal displacement on a smooth point-contact chart. |
+| Local rolling curvature | Nonzero translational curvature in the (a,c) directions; not a hardness result. |n="center">
 
 # SABNAM
 
