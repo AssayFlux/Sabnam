@@ -7,7 +7,7 @@
 
 ## Latest exact-head software validation
 
-The target branch HEAD at the documentation baseline is `72a03a1d7c6543ee8798fe740d462a4c38024c01`. GitHub Actions run [47756959880](https://github.com/AssayFlux/Sabnam/actions/runs/47756959880) completed successfully on that exact branch head. The configured Python test matrix, research attack benchmarks, SVG figure generation and distribution validation completed successfully in the applicable jobs. Some research benchmark steps are conditionally skipped on non-designated matrix jobs; the Python 3.12 job executed the research campaign.
+The audited README baseline is commit `4b265811c5a1d02708a34d921055e1a0c4b49446`. GitHub Actions run [47763721449](https://github.com/AssayFlux/Sabnam/actions/runs/47763721449) completed successfully on that exact commit across Python 3.10, 3.11, 3.12 and 3.13. The standard test and worked-example steps passed in all four jobs. Research campaigns, figure generation and distribution checks are conditional and were skipped in the non-designated matrix jobs; the earlier designated research run [47756959880](https://github.com/AssayFlux/Sabnam/actions/runs/47756959880) is the recorded evidence for those conditional campaigns. CI validates software workflows only; it does not establish mathematical correctness or cryptographic security.
 
 This is implementation and reproducibility evidence only. It does not pass G1–G6 and does not change the NO-GO decision.
 

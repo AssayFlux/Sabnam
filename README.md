@@ -4,7 +4,7 @@
 >
 > This branch is an independently organized research snapshot. It does not modify or merge Alpha or the canonical Mathematics Foundation publication branch.
 >
-> **Branch:** Publication/Cryptographic-Capabilities/v0.1.1 · **Repository:** AssayFlux/Sabnam · **Research decision:** NO-GO for a cryptographic primitive.
+> **Branch:** Publication/Cryptographic-Capabilities/v0.1.1 · **Repository:** AssayFlux/Sabnam · **Audited baseline:** `4b265811c5a1d02708a34d921055e1a0c4b49446` · **CI:** [passed on this baseline](https://github.com/AssayFlux/Sabnam/actions/runs/47763721449) · **Research decision:** NO-GO for a cryptographic primitive.
 
 <div align="center">
 

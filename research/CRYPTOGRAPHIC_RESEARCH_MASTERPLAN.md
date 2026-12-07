@@ -3,7 +3,7 @@
 **Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Repository:** `AssayFlux/Sabnam`  
 **Plan revision:** 2026-12-07  
-**Documentation baseline HEAD:** `88e689097f402e5a0639ac261248a793345cc4df`  
+**Audited README baseline HEAD:** `4b265811c5a1d02708a34d921055e1a0c4b49446`  
 **Execution policy:** this branch only; no pull request, merge, branch creation, or edits to Alpha / Mathematics Foundation.
 
 ## 1. Current decision
@@ -36,7 +36,7 @@ The current results justify continuing mathematical investigation, not relabelli
 Tasks are intentionally sequential. A later stage cannot be marked complete merely because its document exists.
 
 ### Stage 0 — Branch governance and documentation consolidation
-**Status: COMPLETE for documentation consolidation; final CI result pending.**
+**Status: COMPLETE for documentation consolidation; README-baseline CI passed.**
 
 - [x] Reconfirm the target branch and baseline commit.
 - [x] Preserve the no-other-branch / no-new-branch / no-PR boundary.
@@ -47,7 +47,7 @@ Tasks are intentionally sequential. A later stage cannot be marked complete mere
 - [x] Create a single mathematical assumptions and security-claims specification.
 - [x] Add an explicit equation-audit scope and verification checklist without overstating completion.
 - [x] Expand README into the branch's complete research-status and navigation entry point.
-- [ ] Confirm final CI result for this documentation package.
+- [x] Confirm README-baseline CI result: run [47763721449](https://github.com/AssayFlux/Sabnam/actions/runs/47763721449) passed on `4b265811c5a1d02708a34d921055e1a0c4b49446` across Python 3.10–3.13. Research-specific conditional jobs were run on the designated research matrix job in the earlier campaign; skipped steps in other matrix jobs are not failures.
 
 ### Stage 1 — Equation-by-equation mathematical audit
 **Status: NOT STARTED; scope and verification checklist documented.**
@@ -149,7 +149,7 @@ Tasks are intentionally sequential. A later stage cannot be marked complete mere
 | Date | Stage | Result |
 |---|---|---|
 | 2026-12-07 | Baseline inspection | Target branch HEAD reconfirmed as `88e689097f402e5a0639ac261248a793345cc4df`; existing attack and gate records reviewed |
-| 2026-12-07 | Documentation consolidation | README, assumptions/security-claims specification, equation-audit checklist, master plan, map, index and gate status committed at `66c0751a797beba233d055cdad677a51e65ebd07`; CI run 47763229019 triggered and was pending at verification |
+| 2026-12-07 | Documentation consolidation | README, assumptions/security-claims specification, equation-audit checklist, master plan, map, index and gate status committed; README reorganized at `4b265811c5a1d02708a34d921055e1a0c4b49446`; CI run [47763721449](https://github.com/AssayFlux/Sabnam/actions/runs/47763721449) passed on that exact commit across Python 3.10–3.13 |
 
 ## 6. Authoritative documents
 
