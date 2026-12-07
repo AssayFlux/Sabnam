@@ -415,6 +415,7 @@ The current `v0.1.0` tag is a pre-audit tag and is not the final release marker.
 - [Step 1 Cryptographic Attack Campaign and Gate Report](research/STEP_1_ATTACK_CAMPAIGN_REPORT.md)
 - [Step 2 State-Aware Reconstruction Attack](research/STEP_2_STATE_AWARE_ATTACK.md)
 - [Step 3 DP Scaling and Parameter Stress](research/STEP_3_DP_SCALING.md)
+- [Step 4 Exact Flat-Direction Path Reduction](research/STEP_4_FLAT_DIRECTION_REDUCTION.md)
 - [Cryptography Research Programme](research/CRYPTOGRAPHY_RESEARCH_PROGRAM_ALPHA.md)
 - [Cryptography Attack Baselines](research/CRYPTOGRAPHY_ATTACK_BASELINES_ALPHA.md)
 - [Figure Catalog and Provenance](paper/FIGURE_CATALOG.md)
