@@ -109,7 +109,7 @@ def _recover_final_state(
     matches = []
     for candidate in product(*coordinate_values):
         candidate_state = tuple(candidate)
-        if finite_path_endpoint(candidate_state, ()).orientation_q == target.orientation_q:
+        if finite_path_endpoint(candidate_state, ()).orientation_q == target.orientation_matrix_q:
             matches.append(candidate_state)
     if len(matches) != 1:
         raise ValueError(
