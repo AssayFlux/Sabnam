@@ -195,7 +195,7 @@ The consolidated Stage 5 adversarial assessment is [here](research/STAGE_5_ADVER
 7. [Step 7 — Reconstruction scaling](research/STEP_7_RECONSTRUCTION_SCALING.md)
 8. [Step 8 — Generic fixed-alphabet DP attack](research/STEP_8_GENERIC_DP_PREIMAGE_ATTACK.md)
 
-**Stage 5 synthesis:** [Adversarial cryptanalysis report](research/STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md). Stage 5 is complete as a negative assessment; its security exit gate is not passed and the new Stage 2 remains blocked pending the new Stage 1 exit gate.
+**Stage 5 synthesis:** [Adversarial cryptanalysis report](research/STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md). Stage 5 is complete as a negative assessment; its security exit gate is not passed. Stage 1 is complete internally with no candidate promoted, so Stage 2 remains blocked.
 
 Also consult the [finite endpoint attack report](research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md), [attack baselines](research/CRYPTOGRAPHY_ATTACK_BASELINES_ALPHA.md) and [finite rolling-path encoding specification](research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md).
 
