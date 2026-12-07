@@ -2,7 +2,7 @@
 
 **Branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Date:** 2026-12-07  
-**Status:** benchmark and CI integration committed; final-head execution pending  
+**Status:** benchmark, CI integration and exact-head execution complete  
 **Security claim:** none
 
 ## Objective
@@ -19,7 +19,7 @@ The benchmark `benchmarks/rolling_path_dp_scaling.py` runs three finite configur
 | Expanded | 12 controls: three axes, each with ±1/5000 and ±1/7000 | 1–5 |
 | Wider | 18 controls: three axes, each with ±1/5000, ±1/7000 and ±1/9000 | 1–4 |
 
-Each run has a hard cap of 100,000 DP states per layer. The benchmark records total words, state count at every layer, distinct finite endpoints, maximum endpoint multiplicity, collision excess, wall-clock time and peak traced Python allocation. The workflow saves the JSON output as `benchmark-results/rolling-path-dp-scaling.json`.
+Each run has a hard cap of 100,000 DP states per layer. The DP implementation now enforces this cap during insertion, before adding a new unique state beyond the configured limit. The benchmark records total words, state count at every layer, distinct finite endpoints, maximum endpoint multiplicity, collision excess, wall-clock time and peak traced Python allocation. The workflow saves the JSON output as `benchmark-results/rolling-path-dp-scaling.json`.
 
 ## Correctness and scope
 
