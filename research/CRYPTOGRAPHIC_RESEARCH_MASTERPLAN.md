@@ -36,7 +36,7 @@ The current results justify continuing mathematical investigation, not relabelli
 Tasks are intentionally sequential. A later stage cannot be marked complete merely because its document exists.
 
 ### Stage 0 — Branch governance and documentation consolidation
-**Status: IN PROGRESS — final README and assumptions package being committed.**
+**Status: COMPLETE for documentation consolidation; final CI result pending.**
 
 - [x] Reconfirm the target branch and baseline commit.
 - [x] Preserve the no-other-branch / no-new-branch / no-PR boundary.
@@ -149,7 +149,7 @@ Tasks are intentionally sequential. A later stage cannot be marked complete mere
 | Date | Stage | Result |
 |---|---|---|
 | 2026-12-07 | Baseline inspection | Target branch HEAD reconfirmed as `88e689097f402e5a0639ac261248a793345cc4df`; existing attack and gate records reviewed |
-| 2026-12-07 | Documentation consolidation | Master plan and document map committed; final README, assumptions specification and verification checklist are included in the current documentation pass |
+| 2026-12-07 | Documentation consolidation | README, assumptions/security-claims specification, equation-audit checklist, master plan, map, index and gate status committed at `66c0751a797beba233d055cdad677a51e65ebd07`; CI run 47763229019 triggered and was pending at verification |
 
 ## 6. Authoritative documents
 
@@ -159,5 +159,5 @@ Tasks are intentionally sequential. A later stage cannot be marked complete mere
 - [Cryptographic capabilities index](CRYPTOGRAPHIC_CAPABILITIES_INDEX.md)
 - [Security gate status](SECURITY_GATE_STATUS.md)
 - [Three-branch source reconciliation](SOURCE_BRANCH_RECONCILIATION.md)
-- [Step 1–8 attack reports](STEP_1_ATTACK_CAMPAIGN_REPORT.md through STEP_8_GENERIC_DP_PREIMAGE_ATTACK.md)
+- Attack reports, in order: [Step 1](STEP_1_ATTACK_CAMPAIGN_REPORT.md), [Step 2](STEP_2_STATE_AWARE_ATTACK.md), [Step 3](STEP_3_DP_SCALING.md), [Step 4](STEP_4_FLAT_DIRECTION_REDUCTION.md), [Step 5](STEP_5_GAUGE_REDUCTION.md), [Step 6](STEP_6_GAUGE_SIGNATURE_RECONSTRUCTION.md), [Step 7](STEP_7_RECONSTRUCTION_SCALING.md), [Step 8](STEP_8_GENERIC_DP_PREIMAGE_ATTACK.md)
 - [Mathematical reference](SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md)
