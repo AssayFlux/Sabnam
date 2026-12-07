@@ -1,6 +1,6 @@
 # SABNAM Cryptographic Capabilities Research Index
 
-> **Current decision:** Stage 1 found no justified cryptographic candidate in the examined baseline. Stage 2 is blocked. Stage 3 is preparing a negative-cryptanalysis / mathematical research publication. No secure primitive or post-quantum claim is established.
+ > **Current decision:** Stage 1 is reopened after a finite-endpoint orientation defect; corrected attack reruns are pending. Stage 2 is blocked and Stage 3 is on hold. No secure primitive or post-quantum claim is established.
 
 **Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **SABNAM expansion:** Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
@@ -30,7 +30,7 @@
 
 - **SU(2) conjugation:** explicit inverse when the propagator is known; closed orientation loops have trivial conjugation holonomy.
 - **Contact-axis winding:** standard degree of (S^1\to S^1), not a secret or hardness assumption; published one-cycle branch has zero winding.
-- **Local rolling holonomy:** genuine local path dependence, but the declared gauge-reduced signature and finite reconstruction attacks defeat the current finite candidate.
+- **Local rolling holonomy:** genuine local path dependence, but the gauge-reduced signature remains; previous finite reconstruction results are pending rerun after the orientation correction.
 - **New SU(2) connection:** geometry/contact constraints alone do not uniquely select a connection.
 - **Larger matrix/state spaces:** no mechanics-derived hardness scaling law is established.
 - **Full hybrid contact dynamics:** global well-posedness remains open; it is not a defined cryptographic search problem.
@@ -79,4 +79,4 @@ CI establishes only the software behaviours exercised at the exact commit. It do
 
 ## Decision
 
-**Current result: NO-GO for a cryptographic primitive.** Prepare the negative mathematical/cryptanalytic result for Stage 3. Any later positive attempt must be a separate research effort and must not rewrite this evidence.
+**Current result: Stage 1 reopened; no primitive claim.** Revalidate the corrected finite endpoint and attacks before proceeding to Stage 3. Any later positive attempt must be a separate research effort and must not rewrite this evidence.
