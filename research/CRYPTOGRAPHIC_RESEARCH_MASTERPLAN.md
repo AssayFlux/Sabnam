@@ -33,7 +33,7 @@ The [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 
 ## Hybrid spinor path-class result
 
-A closed point-contact 2pi spin loop gives identity pose in SE(3) but the nontrivial fundamental SU(2) lift. A grazing point-mode excursion from the segment tie set lets this loop be inserted into a hybrid path without changing its pose endpoint. Hence distinct hybrid paths can share the complete SE(3) endpoint but differ by the Z2 spinor sheet. Existing adjoint matrix conjugation removes the sign, and the bit is easy to generate; it is not a cryptographic candidate. Full construction: [HYBRID_SPINOR_PATH_CLASS_AUDIT.md](HYBRID_SPINOR_PATH_CLASS_AUDIT.md).
+A closed point-contact 2pi spin loop gives identity pose in SE(3) but the nontrivial fundamental SU(2) lift. A grazing point-mode excursion from the segment tie set lets this loop be inserted into a hybrid path without changing its pose endpoint. Hence distinct hybrid paths can share the complete SE(3) endpoint but differ by the Z2 spinor sheet. The existing direct SU(2) lift API retains the sign if preserved as output, while adjoint matrix conjugation removes it; the bit is easy to generate; it is not a cryptographic candidate. Full construction: [HYBRID_SPINOR_PATH_CLASS_AUDIT.md](HYBRID_SPINOR_PATH_CLASS_AUDIT.md).
 
 ## New hybrid segment-stratum result
 
