@@ -4,7 +4,7 @@
 >
 > This branch is an independently organized research snapshot. It does not modify or merge Alpha or the canonical Mathematics Foundation publication branch.
 >
-> **Branch:** Publication/Cryptographic-Capabilities/v0.1.1 · **Repository:** AssayFlux/Sabnam · **Stages 1–5:** scoped mathematical audits and the Stage 5 negative cryptanalysis assessment complete; no defensible hard candidate survives · **Cryptographic decision:** NO-GO for a primitive.
+> **Branch:** Publication/Cryptographic-Capabilities/v0.1.1 · **Repository:** AssayFlux/Sabnam · **Completed foundation:** former Stages 1–5 are documented; Stage 5 is a negative cryptanalysis result · **Remaining plan:** three stages · **Cryptographic decision:** NO-GO for a primitive.
 
 <div align="center">
 
@@ -52,17 +52,17 @@ These documents are the current navigation and decision authorities for this bra
 |---:|---|---|
 | 1 | [Mathematical assumptions and security claims](research/CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) | Controlling assumptions, known weaknesses and prohibited claims |
 | 2 | [Security gate status](research/SECURITY_GATE_STATUS.md) | Current NO-GO decision and open mathematical/security gates |
-| 3 | [Cryptographic research master plan](research/CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) | Ordered stages, dependencies, exit criteria and execution log |
-| 4 | [Stage 5 adversarial cryptanalysis](research/STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) | Consolidated attacks, quantum-query boundary, untested methods and negative Stage 5 decision |
-| 5 | [Cryptographic documentation map](research/CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) | Derivations, implementation, attacks, tests, figures and provenance |
-| 6 | [Cryptographic capabilities index](research/CRYPTOGRAPHIC_CAPABILITIES_INDEX.md) | Claim-to-evidence index for the research programme |
-| 7 | [Stage 4 parameterized finite-problem feasibility](research/STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md) | Finite inversion relation, scaling requirements and fixed-alphabet DP bound |
-| 8 | [Stage 3 information surviving gauge reduction](research/STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md) | Endpoint information map, equivalence, rank and public leakage |
-| 9 | [Stage 2 global contact and admissible path model](research/STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) | Point/segment modes, transitions, no-slip rules and covariance |
-| 10 | [Independent rolling-connection verification](research/INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md) | Independent support-branch, gauge, curvature and holonomy derivation |
-| 11 | [Rolling-connection equation audit](research/ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) | Equation scope, sign conventions and review boundary |
-| 12 | [Branch guide](docs/CRYPTOGRAPHIC_CAPABILITIES_BRANCH_GUIDE.md) | Branch boundaries and source snapshots |
-| 13 | [Source-branch reconciliation](research/SOURCE_BRANCH_RECONCILIATION.md) | Consolidation and provenance record |
+| 3 | [Three-stage remaining plan](research/THREE_STAGE_REMAINING_PLAN.md) | Sole active plan for all remaining work |
+| 4 | [Cryptographic research master plan](research/CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) | Current research decision and completed-foundation summary |\n| 5 | [Stage 5 adversarial cryptanalysis](research/STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) | Consolidated attacks, quantum-query boundary, untested methods and negative assessment |
+| 6 | [Cryptographic documentation map](research/CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) | Derivations, implementation, attacks, tests, figures and provenance |
+| 7 | [Cryptographic capabilities index](research/CRYPTOGRAPHIC_CAPABILITIES_INDEX.md) | Claim-to-evidence index for the research programme |
+| 8 | [Stage 4 parameterized finite-problem feasibility](research/STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md) | Finite inversion relation, scaling requirements and fixed-alphabet DP bound |
+| 9 | [Stage 3 information surviving gauge reduction](research/STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md) | Endpoint information map, equivalence, rank and public leakage |
+| 10 | [Stage 2 global contact and admissible path model](research/STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) | Point/segment modes, transitions, no-slip rules and covariance |
+| 11 | [Independent rolling-connection verification](research/INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md) | Independent support-branch, gauge, curvature and holonomy derivation |
+| 12 | [Rolling-connection equation audit](research/ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) | Equation scope, sign conventions and review boundary |
+| 13 | [Branch guide](docs/CRYPTOGRAPHIC_CAPABILITIES_BRANCH_GUIDE.md) | Branch boundaries and source snapshots |
+| 14 | [Source-branch reconciliation](research/SOURCE_BRANCH_RECONCILIATION.md) | Consolidation and provenance record |
 
 **Authority rule:** use the assumptions/security-claims document for claim wording, the security-gate document for the current decision, and the master plan for work order. Older dated reports remain historical evidence; they are not silently rewritten as current results.
 
@@ -210,19 +210,19 @@ Before any future candidate can be assessed, it must define a public interface, 
 
 A larger alphabet, longer word, larger state space, numerical instability or expensive simulation is not itself a hardness assumption.
 
-## 7. Work plan and exit gates
+## 7. Remaining work — three stages only
 
-The ordered execution plan is maintained in the [research master plan](research/CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md). The dependency order is:
+The former seven-stage forward roadmap has been retired. All remaining work is governed by the [three-stage plan](research/THREE_STAGE_REMAINING_PLAN.md).
 
-1. Freeze the existing formula, notation, frame convention and chart assumptions.
-2. Independently re-derive the local support branch and one-form coefficients.
-3. Complete the point-contact / segment-contact hybrid model: guards, admissible tangent conditions, transition rules, continuity/reset behaviour and singular/grazing cases.
-4. Stage 3 completed: the local endpoint information map, equivalence classes and public leakage are characterized.
-5. Only if a justified family remains, define a parameterized finite problem and a precise threat model.
-6. Stage 5 completed a negative assessment of existing classical attacks; candidate-specific quantum circuit costs and independent external cryptanalysis remain open.
-7. Keep Stage 6 blocked unless a mechanics-justified parameterized hard family survives a fresh attack campaign and independent review.
+| Remaining stage | Status | Objective |
+|---|---|---|
+| **1 — Mathematical Opportunity & Independent Review** | NOT STARTED | Determine whether the unchanged SABNAM mathematics supports a naturally scalable, well-defined problem; obtain specialist review |
+| **2 — Cryptographic Feasibility & Go/No-Go** | BLOCKED | If Stage 1 passes, define the security game, test classical/quantum attacks, establish defensible assumptions and obtain independent cryptanalysis |
+| **3 — Final Validation & Publication** | NOT STARTED | Publish a cryptographic construction only after a Stage 2 GO; otherwise publish mathematical and negative cryptanalysis results accurately |
 
-**Do not invent a replacement formula to evade an attack.** First understand the exact mathematical structure and the information that remains after reduction.
+The former Stages 1–5 are completed evidence records, not five additional remaining milestones. Former Stage 5 is a negative assessment: the tested finite candidates are reconstructible on reported instances, and the security gate did not pass.
+
+**Next action:** Stage 1 only. Freeze the verified equations and attack evidence, investigate naturally derived scalable structures, and prepare an independent-review packet. Do not design a primitive or modify the formula to avoid known attacks.
 
 ## 8. Source code, tests and reproducibility
 
@@ -284,4 +284,4 @@ Copyright © 2026 Md Safarujjaman. All rights reserved. See [LICENSE](LICENSE), 
 
 **Last README restructuring:** 2026-12-07  
 **Controlling research decision:** NO-GO for a cryptographic primitive or post-quantum security claim.  
-**Stage 4 result:** the finite relation is specified, but no justified asymptotic hard family emerged. **Stage 5 result:** the documented finite candidates admit equivalent-preimage reconstruction on the reported targets; fixed-alphabet DP has a polynomial-in-length formal-state upper bound; candidate-specific quantum costs and independent external cryptanalysis remain open. Stage 5 is complete as a negative assessment, not as a passed security gate. **Next milestone:** no primitive design; reconsider only if the original mechanics yields a principled parameterized family.
+**Stage 4 result:** the finite relation is specified, but no justified asymptotic hard family emerged. **Stage 5 result:** the documented finite candidates admit equivalent-preimage reconstruction on the reported targets; fixed-alphabet DP has a polynomial-in-length formal-state upper bound; candidate-specific quantum costs and independent external cryptanalysis remain open. Former Stage 5 is complete as a negative assessment, not as a passed security gate. **Remaining roadmap:** three stages, governed by `research/THREE_STAGE_REMAINING_PLAN.md`. **Next milestone:** Stage 1 mathematical opportunity and independent review.
