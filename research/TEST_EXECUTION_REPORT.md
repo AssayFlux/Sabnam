@@ -220,3 +220,15 @@ This validates the bounded implementation and its test comparisons only. It does
 - Eighteen controls, length 4: 104,976 words, 4,914 final states, 14.357s, 15.51 MB peak traced allocation.
 
 The wider-alphabet experiments show substantially less compression and higher resource costs than the six-control baseline. These bounded measurements do not establish an asymptotic law or security.
+
+
+## Step 4 flat-direction path reduction — 2026-12-07
+
+- Exact tested head: `a81a21d3627353ce49e2ce203339d049192b530a`
+- GitHub Actions: [47753736223](https://github.com/AssayFlux/Sabnam/actions/runs/47753736223) — all Python 3.10, 3.11, 3.12 and 3.13 jobs succeeded.
+- Python 3.12 test suite: **238 passed in 3.28s**.
+- Exhaustive exact-symbolic reduction tests passed for all 1,296 words of the six-control length-four alphabet and all 216 words of a two-magnitude six-control length-three alphabet.
+- State-aware DP attack and the bounded DP scaling benchmark both passed on Python 3.12.
+- The per-layer DP state cap is now checked during unique-state insertion rather than only after a layer has been constructed.
+
+The flat-direction reduction is supported by the local identities (F_{ab}=F_{bc}=0). It is an exact chart-local path-equivalence attack; it does not establish a general complexity result or cryptographic security.
