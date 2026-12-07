@@ -19,7 +19,7 @@
 
 *An animated project identity asset. The mathematical diagrams and equations below define the actual research models.*
 
-**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Research namespace:** AssayFlux · **Development branch:** `Alpha` · **Publication branch:** `Publication/Mathmatics-Foundation/v0.1.0` · **Release tag:** `v0.1.0` (on the canonical publication snapshot; not on Alpha)
+**Author:** Md Safarujjaman · **ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X) · **Research namespace:** AssayFlux · **Cryptographic research branch:** `Publication/Cryptographic-Capabilities/v0.1.1` · **Base development branch:** `Alpha` · **Canonical mathematical publication source:** `Publication/Mathmatics-Foundation/v0.1.0` · **Release tag:** `v0.1.0` (on the canonical publication snapshot; not on Alpha)
 
 [Repository](https://github.com/AssayFlux/Sabnam) · [Roadmap](ROADMAP.md) · [Mathematical reference](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md) · [Vancouver manuscript (canonical publication branch)](https://github.com/AssayFlux/Sabnam/blob/Publication/Mathmatics-Foundation/v0.1.0/paper/SABNAM_Vancouver_Manuscript.md) · [Publication assessment](research/PUBLICATION_READINESS_ASSESSMENT.md)
 
@@ -40,7 +40,8 @@ The project deliberately separates mathematical definitions, derivations, comput
 | Author | Md Safarujjaman |
 | Project namespace | AssayFlux |
 | Repository | AssayFlux/Sabnam |
-| Active development branch | Alpha |
+| Active cryptographic research branch | `Publication/Cryptographic-Capabilities/v0.1.1` |
+| Base development branch | `Alpha` |
 | Canonical publication branch | `Publication/Mathmatics-Foundation/v0.1.0` |
 | Development version | 0.1.0 |
 | Main language | Python |
@@ -251,8 +252,8 @@ The numerical evidence in this section belongs to its recorded benchmark snapsho
 
 | Check | Result |
 |---|---|
-| Active branch | Alpha |
-| Maintained branches | Alpha and `Publication/Mathmatics-Foundation/v0.1.0` |
+| Active branch | `Publication/Cryptographic-Capabilities/v0.1.1` |
+| Maintained source/research branches | `Alpha`, `Publication/Mathmatics-Foundation/v0.1.0`, and `Publication/Cryptographic-Capabilities/v0.1.1` |
 | Automated test suite | 196 passed |
 | Python CI matrix | 3.10, 3.11, 3.12 and 3.13 passed |
 | Worked examples | 14 passed |
@@ -371,7 +372,7 @@ The current `v0.1.0` tag is a pre-audit tag and is not the final release marker.
 
 SABNAM is currently a mathematical and computational research framework. The oloid is a mathematical reference geometry. Physical specimen characterization, traction calibration, material measurements and experimental validation are explicitly outside the project's scope.
 
-The current equations do not establish a new mathematical discipline, a unique physically derived SU(2) connection, a general rigid multi-contact Coulomb solver, a cryptographic primitive, a hardness reduction or post-quantum security. Alpha now contains exploratory finite symbolic rolling-path work, but its endpoint equality model is not yet semantically complete and no hardness claim follows. A future primitive would require a canonical finite bit-level problem, formal adversary model, defensible hardness basis, concrete parameters and independent cryptanalysis. Production systems should use established, reviewed cryptographic standards.
+The current equations do not establish a new mathematical discipline, a unique physically derived SU(2) connection, a general rigid multi-contact Coulomb solver, a cryptographic primitive, a hardness reduction or post-quantum security. The finite rolling-path prototype includes both a formal symbolic endpoint representation (whose semantic equality is not complete) and a separately defined bounded fixed-point endpoint map with an executable integer equality relation. The latter is an approximate finite map, not exact-real mechanics equality. Its small-instance attacks reveal substantial collisions; neither representation establishes hardness or security. A future primitive would require a canonical finite bit-level problem, formal adversary model, defensible hardness basis, concrete parameters and independent cryptanalysis. Production systems should use established, reviewed cryptographic standards.
 
 ## 11. References
 
@@ -399,7 +400,7 @@ The complete dedication and note on the mathematics are maintained in [DEDICATIO
 **Author:** Md Safarujjaman  
 **Project:** AssayFlux / SABNAM  
 **License:** All Rights Reserved — public reading only; reuse requires prior written permission.  
-**Development branch:** Alpha
+**Cryptographic research branch:** `Publication/Cryptographic-Capabilities/v0.1.1`
 
 
 ## Copyright and reuse
@@ -409,8 +410,8 @@ The complete dedication and note on the mathematics are maintained in [DEDICATIO
 
 ## Shared research dossiers recovered from deleted branches
 
-The current development branch includes the shared proof/claim register, cryptographic-potential assessment, bibliography verification and v0.1.0 mathematical-foundation dossier. These records are maintained alongside the implementation to keep research claims and security boundaries visible during ongoing development. The detailed Vancouver article and release-specific upload package remain on the canonical publication branch.
+The current development branch includes the shared proof/claim register, cryptographic-potential assessment, bibliography verification and v0.1.0 mathematical-foundation dossier. These records are maintained alongside the implementation to keep research claims and security boundaries visible during ongoing development. The Vancouver manuscript and Publication-only release materials are also retained at their original paths in this consolidated branch; their original source remains the canonical Publication branch.
 
 ## Branch and rights policy
 
-The intended maintained branches are `Alpha` for development and `Publication/Mathmatics-Foundation/v0.1.0` for the publication snapshot. The temporary `Publication/Mathmatics-Foundation/v0.1.1` branch is being retired after its substantive manuscript and metadata changes have been recovered. Copyright © 2026 Md Safarujjaman. All rights reserved. See `LICENSE` and `RIGHTS_AND_REUSE.md`.
+`Alpha` remains the development source, `Publication/Mathmatics-Foundation/v0.1.0` remains the mathematical publication source, and `Publication/Cryptographic-Capabilities/v0.1.1` is the independent cryptographic-research consolidation. The three branch refs remain separate; this research branch is a file-level consolidation, not a merge commit. The `v0.1.1` text in this branch name is a research-branch identifier, not a package release: `pyproject.toml` remains at package version `0.1.0`. Copyright © 2026 Md Safarujjaman. All rights reserved. See `LICENSE` and `RIGHTS_AND_REUSE.md`.
