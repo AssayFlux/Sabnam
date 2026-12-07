@@ -85,3 +85,16 @@ If validated, this attack demonstrates efficient equivalent-preimage reconstruct
 ## Validation result
 
 Exact-head GitHub Actions run [47755354986](https://github.com/AssayFlux/Sabnam/actions/runs/47755354986) completed successfully across Python 3.10, 3.11, 3.12 and 3.13. Python 3.12 reported **241 passed**. The new test successfully reconstructed a same-length preimage for every distinct finite endpoint at lengths 1, 2 and 3: 6 + 22 + 46 = **74 distinct targets**. Every recovered word was re-evaluated and matched the target endpoint's seven fixed-point integers exactly. The Step 2 attack and Step 3 scaling benchmark also passed in the same workflow.
+
+
+## Complexity bound for the restricted six-control family
+
+For fixed alphabet `{(axis, ±t)}` and three possible coordinate values per Euler axis, each reconstruction layer has at most 27 Euler states. Each of the three c-level counters changes by at most two per input symbol, so after at most (L) symbols each lies in ([-2L,2L]). Thus the number of possible DP states per layer is bounded by
+
+[
+27(4L+1)^3.
+]
+
+With six controls per state and (L) layers, the uncapped reconstruction DP has an (O(L^4)) transition bound and (O(L^3)) layer memory for this fixed alphabet. The implemented 500,000-state cap is an operational safety limit, not part of the mathematical bound. The exact rational count recovery is constant-dimensional; for (t=1/5000), the propagated fixed-point count error is below (4.6\times10^{-29}), far below the quarter-integer acceptance threshold.
+
+The finite endpoint API itself currently caps word length at 64, so this is a bound for the natural length-parameterized extension of the restricted family, not a claim that the current API has an unbounded security parameter.
