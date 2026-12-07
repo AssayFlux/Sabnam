@@ -26,7 +26,7 @@ The former Stages 1–5 are completed evidence records. Their historical numbers
 
 ## Stage 1 finding
 
-The earlier internal audit found the following, but finite-endpoint claims are pending revalidation:
+The completed internal audit found the following; the finite endpoint and attack evidence have been revalidated:
 - standard SU(2) conjugation is reversible when its propagator is known;
 - contact-axis winding is the standard degree of a circle map, and the published one-cycle branch has zero winding;
 - local rolling holonomy is path-dependent; the corrected finite endpoint still admits equivalent-preimage reconstruction on the tested families;
