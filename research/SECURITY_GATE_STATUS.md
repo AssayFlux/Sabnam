@@ -5,6 +5,12 @@
 **Overall decision:** **NO-GO for a cryptographic primitive or post-quantum claim**  
 **Scope:** current local rolling-connection model, SU(2) transport and finite rolling-path endpoint constructions
 
+## Latest exact-head software validation
+
+The target branch HEAD at the documentation baseline is `72a03a1d7c6543ee8798fe740d462a4c38024c01`. GitHub Actions run [47756959880](https://github.com/AssayFlux/Sabnam/actions/runs/47756959880) completed successfully on that exact branch head. The configured Python test matrix, research attack benchmarks, SVG figure generation and distribution validation completed successfully in the applicable jobs. Some research benchmark steps are conditionally skipped on non-designated matrix jobs; the Python 3.12 job executed the research campaign.
+
+This is implementation and reproducibility evidence only. It does not pass G1–G6 and does not change the NO-GO decision.
+
 ## Gate ledger
 
 | Gate | Requirement | Evidence so far | Status |

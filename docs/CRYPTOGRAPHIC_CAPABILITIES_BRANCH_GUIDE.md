@@ -13,6 +13,13 @@ The branch starts from Alpha commit `9e2561458527710488b8fbc1913f43a93c7a6a08` a
 - File-level reconciliation is documented in [SOURCE_BRANCH_RECONCILIATION.md](../research/SOURCE_BRANCH_RECONCILIATION.md).
 - Exact source commit and blob provenance is recorded in [SOURCE_SNAPSHOT_MANIFEST.json](../provenance/SOURCE_SNAPSHOT_MANIFEST.json).
 
+## Current operating plan
+
+- [Cryptographic research master plan](../research/CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) is the single ordered execution plan.
+- [Documentation map](../research/CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) identifies canonical references, evidence and preserved history.
+- [Security gate status](../research/SECURITY_GATE_STATUS.md) is the current security decision.
+- The fixed finite candidates are not cryptographically secure; preserve their attack reports as negative evidence.
+
 ## Navigation
 
 | Area | Main contents |

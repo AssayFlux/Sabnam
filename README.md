@@ -27,6 +27,19 @@
 
 ---
 
+## Current cryptographic research status — 2026-12-07
+
+<badge>Research only — NO-GO for a cryptographic primitive</badge>
+
+This branch is an experimental mathematical and cryptanalytic research snapshot, **not an encryption system, KEM, signature scheme or post-quantum cryptographic implementation**. The current fixed finite rolling-path candidates have successful equivalent-preimage reconstruction attacks. The local rolling connection demonstrates path-dependent holonomy under its stated smooth point-contact assumptions, but that is not a hardness assumption. SU(2) conjugation is efficiently reversible when its propagator is known.
+
+- **Start here:** [Cryptographic research master plan](research/CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md)
+- **Documentation map:** [research document navigation](research/CRYPTOGRAPHIC_DOCUMENTATION_MAP.md)
+- **Current security gates:** [SECURITY_GATE_STATUS.md](research/SECURITY_GATE_STATUS.md)
+- **Evidence index:** [CRYPTOGRAPHIC_CAPABILITIES_INDEX.md](research/CRYPTOGRAPHIC_CAPABILITIES_INDEX.md)
+
+The latest recorded exact-head CI run is [47756959880](https://github.com/AssayFlux/Sabnam/actions/runs/47756959880). Its software tests and configured research benchmarks passed; this does **not** establish mathematical correctness, preimage resistance, a security reduction or quantum resistance. The next work is an equation-by-equation audit and a complete contact-mode model, not a cosmetic change to the formula.
+
 ## 1. Project at a glance
 
 SABNAM is a mathematical and computational research project built around a precise geometric model: an **oloid**, represented as the convex hull of two congruent circles in perpendicular planes. It uses that geometry to study support faces, rigid-body kinematics, no-slip compatibility, reduced mechanical models, compliant contact, frictionless impact and the transport of a complex matrix state.

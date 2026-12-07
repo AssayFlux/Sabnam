@@ -1,0 +1,157 @@
+# SABNAM Cryptographic Research Master Plan
+
+**Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
+**Repository:** `AssayFlux/Sabnam`  
+**Plan revision:** 2026-12-07  
+**Baseline HEAD:** `72a03a1d7c6543ee8798fe740d462a4c38024c01`  
+**Execution policy:** this branch only; no pull request, merge, branch creation, or edits to Alpha / Mathematics Foundation.
+
+## 1. Current decision
+
+**NO-GO for deployment or publication as a cryptographic primitive.** The branch is a mathematical and cryptanalytic research programme. No encryption scheme, KEM, signature scheme, security reduction, defensible average-case hardness assumption, or post-quantum security claim is established.
+
+The current results justify continuing mathematical investigation, not relabelling the existing finite map as secure.
+
+## 2. What is established, and what is not
+
+| Area | Evidence-backed status | Boundary |
+|---|---|---|
+| Oloid geometry, SE(3), no-slip constraints | Mathematical reference and implementations exist | Model assumptions and global contact transitions still need a unified audit |
+| SU(2) matrix transport | Standard unitary conjugation is implemented | If propagator (U) is known, (X_0=U^\dagger X_1U); this is reversible |
+| Local rolling connection | Nonzero curvature and local path-dependent translation are derived for a smooth point-contact chart | Local holonomy is not a hardness assumption or a global hybrid-contact theorem |
+| Finite rolling-path map | Bounded approximate endpoint encoding and exact integer-tuple equality are specified | Quantization, finite bounds and collisions are part of the map |
+| Fixed finite rational alphabets | Gauge-based and generic state-aware DP reconstruction attacks succeed on reported cases | These constructions are not preimage resistant; fixed-alphabet formal state growth is polynomial in path length |
+| Wider fixed alphabets | CI benchmarks recover tested targets for 12- and 18-control examples | Does not settle every growing-parameter family |
+| Classical / quantum security | Not established | No candidate-specific security reduction or quantum resource analysis |
+
+### Reproducible negative evidence
+
+- Six-control census: 6, 36, 216 and 1,296 words at lengths 1–4 produce 6, 22, 46 and 70 distinct finite endpoints.
+- Gauge reconstruction: all 70 distinct length-four endpoints and deterministic samples through length eight were reconstructed with same-length witnesses (88/88 reported targets).
+- Generic fixed-alphabet DP: reported exact reconstructions include 12 controls at length five (248,832 possible words; 2,988 final DP states) and 18 controls at length four (104,976 possible words; 4,914 final DP states).
+- These results falsify preimage-resistance claims for the tested constructions. They do not prove every conceivable SABNAM-derived construction insecure.
+
+## 3. Ordered execution plan
+
+Tasks are intentionally sequential. A later stage cannot be marked complete merely because its document exists.
+
+### Stage 0 — Branch governance and documentation consolidation
+**Status: IN PROGRESS in this commit; target: complete after exact-head verification.**
+
+- [x] Reconfirm the target branch and baseline commit.
+- [x] Preserve the no-other-branch / no-new-branch / no-PR boundary.
+- [x] Retain original derivations, attack reports, test reports and source provenance.
+- [ ] Establish one master plan and one documentation map.
+- [ ] Make README, index, branch guide and security gate status point to the same current plan.
+- [ ] Verify links, branch head and CI after the documentation commit.
+
+### Stage 1 — Equation-by-equation mathematical audit
+**Status: NOT STARTED.**
+
+- [ ] Freeze notation, frame conventions, sign conventions, units and domains.
+- [ ] Re-derive the rolling one-form from the stated no-slip equation without relying on code output.
+- [ ] Independently verify the curvature components and closed-loop displacement.
+- [ ] Re-derive the gauge decomposition and state exactly which assumptions make it valid.
+- [ ] Audit the flat subchart and all claimed negative controls.
+- [ ] Separate local smooth point contact from segment contact, contact-mode boundaries and singular charts.
+- [ ] Determine whether the current hybrid-contact and coupling documents prove a global admissible path model; list counterexamples and missing lemmas.
+- [ ] Record every result as theorem / proposition / numerical observation / open conjecture.
+
+**Exit gate:** independent derivation and reproducible symbolic/numerical checks agree; unresolved global assumptions remain explicitly open.
+
+### Stage 2 — Global contact and path model
+**Status: NOT STARTED.**
+
+- [ ] Define the state space and admissible control/path domain.
+- [ ] Define transitions between smooth point-contact and segment-contact modes.
+- [ ] Specify guard conditions, reset/continuity rules, singularity handling and path termination.
+- [ ] Prove or state conditions for existence, uniqueness and continuous dependence where applicable.
+- [ ] Verify frame covariance and coordinate-chart consistency.
+- [ ] Establish which path observables are invariant and which depend on gauge, chart or parameterization.
+
+**Exit gate:** one unambiguous mathematical object with explicit domain, transition semantics and testable invariants.
+
+### Stage 3 — Determine what information survives
+**Status: NOT STARTED.**
+
+- [ ] Characterize the exact kernel/equivalence relation of endpoint and augmented-observable maps.
+- [ ] Determine which information is removed by gauge reduction and which survives it.
+- [ ] Test whether additional observables follow from the existing mechanics rather than arbitrary appended terms.
+- [ ] Analyze whether global contact-mode transitions add independent information or still admit compact normal forms.
+- [ ] Quantify leakage from orientation, translation, contact height, traces, determinants, eigenvalues and other public outputs.
+- [ ] Reject any proposed observable that is efficiently derivable from the existing public signature or has no derivation.
+
+**Exit gate:** a precise candidate information map and an explicit account of its equivalence classes and leakage.
+
+### Stage 4 — Parameterized finite problem definition
+**Status: NOT STARTED; conditional on Stages 1–3.**
+
+- [ ] Define security parameter (lambda), public parameters, sampling distribution and valid inputs.
+- [ ] Specify bit-level canonical encoding, arithmetic precision, rounding, malformed-input behavior and output length.
+- [ ] Define the secret witness and accepted-preimage equivalence relation.
+- [ ] Define evaluation and verification algorithms with correctness conditions.
+- [ ] State asymptotic and concrete resource bounds.
+- [ ] Prove that parameters grow as claimed; do not equate a larger alphabet with hardness.
+- [ ] Define an average-case target distribution and explain why it is not attacker-selectable or degenerate.
+
+**Exit gate:** an independently implementable finite problem statement with no unspecified symbols or hidden real-number assumptions.
+
+### Stage 5 — Adversarial cryptanalysis
+**Status: NOT STARTED for any redesigned family; existing fixed-family attacks are recorded.**
+
+- [ ] Re-run exhaustive collision and normal-form analysis.
+- [ ] Run state-aware DP, meet-in-the-middle, algebraic elimination and gauge-reduction attacks.
+- [ ] Investigate lattice, optimization, SAT/SMT and hybrid attacks where mathematically applicable.
+- [ ] Analyze chosen-target, chosen-witness, multi-target and distribution-specific attacks.
+- [ ] Measure time, memory, success probability and parameter scaling; publish failed as well as successful attacks.
+- [ ] Develop candidate-specific quantum algorithms and resource estimates; generic statements about quantum computers are insufficient.
+- [ ] Obtain independent cryptanalysis from reviewers who did not implement the candidate.
+
+**Exit gate:** no known attack invalidates the proposed security level, with reproducible evidence and clearly bounded uncertainty. This is necessary, not sufficient.
+
+### Stage 6 — Primitive design (only if a defensible hard problem survives)
+**Status: BLOCKED.**
+
+- [ ] Choose one primitive type only after the problem is defined: hash, signature, KEM or another explicitly scoped primitive.
+- [ ] Define formal security games and adversary capabilities.
+- [ ] Provide a reduction to a defensible assumption or clearly isolate a new assumption.
+- [ ] Specify domain separation, randomness, key lifecycle, constant-time requirements and failure behavior.
+- [ ] Review side channels, fault attacks, implementation and protocol composition.
+- [ ] Obtain external cryptographic review.
+
+**Exit gate:** formal security argument plus independent review. Otherwise stop at a negative or inconclusive research result.
+
+### Stage 7 — Publication and Zenodo
+**Status: BLOCKED pending evidence gates.**
+
+- [ ] Publish the mathematical model, attack methodology, negative results and reproducibility artifacts accurately.
+- [ ] Separate research-software release from any primitive claim.
+- [ ] Verify citations, licenses, manifests, checksums, figures and exact commit provenance.
+- [ ] Deposit only a reviewed, reproducible snapshot; do not claim post-quantum security without evidence.
+
+## 4. Research rules
+
+1. Do not alter the original SABNAM mathematical formula merely to evade an attack.
+2. Do not add arbitrary state variables, nonlinear terms or hidden secrets without a derivation and explicit threat model.
+3. A new encoding is not automatically a new hard problem.
+4. Nonlinearity, chaos, path dependence, large state spaces, floating-point instability and runtime are not hardness proofs.
+5. Preserve negative results and failed attacks; never delete the only record of a superseded claim.
+6. Tests establish tested software behavior, not theorem validity or cryptographic security.
+7. Every new symbol must be defined; every equation must state its domain and assumptions.
+8. No security claim until a primitive-specific formal definition, parameter analysis and independent cryptanalysis exist.
+
+## 5. Execution log
+
+| Date | Stage | Result |
+|---|---|---|
+| 2026-12-07 | Baseline inspection | Target branch HEAD confirmed as `72a03a1d7c6543ee8798fe740d462a4c38024c01`; existing attack and gate records reviewed |
+| 2026-12-07 | Documentation consolidation | Pending exact-head commit and link/CI verification |
+
+## 6. Authoritative documents
+
+- [Documentation map](CRYPTOGRAPHIC_DOCUMENTATION_MAP.md)
+- [Cryptographic capabilities index](CRYPTOGRAPHIC_CAPABILITIES_INDEX.md)
+- [Security gate status](SECURITY_GATE_STATUS.md)
+- [Three-branch source reconciliation](SOURCE_BRANCH_RECONCILIATION.md)
+- [Step 1–8 attack reports](STEP_1_ATTACK_CAMPAIGN_REPORT.md through STEP_8_GENERIC_DP_PREIMAGE_ATTACK.md)
+- [Mathematical reference](SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md)
