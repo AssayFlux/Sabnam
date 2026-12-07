@@ -166,3 +166,21 @@ The Python 3.12 job collected **232 tests**, all passed. All four Python-version
 The test suite verifies that the canonical byte string has exactly 168 bytes and is deterministic, and that values outside the signed 192-bit range are rejected. The bounded input and approximation-error conditions are enforced in the implementation. The one-axis negative-control result remains: four words map to two endpoint tuples, multiplicity two each.
 
 This is implementation and regression evidence for the named snapshot. It is not a cryptographic security proof. Mixed-axis collision analysis, optimized reconstruction, scaling and quantum attack assessment remain open.
+
+## 13. Mixed-axis finite endpoint collision census — Alpha
+
+**Benchmark/test snapshot:** `62c3549b1f325c6b2af0ec01021ec2e98fd2d760`  
+**GitHub Actions run:** [47737665699](https://github.com/AssayFlux/Sabnam/actions/runs/47737665699)  
+**Result:** PASS on Python 3.10, 3.11, 3.12 and 3.13
+
+The Python 3.12 job collected **233 tests**, all passed. The workflow also ran the new deterministic mixed-axis census over the six controls ((a,b,c)in{+1/5000,-1/5000}) at word lengths one, two and three.
+
+| Length | Words | Distinct endpoints | Excess colliding words | Maximum multiplicity |
+|---:|---:|---:|---:|---:|
+| 1 | 6 | 6 | 0 | 1 |
+| 2 | 36 | 22 | 14 | 2 |
+| 3 | 216 | 46 | 170 | 12 |
+
+The benchmark separately counted formal symbolic keys and fixed-point endpoints. Those distinct counts agreed at all three lengths, so the census observed **zero additional quantization merges**. The collisions in this tiny sample were already present at the formal symbolic-key level. This does not prove semantic equality completeness for arbitrary arctangent expressions.
+
+The census is a reproducible small-instance structural attack, not a scaling result or hardness estimate. The one-axis negative control and mixed-axis results both show that the selected small path alphabets are highly many-to-one.
