@@ -116,9 +116,23 @@ def test_signed_rectangle_stays_in_strict_transformed_point_mode(a):
     assert delta > 0.0
 
 
-def test_transversal_switch_convention_is_piecewise_c1_not_a_segment_flow():
-    # A generic local tie crossing has Delta(t)=t. Its sign changes at t=0,
-    # so the active point branch changes. The two one-sided point laws apply
-    # on t<0 and t>0; no positive-duration tie interval is present.
-    assert -1.0 < 0.0 < 1.0
-    assert 0.0 == pytest.approx(0.0)
+def test_transversal_point_switch_has_the_predicted_translation_velocity_corner():
+    # At q=(1/sqrt(2),0,1/sqrt(2)), both circle minimizers are active.
+    # For unit radius, b1=(-1,-1/2,0), b2=(0,1/2,-1), so d=(1,1,-1).
+    # A common angular velocity not parallel to d gives distinct one-sided
+    # point no-slip translation derivatives; the pose itself remains continuous.
+    root = math.sqrt(0.5)
+    q = (root, 0.0, root)
+    A = math.hypot(q[0], q[1])
+    B = math.hypot(q[1], q[2])
+    assert B - A - q[1] == pytest.approx(0.0, abs=1e-15)
+    b1 = (-q[0] / A, -0.5 - q[1] / A, 0.0)
+    b2 = (0.0, 0.5 - q[1] / B, -q[2] / B)
+    d = tuple(b2[i] - b1[i] for i in range(3))
+    w = q
+    cross = (
+        w[1] * d[2] - w[2] * d[1],
+        w[2] * d[0] - w[0] * d[2],
+        w[0] * d[1] - w[1] * d[0],
+    )
+    assert math.sqrt(sum(x*x for x in cross)) == pytest.approx(math.sqrt(3.0))
