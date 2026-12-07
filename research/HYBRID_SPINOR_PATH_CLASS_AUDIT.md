@@ -122,7 +122,7 @@ This result sharpens the earlier one-orbit observation: for the isolated segment
 
 ## 6. Cryptographic boundary and next gate
 
-The surviving quantity is a single topological \(\mathbb Z_2\) class. The existing direct SU(2) lift API can retain it, while adjoint matrix transport cannot. It is easy to generate by a \(2\pi\) point-mode spin loop and easy to track when the path is known. The endpoint-collision construction establishes path-history non-uniqueness; it does not establish a hard inversion problem, secret/public boundary, sampler with a security parameter, or a security reduction.
+The surviving quantity is a single topological \(\mathbb Z_2\) class. The pose endpoint \(T\in SE(3)\) alone does not determine it. An augmented endpoint \((T,U)\) with the direct SU(2) lift does determine and explicitly reveal it; an endpoint that keeps only the adjoint matrix (UXU^\dagger) erases it. It is easy to generate by a \(2\pi\) point-mode spin loop and easy to track when the path is known. Thus omitting (U) gives an ambiguous pose map, while publishing (U) publishes the bit: neither is a hard inversion problem, secret/public boundary, scalable sampler, or security reduction.
 
 **Decision:** positive mathematical path-class result; no cryptographic candidate is promoted. Stage 1's previous finite point-contact NO-GO remains intact. Stage 2 remains the prescribed-control kinematic model.
 
