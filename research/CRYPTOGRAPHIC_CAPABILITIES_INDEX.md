@@ -80,6 +80,10 @@ A restricted reconstruction solver is implemented in `src/sabnam/rolling_path_re
 
 The reconstruction scaling driver `benchmarks/rolling_path_preimage_reconstruction.py` checks all distinct length-four endpoints and deterministic samples at lengths five through eight. It records same-length witness reconstruction, DP layer sizes and exact finite-endpoint verification, with a 500,000-state cap. The protocol and interpretation are documented in [STEP_7_RECONSTRUCTION_SCALING.md](STEP_7_RECONSTRUCTION_SCALING.md). Exact-head CI run [47755867679](https://github.com/AssayFlux/Sabnam/actions/runs/47755867679) passed. All 70 distinct length-four endpoints and all 18 deterministic samples at lengths five through eight were reconstructed and verified exactly (88/88 total), with no state-cap events.
 
+## Step 8 generic fixed-alphabet DP preimage attack
+
+`recover_equivalent_preimage_state_dp` is a generic same-length preimage search for a fixed finite rational alphabet, using the exact state-aware DP. A polynomial state bound in path length is derived for any fixed alphabet; the degree grows with the number of independent arctangent parameters. The 12- and 18-control CI benchmark is `benchmarks/rolling_path_generic_preimage_attack.py`. Method and scope: [STEP_8_GENERIC_DP_PREIMAGE_ATTACK.md](STEP_8_GENERIC_DP_PREIMAGE_ATTACK.md). Exact-head validation is pending.
+
 ## Decision
 
 **Current result: no-go for a cryptographic primitive; continue mathematical redesign and falsification research only.** Current evidence does not demonstrate one-wayness, average-case hardness, a cryptographic primitive, or post-quantum security.
