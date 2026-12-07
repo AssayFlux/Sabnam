@@ -1,0 +1,83 @@
+# SABNAM Alpha — Exact Classical Attack Baselines
+
+**Status:** attack harness specification; results pending execution  
+**Branch:** Alpha  
+**Security status:** no primitive and no post-quantum claim
+
+## 1. Objective
+
+The first finite experiment maps a word over a finite alphabet of exact rational unit quaternions to its group endpoint. This document defines the first reproducible attacks against that map.
+
+For alphabet S=(q_0,...,q_{m-1}) and word w=(i_1,...,i_L), the endpoint convention is
+\[
+Q(w)=q_{i_L}\cdots q_{i_1}.
+\]
+
+The reconstruction objective is equivalence-based: given Q, find any word w' of the declared length with Q(w')=Q. Recovering the originally sampled word is not required if multiple words collide.
+
+## 2. Exact exhaustive search
+
+Enumerate all m^L words and evaluate each endpoint using exact rational arithmetic.
+
+- Time: O(m^L L) group multiplications with the straightforward evaluator.
+- Memory: output-sensitive; a streaming implementation can reduce memory to the number of matches.
+- Use: correctness oracle for small instances and collision statistics.
+
+This is the baseline, not a security argument.
+
+## 3. Exact meet-in-the-middle attack
+
+Split a word into prefix u of length a=floor(L/2) and suffix v of length b=L-a. Let P=Q(u), S=Q(v), so Q(w)=SP.
+
+For target Q, the required suffix is
+\[
+S=QP^{-1}=Q\overline P,
+\]
+because every endpoint is a unit quaternion and its inverse is its quaternion conjugate.
+
+Enumerate all m^a prefixes and all m^b suffixes, index one side by exact endpoint, and join on the required endpoint. For balanced splits:
+
+- Time: approximately O(m^ceil(L/2) L) group operations plus hash-table work.
+- Memory: approximately O(m^ceil(L/2)) exact endpoints and associated words.
+- Output: one or more equivalent preimages; collisions can increase output multiplicity.
+
+The asymptotic reduction from exhaustive search is substantial. It is also a direct warning: a candidate whose security rests only on long words is immediately exposed to this generic attack.
+
+## 4. Collision and subgroup diagnostics
+
+The attack module also reports:
+
+- total words at a fixed length;
+- distinct exact endpoints;
+- collision excess m^L - |{Q(w)}|;
+- maximum endpoint preimage multiplicity;
+- exact generator order when found within a declared bound.
+
+A bounded order result of None means only that no identity power was found up to the bound. It does not prove infinite order.
+
+These measurements are necessary but insufficient. Next analyses must investigate generated subgroup structure, relations among generators, normal forms, and whether the endpoint representation admits an efficient algebraic reconstruction algorithm.
+
+## 5. Interpretation rules
+
+1. A collision is not automatically a cryptographic break; the actual security game must specify whether any equivalent preimage is acceptable.
+2. If the intended game requires recovering the original word, the distribution and ambiguity of words must be specified.
+3. A large endpoint bit length is not a hardness proof.
+4. Exact rational arithmetic removes floating-point ambiguity; it does not confer security.
+5. The current prototype exposes a finite-group word reconstruction problem, not encryption, key exchange, a signature, a hash, or a KEM.
+6. No quantum-hardness conclusion follows from these classical baselines. Quantum search can generically improve unstructured search, and any more specialized structure must be assessed separately.
+
+## 6. Implementation
+
+- Core exact objects: src/sabnam/crypto_research.py
+- Classical attack baselines: src/sabnam/crypto_attacks.py
+- Unit tests: tests/test_crypto_research.py
+
+The new tests are committed, but this document intentionally records their execution status as pending until the Alpha CI workflow reports a result for the relevant commit.
+
+## 7. Next gates
+
+1. Run the full Alpha test workflow.
+2. Publish a small reproducible table of exhaustive versus meet-in-the-middle work, endpoint counts and collisions.
+3. Add a bounded relation/subgroup analysis with explicit limits and no unsupported infinity claims.
+4. Determine whether the selected rational quaternion generators have exploitable algebraic structure.
+5. Reject or redesign the candidate if a compact normal form or efficient reconstruction is found.
