@@ -33,7 +33,7 @@ The [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 
 ## New hybrid segment-stratum result
 
-The exact segment-contact tie curve supports a periodic no-slip orbit. Its normalized period is \(2\sqrt2 K(-1/8)\). The one-cycle horizontal translation is phase-invariant along the same horizontal lift, covariant under world yaw, linear in oloid radius, and changes sign under reversed traversal. The displacement is part of the full SE(3) endpoint; it is not an independent path-history coordinate. The vector integral itself remains open in closed form. See [the translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md).
+The exact segment-contact tie curve supports a periodic no-slip orbit. Its normalized period is \(2\sqrt2 K(-1/8)\). The one-cycle horizontal translation is phase-invariant along the same horizontal lift, covariant under world yaw, linear in oloid radius, and changes sign under reversed traversal. The displacement is part of the full SE(3) endpoint; it is not an independent path-history coordinate. The vector integral is now evaluated exactly, with magnitude \(8\pi\sqrt3/9\) and direction fixed by the initial horizontal frame. See [the translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md).
 
 This positive mechanics result does not change the finite point-contact candidate's Stage 1 NO-GO and does not unblock Stage 2.
 
