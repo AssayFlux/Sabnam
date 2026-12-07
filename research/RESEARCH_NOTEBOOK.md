@@ -574,3 +574,40 @@ The endpoint expression is deterministic syntax but is not a proved canonical re
 
 A finite local mechanics-derived path family is now implemented. It is a mathematical and attack testbed only. No one-wayness, hardness reduction, cryptographic primitive or post-quantum security is established.
 
+---
+
+## Entry 010 — Canonical finite fixed-point endpoint map
+
+**Date:** 2026-12-07  
+**Status:** Implemented; bounded finite equality specified; attack study remains open
+
+### 1. Question
+
+Can the local mechanics-derived rolling path map be made into a finite deterministic function without pretending that formal arctangent expressions are a canonical equality representation of real numbers?
+
+### 2. Defined finite domain
+
+- Start and control half-angle parameters are reduced rational numbers with numerator and denominator of at most 16 bits.
+- Every half-angle parameter satisfies |t|<1/100.
+- A path contains at most 64 coordinate-edge controls.
+- The output grid has 128 fractional bits, with scale S=2^128.
+- Each arctangent is evaluated using the fixed 12-term rational polynomial P_12(t)=sum_{k=0}^{11} (-1)^k t^(2k+1)/(2k+1).
+- All rational operations are exact until the final nearest/ties-to-even integer rounding.
+
+### 3. Error bound
+
+For |t|<1/100, the alternating-series remainder is bounded by |t|^25/25. The implementation sums the coefficient-weighted rational bounds for each translation coordinate and refuses to encode if either bound is at least 1/(2S). The translation approximation error is therefore less than half a grid unit, and final rounding contributes at most another half unit. Orientation and contact height are exact rationals rounded componentwise to the same grid.
+
+The finite endpoint is seven signed integers: four orientation coordinates, two horizontal translation coordinates, and contact height. Equality is ordinary tuple equality. This is a finite approximate endpoint map, not exact-real mechanics equality.
+
+### 4. Attack surface and tests
+
+- Implementation: src/sabnam/rolling_path_words.py
+- Tests: tests/test_rolling_path_words.py
+- New tests cover fixed-size integer fields, deterministic serialization, bounded input rejection and preimage search under integer-tuple equality.
+- Quantization collisions are expected possibilities and must be measured, not ignored.
+- The current preimage search is exhaustive for small declared alphabets; no efficient general attack or hardness claim is established.
+
+### 5. Conclusion
+
+The previous symbolic semantic-equality blocker is closed for this explicitly bounded finite function. The next gate is a reproducible collision/multiplicity and reconstruction study, followed by meet-in-the-middle and structural attacks. No cryptographic primitive or post-quantum security is established.
