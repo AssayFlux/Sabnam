@@ -64,9 +64,9 @@ Tasks are intentionally sequential. A later stage cannot be marked complete mere
 **Exit gate:** independent derivation and reproducible symbolic/numerical checks agree; unresolved global assumptions remain explicitly open.
 
 ### Stage 2 — Global contact and path model
-**Status: FORMAL MODEL SPECIFIED; regression verification pending.**
+**Status: PASSED for the prescribed-control kinematic path model and software regression gate.**
 
-The controlled kinematic model, contact-mode discriminator, transition/continuity semantics, conditional ODE well-posedness scope, frame covariance, invariants and explicit non-claims are recorded in [Stage 2 Global Contact and Admissible Path Model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md). This deliberately closes the prescribed-path kinematic object only; it does not claim a general force-driven Coulomb hybrid solver. New regression tests cover frame covariance, point/segment support modes and segment-twist compatibility. Stage 2 is not marked complete until the exact commit's CI run passes and the tests are inspected.
+The controlled kinematic model, contact-mode discriminator, transition/continuity semantics, conditional ODE well-posedness scope, frame covariance, invariants and explicit non-claims are recorded in [Stage 2 Global Contact and Admissible Path Model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md). This deliberately closes the prescribed-path kinematic object only; it does not claim a general force-driven Coulomb hybrid solver. New regression tests cover frame covariance, point/segment support modes, segment-twist compatibility, point/segment no-slip residuals and first-order contact-gap preservation. On code/test commit `453064dced0ba9d3a6d7d100525d6669e6a056f1`, the complete test suite and worked examples passed on Python 3.10, 3.11, 3.12 and 3.13 in workflow run [47765320681](https://github.com/AssayFlux/Sabnam/actions/runs/47765320681). The designated ancillary research campaign in the same workflow was still running at the time of this status update; it is not a Stage 2 exit requirement. Stage 2 passes only for this explicitly scoped kinematic path model. It does not pass a force-driven Coulomb hybrid solver or the independent Stage 1 equation audit.
 
 - [x] Define the state space and admissible control/path domain.
 - [x] Define transitions between smooth point-contact and segment-contact modes.
@@ -74,9 +74,9 @@ The controlled kinematic model, contact-mode discriminator, transition/continuit
 - [x] State conditional existence, uniqueness and continuous-dependence results for prescribed controls, with force-driven hybrid dynamics explicitly excluded.
 - [x] Derive frame covariance and distinguish global observables from chart/gauge-dependent quantities.
 - [x] Establish the domain of the contact-axis winding observable and its failure at point contact.
-- [ ] Pass the new Stage 2 regression tests on the exact branch commit and inspect CI.
+- [x] Pass the new Stage 2 regression tests and worked examples on Python 3.10–3.13; inspect the test and example steps in exact-commit CI run [47765320681](https://github.com/AssayFlux/Sabnam/actions/runs/47765320681).
 
-**Exit gate:** one unambiguous mathematical object with explicit domain, transition semantics and testable invariants, plus passing exact-commit regression CI. Independent review remains a separate gate.
+**Exit gate: PASSED for the prescribed-control kinematic path model.** The model has an explicit domain, transition semantics, testable invariants and passing exact-commit regression/example jobs. Independent review and the separate Stage 1 local-equation audit remain open; no force-driven global dynamics theorem is claimed.
 
 ### Stage 3 — Determine what information survives
 **Status: NOT STARTED.**
@@ -152,7 +152,7 @@ The controlled kinematic model, contact-mode discriminator, transition/continuit
 | Date | Stage | Result |
 |---|---|---|
 | 2026-12-07 | Baseline inspection | Target branch HEAD reconfirmed as `88e689097f402e5a0639ac261248a793345cc4df`; existing attack and gate records reviewed |
-| 2026-12-07 | Stage 2 model specification | Global prescribed-control contact/path model and regression tests added; CI verification pending |
+| 2026-12-07 | Stage 2 model specification and verification | Prescribed-control global contact/path model passed its test and worked-example matrix on Python 3.10–3.13; code/test commit `453064dced0ba9d3a6d7d100525d6669e6a056f1`, workflow [47765320681](https://github.com/AssayFlux/Sabnam/actions/runs/47765320681). Ancillary research jobs were still running when recorded. |
 | 2026-12-07 | Documentation consolidation | README, assumptions/security-claims specification, equation-audit checklist, master plan, map, index and gate status committed; README reorganized at `4b265811c5a1d02708a34d921055e1a0c4b49446`; CI run [47763721449](https://github.com/AssayFlux/Sabnam/actions/runs/47763721449) passed on that exact commit across Python 3.10–3.13 |
 
 ## 6. Authoritative documents

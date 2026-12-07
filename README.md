@@ -4,7 +4,7 @@
 >
 > This branch is an independently organized research snapshot. It does not modify or merge Alpha or the canonical Mathematics Foundation publication branch.
 >
-> **Branch:** Publication/Cryptographic-Capabilities/v0.1.1 · **Repository:** AssayFlux/Sabnam · **Audited baseline:** `4b265811c5a1d02708a34d921055e1a0c4b49446` · **CI:** [passed on this baseline](https://github.com/AssayFlux/Sabnam/actions/runs/47763721449) · **Research decision:** NO-GO for a cryptographic primitive.
+> **Branch:** Publication/Cryptographic-Capabilities/v0.1.1 · **Repository:** AssayFlux/Sabnam · **Stage 2 model/test commit:** `453064dced0ba9d3a6d7d100525d6669e6a056f1` · **Stage 2 tests + worked examples:** [passed on Python 3.10–3.13](https://github.com/AssayFlux/Sabnam/actions/runs/47765320681) · **Research decision:** NO-GO for a cryptographic primitive.
 
 <div align="center">
 
@@ -32,7 +32,7 @@ A mathematical and computational research framework for oloid geometry, rigid-bo
 |---|---|
 | Oloid geometry and rigid-body kinematics | Mathematical definitions, derivations and implementations exist |
 | Smooth point-contact rolling connection | Local chart model and path-dependent holonomy are documented |
-| Global point/segment hybrid contact | Incomplete; mode guards, transitions and global admissibility remain open |
+| Global point/segment kinematic path model | **Stage 2 passed:** support modes, tie transitions, continuity, conditional well-posedness and frame covariance specified and regression-tested; force-driven Coulomb dynamics remain out of scope |
 | Gauge reduction | A local reduction is documented and underlies known reconstruction attacks |
 | SU(2) matrix transport | Conjugation is reversible when the propagator is known |
 | Tested finite rolling-path candidates | Equivalent-preimage reconstruction attacks succeed on reported instances |
@@ -53,10 +53,11 @@ These documents are the current navigation and decision authorities for this bra
 | 2 | [Security gate status](research/SECURITY_GATE_STATUS.md) | Why the current decision is NO-GO and which mathematical/security gates remain open |
 | 3 | [Cryptographic research master plan](research/CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) | Ordered work, dependencies, exit criteria and execution log |
 | 4 | [Cryptographic documentation map](research/CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) | Where the mathematical derivations, implementation, attacks, tests, figures and provenance records live |
-| 5 | [Rolling-connection equation audit](research/ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) | Equations, conventions, scope and the independent-verification checklist |
-| 6 | [Cryptographic capabilities index](research/CRYPTOGRAPHIC_CAPABILITIES_INDEX.md) | Claim-to-evidence index for the whole research programme |
-| 7 | [Branch guide](docs/CRYPTOGRAPHIC_CAPABILITIES_BRANCH_GUIDE.md) | Branch boundaries, source snapshots and working rules |
-| 8 | [Source-branch reconciliation](research/SOURCE_BRANCH_RECONCILIATION.md) | How source material was consolidated and where provenance is recorded |
+| 5 | [Stage 2 global contact and admissible path model](research/STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) | Global support modes, point/segment transitions, no-slip path rules, covariance and Stage 2 verification evidence |
+| 6 | [Rolling-connection equation audit](research/ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) | Equations, conventions, scope and the independent-verification checklist |
+| 7 | [Cryptographic capabilities index](research/CRYPTOGRAPHIC_CAPABILITIES_INDEX.md) | Claim-to-evidence index for the whole research programme |
+| 8 | [Branch guide](docs/CRYPTOGRAPHIC_CAPABILITIES_BRANCH_GUIDE.md) | Branch boundaries, source snapshots and working rules |
+| 9 | [Source-branch reconciliation](research/SOURCE_BRANCH_RECONCILIATION.md) | How source material was consolidated and where provenance is recorded |
 
 **Authority rule:** use the assumptions/security-claims document for claim wording, the security-gate document for the current decision, and the master plan for work order. Older dated reports remain historical evidence; they are not silently rewritten as current results.
 

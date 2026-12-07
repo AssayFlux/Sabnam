@@ -7,22 +7,23 @@
 
 ## Latest exact-head software validation
 
-The audited README baseline is commit `4b265811c5a1d02708a34d921055e1a0c4b49446`. GitHub Actions run [47763721449](https://github.com/AssayFlux/Sabnam/actions/runs/47763721449) completed successfully on that exact commit across Python 3.10, 3.11, 3.12 and 3.13. The standard test and worked-example steps passed in all four jobs. Research campaigns, figure generation and distribution checks are conditional and were skipped in the non-designated matrix jobs; the earlier designated research run [47756959880](https://github.com/AssayFlux/Sabnam/actions/runs/47756959880) is the recorded evidence for those conditional campaigns. CI validates software workflows only; it does not establish mathematical correctness or cryptographic security.
+Stage 2 code/test commit `453064dced0ba9d3a6d7d100525d6669e6a056f1` passed the complete test suite and worked examples on Python 3.10, 3.11, 3.12 and 3.13 in GitHub Actions run [47765320681](https://github.com/AssayFlux/Sabnam/actions/runs/47765320681). The designated research campaign in the Python 3.12 job was still running when this status was recorded; those ancillary campaigns are not required for Stage 2. The earlier README baseline run [47763721449](https://github.com/AssayFlux/Sabnam/actions/runs/47763721449) remains the evidence for the prior documentation snapshot. CI validates tested software workflows only; it does not establish mathematical correctness or cryptographic security.
 
 This is implementation and reproducibility evidence only. It does not pass G1–G6 and does not change the NO-GO decision.
 
 ## Controlling assumptions and verification records
 
 - [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) is the current statement of mathematical scope, threat-model requirements and allowed/prohibited claims.
+- [Stage 2 global contact and admissible path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) records the passed kinematic path model and its scope limits.
 - [Rolling-connection equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) records the equations to be checked. Its independent symbolic rerun is still pending; do not treat the checklist as a completed proof.
 
 ## Gate ledger
 
 | Gate | Requirement | Evidence so far | Status |
 |---|---|---|---|
-| G1 — Mechanics | Reproduce the oloid contact geometry and admissible rolling law across relevant contact modes | Local smooth point-contact chart and one-form derived; segment-contact transitions and global hybrid rolling remain outside the model | Partial; not passed |
+| G1 — Mechanics | Reproduce the oloid contact geometry and admissible rolling law across relevant contact modes | Global prescribed-control kinematic path model now specifies point/segment support modes, tie transitions, no-slip compatibility, continuity and covariance; tests pass on Python 3.10–3.13. Force-driven Coulomb hybrid dynamics remain outside the model. | Partial; kinematic Stage 2 passed, force-driven dynamics not passed |
 | G2 — Geometric/internal coupling | Derive a non-arbitrary, frame-consistent coupling to the internal matrix state | SU(2) conjugation remains reversible; no new physically justified internal coupling is established | Not passed |
-| G3 — Mathematics | Prove well-posedness, invariants, reversibility and global assumptions | Local curvature and exact gauge decomposition verified; global contact-mode and dynamics proofs remain open | Partial; not passed |
+| G3 — Mathematics | Prove well-posedness, invariants, reversibility and global assumptions | Conditional prescribed-control kinematic well-posedness, frame covariance and mode invariants are specified; independent local rolling-connection equation audit and force-driven hybrid dynamics remain open | Partial; not passed |
 | G4 — Finite computational model | Specify exact finite domains, encoding, parameters, algorithms and failure behavior | Bounded 168-byte approximate endpoint and exact integer equality are implemented; no parameterized cryptosystem interface or security parameter exists | Partial; specification only |
 | G5 — Hardness | Establish a defensible hard problem and resist classical/quantum reconstruction | Fixed six-control family has a gauge-based same-length preimage algorithm; generic fixed-alphabet exact-formal DP has a polynomial state bound; wider fixed alphabets also admit measured reconstruction | Failed for current fixed-alphabet candidates; no hardness basis for a different family |
 | G6 — Cryptographic security | Define and justify a primitive-specific security notion; obtain independent cryptanalysis | No encryption/KEM/signature scheme, reduction, IND-CCA argument, implementation review or independent audit | Not started |

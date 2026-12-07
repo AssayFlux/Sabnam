@@ -3,7 +3,7 @@
 **Controlled branch:** \`Publication/Cryptographic-Capabilities/v0.1.1\`  
 **Repository:** \`AssayFlux/Sabnam\`  
 **Date:** 2026-12-07  
-**Status:** Formal kinematic path model and verification contract; not a force-driven hybrid dynamics theorem.
+**Status:** **PASSED** for the prescribed-control kinematic path model and software regression gate; not a force-driven hybrid dynamics theorem.
 
 ## 1. Scope and decision
 
@@ -132,3 +132,12 @@ Existing tests cover support classification, point/segment constraints, incompat
 This model does not claim a force-driven rigid contact solver, Coulomb friction or unique sticking traction, global impact/reset law, non-Zeno theorem, arbitrary path reachability, arbitrary mode switching, a globally smooth connection, a geometry-selected SU(2) connection, or any cryptographic/post-quantum security.
 
 **Stage 2 exit:** §§2–7 specify one mathematical object with explicit transition semantics. The implementation tests in §8 must pass on the exact branch commit. Independent review remains separate; any failing regression or contradicted condition keeps Stage 2 open.
+
+
+## 10. Exact-commit verification record
+
+Code/test commit: \`453064dced0ba9d3a6d7d100525d6669e6a056f1\`.
+
+GitHub Actions run [47765320681](https://github.com/AssayFlux/Sabnam/actions/runs/47765320681) completed the full test suite and worked examples successfully on Python 3.10, 3.11, 3.12 and 3.13. The added Stage 2 tests passed in each matrix job. The designated Python 3.12 research-campaign steps were still running when this status record was prepared; they are not part of the Stage 2 exit gate.
+
+**Stage 2 result:** PASS for the specified global prescribed-control kinematic path model and tested software implementation. This does not close Stage 1's independent symbolic equation audit, establish a force-driven rigid Coulomb hybrid solver, or establish any cryptographic security property.
