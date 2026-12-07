@@ -25,10 +25,11 @@ The no-slip rolling connection on the specified smooth point-contact chart has n
 
 The finite map uses a bounded rational half-angle control domain, a fixed polynomial approximation, and fixed-point endpoint encoding. It is a finite approximate computational map, not exact-real mechanics equality. Consult `research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md`.
 
-The exhaustive mixed-axis census in `research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md` reports:
+The exhaustive mixed-axis census in `research/STEP_1_ATTACK_CAMPAIGN_REPORT.md` and `research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md` reports:
 - length 1: 6 words, 6 distinct endpoints;
 - length 2: 36 words, 22 distinct finite endpoint tuples;
-- length 3: 216 words, 46 distinct finite endpoint tuples.
+- length 3: 216 words, 46 distinct finite endpoint tuples;
+- length 4: 1,296 words, 70 distinct finite endpoint tuples, 510 adjacent-axis normal forms and maximum multiplicity 56.
 
 These are finite-instance observations for the specified six-control alphabet and (t=1/5000), not an asymptotic attack or proof that every path family is easy. They are negative evidence against treating this current encoding as a secure one-way map without further work.
 
