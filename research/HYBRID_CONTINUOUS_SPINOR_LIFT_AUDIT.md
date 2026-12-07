@@ -102,3 +102,8 @@ The following remain separate questions:
 The continuous lift is a standard, deterministic path-lifting construction. The sign for a closed orientation loop is the ordinary π₁( SO(3) ) = ℤ₂ class. It is straightforward to track from the path and disappears under the existing adjoint observable. This is a sound mathematical clarification, **not** a hard problem, secret/public separation, scalable security parameter, or cryptographic primitive.
 
 The existing Stage 1 internal NO-GO, Stage 2 blocked status, and Stage 3 publication hold remain unchanged. No SABNAM mechanics formula was modified.
+
+
+## Superseding constrained-homotopy result (2026-12-07)
+
+The earlier open statement about finer no-slip-constrained homotopy is superseded by [FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md](FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md). Under the existing prescribed-control, piecewise-C1 switch convention, the 4pi bubble contracts through hybrid-admissible paths and exact point-mode rectangle loops close every intermediate translation error. The full hybrid constrained class is Z2; the strict-mode integer does not survive tie crossings.

@@ -85,7 +85,7 @@ This is mechanics/topology evidence, not a cryptographic candidate. It does not 
 
 ## Restricted hybrid homotopy: integer winding
 
-[Restricted hybrid homotopy audit](RESTRICTED_HYBRID_HOMOTOPY_AUDIT.md) proves that the strict \(C_1\) point-mode orientation domain is an open disk base with \(SO(2)\) fibre, hence has \(\pi_1\cong\mathbb Z\). It constructs no-slip closed loops with winding 1 and 3 that share complete pose endpoints and SU(2) endpoint \(-I\). This finer integer is invariant only for homotopies staying in the strict point mode. Whether it survives full hybrid tie-crossing no-slip homotopy is unresolved. Regression: \`tests/test_hybrid_segment_stratum.py\`.
+[Restricted hybrid homotopy audit](RESTRICTED_HYBRID_HOMOTOPY_AUDIT.md) proves that the strict \(C_1\) point-mode orientation domain is an open disk base with \(SO(2)\) fibre, hence has \(\pi_1\cong\mathbb Z\). It constructs no-slip closed loops with winding 1 and 3 that share complete pose endpoints and SU(2) endpoint \(-I\). This finer integer is invariant only for homotopies staying in the strict point mode. It does not survive full hybrid tie-crossing no-slip homotopy; see FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md. Regression: \`tests/test_hybrid_segment_stratum.py\`.
 
 ## Continuous SU(2) lift across hybrid switches
 

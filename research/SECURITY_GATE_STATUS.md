@@ -43,7 +43,7 @@ The covering-space path-lifting theorem guarantees a unique continuous SU(2) lif
 
 ## 2D. Restricted point-mode winding result
 
-Within the strict \(C_1\) point-mode orientation domain, the path space has an integer \(SO(2)\)-fibre winding invariant. One- and three-turn no-slip loops have the same pose endpoint and SU(2) endpoint but distinct winding if homotopies are confined to that mode. Whether this invariant survives full hybrid tie-crossing no-slip homotopy is unresolved. It is public/topological and not a hardness basis; security gates remain unchanged. See [RESTRICTED_HYBRID_HOMOTOPY_AUDIT.md](RESTRICTED_HYBRID_HOMOTOPY_AUDIT.md).
+Within the strict \(C_1\) point-mode orientation domain, the path space has an integer \(SO(2)\)-fibre winding invariant. One- and three-turn no-slip loops have the same pose endpoint and SU(2) endpoint but distinct winding if homotopies are confined to that mode. This invariant does not survive full hybrid tie-crossing no-slip homotopy; §2F records the constructive resolution. It is public/topological and not a hardness basis; security gates remain unchanged. See [RESTRICTED_HYBRID_HOMOTOPY_AUDIT.md](RESTRICTED_HYBRID_HOMOTOPY_AUDIT.md).
 
 ## 2A. Later positive mechanics result
 

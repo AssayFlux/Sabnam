@@ -157,3 +157,8 @@ The closed hybrid excursion \(E=Q\circ P\circ Q^{-1}\) constructed above is an a
 
 This classifies the ordinary topological pose-loop invariant. It does not classify the finer homotopy relation restricted to a particular control parametrization or impose a force-driven reachability theorem. For a fixed initial spinor lift, the endpoint sign of the SU(2) lift is precisely this \(\mathbb Z_2\) class.
 
+
+
+## Superseding constrained-homotopy result (2026-12-07)
+
+The full-hybrid constrained-homotopy question left open in this historical report is resolved by [FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md](FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md). The winding-1 and winding-3 loops are joined with fixed full pose endpoints under the documented piecewise-C1 hybrid model; only the Z2 spinor class survives globally.

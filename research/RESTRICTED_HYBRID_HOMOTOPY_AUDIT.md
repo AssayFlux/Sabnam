@@ -173,3 +173,8 @@ For SABNAM's current cryptographic assessment, the best practice is:
 - keep Stage 1 internal NO-GO, Stage 2's prescribed-control kinematic scope, and Stage 3 hold unchanged.
 
 No original mechanics formula was modified.
+
+
+## Superseding full-hybrid result (2026-12-07)
+
+The strict point-mode integer result in this report remains valid. Its former full-hybrid open question is now resolved: winding 1 and winding 3 are homotopic through admissible hybrid no-slip paths with the complete pose endpoint fixed throughout, under the existing piecewise-C1 switch convention. See [FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md](FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md). The integer is restricted-mode only; the full-hybrid class is Z2.
