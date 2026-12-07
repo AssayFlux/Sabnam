@@ -162,4 +162,4 @@ The segment-stratum translation audit now establishes:
 
 Primary record: [Hybrid segment translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md). Regression coverage: \`tests/test_hybrid_segment_translation.py\`.
 
-The vector integral \(\oint h(q)R(q)\,dq\) is still not evaluated in closed form; its unit-radius components remain numerical. This is a positive kinematic/geometric-phase result only. It does not create a new cryptographic candidate, does not change the existing Stage 1 internal NO-GO, and does not unblock Stage 2.
+The weighted vector integral is now evaluated in closed form: \(\|\Delta p_\parallel\|=8\pi\sqrt3/9\), with its direction fixed by the initial horizontal frame. The reference vector agrees with independent full-pose integration. This is a positive kinematic/geometric-phase result only. It does not create a new cryptographic candidate, does not change the existing Stage 1 internal NO-GO, and does not unblock Stage 2.
