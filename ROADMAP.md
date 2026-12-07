@@ -56,6 +56,27 @@ The exact-head test matrix, worked examples, package build, metadata validation,
 
 A step is not verified complete merely because its documentation exists. Verification requires execution evidence. Independent mathematical review and independent novelty assessment require external reviewers and remain separate. The package metadata is set to candidate 0.1.0. A historical `v0.1.0` tag points to an earlier snapshot; do not move it without an explicit decision. No current-snapshot GitHub Release, Zenodo DOI or journal submission is asserted.
 
+
+## Cryptography research — exploratory Alpha subprogramme
+
+The cryptography direction is now an active falsification programme, not an implemented security feature.
+
+Completed local research steps:
+- Derived the point-contact translational one-form from the no-slip equation and proved nonzero local curvature.
+- Implemented the exact closed-rectangle holonomy and identified easy flat/abelian restrictions.
+- Added a rational-quaternion word experiment and exact classical attack baselines.
+- Added finite coordinate-edge path blocks on the local point-contact chart. Edge integrals are exact rational expressions plus named arctangent terms; endpoint records include orientation, horizontal translation and contact height.
+- Added independent midpoint-quadrature checks, reverse-edge cancellation, rectangle consistency, quaternion norm and bounded formal-preimage tests.
+
+Open gates:
+1. Resolve semantic equality of different arctangent expressions, or replace the symbolic output with a fully specified fixed-point encoding and analyze rounding/collisions.
+2. Expand beyond the local smooth point-contact chart without silently crossing segment-contact modes.
+3. Determine whether any justified coupling to the internal matrix state exists; do not invent one to obtain noncommutativity.
+4. Measure exhaustive, meet-in-the-middle, algebraic and optimization attacks on the finite path family.
+5. Define a security game and quantum threat model only if a meaningful hard average-case problem survives.
+
+The detailed current status is [CRYPTOGRAPHY_RESEARCH_PROGRAM_ALPHA.md](research/CRYPTOGRAPHY_RESEARCH_PROGRAM_ALPHA.md). No cryptographic primitive or post-quantum result is established.
+
 ## Explicitly out of scope
 
 Physical specimen acquisition/characterization, measured material or friction properties, specimen-specific traction calibration, measured trajectories, held-out physical runs and experimental validation are not pending tasks. The oloid is a mathematical reference geometry; simulations are not measurements.
