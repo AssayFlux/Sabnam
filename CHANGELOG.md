@@ -3,6 +3,7 @@
 ## 2026-12-07 — Continuous SU(2) lifting across hybrid switches
 - Applied the standard covering-space path-lifting theorem to continuous point/segment hybrid orientation paths; the lift is unique after fixing its initial sheet and has no switch reset.
 - Verified chronological left-composition for spatial angular-velocity increments and documented the adjoint quotient SU(2)/{±I} ≅ SO(3).
+- Established that complete pose endpoints plus the spinor sheet classify the two unrestricted contact-pose path-homotopy classes; finer no-slip-constrained homotopy remains open.
 - Added regressions for a noncommuting excursion / 2π loop / reverse excursion and time-partition invariance.
 - Added the continuous-lift research audit and synchronized README, documentation map and security gate status; cryptographic gates remain unchanged.
 
