@@ -15,7 +15,7 @@ This is implementation and reproducibility evidence only. It does not pass G1–
 
 - [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) is the current statement of mathematical scope, threat-model requirements and allowed/prohibited claims.
 - [Stage 2 global contact and admissible path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) records the passed kinematic path model and its scope limits.
-- [Rolling-connection equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) records the equations to be checked. Its independent symbolic rerun is still pending; do not treat the checklist as a completed proof.
+- [Independent rolling-connection verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md) records the completed local derivation and regression oracle checks. External expert review remains open. The [equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) retains the scoped assumptions and remaining boundaries.
 
 ## Gate ledger
 
@@ -23,7 +23,7 @@ This is implementation and reproducibility evidence only. It does not pass G1–
 |---|---|---|---|
 | G1 — Mechanics | Reproduce the oloid contact geometry and admissible rolling law across relevant contact modes | Global prescribed-control kinematic path model now specifies point/segment support modes, tie transitions, no-slip compatibility, continuity and covariance; tests pass on Python 3.10–3.13. Force-driven Coulomb hybrid dynamics remain outside the model. | Partial; kinematic Stage 2 passed, force-driven dynamics not passed |
 | G2 — Geometric/internal coupling | Derive a non-arbitrary, frame-consistent coupling to the internal matrix state | SU(2) conjugation remains reversible; no new physically justified internal coupling is established | Not passed |
-| G3 — Mathematics | Prove well-posedness, invariants, reversibility and global assumptions | Conditional prescribed-control kinematic well-posedness, frame covariance and mode invariants are specified; independent local rolling-connection equation audit and force-driven hybrid dynamics remain open | Partial; not passed |
+| G3 — Mathematics | Prove well-posedness, invariants, reversibility and global assumptions | Local support branch, no-slip coefficients, gauge potential, curvature and closed-loop displacement independently re-derived and regression-checked; Stage 2 prescribed-control kinematic model is specified. External expert review and force-driven hybrid dynamics remain open | Partial; local equation subgate passed |
 | G4 — Finite computational model | Specify exact finite domains, encoding, parameters, algorithms and failure behavior | Bounded 168-byte approximate endpoint and exact integer equality are implemented; no parameterized cryptosystem interface or security parameter exists | Partial; specification only |
 | G5 — Hardness | Establish a defensible hard problem and resist classical/quantum reconstruction | Fixed six-control family has a gauge-based same-length preimage algorithm; generic fixed-alphabet exact-formal DP has a polynomial state bound; wider fixed alphabets also admit measured reconstruction | Failed for current fixed-alphabet candidates; no hardness basis for a different family |
 | G6 — Cryptographic security | Define and justify a primitive-specific security notion; obtain independent cryptanalysis | No encryption/KEM/signature scheme, reduction, IND-CCA argument, implementation review or independent audit | Not started |
