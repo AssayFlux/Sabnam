@@ -118,3 +118,8 @@ No original SABNAM mechanics formula was changed. No hidden variable, arbitrary 
 ## 9. Superseding constructive result (2026-12-07)
 
 The open conclusion in this report was the status at the time of this audit. It is superseded by [FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md](FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md), which gives a constructive hybridized based contraction and exact two-direction translation correction using strict point-mode rectangles. The current internal conclusion is that winding 1 and 3 are homotopic in the full prescribed-control, piecewise-C1 hybrid model, while remaining distinct under strict point-mode-only homotopies.
+
+
+## 10. Corrected hybridization proof (2026-12-07)
+
+The earlier proposed insertion of positive-duration segment-flow arcs at generic tie crossings was not justified: generic crossing points are not automatically on a common orbit of the segment vector field, and the asserted fold normal form did not establish that compatibility. The winding-1 versus winding-3 question is instead resolved by [FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md](FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md). That proof uses the Stage 2 piecewise-C1 transversal-switch convention: isolated point-to-point tie crossings are allowed with continuous pose and a one-sided translational-velocity corner, and no positive-duration segment interval is inserted. Translation is integrated on the open point-mode intervals and closed exactly by strict point-mode rectangle holonomies. This is a pairwise result; arbitrary homotopies involving positive-duration segment intervals remain outside its scope.

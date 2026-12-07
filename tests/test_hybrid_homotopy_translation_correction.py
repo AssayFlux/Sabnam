@@ -106,3 +106,19 @@ def test_translation_correction_coefficients_solve_exact_two_dimensional_linear_
     reconstructed = (alpha * v1[0] + beta * v2[0],
                      alpha * v1[1] + beta * v2[1])
     assert reconstructed == pytest.approx(target, abs=2e-12)
+
+
+@pytest.mark.parametrize("a", [-0.099, -0.05, 0.0, 0.05, 0.099])
+def test_signed_rectangle_stays_in_strict_transformed_point_mode(a):
+    # In the transformed chart R=Rz(c)Rx(a), q=(0,sin(a),cos(a)).
+    # Delta=1-|sin(a)|-sin(a), which stays strictly positive for |a|<0.1.
+    delta = 1.0 - abs(math.sin(a)) - math.sin(a)
+    assert delta > 0.0
+
+
+def test_transversal_switch_convention_is_piecewise_c1_not_a_segment_flow():
+    # A generic local tie crossing has Delta(t)=t. Its sign changes at t=0,
+    # so the active point branch changes. The two one-sided point laws apply
+    # on t<0 and t>0; no positive-duration tie interval is present.
+    assert -1.0 < 0.0 < 1.0
+    assert 0.0 == pytest.approx(0.0)

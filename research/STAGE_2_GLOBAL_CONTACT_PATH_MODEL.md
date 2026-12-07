@@ -82,7 +82,7 @@ The transition set is the global tie set \(\Sigma_n=\{R\in SO(3):\Delta(R;n)=0\}
 
 A segment interval must remain on the tie stratum, \(\Delta(R(t);n)=0\). Its angular velocity must therefore be tangent to the tie stratum as well as parallel to the instantaneous segment. This prevents a solver from enforcing the segment constraint at one instant and then drifting into a point mode while retaining a segment-mode label.
 
-One-sided accelerations may differ at an isolated transition, but pose jumps and velocity resets are excluded. Any impact/reset belongs to a separately specified impact law.
+At an isolated transversal switch between the two point-support branches, the pose is continuous and no state/pose reset map is applied. Under the piecewise-C1 convention, the one-sided translational derivatives may differ because the active support point changes; this is a kinematic corner, not an impact law or an inserted finite-duration segment interval. No-slip is imposed on each open mode interval. If the path is required to be globally C1 through a point/segment transition, the common twist must instead be segment-compatible as stated above. Any physical impulse or velocity-reset law belongs to a separately specified impact model.
 
 ### 4.1 Exact local geometry of point/segment switching
 
@@ -96,7 +96,7 @@ For body angular velocity \(w=R^T\omega_s\), \(\dot q=-w\times q\), hence
 \]
 A segment-compatible twist \(w=\kappa d\) therefore has \(\dot\Delta=0\). A transversal point-side limit with nonzero \(\dot\Delta\) cannot be matched to segment mode by a globally \(C^1\) pose path. A continuous-velocity (grazing) switch is locally possible: the common twist is \(\kappa d\), and a transverse derivative of \(w\) along \(q\times d\) controls the sign of the second-order departure. A piecewise-\(C^1\) transversal switch can instead have a one-sided velocity jump, while the pose remains continuous.
 
-The pose transition map remains the identity; the mode is recomputed from \(\operatorname{sign}\Delta\). This is local transition geometry, not a theorem of arbitrary switching reachability. The separate constrained path-homotopy classification for the prescribed-control, piecewise-C1 model is now resolved as Z2; this does not establish force-driven reachability. See FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md. Full derivation and regression coverage: [Hybrid point/segment switching audit](HYBRID_POINT_SEGMENT_SWITCHING_AUDIT.md), tests/test_hybrid_segment_stratum.py.
+The pose transition map remains the identity; the mode is recomputed from sign(Delta). The corrected pairwise homotopy proof for winding 1 and 3 uses isolated transversal point-to-point switches with the allowed one-sided translational-velocity corner; it does not assert a positive-duration segment-flow arc. This does not establish arbitrary switching reachability or force-driven reachability. See FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md. Full local derivation and regression coverage: [Hybrid point/segment switching audit](HYBRID_POINT_SEGMENT_SWITCHING_AUDIT.md), tests/test_hybrid_segment_stratum.py.
 
 ## 5. Existence, uniqueness and continuous dependence
 

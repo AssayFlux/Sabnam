@@ -96,3 +96,8 @@ The next audit must compare distinct admissible switching schedules with identic
 The second-order grazing argument is an analytic local controllability calculation; the the tests also include a second-order Taylor regression showing that opposite transverse angular-control derivatives produce opposite signs of the quadratic support-discriminator departure, with the predicted coefficient \(3\) per unit derivative along \(q\times d\). Global multi-switch integration remains future work.
 
 This is a positive exact transition-geometry result, not a force-driven switching theorem, a unique physical trajectory law, a cryptographic candidate, or a security claim. Stage 1's existing finite point-contact NO-GO is unchanged; Stage 2 remains the prescribed-control kinematic model, not a general frictional dynamics solver.
+
+
+## 7. Pairwise homotopy clarification
+
+The local switching results above do not by themselves prove that a generic tie crossing can be replaced by a positive-duration segment-flow arc. Such an arc must lie on one integral curve of the segment vector field; arbitrary tie points need not satisfy that relation. The winding-1 versus winding-3 homotopy is instead proved in [FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md](FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md) using isolated transversal point-to-point switches permitted by the piecewise-C1 path definition. At each isolated switch, pose is continuous, the one-sided point no-slip laws hold on their open intervals, and the translational derivative may have a corner. No positive-duration segment interval is asserted. Global reachability or homotopy classification for paths with positive-duration segment intervals remains open.
