@@ -31,6 +31,10 @@ The [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 
 **Internal result:** NO-GO for candidate promotion after corrected endpoint revalidation. No candidate is promoted to Stage 2. This is a bounded finding about the examined baseline, not a universal impossibility theorem. External specialist review of the derivations, topology/reachability and cryptanalysis remains outstanding.
 
+## Hybrid spinor path-class result
+
+A closed point-contact 2pi spin loop gives identity pose in SE(3) but the nontrivial fundamental SU(2) lift. A grazing point-mode excursion from the segment tie set lets this loop be inserted into a hybrid path without changing its pose endpoint. Hence distinct hybrid paths can share the complete SE(3) endpoint but differ by the Z2 spinor sheet. Existing adjoint matrix conjugation removes the sign, and the bit is easy to generate; it is not a cryptographic candidate. Full construction: [HYBRID_SPINOR_PATH_CLASS_AUDIT.md](HYBRID_SPINOR_PATH_CLASS_AUDIT.md).
+
 ## New hybrid segment-stratum result
 
 The exact segment-contact tie curve supports a periodic no-slip orbit. Its normalized period is \(2\sqrt2 K(-1/8)\). The one-cycle horizontal translation is phase-invariant along the same horizontal lift, covariant under world yaw, linear in oloid radius, and changes sign under reversed traversal. The displacement is part of the full SE(3) endpoint; it is not an independent path-history coordinate. The vector integral is now evaluated exactly, with magnitude \(8\pi\sqrt3/9\) and direction fixed by the initial horizontal frame. See [the translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md).
