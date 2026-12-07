@@ -28,7 +28,7 @@ The current internal audit examined:
 - Local translational holonomy: path-dependent, but gauge reduction and the demonstrated finite reconstruction attacks prevent promotion of the current finite map.
 - New SU(2) connection: not uniquely selected by geometry/contact constraints alone.
 - State-space/matrix extensions: standard mathematics with no derived hardness scaling.
-- Full hybrid contact dynamics: important open mechanics work, not a defined cryptographic relation.
+- Full hybrid contact dynamics: the prescribed-control global path model is specified; local point/segment switching geometry is derived, while arbitrary switching reachability and force-driven frictional dynamics remain open and are not a defined cryptographic relation.
 
 See [Stage 1 opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md). Stage 1 is complete internally; external specialist review remains open.
 
@@ -79,6 +79,9 @@ No unique mathematical derivation, attack report, test, figure source, historica
 
 This is mechanics/topology evidence, not a cryptographic candidate. It does not alter the Stage 1 NO-GO for the existing finite point-contact map or unblock Stage 2.
 
+
+## Hybrid point/segment switching
+[Hybrid point/segment switching audit](HYBRID_POINT_SEGMENT_SWITCHING_AUDIT.md) derives the exact tie-set gradient, the directional derivative of the support discriminator, the necessary first-order condition for C1 switching, and the local second-order grazing-switch mechanism. Regression checks are in tests/test_hybrid_segment_stratum.py.
 
 ## Hybrid translational holonomy
 
