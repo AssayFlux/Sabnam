@@ -141,8 +141,8 @@ For real-world protection, use established, correctly implemented and protocol-r
 ## 7. Next technical sequence
 
 1. Finish subgroup and relation analysis for the illustrative rational-quaternion alphabet; no collisions through length 8 is not a hardness result.
-2. Measure collision multiplicities and endpoint reconstruction on the canonical 128-bit fixed-point map, including quantization-induced collisions.
-3. Extend the local coordinate-edge family to a justified larger path domain while keeping contact-mode constraints exact.
+2. Extend the initial six-control collision census to larger alphabets and word lengths; quantify endpoint multiplicities and reconstruction complexity.
+3. Extend the exact adjacent same-axis path reduction to a broader normal-form analysis, then expand the local coordinate-edge family only through justified contact modes.
 4. Determine whether a justified non-abelian internal coupling exists; do not invent an SU(2) connection to obtain noncommutativity.
 5. Specify all finite encodings, precision rules, and leakage before treating the result as a computational problem.
 6. Compare exhaustive, meet-in-the-middle, algebraic and optimization attacks over increasing parameters.
@@ -165,4 +165,4 @@ For real-world protection, use established, correctly implemented and protocol-r
 - Reproducible word benchmark: benchmarks/crypto_word_experiment.py
 - Tests: tests/test_crypto_research.py
 
-**Current conclusion:** Alpha now has (i) an exact rational quaternion word testbed with classical attack baselines, (ii) mechanics-derived local rolling holonomy, and (iii) finite symbolic coordinate-edge path blocks with exact local integration. The fixed-point endpoint map now has exact integer equality on a bounded input domain; quantization collisions and reconstruction complexity remain to be measured. No cryptographic security or post-quantum property has been established.
+**Current conclusion:** Alpha now has (i) an exact rational quaternion word testbed with classical attack baselines, (ii) mechanics-derived local rolling holonomy, and (iii) finite symbolic coordinate-edge path blocks with exact local integration. The fixed-point endpoint map now has exact integer equality on a bounded input domain. Initial one-axis and mixed-axis structural attacks show substantial many-to-one behaviour; larger alphabets and optimized reconstruction attacks remain open. No cryptographic security or post-quantum property has been established.
