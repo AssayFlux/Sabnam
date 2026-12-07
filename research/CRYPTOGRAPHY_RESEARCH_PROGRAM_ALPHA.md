@@ -117,9 +117,9 @@ The exact mathematical core is src/sabnam/crypto_research.py. The classical atta
 |---|---|---|
 | R0 — Mathematical inventory | Existing objects and conventions mapped | Initial map recorded |
 | R1 — Exact finite encoding | Canonical finite alphabet and exact group operation | Prototype added |
-| R2 — Correctness | Unit norm, closure, inverse, composition, deterministic encoding tests | Full Alpha CI passed on Python 3.10–3.13; the rational quaternion benchmark also executed successfully on Python 3.12 |
+| R2 — Correctness | Unit norm, closure, inverse, composition, deterministic encoding tests | Full Alpha CI passed on Python 3.10–3.13 after the finite rolling-path tests were added; all four matrix jobs passed |
 | R3 — Structural attack | Subgroup, order, normal-form, collision analysis | Three illustrative generators proved infinite-order; no positive-word collisions through length 8; full subgroup/normal-form analysis pending |
-| R4 — Classical attack | Exhaustive, meet-in-the-middle, algebraic and optimization baselines | Exact exhaustive/MITM and two-generator translation inversion attacks implemented and tested; short-word experiment and benchmark run in CI; larger scaling study pending |
+| R4 — Classical attack | Exhaustive, meet-in-the-middle, algebraic and optimization baselines | Exact exhaustive/MITM, two-generator translation inversion and finite symbolic path-preimage baselines implemented; local path edge tests passed on Python 3.10–3.13; larger scaling and semantic-equality attacks pending |
 | R5 — Quantum analysis | Quantum search and applicable hidden-structure algorithms | Not started |
 | R6 — Primitive design | Select primitive and formal security game after R0–R5 | Blocked |
 | R7 — Independent review | External cryptanalysis and implementation review | Not started |
@@ -159,4 +159,4 @@ For real-world protection, use established, correctly implemented and protocol-r
 - Reproducible word benchmark: benchmarks/crypto_word_experiment.py
 - Tests: tests/test_crypto_research.py
 
-**Current conclusion:** Alpha now has (i) an exact rational quaternion word testbed with classical attack baselines and (ii) a mechanics-derived local rolling holonomy with an exact rational closed-loop encoding. The latter proves path dependence but its closed-loop-only encoding is abelian and structurally weak. No cryptographic security or post-quantum property has been established.
+**Current conclusion:** Alpha now has (i) an exact rational quaternion word testbed with classical attack baselines, (ii) mechanics-derived local rolling holonomy, and (iii) finite symbolic coordinate-edge path blocks with exact local integration. The symbolic arctangent equality model is not semantically complete, so collision statistics are syntactic lower bounds. No cryptographic security or post-quantum property has been established.
