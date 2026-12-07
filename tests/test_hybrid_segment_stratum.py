@@ -276,3 +276,40 @@ def test_existing_su2_lift_retains_sign_but_adjoint_transport_erases_it():
         abs(via_negative[i][j]-via_positive[i][j]) < 2e-14
         for i in range(2) for j in range(2)
     )
+
+def test_spinor_lift_is_continuous_across_piecewise_hybrid_switch_schedule():
+    # Q is an arbitrary finite sequence of noncommuting spatial rotations.
+    q_steps = ((0.37, 0.0, 0.0), (0.0, -0.21, 0.0), (0.0, 0.0, 0.44))
+    axis = (math.sqrt(3.0)/2.0, 0.0, 0.5)
+    full_spin = tuple(2.0*math.pi*v for v in axis)
+    chronological = (
+        *q_steps,
+        full_spin,                         # point-mode 2*pi loop P
+        *tuple(tuple(-v for v in step) for step in reversed(q_steps)),
+    )
+    # The return path is Q^{-1}; switching boundaries introduce no reset.
+    lifted = compose_lifts(
+        *(su2_from_rotation_vector(step) for step in chronological)
+    )
+    negative_identity = ((-1.0+0.0j, 0.0j), (0.0j, -1.0+0.0j))
+    assert all(
+        abs(lifted[i][j]-negative_identity[i][j]) < 3e-14
+        for i in range(2) for j in range(2)
+    )
+
+
+def test_su2_lift_of_two_pi_loop_is_invariant_under_time_partition():
+    axis = (0.2, -0.3, math.sqrt(0.87))
+    for pieces in (1, 2, 3, 7, 16, 101):
+        increments = tuple(
+            tuple((2.0*math.pi/pieces)*v for v in axis)
+            for _ in range(pieces)
+        )
+        lifted = compose_lifts(
+            *(su2_from_rotation_vector(step) for step in increments)
+        )
+        assert lifted[0][0].real == pytest.approx(-1.0, abs=2e-13)
+        assert lifted[1][1].real == pytest.approx(-1.0, abs=2e-13)
+        assert abs(lifted[0][1]) < 2e-13
+        assert abs(lifted[1][0]) < 2e-13
+
