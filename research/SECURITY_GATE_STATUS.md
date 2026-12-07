@@ -35,7 +35,7 @@ The full candidate-by-candidate analysis is [STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 
 ## 2B. Hybrid spinor path-class result
 
-The hybrid path family admits a closed point-contact 2pi spin loop with identity SE(3) endpoint and fundamental spinor lift -I. Composing it with a local grazing excursion produces identical SE(3) endpoints with opposite spinor signs. The sign is erased by the existing adjoint matrix conjugation and is an elementary Z2 path class, not a cryptographic hardness basis. This does not change Stage 1's NO-GO or unblock Stage 2. See [HYBRID_SPINOR_PATH_CLASS_AUDIT.md](HYBRID_SPINOR_PATH_CLASS_AUDIT.md).
+The hybrid path family admits a closed point-contact 2pi spin loop with identity SE(3) endpoint and fundamental spinor lift -I. Composing it with a local grazing excursion produces identical SE(3) endpoints with opposite spinor signs. The direct SU(2) lift API can retain the sign, but adjoint matrix conjugation erases it; it is an elementary Z2 path class, not a cryptographic hardness basis. This does not change Stage 1's NO-GO or unblock Stage 2. See [HYBRID_SPINOR_PATH_CLASS_AUDIT.md](HYBRID_SPINOR_PATH_CLASS_AUDIT.md).
 
 ## 2A. Later positive mechanics result
 
