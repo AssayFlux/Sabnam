@@ -7,7 +7,8 @@ All notable SABNAM software and research-documentation changes are recorded here
 - Added a rigorous alternating-series remainder guard and finite integer-tuple equality/preimage tests. This closes the symbolic-equality specification gap for the bounded approximate map; quantization-collision analysis and cryptographic hardness remain open.
 - Added a reproducible one-coordinate equivalent-path attack: four length-two words collapse to two endpoint tuples. This rejects the single-axis restriction as a hard-problem candidate.
 - Defined canonical endpoint bytes as exactly 168 bytes (seven signed 192-bit big-endian integers), added strict decoding, round-trip and overflow rejection tests, and verified 233 tests across Python 3.10–3.13.
-- Added a deterministic mixed-axis collision-census benchmark for a six-control alphabet and word lengths 1–3, wired into the Python 3.12 CI job. The measured distinct endpoint counts were 6, 22 and 46 for 6, 36 and 216 words respectively; no additional fixed-point merges over formal symbolic keys were observed.
+- Added a deterministic mixed-axis collision-census benchmark for a six-control alphabet and word lengths 1–3, wired into the Python 3.12 CI job.
+- Added an exact normal-form rewrite that removes redundant intermediate waypoints on consecutive same-axis edges, with a symbolic endpoint-equivalence regression test. The measured distinct endpoint counts were 6, 22 and 46 for 6, 36 and 216 words respectively; no additional fixed-point merges over formal symbolic keys were observed.
 
 
 - Derived exact coordinate-edge integrals for the local point-contact translational one-form and added a finite symbolic path endpoint model.
