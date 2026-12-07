@@ -212,3 +212,16 @@ The active, consolidated equations and proofs are in `research/SABNAM_COMPLETE_M
 ## 8. Scope note
 
 Physical specimen validation, specimen-specific traction calibration, measured trajectories and experimental replication are explicitly out of scope. The phrase “full 3D physical dynamics still required” in older historical notes refers to a possible mathematical model extension, not a request for specimen experiments; the current project does not claim a general 3D rigid contact solver.
+
+## 9. Finite symbolic rolling-path model — 2026-12-07
+
+| Mathematical item | Software | Tests | Status |
+|---|---|---|---|
+| Point-contact translational one-form on the local chart | `src/sabnam/rolling_holonomy.py` | `tests/test_crypto_research.py` | Implemented; local curvature and rectangle formula tested |
+| Exact a-coordinate edge integral with named arctangent terms | `src/sabnam/rolling_path_words.py` | `tests/test_rolling_path_words.py` | Implemented; independently checked against midpoint quadrature |
+| Exact b- and c-coordinate edge integrals | `src/sabnam/rolling_path_words.py` | `tests/test_rolling_path_words.py` | Implemented; independently checked against midpoint quadrature |
+| Rational SU(2) endpoint for Rz(c)Ry(b)Rx(a) | `src/sabnam/rolling_path_words.py` | `tests/test_rolling_path_words.py` | Implemented; exact unit norm tested |
+| Unit-radius contact-plane height | `src/sabnam/rolling_path_words.py` | `tests/test_rolling_path_words.py` | Implemented on the certified local chart |
+| Formal endpoint serialization and bounded preimage enumeration | `src/sabnam/rolling_path_words.py` | `tests/test_rolling_path_words.py` | Implemented; syntax-key equality only, semantic arctangent equality unresolved |
+
+The code commit `4e2dbce3ff079224500075c70a64ecacac9f25e9` passed GitHub Actions run [47734672871](https://github.com/AssayFlux/Sabnam/actions/runs/47734672871) on Python 3.10–3.13; Python 3.12 collected and passed 226 tests. This evidence verifies selected implementation behaviour, not global contact-mode completeness or cryptographic security.
