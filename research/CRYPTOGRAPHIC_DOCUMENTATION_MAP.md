@@ -8,7 +8,8 @@
 
 | 0 | [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) | Controlling statement of assumptions, known weaknesses and prohibited security claims |
 | 0.25 | [Stage 2 global contact and admissible path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) | Passed prescribed-control kinematic path model, support-mode transitions, covariance and test evidence |
-| 0.5 | [Independent rolling-connection verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md) | Completed local support-branch, coefficient, gauge, curvature, holonomy and coordinate-edge derivation |\n| 0.75 | [Rolling-connection equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) | Scope, verification record and remaining external-review boundary |
+| 0.5 | [Independent rolling-connection verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md) | Completed local support-branch, coefficient, gauge, curvature, holonomy and coordinate-edge derivation |
+| 0.75 | [Rolling-connection equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) | Scope, verification record and remaining external-review boundary |
 
 | Order | Document | Purpose |
 |---:|---|---|
