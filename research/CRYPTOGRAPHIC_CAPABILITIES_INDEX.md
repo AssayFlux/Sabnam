@@ -72,6 +72,10 @@ The local curvature identities `F_ab = F_bc = 0` imply that a b-coordinate edge 
 
 The local connection admits the exact decomposition `A = d(Phi) + (sin(c), -cos(c)) da`, with `Phi` given in [STEP_5_GAUGE_REDUCTION.md](STEP_5_GAUGE_REDUCTION.md). The implementation `rolling_path_gauge_signature` groups the exact net angular change in `a` by the current `c`-level. This factors the path integral through a compact weighted signature and motivates an algebraic reconstruction attack. Exact-head CI run [47754575003](https://github.com/AssayFlux/Sabnam/actions/runs/47754575003) passed across all four supported Python versions; Python 3.12 reported 240 tests passed. No security claim is made.
 
+## Step 6 gauge-signature preimage reconstruction
+
+A restricted reconstruction solver is implemented in `src/sabnam/rolling_path_reconstruction.py`. It decodes the final Euler state, solves the three rational gauge equations for the net a-angle counts at c-levels `{-t,0,+t}`, then uses bounded DP to construct a same-length witness and verifies the exact 168-byte endpoint. Preconditions and the intended security interpretation are documented in [STEP_6_GAUGE_SIGNATURE_RECONSTRUCTION.md](STEP_6_GAUGE_SIGNATURE_RECONSTRUCTION.md). Exact-head validation is pending.
+
 ## Decision
 
 **Current result: no-go for a cryptographic primitive; continue mathematical redesign and falsification research only.** Current evidence does not demonstrate one-wayness, average-case hardness, a cryptographic primitive, or post-quantum security.
