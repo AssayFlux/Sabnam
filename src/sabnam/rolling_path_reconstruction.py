@@ -188,7 +188,7 @@ def _reconstruct_word_from_counts(
     target_counts: tuple[int, ...],
     *,
     max_states: int,
-) -> tuple[Control, ...]:
+) -> tuple[tuple[Control, ...], list[int]]:
     step_values = sorted({
         start[0],
         *(parameter for axis, parameter in alphabet if axis == 0),
