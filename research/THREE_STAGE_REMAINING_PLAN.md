@@ -150,6 +150,10 @@ The current stage gates remain unchanged:
 The exact horizontal translation integrand has now been derived as a weighted development integral over the tie curve. The next mathematical task is to evaluate that integral in closed form if possible, establish its dependence on the starting point and radius, and determine whether any resulting observable survives a properly defined global/hybrid endpoint reduction. No arbitrary coupling, hidden key, or security parameter may be added.
 
 
+## 7B. Hybrid spinor path-class endpoint collision (2026-12-07)
+
+A closed point-contact 2pi spin loop returns exactly to the same SE(3) pose but lifts to -I in SU(2). Combining this loop with a local grazing excursion from the segment tie set gives two admissible hybrid paths with identical complete pose endpoints and opposite fundamental spinor signs. This establishes a Z2 path-class observable beyond SE(3), but the existing adjoint matrix-conjugation state erases the sign and the bit is topological/easily generated, not a hardness basis. See [HYBRID_SPINOR_PATH_CLASS_AUDIT.md](HYBRID_SPINOR_PATH_CLASS_AUDIT.md). This is not a Stage 1 candidate promotion.
+
 ## 7A. Exact point/segment switching geometry (2026-12-07)
 
 A further audit derives the exact tie-set identity \(\nabla_q\Delta=-d\) and directional derivative \(\dot\Delta=w\cdot(q\times d)\). A segment-compatible twist has zero first-order discriminator velocity. This excludes transversal switching under a globally C1 pose, while allowing local grazing switches with continuous angular velocity and a second-order departure; piecewise-C1 transversal switches require a velocity corner. Pose transition remains the identity. See [HYBRID_POINT_SEGMENT_SWITCHING_AUDIT.md](HYBRID_POINT_SEGMENT_SWITCHING_AUDIT.md) and the Stage 2 model §4.1. This remains mechanics-only; no cryptographic candidate is promoted.
