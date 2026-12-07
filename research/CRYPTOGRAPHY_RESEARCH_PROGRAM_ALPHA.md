@@ -108,9 +108,9 @@ The exact mathematical core is src/sabnam/crypto_research.py. The classical atta
 |---|---|---|
 | R0 — Mathematical inventory | Existing objects and conventions mapped | Initial map recorded |
 | R1 — Exact finite encoding | Canonical finite alphabet and exact group operation | Prototype added |
-| R2 — Correctness | Unit norm, closure, inverse, composition, deterministic encoding tests | Full Alpha CI passed on Python 3.10–3.13, including the new attack and holonomy tests |
-| R3 — Structural attack | Subgroup, order, normal-form, collision analysis | Bounded-order and collision diagnostics implemented and tested; subgroup classification pending |
-| R4 — Classical attack | Exhaustive, meet-in-the-middle, algebraic and optimization baselines | Exact exhaustive and meet-in-the-middle baselines implemented and tested; scaling study pending |
+| R2 — Correctness | Unit norm, closure, inverse, composition, deterministic encoding tests | Full Alpha CI passed on Python 3.10–3.13, including quaternion, rational-holonomy, and attack tests |
+| R3 — Structural attack | Subgroup, order, normal-form, collision analysis | Three illustrative generators proved infinite-order; no positive-word collisions through length 8; full subgroup/normal-form analysis pending |
+| R4 — Classical attack | Exhaustive, meet-in-the-middle, algebraic and optimization baselines | Exact exhaustive/MITM and two-generator translation inversion attacks implemented and tested; scaling study pending |
 | R5 — Quantum analysis | Quantum search and applicable hidden-structure algorithms | Not started |
 | R6 — Primitive design | Select primitive and formal security game after R0–R5 | Blocked |
 | R7 — Independent review | External cryptanalysis and implementation review | Not started |
@@ -125,10 +125,10 @@ For real-world protection, use established, correctly implemented and protocol-r
 
 ## 7. Next technical sequence
 
-1. Derive finite admissible rolling path blocks from the full no-slip/contact model, not arbitrary SU(2) increments.
-2. Include exact rational or explicitly fixed-point encodings and document all leakage.
-3. Attack the closed-loop translation-only case as a negative control; its additive structure should be easy to expose.
-4. Study mixed open-path and contact-mode blocks as transformations of the full pose, and classify the generated subgroup.
+1. Finish subgroup and relation analysis for the illustrative rational-quaternion alphabet; no collisions through length 8 is not a hardness result.
+2. Extend the mechanics-derived finite encoding beyond closed loops, while keeping contact-mode constraints exact.
+3. Determine whether a justified non-abelian internal coupling exists; do not invent an SU(2) connection to obtain noncommutativity.
+4. Specify all finite encodings, precision rules, and leakage before treating the result as a computational problem.
 5. Compare exhaustive, meet-in-the-middle, algebraic and optimization attacks over increasing parameters.
 6. Only if a meaningful hard average-case problem survives, specify a security parameter and quantum adversary model. Do not design encryption before then.
 
@@ -142,6 +142,8 @@ For real-world protection, use established, correctly implemented and protocol-r
 - Attack specification: research/CRYPTOGRAPHY_ATTACK_BASELINES_ALPHA.md
 - Mechanics-derived holonomy: research/MECHANICS_DERIVED_ROLLING_CONNECTION_ALPHA.md
 - Holonomy implementation: src/sabnam/rolling_holonomy.py
+- Rational quaternion experiment: research/QUATERNION_WORD_EXPERIMENT_ALPHA.md
+- Reproducible word benchmark: benchmarks/crypto_word_experiment.py
 - Tests: tests/test_crypto_research.py
 
 **Current conclusion:** Alpha now has (i) an exact rational quaternion word testbed with classical attack baselines and (ii) a mechanics-derived local rolling holonomy with an exact rational closed-loop encoding. The latter proves path dependence but its closed-loop-only encoding is abelian and structurally weak. No cryptographic security or post-quantum property has been established.
