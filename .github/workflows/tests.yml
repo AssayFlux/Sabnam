@@ -61,6 +61,12 @@ jobs:
       - name: Run generic DP preimage attack on wider alphabets
         if: matrix.python-version == '3.12'
         run: python benchmarks/rolling_path_generic_preimage_attack.py | tee benchmark-results/rolling-path-generic-preimage-attack.json
+      - name: Run hybrid segment-stratum full-pose orbit
+        if: matrix.python-version == '3.12'
+        run: python benchmarks/hybrid_segment_orbit_holonomy.py
+      - name: Run hybrid segment-stratum SU(2) spinor lift
+        if: matrix.python-version == '3.12'
+        run: python benchmarks/hybrid_segment_spinor_holonomy.py
       - name: Generate manuscript SVG figures
         if: matrix.python-version == '3.12'
         run: python paper/figures/generate_figures.py --benchmark-json benchmark-results/results.json --output-dir benchmark-results/figures
