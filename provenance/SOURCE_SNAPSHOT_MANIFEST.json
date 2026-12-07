@@ -339,6 +339,18 @@
         "original_alpha_blob_sha": "e0aaa0388cebb89b5df86f18339ceaa8185e2734",
         "archived_at": "provenance/source-alpha/.github/workflows/tests.yml",
         "note": "Active push trigger additionally includes this research branch."
+      },
+      {
+        "path": "research/CRYPTOGRAPHY_RESEARCH_PROGRAM_ALPHA.md",
+        "original_alpha_blob_sha": "e9c8a1a80437fbeec789e5f588f94612226d720a",
+        "archived_at": "provenance/source-alpha/research/CRYPTOGRAPHY_RESEARCH_PROGRAM_ALPHA.md",
+        "note": "Archived verbatim; active gate table updated to reflect the bounded fixed-point endpoint and current attack evidence."
+      },
+      {
+        "path": "research/SECURITY_FOUNDATIONS_AND_MATHEMATICAL_GATES.md",
+        "original_alpha_blob_sha": "876608a70f03ad655cf51e4a301f642d71fe88b2",
+        "archived_at": "provenance/source-alpha/research/SECURITY_FOUNDATIONS_AND_MATHEMATICAL_GATES.md",
+        "note": "Archived verbatim; stale statement that the finite-encoding gate was not met is corrected for the separate bounded fixed-point map."
       }
     ],
     "publication_identical_files_archived_with_alpha_source": [

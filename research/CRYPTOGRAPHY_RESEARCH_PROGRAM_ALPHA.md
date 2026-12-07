@@ -122,10 +122,10 @@ The exact mathematical core is src/sabnam/crypto_research.py. The classical atta
 | Gate | Required evidence | Status |
 |---|---|---|
 | R0 — Mathematical inventory | Existing objects and conventions mapped | Initial map recorded |
-| R1 — Exact finite encoding | Canonical finite domain, endpoint equality and deterministic bit-level encoding | Partial: finite symbolic path prototype added, but semantic arctangent equality is unresolved |
+| R1 — Exact finite encoding | Canonical finite domain, endpoint equality and deterministic bit-level encoding | Bounded finite endpoint map specified: at most 64 controls, bounded rational half-angle tokens, fixed 12-term rational arctangent approximation, seven 128-fractional-bit integers and 168-byte encoding; equality is exact integer-tuple equality. The separate symbolic real-expression form remains noncanonical; hardness is unestablished |
 | R2 — Correctness | Unit norm, closure, inverse, composition, deterministic encoding tests | Full Alpha CI passed on Python 3.10–3.13 after the finite rolling-path tests were added; all four matrix jobs passed |
 | R3 — Structural attack | Subgroup, order, normal-form, collision analysis | Three illustrative generators proved infinite-order; no positive-word collisions through length 8; full subgroup/normal-form analysis pending |
-| R4 — Classical attack | Exhaustive, meet-in-the-middle, algebraic and optimization baselines | Exact exhaustive/MITM, two-generator translation inversion and finite symbolic path-preimage baselines implemented; local path edge tests passed on Python 3.10–3.13; larger scaling and semantic-equality attacks pending |
+| R4 — Classical attack | Exhaustive, meet-in-the-middle, algebraic and optimization baselines | Small-instance exhaustive endpoint census, one-axis equivalent-path collision, exact adjacent-axis reduction and two-generator translation inversion are implemented; six-control mixed-axis census measured at lengths 1–3. Larger scaling, optimized path reconstruction and broader normal-form attacks remain pending |
 | R5 — Quantum analysis | Quantum search and applicable hidden-structure algorithms | Not started |
 | R6 — Primitive design | Select primitive and formal security game after R0–R5 | Blocked |
 | R7 — Independent review | External cryptanalysis and implementation review | Not started |
@@ -144,7 +144,7 @@ For real-world protection, use established, correctly implemented and protocol-r
 2. Extend the initial six-control collision census to larger alphabets and word lengths; quantify endpoint multiplicities and reconstruction complexity.
 3. Extend the exact adjacent same-axis path reduction to a broader normal-form analysis, then expand the local coordinate-edge family only through justified contact modes.
 4. Determine whether a justified non-abelian internal coupling exists; do not invent an SU(2) connection to obtain noncommutativity.
-5. Specify all finite encodings, precision rules, and leakage before treating the result as a computational problem.
+5. Independently reproduce the fixed-point arithmetic, approximation/error bounds and decoder behaviour; specify all public leakage and test alternate parameters before treating the map as a candidate computational problem.
 6. Compare exhaustive, meet-in-the-middle, algebraic and optimization attacks over increasing parameters.
 7. Only if a meaningful hard average-case problem survives, specify a security parameter and quantum adversary model. Do not design encryption before then.
 
