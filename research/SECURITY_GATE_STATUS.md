@@ -9,7 +9,7 @@
 
 Stage 2 code/test commit `453064dced0ba9d3a6d7d100525d6669e6a056f1` passed the complete test suite and worked examples on Python 3.10, 3.11, 3.12 and 3.13 in GitHub Actions run [47765320681](https://github.com/AssayFlux/Sabnam/actions/runs/47765320681). The designated Python 3.12 research campaign, SVG generation, distribution build and distribution validation in that same run also completed successfully. The earlier README baseline run [47763721449](https://github.com/AssayFlux/Sabnam/actions/runs/47763721449) remains the evidence for the prior documentation snapshot. CI validates tested software workflows only; it does not establish mathematical correctness or cryptographic security.
 
-This is implementation and reproducibility evidence only. It does not pass G1–G6 and does not change the NO-GO decision.
+The independent local rolling-connection oracle and all 271 tests / worked examples also passed on Python 3.10–3.13 at code/test commit `afaca607a4d436ff7b3e00685ae392cbb13622f5`, workflow [47773865782](https://github.com/AssayFlux/Sabnam/actions/runs/47773865782). This is scoped equation-consistency and software evidence, not external peer review or a formal proof certificate. It does not pass G1–G6 and does not change the NO-GO decision.
 
 ## Controlling assumptions and verification records
 
