@@ -13,6 +13,7 @@ from sabnam.rolling_holonomy import (
     point_contact_curvature_ac,
     point_contact_rectangle_holonomy,
     point_contact_support_point,
+    rational_point_contact_rectangle_holonomy,
 )
 from sabnam.crypto_research import (
     IDENTITY,
@@ -151,3 +152,27 @@ def test_connection_coefficients_differentiate_to_declared_curvature():
     )
     expected = point_contact_curvature_ac(c0)
     assert all(abs(finite_difference[i] - expected[i]) < 1e-6 for i in range(2))
+
+
+
+def test_rational_mechanical_holonomy_has_exact_fraction_encoding():
+    epsilon = Fraction(1, 50)
+    t = Fraction(1, 100)
+    dx, dy = rational_point_contact_rectangle_holonomy(epsilon, t)
+    denominator = 1 + t * t
+    assert dx == -2 * epsilon * t / denominator
+    assert dy == -2 * epsilon * t * t / denominator
+    assert isinstance(dx, Fraction)
+    assert isinstance(dy, Fraction)
+
+
+def test_rational_closed_loop_translations_commute():
+    first = rational_point_contact_rectangle_holonomy(
+        Fraction(1, 50), Fraction(1, 100)
+    )
+    second = rational_point_contact_rectangle_holonomy(
+        Fraction(1, 60), Fraction(1, 120)
+    )
+    assert (first[0] + second[0], first[1] + second[1]) == (
+        second[0] + first[0], second[1] + first[1]
+    )
