@@ -84,6 +84,20 @@ A segment interval must remain on the tie stratum, \(\Delta(R(t);n)=0\). Its ang
 
 One-sided accelerations may differ at an isolated transition, but pose jumps and velocity resets are excluded. Any impact/reset belongs to a separately specified impact law.
 
+### 4.1 Exact local geometry of point/segment switching
+
+On the tie set, with \(A=\sqrt{x^2+y^2}\), \(B=\sqrt{y^2+z^2}\), and body segment direction \(d=b_2-b_1\), the support discriminator obeys
+\[
+\nabla_q\Delta=-d,\qquad d\cdot q=0,\qquad \|d\|=\sqrt3.
+\]
+For body angular velocity \(w=R^T\omega_s\), \(\dot q=-w\times q\), hence
+\[
+\dot\Delta=w\cdot(q\times d).
+\]
+A segment-compatible twist \(w=\kappa d\) therefore has \(\dot\Delta=0\). A transversal point-side limit with nonzero \(\dot\Delta\) cannot be matched to segment mode by a globally \(C^1\) pose path. A continuous-velocity (grazing) switch is locally possible: the common twist is \(\kappa d\), and a transverse derivative of \(w\) along \(q\times d\) controls the sign of the second-order departure. A piecewise-\(C^1\) transversal switch can instead have a one-sided velocity jump, while the pose remains continuous.
+
+The pose transition map remains the identity; the mode is recomputed from \(\operatorname{sign}\Delta\). This is local transition geometry, not a theorem of arbitrary switching reachability. Full derivation and regression coverage: [Hybrid point/segment switching audit](HYBRID_POINT_SEGMENT_SWITCHING_AUDIT.md), tests/test_hybrid_segment_stratum.py.
+
 ## 5. Existence, uniqueness and continuous dependence
 
 This is a prescribed-control kinematic model, not an autonomous force-driven system.
