@@ -100,7 +100,7 @@ The attacker's task is: given the public finite alphabet, start state, word leng
 - reconstruction success for randomly sampled words;
 - sensitivity to grid precision, alphabet design and word length.
 
-The current code supplies only bounded exhaustive enumeration for this fixed-point equality relation. No meet-in-the-middle or asymptotic security claim is implemented by this change.
+The current code supplies only bounded exhaustive enumeration for this fixed-point equality relation. No meet-in-the-middle or asymptotic security claim is implemented by this change. The fixed-width 168-byte encoder and its overflow test passed the Python 3.10–3.13 CI matrix at snapshot `8ffbb51ba6807ac7d26d0feb5cad6959a6e716ef` (run [47736871407](https://github.com/AssayFlux/Sabnam/actions/runs/47736871407); 232 tests passed on Python 3.12).
 
 ## 4.2 First exact structural collision: one-coordinate path family
 
