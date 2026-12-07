@@ -243,8 +243,9 @@ def test_point_mode_two_pi_spin_loop_has_identity_pose_and_negative_spinor_lift(
 
     assert displacement == pytest.approx((0.0, 0.0, 0.0), abs=2e-12)
     final_rotation = _rotation_about_axis(n, 2.0*math.pi)
-    assert final_rotation == pytest.approx(
-        ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)),
+    flattened_rotation = tuple(value for row in final_rotation for value in row)
+    assert flattened_rotation == pytest.approx(
+        (1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0),
         abs=2e-15,
     )
     # Fundamental SU(2) lift of a 2*pi rotation is -1, although SO(3) is identity.
