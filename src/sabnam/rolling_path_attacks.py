@@ -75,6 +75,11 @@ def state_aware_dp_endpoint_census(
                 previous = next_layer.get(key)
                 candidate = witness + ((axis, target),)
                 if previous is None:
+                    if len(next_layer) >= max_states_per_layer:
+                        raise RuntimeError(
+                            f"DP layer {depth + 1} exceeded state cap "
+                            f"{max_states_per_layer}; no extrapolation is justified"
+                        )
                     next_layer[key] = (count, candidate)
                 else:
                     next_layer[key] = (previous[0] + count, previous[1])
