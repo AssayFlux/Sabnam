@@ -64,7 +64,38 @@ The work is organized into connected but distinct mathematical layers:
 5. **Topology:** calculate a winding/degree descriptor only for a closed, continuous, nondegenerate planar contact-axis loop.
 6. **Evidence:** connect assumptions to proofs, implementation, tests, benchmarks, figures and the research manuscript.
 
-### 2.1 Oloid 3D visualizations
+### 2.1 Cryptographic research visualizations
+
+The figures below are the primary visual guide to the cryptography-oriented research programme. They distinguish the established mathematical model, the finite encoding experiment, observed attack evidence, and the additional proof obligations required before any security claim.
+
+**Figure 1 — Research architecture and security gates**
+
+![SABNAM cryptographic research architecture: mathematical core, SU(2) transport, finite encoding, cryptanalysis, formal security gates and independent review](docs/figures/cryptography/01_research_architecture.svg)
+
+**Figure 2 — Rolling holonomy and path dependence**
+
+![Two rolling paths with common endpoints illustrate local path dependence from nonzero connection curvature; the figure explicitly distinguishes this geometric effect from cryptographic hardness](docs/figures/cryptography/02_rolling_holonomy_path_dependence.svg)
+
+**Figure 3 — Finite endpoint collision census**
+
+![Finite endpoint census for word lengths one to three: 6, 22 and 46 distinct endpoints from 6, 36 and 216 words](docs/figures/cryptography/03_finite_endpoint_collision_census.svg)
+
+**Figure 4 — Animated transport-path research motif**
+
+![Animated schematic of a state moving around a closed transport loop between connected control nodes; conceptual visualization, not a cryptographic protocol](docs/figures/cryptography/cryptographic_research_loop.gif)
+
+| Cryptographic visual asset | Format | What it communicates | Evidence status |
+|---|---|---|---|
+| Research architecture and security gates | SVG | Research layers and the formal gates between mechanics and any future primitive | Research roadmap; no primitive established |
+| Rolling holonomy and path dependence | SVG | Distinct paths, common endpoints and the local curvature result | Mathematical result under the stated chart assumptions; not hardness |
+| Finite endpoint collision census | SVG | Exhaustive small-instance endpoint counts for the specified finite alphabet | Finite negative evidence only |
+| Transport-path research motif | GIF | Animated conceptual view of transport around a closed path | Illustrative animation; not a protocol or security demonstration |
+
+The SVGs are native vector diagrams embedded directly in this README. The GIF is a 12-frame looping schematic. All four assets are maintained in `docs/figures/cryptography/`; their source and interpretation notes are recorded in [`docs/figures/cryptography/README.md`](docs/figures/cryptography/README.md).
+
+**Scientific boundary.** These visuals explain the current research and its limitations. They do not depict a finished encryption scheme, key exchange, signature system, or post-quantum construction. In particular, nonzero curvature and path dependence do not imply one-wayness or computational hardness.
+
+### 2.2 Oloid 3D visualizations
 
 **Figure 1 — Oloid, isometric 3D rendering**
 
@@ -82,9 +113,9 @@ The work is organized into connected but distinct mathematical layers:
 
 **Scientific limitation.** The animation generator advances by finite rotations about the current contact segment and applies an iterative `_settle` correction to restore the two support heights. It has not yet been independently validated against the repository's authoritative rolling model. Treat the GIF as a visualization of the supplied numerical construction—not as proof of exact no-slip rolling or experimental motion. A validation report must quantify contact gaps, no-slip residuals, time-step sensitivity and parameter settings before the animation is used as mechanical evidence.
 
-The earlier support-face, segment-twist and compliant-refinement SVGs are retained under `paper/figures/generated/` as supplementary mathematical and numerical records. They are no longer the primary README visualizations.
+The earlier support-face, segment-twist and compliant-refinement SVGs remain preserved under `paper/figures/generated/` as supplementary mathematical and numerical records. The cryptography-specific figures above now lead the README visual presentation; the oloid renderings below remain geometry-specific supporting visuals.
 
-### 2.1.1 Oloid visualization assets and dimensioned figures
+### 2.2.1 Oloid visualization assets and dimensioned figures
 
 
 The Alpha visualization tools are retained here with source provenance. The static renderer received one narrowly scoped CLI correction in this branch: when `--turntable` is omitted, the default camera angle is now used instead of attempting to iterate over `None`. Alpha itself was not modified:
