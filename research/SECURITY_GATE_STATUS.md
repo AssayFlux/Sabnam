@@ -39,7 +39,7 @@ The hybrid path family admits a closed point-contact 2pi spin loop with identity
 
 ## 2C. Continuous SU(2) lift across hybrid switches
 
-The covering-space path-lifting theorem guarantees a unique continuous SU(2) lift for every continuous orientation path once its initial lift is fixed; point/segment switches do not create a sign reset. The existing adjoint-only output quotients by the centre {+I,-I}, hence factors through SO(3). This is a mathematical representation boundary, not a security mechanism. See [HYBRID_CONTINUOUS_SPINOR_LIFT_AUDIT.md](HYBRID_CONTINUOUS_SPINOR_LIFT_AUDIT.md). Stage gates remain unchanged.
+The covering-space path-lifting theorem guarantees a unique continuous SU(2) lift for every continuous orientation path once its initial lift is fixed; point/segment switches do not create a sign reset. The existing adjoint-only output quotients by the centre {+I,-I}, hence factors through SO(3). For unrestricted continuous paths in the contact-pose manifold, the complete pose endpoints plus the spinor sheet classify the two ordinary homotopy classes; finer no-slip-constrained homotopy remains open. This is a mathematical representation boundary, not a security mechanism. See [HYBRID_CONTINUOUS_SPINOR_LIFT_AUDIT.md](HYBRID_CONTINUOUS_SPINOR_LIFT_AUDIT.md). Stage gates remain unchanged.
 
 ## 2A. Later positive mechanics result
 
