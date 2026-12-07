@@ -203,3 +203,16 @@ Existing attack implementations and tests:
 - [Security gate status](SECURITY_GATE_STATUS.md)
 
 The determinant identity above was independently checked by exact symbolic algebra and is also directly verifiable by expanding the displayed rational \(3\\times3\) determinant. The conclusions are mathematical characterization plus bounded software evidence; no external cryptographer review or formal machine-checked proof certificate is claimed.
+
+
+## 10. Subsequent hybrid path-class result (outside the Stage 3 finite interface)
+
+The Stage 3 conclusions above remain scoped to the smooth point-contact chart and the declared finite endpoint interface. A separate later hybrid audit establishes that the fixed-plane contact-pose set is homeomorphic to \(SO(3)\times\mathbb R^2\), with
+\[
+\pi_1(\mathcal C_n)\cong\mathbb Z_2.
+\]
+Both topological loop classes have admissible hybrid no-slip representatives. In particular, a point-contact \(2\pi\) spin loop returns to the same \(SE(3)\) pose but changes the fundamental \(SU(2)\) lift by \(-I\). A local grazing excursion connects this loop to the segment tie stratum, producing equal pose endpoints with opposite spinor-lift signs.
+
+This is not a contradiction of the local gauge-reduction factorization: the latter does not include hybrid switching or the fundamental spinor sheet. The existing direct SU(2) lift API can retain the sign; the adjoint matrix-conjugation output erases it. If the lift is included in the public endpoint, the bit is explicitly visible; if omitted, the pose map is ambiguous. The bit is elementary and does not provide cryptographic hardness.
+
+Full derivation: [HYBRID_SPINOR_PATH_CLASS_AUDIT.md](HYBRID_SPINOR_PATH_CLASS_AUDIT.md). The finite point-contact Stage 3 NO-GO and its scope are unchanged.
