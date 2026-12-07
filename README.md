@@ -54,7 +54,8 @@ These documents are the current navigation and decision authorities for this bra
 | 3 | [Cryptographic research master plan](research/CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) | Ordered work, dependencies, exit criteria and execution log |
 | 4 | [Cryptographic documentation map](research/CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) | Where the mathematical derivations, implementation, attacks, tests, figures and provenance records live |
 | 5 | [Stage 2 global contact and admissible path model](research/STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) | Global support modes, point/segment transitions, no-slip path rules, covariance and Stage 2 verification evidence |
-| 6 | [Independent rolling-connection verification](research/INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md) | Independent support-branch, no-slip, gauge, curvature, holonomy and coordinate-edge derivation |\n| 7 | [Rolling-connection equation audit](research/ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) | Scope, sign conventions, completed local checks and remaining review boundary |
+| 6 | [Independent rolling-connection verification](research/INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md) | Independent support-branch, no-slip, gauge, curvature, holonomy and coordinate-edge derivation |
+| 7 | [Rolling-connection equation audit](research/ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) | Scope, sign conventions, completed local checks and remaining review boundary |
 | 8 | [Cryptographic capabilities index](research/CRYPTOGRAPHIC_CAPABILITIES_INDEX.md) | Claim-to-evidence index for the whole research programme |
 | 9 | [Branch guide](docs/CRYPTOGRAPHIC_CAPABILITIES_BRANCH_GUIDE.md) | Branch boundaries, source snapshots and working rules |
 | 10 | [Source-branch reconciliation](research/SOURCE_BRANCH_RECONCILIATION.md) | How source material was consolidated and where provenance is recorded |
