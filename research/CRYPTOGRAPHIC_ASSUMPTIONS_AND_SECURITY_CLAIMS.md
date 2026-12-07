@@ -7,6 +7,9 @@
 
 ## 1. Purpose and claim discipline
 
+**Revalidation note (2026-12-07):** The old finite endpoint's quaternion orientation field represented twice the declared Euler angle. It has been replaced by an exact rational SO(3) matrix. All previously reported finite attack counts and 88/88 reconstruction results are historical until rerun against the corrected endpoint; do not use them as current evidence yet.
+
+
 This document separates mathematical statements under explicit assumptions, finite computational definitions, measured software/attack observations, and security claims that have not been established. The word *cryptographic* describes this branch's research direction, not a demonstrated security property.
 
 No formula is modified or replaced here. The purpose is to document the present situation before any new test campaign or candidate design.
