@@ -147,4 +147,4 @@ The current stage gates remain unchanged:
 - Stage 2 remains blocked until a justified candidate, scalable family and defensible hardness basis exist.
 - Stage 3 remains on hold; no negative or positive Zenodo deposit is authorized.
 
-The next mathematical task is to derive the exact translational displacement over one full segment-stratum circuit, determine its dependence on the starting point and radius, and then evaluate whether any resulting observable survives a properly defined global/hybrid endpoint reduction. No arbitrary coupling, hidden key, or security parameter may be added.
+The exact horizontal translation integrand has now been derived as a weighted development integral over the tie curve. The next mathematical task is to evaluate that integral in closed form if possible, establish its dependence on the starting point and radius, and determine whether any resulting observable survives a properly defined global/hybrid endpoint reduction. No arbitrary coupling, hidden key, or security parameter may be added.
