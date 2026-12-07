@@ -9,7 +9,7 @@
 
 ## 1. Scope and decision standard
 
-Stage 5 asks whether the current finite endpoint survives adversarial analysis. Stage 4 already found that the current 168-byte, at-most-64-edge interface is not an asymptotic cryptographic family and that no mechanics-justified growing-dimension family has been specified.
+Stage 5 asks whether the current finite endpoint survives adversarial analysis. Stage 4 already found that the current 288-byte, at-most-64-edge interface is not an asymptotic cryptographic family and that no mechanics-justified growing-dimension family has been specified.
 
 Accordingly, this stage evaluates the existing finite map and the explicitly documented fixed-alphabet extensions. It does **not** invent a new candidate, silently change the public information model, or infer security from a large alphabet or a large dynamic-programming state count.
 
@@ -53,7 +53,7 @@ At length four the maximum observed endpoint multiplicity is 56. The census also
 
 For the restricted three-\(c\)-level family \(\{-t,0,+t\}\), the endpoint equations yield a rational \(3\times3\) linear system for the net \(a\)-increments accumulated at each \(c\)-level. Its determinant is nonzero for the tested nonzero (t). The attack recovers those level sums, decodes the final Euler state, and then constructs a same-length witness using a bounded layered DP.
 
-The implementation propagates the finite endpoint's fixed-point rounding uncertainty through the rational inverse and rejects ambiguous integer-count recovery. A candidate is accepted only after re-evaluation by the actual finite endpoint function and equality of all seven serialized integer fields.
+The implementation propagates the finite endpoint's fixed-point rounding uncertainty through the rational inverse and rejects ambiguous integer-count recovery. A candidate is accepted only after re-evaluation by the actual finite endpoint function and equality of all twelve serialized integer fields.
 
 Measured reconstruction evidence:
 - all 74 distinct targets at lengths one through three were reconstructed in the restricted regression campaign;
