@@ -125,6 +125,15 @@ A targeted literature audit has identified prior work on oloid geometry and roll
 See the literature audit, worked examples and repository audit for the current evidence and limitations.
 
 
+
+## Finite rolling-path research update — 7 December 2026
+
+The no-slip equations now yield a local translational one-form on a smooth point-contact chart, with nonzero curvature in the (a,c) directions. Alpha implements exact symbolic coordinate-edge integrals and finite path endpoint records containing orientation, horizontal translation and contact height.
+
+This advances the mechanics-to-computation bridge, but it does not create a cryptographic primitive. The arctangent endpoint representation is deterministic syntax, not a proved canonical representation of real values; semantic equality remains open. Segment-contact transitions and a justified coupling to the internal matrix state are also open.
+
+The active programme is [FINITE_ROLLING_PATH_ENCODING_ALPHA.md](research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md). The north-star requirement remains unchanged: prove what follows, attack what is proposed, and make no novelty or security claim without evidence.
+
 ## Contact-kinematic closure — Alpha branch
 
 The current reference model now classifies the active oloid support face as a point or segment for a nonzero plane normal. Segment no-slip is possible exactly when the spatial angular velocity is parallel to the segment; the translation velocity is then fixed by either endpoint. This is a proved kinematic compatibility statement for the chosen convex-hull model, not a new theory.
@@ -155,4 +164,4 @@ The current Alpha implementation now reproduces the published Kuleshov contact-p
 
 This does not yet constitute a full hybrid force-driven rolling theory. The ENOC 2011 generalized-speed Figure 3 is a qualitative prior-art target, but the source lacks machine-readable trajectories and complete mass/inertia/initial-condition metadata; the current integrator also lacks a derived contact-mode continuation. No quantitative full-cycle match or physical experiment is claimed.
 
-The next work is explicitly evidence-gated in research/VALIDATION_AND_MILESTONE_GATES.md. Physical measurements must follow research/EXPERIMENTAL_VALIDATION_PROTOCOL.md. The north-star question of a genuinely new internal coupling remains open, and cryptographic work remains conditional and unstarted.
+The next work is explicitly evidence-gated in research/VALIDATION_AND_MILESTONE_GATES.md. Physical measurements must follow research/EXPERIMENTAL_VALIDATION_PROTOCOL.md. The north-star question of a genuinely new internal coupling remains open, and cryptographic work remains exploratory, with no primitive or security claim established.
