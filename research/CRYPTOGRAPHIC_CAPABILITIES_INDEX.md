@@ -76,6 +76,10 @@ The local connection admits the exact decomposition `A = d(Phi) + (sin(c), -cos(
 
 A restricted reconstruction solver is implemented in `src/sabnam/rolling_path_reconstruction.py`. It decodes the final Euler state, solves the three rational gauge equations for the net a-angle counts at c-levels `{-t,0,+t}`, then uses bounded DP to construct a same-length witness and verifies the exact 168-byte endpoint. Preconditions and the intended security interpretation are documented in [STEP_6_GAUGE_SIGNATURE_RECONSTRUCTION.md](STEP_6_GAUGE_SIGNATURE_RECONSTRUCTION.md). Exact-head CI run [47755354986](https://github.com/AssayFlux/Sabnam/actions/runs/47755354986) passed across all four Python versions; Python 3.12 reported 241 tests passed. The solver reconstructed same-length preimages for all 74 distinct endpoints at lengths 1–3, with exact finite-endpoint verification.
 
+## Step 7 longer-path reconstruction scaling
+
+The reconstruction scaling driver `benchmarks/rolling_path_preimage_reconstruction.py` checks all distinct length-four endpoints and deterministic samples at lengths five through eight. It records same-length witness reconstruction, DP layer sizes and exact finite-endpoint verification, with a 500,000-state cap. The protocol and interpretation are documented in [STEP_7_RECONSTRUCTION_SCALING.md](STEP_7_RECONSTRUCTION_SCALING.md). Exact-head results are pending.
+
 ## Decision
 
 **Current result: no-go for a cryptographic primitive; continue mathematical redesign and falsification research only.** Current evidence does not demonstrate one-wayness, average-case hardness, a cryptographic primitive, or post-quantum security.
