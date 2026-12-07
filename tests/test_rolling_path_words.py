@@ -1,4 +1,5 @@
 from fractions import Fraction
+from itertools import product
 from math import atan
 import pytest
 
@@ -11,6 +12,7 @@ from sabnam.rolling_path_words import (
     finite_path_endpoint,
     finite_coordinate_path_preimages,
     reduce_consecutive_same_axis_controls,
+    reduce_flat_b_coordinate_controls,
     EulerState,
     coordinate_edge_displacement,
     coordinate_path_preimages,
@@ -252,3 +254,43 @@ def test_state_aware_dp_respects_layer_state_cap():
         state_aware_dp_endpoint_census(
             (zero, zero, zero), alphabet, 3, max_states_per_layer=1
         )
+
+
+def test_flat_b_direction_reduction_preserves_exact_symbolic_endpoint():
+    start = (
+        Fraction(1, 5000),
+        Fraction(-1, 7000),
+        Fraction(1, 9000),
+    )
+    t = Fraction(1, 5000)
+    alphabet = (
+        (0, t), (0, -t),
+        (1, t), (1, -t),
+        (2, t), (2, -t),
+    )
+    # Exhaust all four-edge words: b edges commute across a/c edges because
+    # F_ab = F_bc = 0 on this chart; the a/c order is deliberately preserved.
+    for word in product(alphabet, repeat=4):
+        reduced = reduce_flat_b_coordinate_controls(start, word)
+        assert path_endpoint(start, word).formal_key() == path_endpoint(
+            start, reduced
+        ).formal_key()
+
+
+def test_flat_b_direction_reduction_handles_multiple_rational_targets():
+    start = (
+        Fraction(-1, 8000),
+        Fraction(1, 9000),
+        Fraction(-1, 10000),
+    )
+    steps = (Fraction(1, 5000), Fraction(-1, 7000))
+    alphabet = tuple(
+        (axis, step)
+        for axis in (0, 1, 2)
+        for step in steps
+    )
+    for word in product(alphabet, repeat=3):
+        reduced = reduce_flat_b_coordinate_controls(start, word)
+        assert path_endpoint(start, word).formal_key() == path_endpoint(
+            start, reduced
+        ).formal_key()
