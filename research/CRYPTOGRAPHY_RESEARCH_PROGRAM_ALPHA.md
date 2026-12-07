@@ -79,7 +79,7 @@ For a small closed orientation rectangle in the (a,c)-plane with b=0, the exact 
 \[
 \Delta p_\parallel=(-\epsilon\sin\delta,-\epsilon(1-\cos\delta)).
 \]
-The orientation returns to its initial value, but the rolling centre does not. The derivation and local chart assumptions are recorded in research/MECHANICS_DERIVED_ROLLING_CONNECTION_ALPHA.md; the reference implementation is src/sabnam/rolling_holonomy.py.
+The orientation returns to its initial value, but the rolling centre does not. The derivation and local chart assumptions are recorded in research/MECHANICS_DERIVED_ROLLING_CONNECTION_ALPHA.md; the reference implementation is src/sabnam/rolling_holonomy.py. The a=0 subchart is flat in (b,c): its one-form has an explicit endpoint potential, so paths confined there reveal no additional history. The two-generator closed-loop translation-only restriction is also broken by an exact count-recovery attack in src/sabnam/crypto_attacks.py.
 
 This is a genuine mechanics-derived holonomy result, but it is not yet a cryptographic problem. In particular, loops that all return to the same orientation produce pure translations; these translations commute and add. A construction using only such closed-loop blocks is an obvious weak candidate and must be treated as a negative-control attack target, not presented as a cipher.
 
