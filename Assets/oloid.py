@@ -331,7 +331,8 @@ def main(argv=None):
                           perspective=a.perspective, background=a.bg, resolution=a.res)
 
     stem = a.out[:-4] if a.out.lower().endswith(".svg") else a.out
-    angles = [a.azim + 180.0 * i / a.turntable for i in range(a.turntable)]   # oloid repeats every 180 deg if a.turntable else [a.azim]
+    angles = ([a.azim + 180.0 * i / a.turntable for i in range(a.turntable)]
+              if a.turntable else [a.azim])
     for i, az in enumerate(angles):
         sc = build(az)
         name = stem + (f"_{i:02d}" if a.turntable else "")
