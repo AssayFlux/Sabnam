@@ -95,9 +95,10 @@ def test_closed_form_translation_magnitude_and_reference_vector():
         magnitude*math.sin(alpha0-beta0),
         0.0,
     )
+    exact_reference = (40*math.pi/27, -8*math.pi*math.sqrt(2)/27, 0.0)
+    assert vector == pytest.approx(exact_reference, abs=2e-14)
     assert vector == pytest.approx(
-        (4.654211338651545, -1.316409759454331, 0.0),
-        abs=2e-14,
+        (4.654211338651545, -1.316409759454331, 0.0), abs=2e-14
     )
 
 
