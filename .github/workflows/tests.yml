@@ -52,6 +52,9 @@ jobs:
       - name: Run state-aware rolling-path reconstruction attack
         if: matrix.python-version == '3.12'
         run: python benchmarks/rolling_path_state_dp_attack.py
+      - name: Run bounded state-aware DP scaling study
+        if: matrix.python-version == '3.12'
+        run: python benchmarks/rolling_path_dp_scaling.py > benchmark-results/rolling-path-dp-scaling.json
       - name: Generate manuscript SVG figures
         if: matrix.python-version == '3.12'
         run: python paper/figures/generate_figures.py --benchmark-json benchmark-results/results.json --output-dir benchmark-results/figures
