@@ -84,6 +84,10 @@ The reconstruction scaling driver `benchmarks/rolling_path_preimage_reconstructi
 
 `recover_equivalent_preimage_state_dp` is a generic same-length preimage search for a fixed finite rational alphabet, using the exact state-aware DP. A polynomial state bound in path length is derived for any fixed alphabet; the degree grows with the number of independent arctangent parameters. The 12- and 18-control CI benchmark is `benchmarks/rolling_path_generic_preimage_attack.py`. Method and scope: [STEP_8_GENERIC_DP_PREIMAGE_ATTACK.md](STEP_8_GENERIC_DP_PREIMAGE_ATTACK.md). Exact-head CI run [47756517370](https://github.com/AssayFlux/Sabnam/actions/runs/47756517370) passed across all four Python versions; Python 3.12 reported 242 tests passed. The generic DP attack recovered and exactly verified a target preimage for both the 12-control length-five and 18-control length-four experiments.
 
+## Security gate ledger
+
+The current candidate's gate-by-gate status, measured attack evidence, publication decision and required redesign conditions are consolidated in [SECURITY_GATE_STATUS.md](SECURITY_GATE_STATUS.md). The present fixed-alphabet constructions are no-go candidates; the branch remains research-only.
+
 ## Decision
 
 **Current result: no-go for a cryptographic primitive; continue mathematical redesign and falsification research only.** Current evidence does not demonstrate one-wayness, average-case hardness, a cryptographic primitive, or post-quantum security.
