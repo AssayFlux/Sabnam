@@ -4,7 +4,7 @@
 >
 > This branch is an independently organized research snapshot. It does not modify or merge Alpha or the canonical Mathematics Foundation publication branch.
 >
-> **Branch:** Publication/Cryptographic-Capabilities/v0.1.1 · **Repository:** AssayFlux/Sabnam · **Stage 2 model/test commit:** `453064dced0ba9d3a6d7d100525d6669e6a056f1` · **Stage 2 tests + worked examples:** [passed on Python 3.10–3.13](https://github.com/AssayFlux/Sabnam/actions/runs/47765320681) · **Research decision:** NO-GO for a cryptographic primitive.
+> **Branch:** Publication/Cryptographic-Capabilities/v0.1.1 · **Repository:** AssayFlux/Sabnam · **Stages 1–3:** scoped mathematical audits complete · **Cryptographic decision:** NO-GO for a primitive.
 
 <div align="center">
 
@@ -33,7 +33,7 @@ A mathematical and computational research framework for oloid geometry, rigid-bo
 | Oloid geometry and rigid-body kinematics | Mathematical definitions, derivations and implementations exist |
 | Smooth point-contact rolling connection | Local chart model and path-dependent holonomy are documented |
 | Global point/segment kinematic path model | **Stage 2 passed:** support modes, tie transitions, continuity, conditional well-posedness and frame covariance specified and regression-tested; force-driven Coulomb dynamics remain out of scope |
-| Gauge reduction | A local reduction is documented and underlies known reconstruction attacks |
+| Gauge reduction / Stage 3 information audit | **Stage 3 passed within the local chart and finite endpoint scope:** exact endpoint equivalence, rank bound and public leakage are characterized |
 | SU(2) matrix transport | Conjugation is reversible when the propagator is known |
 | Tested finite rolling-path candidates | Equivalent-preimage reconstruction attacks succeed on reported instances |
 | Parameterized hard problem | Not established |
@@ -58,6 +58,7 @@ These documents are the current navigation and decision authorities for this bra
 | 7 | [Rolling-connection equation audit](research/ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) | Scope, sign conventions, completed local checks and remaining review boundary |
 | 8 | [Cryptographic capabilities index](research/CRYPTOGRAPHIC_CAPABILITIES_INDEX.md) | Claim-to-evidence index for the whole research programme |
 | 9 | [Branch guide](docs/CRYPTOGRAPHIC_CAPABILITIES_BRANCH_GUIDE.md) | Branch boundaries, source snapshots and working rules |
+| 11 | [Stage 3 information surviving gauge reduction](research/STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md) | Exact information map, endpoint equivalence, linear rank and public leakage |
 | 10 | [Source-branch reconciliation](research/SOURCE_BRANCH_RECONCILIATION.md) | How source material was consolidated and where provenance is recorded |
 
 **Authority rule:** use the assumptions/security-claims document for claim wording, the security-gate document for the current decision, and the master plan for work order. Older dated reports remain historical evidence; they are not silently rewritten as current results.
@@ -211,7 +212,7 @@ The ordered execution plan is maintained in the [research master plan](research/
 1. Freeze the existing formula, notation, frame convention and chart assumptions.
 2. Independently re-derive the local support branch and one-form coefficients.
 3. Complete the point-contact / segment-contact hybrid model: guards, admissible tangent conditions, transition rules, continuity/reset behaviour and singular/grazing cases.
-4. Determine which information survives gauge reduction and what is visible to an adversary.
+4. Stage 3 completed: the local endpoint information map, equivalence classes and public leakage are characterized.
 5. Only if a justified family remains, define a parameterized finite problem and a precise threat model.
 6. Run new classical attacks and candidate-specific quantum resource analysis.
 7. Seek independent mathematical and cryptanalytic review before considering a primitive.
@@ -278,4 +279,4 @@ Copyright © 2026 Md Safarujjaman. All rights reserved. See [LICENSE](LICENSE), 
 
 **Last README restructuring:** 2026-12-07  
 **Controlling research decision:** NO-GO for a cryptographic primitive or post-quantum security claim.  
-**Next technical milestone:** characterize the information and equivalence classes that survive the verified gauge reduction; the local-equation derivation and prescribed-control Stage 2 model are complete within their stated scopes.
+**Next technical milestone:** Stage 4 must decide whether any defensible asymptotic finite problem remains after the Stage 3 information reduction; no current fixed-alphabet candidate is suitable for a cryptographic primitive.
