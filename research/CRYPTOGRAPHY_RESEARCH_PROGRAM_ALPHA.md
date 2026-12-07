@@ -88,8 +88,8 @@ The reference implementation is src/sabnam/crypto_research.py. It intentionally 
 | R0 — Mathematical inventory | Existing objects and conventions mapped | Initial map recorded |
 | R1 — Exact finite encoding | Canonical finite alphabet and exact group operation | Prototype added |
 | R2 — Correctness | Unit norm, closure, inverse, composition, deterministic encoding tests | Tests added; execution pending |
-| R3 — Structural attack | Subgroup, order, normal-form, collision analysis | Not started |
-| R4 — Classical attack | Exhaustive, meet-in-the-middle, algebraic and optimization baselines | Not started |
+| R3 — Structural attack | Subgroup, order, normal-form, collision analysis | Bounded-order and collision diagnostics implemented; analysis pending |
+| R4 — Classical attack | Exhaustive, meet-in-the-middle, algebraic and optimization baselines | Exact exhaustive and meet-in-the-middle baselines implemented; CI validation pending |
 | R5 — Quantum analysis | Quantum search and applicable hidden-structure algorithms | Not started |
 | R6 — Primitive design | Select primitive and formal security game after R0–R5 | Blocked |
 | R7 — Independent review | External cryptanalysis and implementation review | Not started |
