@@ -76,7 +76,7 @@ def main() -> None:
         "max_states_per_layer": 100_000,
         "results": results,
         "interpretation": (
-            "Each recovered word is verified against all seven finite endpoint "
+            "Each recovered word is verified against all twelve finite endpoint "
             "integers. The experiment covers fixed alphabets only."
         ),
     }, indent=2, sort_keys=True))
