@@ -1,7 +1,7 @@
 import math
 import pytest
 
-from sabnam.geometry import contact_geometry, mat_vec, norm
+from sabnam.geometry import contact_geometry, cross, mat_vec, norm
 from sabnam.rolling import classify_oloid_contact_face, oloid_rolling_constraint
 
 
@@ -89,3 +89,59 @@ def test_segment_transition_compatibility_requires_tangent_twist():
     assert result.contact_face.kind == "segment"
     with pytest.raises(ValueError, match="incompatible"):
         oloid_rolling_constraint((0.0, 1.0, 0.0), rotation, translation)
+
+
+def _exp_rotation(omega, duration):
+    speed = norm(omega)
+    angle = speed * duration
+    if speed == 0.0:
+        return ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
+    x, y, z = (value/speed for value in omega)
+    k = ((0.0, -z, y), (z, 0.0, -x), (-y, x, 0.0))
+    k2 = _matmul(k, k)
+    identity = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
+    return tuple(
+        tuple(identity[i][j] + math.sin(angle)*k[i][j]
+              + (1.0-math.cos(angle))*k2[i][j] for j in range(3))
+        for i in range(3)
+    )
+
+
+def test_point_contact_no_slip_residual_and_contact_gap_derivative():
+    identity = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
+    translation = _contact_translation(identity)
+    omega = (0.7, -0.4, 0.3)
+    result = oloid_rolling_constraint(omega, identity, translation)
+    assert result.contact_face.kind == "point"
+    point = result.world_contact_generators[0]
+    residual = tuple(
+        result.spatial_linear_velocity[i] + cross(omega, point)[i]
+        for i in range(3)
+    )
+    assert norm(residual) < 2e-10
+
+    for duration in (1e-6, 5e-7):
+        rotation_next = _matmul(_exp_rotation(omega, duration), identity)
+        translation_next = tuple(
+            translation[i] + duration*result.translation_derivative[i]
+            for i in range(3)
+        )
+        gap_next = contact_geometry(rotation_next, translation_next).gap
+        # Euler translation update leaves only a second-order gap residual.
+        assert abs(gap_next)/duration < 2e-6
+
+
+def test_segment_contact_no_slip_residual_vanishes_at_both_endpoints():
+    rotation = _ry(-math.pi/4)
+    translation = _contact_translation(rotation)
+    b0, b1 = classify_oloid_contact_face(rotation, translation).body_generators
+    direction = mat_vec(rotation, tuple(b1[i]-b0[i] for i in range(3)))
+    omega = tuple(1.7*x/norm(direction) for x in direction)
+    result = oloid_rolling_constraint(omega, rotation, translation)
+    assert len(result.world_contact_generators) == 2
+    for point in result.world_contact_generators:
+        residual = tuple(
+            result.spatial_linear_velocity[i] + cross(omega, point)[i]
+            for i in range(3)
+        )
+        assert norm(residual) < 2e-8
