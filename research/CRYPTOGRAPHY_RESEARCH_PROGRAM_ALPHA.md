@@ -140,6 +140,8 @@ For real-world protection, use established, correctly implemented and protocol-r
 - Exact finite experiment: src/sabnam/crypto_research.py
 - Classical attack harness: src/sabnam/crypto_attacks.py
 - Attack specification: research/CRYPTOGRAPHY_ATTACK_BASELINES_ALPHA.md
+- Mechanics-derived holonomy: research/MECHANICS_DERIVED_ROLLING_CONNECTION_ALPHA.md
+- Holonomy implementation: src/sabnam/rolling_holonomy.py
 - Tests: tests/test_crypto_research.py
 
-**Current conclusion:** Alpha now has an organised, falsifiable first experiment for exact finite path transport. It is a research prototype only. No cryptographic security or post-quantum property has been established.
+**Current conclusion:** Alpha now has (i) an exact rational quaternion word testbed with classical attack baselines and (ii) a mechanics-derived local rolling holonomy with an exact rational closed-loop encoding. The latter proves path dependence but its closed-loop-only encoding is abelian and structurally weak. No cryptographic security or post-quantum property has been established.
