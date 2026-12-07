@@ -6,6 +6,7 @@ All notable SABNAM software and research-documentation changes are recorded here
 - Added a bounded finite endpoint map with 16-bit rational half-angle inputs, a 64-control word limit, a 12-term exact-rational arctangent polynomial, a 128-bit fixed-point output grid and nearest/ties-to-even rounding.
 - Added a rigorous alternating-series remainder guard and finite integer-tuple equality/preimage tests. This closes the symbolic-equality specification gap for the bounded approximate map; quantization-collision analysis and cryptographic hardness remain open.
 - Added a reproducible one-coordinate equivalent-path attack: four length-two words collapse to two endpoint tuples. This rejects the single-axis restriction as a hard-problem candidate.
+- Defined canonical endpoint bytes as exactly 168 bytes (seven signed 192-bit big-endian integers), added overflow rejection, and verified the updated 232-test suite across Python 3.10–3.13.
 
 
 - Derived exact coordinate-edge integrals for the local point-contact translational one-form and added a finite symbolic path endpoint model.
