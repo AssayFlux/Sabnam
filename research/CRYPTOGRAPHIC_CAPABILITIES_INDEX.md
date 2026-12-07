@@ -56,6 +56,10 @@ Primitive-specific targets are listed in `research/SECURITY_FOUNDATIONS_AND_MATH
 
 The consolidated attack findings, exact restricted-map failures, mixed-axis collision data, quantum threat boundary and C0–C6 gate decisions are recorded in [STEP_1_ATTACK_CAMPAIGN_REPORT.md](STEP_1_ATTACK_CAMPAIGN_REPORT.md). The current restricted maps fail the inverse audit; average-case hardness, a rolling-path state-aware meet-in-the-middle attack and candidate-specific quantum costs remain unestablished. The length-four benchmark extension is committed but requires a fresh exact-head CI run before its output is cited as measured evidence.
 
+## Step 2 state-aware reconstruction
+
+The state-dependent reconstruction DP is implemented in `src/sabnam/rolling_path_attacks.py`, with a reproducible driver at `benchmarks/rolling_path_state_dp_attack.py` and regression coverage in `tests/test_rolling_path_words.py`. Its method and interpretation limits are documented in [STEP_2_STATE_AWARE_ATTACK.md](STEP_2_STATE_AWARE_ATTACK.md). It merges only prefixes with the same current Euler state and exact formal accumulated translation; it does not reuse the invalid state-independent quaternion/group MITM join. Exact-head execution and measured outcomes are pending.
+
 ## Decision
 
 **Current result: no-go for a cryptographic primitive; continue mathematical redesign and falsification research only.** Current evidence does not demonstrate one-wayness, average-case hardness, a cryptographic primitive, or post-quantum security.
