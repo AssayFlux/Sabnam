@@ -133,3 +133,27 @@ Next work:
 4. only then decide whether a separate Stage 1 opportunity review is justified.
 
 No new formula, arbitrary coupling, hidden state or cryptographic claim has been introduced.
+
+
+## 7. Topological classification of the contact-pose loop classes
+
+For fixed plane normal \(n\), every contact pose satisfies
+\[
+n\cdot p+h^-_{B_r}(R^Tn)=0.
+\]
+Write \(u=\Pi_{n^\perp}p\in n^\perp\). Then
+\[
+(R,u)\longmapsto
+\left(R,\ u-h^-_{B_r}(R^Tn)n\right)
+\]
+is a continuous bijection from \(SO(3)\times\mathbb R^2\) to the contact-pose set \(\mathcal C_n\), with continuous inverse \((R,p)\mapsto(R,\Pi_{n^\perp}p)\). Hence
+\[
+\mathcal C_n\cong SO(3)\times\mathbb R^2,
+\qquad
+\boxed{\pi_1(\mathcal C_n)\cong\mathbb Z_2.}
+\]
+
+The closed hybrid excursion \(E=Q\circ P\circ Q^{-1}\) constructed above is an admissible no-slip loop based on the tie stratum. The \(Q\) and \(Q^{-1}\) pieces cancel in the ordinary pose-space homotopy class, while \(P\) is a \(2\pi\) rotation in the point-contact fibre and represents the nontrivial generator. Thus both elements of \(\pi_1(\mathcal C_n)\) have admissible hybrid no-slip representatives: the constant loop and \(E\).
+
+This classifies the ordinary topological pose-loop invariant. It does not classify the finer homotopy relation restricted to a particular control parametrization or impose a force-driven reachability theorem. For a fixed initial spinor lift, the endpoint sign of the SU(2) lift is precisely this \(\mathbb Z_2\) class.
+
