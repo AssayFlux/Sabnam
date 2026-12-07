@@ -169,7 +169,7 @@ Thus
 \boxed{\Delta p_{\rm quarter}
 =\frac{2\pi\sqrt3}{9}e^{i(\alpha_0-\beta_0)}}.
 \]
-The four symmetry-related quarters have the same world-plane displacement. Therefore the exact full-cycle result is
+The tie-stratum orbit consists of four alternating positive/negative (y)-lobes. On a negative lobe, both the sign of (y) and the direction of the (alpha)-sweep reverse; because (h) and (Q) depend only on (y^2), its two half-arcs produce the same complex-plane integral. The next positive lobe repeats the first, so all four lobe contributions are equal. Therefore the exact full-cycle result is
 \[
 \boxed{\Delta p_\parallel
 =\frac{8\pi\sqrt3}{9}
