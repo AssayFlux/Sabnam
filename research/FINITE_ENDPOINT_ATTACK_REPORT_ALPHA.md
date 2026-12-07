@@ -58,7 +58,7 @@ from the zero start state. The finite endpoint map was exhaustively evaluated at
 
 At length two, the endpoint multiplicity histogram is 8 singleton buckets and 14 doubleton buckets. At length three it is 8 singleton, 16 triple, 6 quadruple, 8 quintuple and 8 twelvefold buckets. The length-three search space therefore collapses to only 46 distinct finite endpoint tuples.
 
-These are measured finite-map collisions for this tiny alphabet. The count does not distinguish exact symbolic endpoint equivalence from additional fixed-point quantization merges; the benchmark is being extended to report both separately. The result is a strong warning that this small mixed-axis family has substantial many-to-one structure. It is not an asymptotic attack or a conclusion about every possible path alphabet.
+The benchmark also compares the number of distinct formal symbolic keys with the number of distinct fixed-point endpoints. They agree at all three lengths: zero additional quantization merges were observed. Thus all collisions counted in this experiment are already present at the formal symbolic-key level, rather than being introduced by the fixed-point grid. The formal key is still only a syntactic equality test, not a complete decision procedure for all real arctangent identities. The result is a strong warning that this small mixed-axis family has substantial many-to-one structure. It is not an asymptotic attack or a conclusion about every possible path alphabet.
 
 ## 5. Next attacks
 
