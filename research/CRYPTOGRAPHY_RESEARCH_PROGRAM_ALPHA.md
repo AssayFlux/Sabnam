@@ -101,6 +101,12 @@ Given the alphabet, length bound \(L\), and endpoint \(Q\), find any word \(w'\)
 
 Record search-space size, distinct endpoints, collision multiplicities, exhaustive-search work, meet-in-the-middle work and memory, subgroup structure, and compact normal forms.
 
+### First fixed-point endpoint attack result
+
+The bounded one-axis control family is now explicitly broken as a hard-problem candidate. With alphabet `((0,+t),(0,-t))`, (t=1/5000), and word length two, the four words map to two endpoint tuples, each with multiplicity two. The equivalence is exact at the symbolic mechanics level because the path stays on a single coordinate with the other Euler coordinates fixed; it is not a floating-point or quantization artifact. The test is `test_fixed_point_attack_exposes_same_coordinate_endpoint_equivalence`, and the attack record is `research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md`.
+
+This is a negative-control result only. Mixed-axis families need separate exhaustive and structural analysis.
+
 ### Immediate warning
 
 A finite word-reconstruction problem is not automatically hard. A small generated subgroup, exploitable structure, or efficient decomposition defeats the candidate. Generic meet-in-the-middle search can reduce a length-\(L\) search from roughly \(|S|^L\) to roughly \(|S|^{L/2}\) time and memory. Parameter growth, honest evaluation cost, and quantum search costs must be measured.
