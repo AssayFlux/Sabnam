@@ -210,9 +210,9 @@ Consequently the one-cycle horizontal translation is exactly
 \boxed{\Delta p_\parallel
 =\oint_{\text{tie curve}}h(q)R(q)\,dq,}
 \]
-where \(R(q)\) is the horizontal lift determined by the segment no-slip connection. This formula is invariant under reparameterization of the orbit. It reduces the translation problem to a weighted development integral on the sphere, but does not yet evaluate that integral in closed form.
+where \(R(q)\) is the horizontal lift determined by the segment no-slip connection. This formula is invariant under reparameterization of the orbit. Its weighted development integral has since been evaluated in elementary closed form in §10 and the companion [translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md): the unit-radius magnitude is \(8\pi\sqrt3/9\), and the reference vector is \((40\pi/27,-8\pi\sqrt2/27,0)\).
 
-The new regression test test_exact_horizontal_translation_integrand checks the body-frame projection identity on all four sign arcs. The full-pose benchmark evaluates the integral through the coupled ODE and reports the nonzero displacement stated in §7. The numerical vector is not promoted to an exact closed-form constant.
+The regression test test_exact_horizontal_translation_integrand checks the body-frame projection identity on all four sign arcs. The full-pose benchmark independently checks the exact vector against the coupled ODE.
 
 
 ## 10. Follow-up: exact translational holonomy evaluation (2026-12-07)
