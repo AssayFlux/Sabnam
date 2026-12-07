@@ -235,6 +235,7 @@ The code commit `4e2dbce3ff079224500075c70a64ecacac9f25e9` passed GitHub Actions
 | Fixed 12-term rational arctangent polynomial | `src/sabnam/rolling_path_words.py` | Fixed-point endpoint tests | Exact rational arithmetic |
 | Alternating-series error bound | `src/sabnam/rolling_path_words.py` | Runtime bound guard | Computes exact rational coefficient-weighted bound; rejects if >= half an output unit |
 | Seven-integer 128-fractional-bit endpoint | `src/sabnam/rolling_path_words.py` | `tests/test_rolling_path_words.py` | Canonical deterministic integer tuple |
+| Fixed-width byte serialization | `src/sabnam/rolling_path_words.py` | `tests/test_rolling_path_words.py` | Exactly 168 bytes: seven signed 192-bit big-endian integers; overflow rejected |
 | Nearest/ties-to-even quantization | `src/sabnam/rolling_path_words.py` | Fixed-point endpoint tests | Deterministic integer rounding |
 | Bounded finite-endpoint preimage search | `src/sabnam/rolling_path_words.py` | `tests/test_rolling_path_words.py` | Exact equality of finite integer tuples; exhaustive small-instance baseline |
 
