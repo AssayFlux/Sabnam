@@ -225,9 +225,23 @@ def test_a_zero_subchart_has_an_exact_endpoint_potential():
     start = flat_point_contact_subchart_potential(b0, c0)
     after_b = flat_point_contact_subchart_potential(b1, c0)
     end = flat_point_contact_subchart_potential(b1, c1)
-    total = (
-        (after_b[0] - start[0]) + (end[0] - after_b[0]),
-        (after_b[1] - start[1]) + (end[1] - after_b[1]),
+
+    sin_b0 = 2 * b0 / (1 + b0 * b0)
+    sin_b1 = 2 * b1 / (1 + b1 * b1)
+    sin_c0 = 2 * c0 / (1 + c0 * c0)
+    cos_c0 = (1 - c0 * c0) / (1 + c0 * c0)
+    sin_c1 = 2 * c1 / (1 + c1 * c1)
+    cos_c1 = (1 - c1 * c1) / (1 + c1 * c1)
+
+    b_edge = (
+        (sin_b1 - sin_b0) * cos_c0,
+        (sin_b1 - sin_b0) * sin_c0,
     )
-    direct = (end[0] - start[0], end[1] - start[1])
-    assert total == direct
+    c_edge = (
+        (sin_c1 - sin_c0) / 2 + sin_b1 * (cos_c1 - cos_c0),
+        (cos_c0 - cos_c1) / 2 + sin_b1 * (sin_c1 - sin_c0),
+    )
+    assert (after_b[0] - start[0], after_b[1] - start[1]) == b_edge
+    assert (end[0] - after_b[0], end[1] - after_b[1]) == c_edge
+    assert end[0] - start[0] == b_edge[0] + c_edge[0]
+    assert end[1] - start[1] == b_edge[1] + c_edge[1]
