@@ -7,11 +7,13 @@ from __future__ import annotations
 
 from collections import Counter
 from fractions import Fraction
+from itertools import product
 import json
 
 from sabnam.rolling_path_words import (
     enumerate_coordinate_path_endpoints,
     enumerate_finite_coordinate_path_endpoints,
+    reduce_consecutive_same_axis_controls,
 )
 
 
@@ -36,12 +38,17 @@ def main() -> None:
         total_words = len(alphabet) ** length
         distinct_endpoints = len(endpoints)
         formal_distinct_endpoints = len(formal_endpoints)
+        reduced_forms = {
+            reduce_consecutive_same_axis_controls(word)
+            for word in product(alphabet, repeat=length)
+        }
         results.append({
             "word_length": length,
             "alphabet_size": len(alphabet),
             "total_words": total_words,
             "distinct_endpoints": distinct_endpoints,
             "formal_symbolic_distinct_endpoints": formal_distinct_endpoints,
+            "distinct_adjacent_axis_reduced_words": len(reduced_forms),
             "additional_quantization_merges_vs_formal_keys": formal_distinct_endpoints - distinct_endpoints,
             "colliding_words_beyond_first": total_words - distinct_endpoints,
             "maximum_endpoint_multiplicity": max(multiplicities),
