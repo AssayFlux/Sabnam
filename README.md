@@ -1,10 +1,10 @@
 > **SABNAM — Cryptographic Capabilities Research Snapshot v0.1.1**
 >
-> **Research status: exploratory mathematical and cryptanalytic work only. No cryptographic primitive or post-quantum security claim is established. Stage 1 has been reopened after a finite-endpoint orientation defect; attack reruns are pending.**
+> **Research status: exploratory mathematical and cryptanalytic work only. No cryptographic primitive or post-quantum security claim is established. Stage 1 is complete as an internal NO-GO after correcting the finite-endpoint orientation and rerunning attacks.**
 >
 > This branch is an independently organized research snapshot. It does not modify or merge Alpha or the canonical Mathematics Foundation publication branch.
 >
-> **Branch:** Publication/Cryptographic-Capabilities/v0.1.1 · **Repository:** AssayFlux/Sabnam · **Research record:** former Stages 1–5 are documented; Stage 1 is reopened for corrected endpoint validation · **Remaining plan:** three stages · **Cryptographic decision:** no primitive claim.
+> **Branch:** Publication/Cryptographic-Capabilities/v0.1.1 · **Repository:** AssayFlux/Sabnam · **Research record:** former Stages 1–5 are documented; corrected endpoint and attack campaign validated · **Remaining plan:** three stages · **Cryptographic decision:** no primitive claim.
 
 <div align="center">
 
@@ -35,8 +35,8 @@ A mathematical and computational research framework for oloid geometry, rigid-bo
 | Global point/segment kinematic path model | **Stage 2 passed:** support modes, tie transitions, continuity, conditional well-posedness and frame covariance specified and regression-tested; force-driven Coulomb dynamics remain out of scope |
 | Gauge reduction / Stage 3 information audit | Local mathematical factorization and rank bound remain documented; finite endpoint equivalence is under revalidation |
 | SU(2) matrix transport | Conjugation is reversible when the propagator is known |
-| Previous finite rolling-path candidates | Historical equivalent-preimage attacks; revalidation pending after orientation correction |
-| Parameterized finite problem | Stage 4 specification updated to the corrected endpoint; scaling and attack evidence under revalidation |
+| Corrected finite rolling-path candidate | Equivalent-preimage attacks still succeed on tested families; no hardness claim |
+| Parameterized finite problem | Corrected endpoint validated; no mechanics-derived asymptotic hardness basis established |
 | Parameterized hard problem | Not established |
 | Classical cryptographic security | Not established |
 | Quantum / post-quantum security | Not established |
@@ -50,10 +50,10 @@ These documents are the current navigation and decision authorities for this bra
 
 | Order | Document | What it answers |
 |---:|---|---|
-| 1 | [Stage 1 mathematical opportunity audit](research/STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md) | Reopened after endpoint orientation defect; corrected attack reruns pending |
+| 1 | [Stage 1 mathematical opportunity audit](research/STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md) | Complete internal NO-GO after corrected endpoint and attack revalidation |
 | 2 | [Three-stage remaining plan](research/THREE_STAGE_REMAINING_PLAN.md) | Current work order and negative-publication path |
 | 3 | [Mathematical assumptions and security claims](research/CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) | Controlling assumptions, known weaknesses and prohibited claims |
-| 4 | [Security gate status](research/SECURITY_GATE_STATUS.md) | Stage 1 reopened, Stage 2 blocked, Stage 3 on hold |
+| 4 | [Security gate status](research/SECURITY_GATE_STATUS.md) | Stage 1 complete internal NO-GO, Stage 2 blocked, Stage 3 on hold |
 | 5 | [Cryptographic research master plan](research/CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) | Current research decision and completed-foundation summary |
 | 6 | [Stage 5 adversarial cryptanalysis](research/STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) | Consolidated attacks, quantum-query boundary, untested methods and negative assessment |
 | 7 | [Cryptographic documentation map](research/CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) | Derivations, implementation, attacks, tests, figures and provenance |
@@ -82,7 +82,7 @@ The diagrams below are the authored SVG assets stored in this branch and are emb
 
 ### 3.3 Finite endpoint collision census
 
-> Historical figure: this census predates the corrected SO(3) endpoint encoding. Preserve it as a historical record; current collision counts are pending rerun.
+> The collision census was rerun against the corrected SO(3) endpoint; see [the revalidation report](research/ORIENTATION_ENDPOINT_CORRECTION_AND_REVALIDATION.md) for exact counts.
 
 
 ![Finite endpoint collision census for the tested six-control alphabet](docs/figures/cryptography/03_finite_endpoint_collision_census.svg)
