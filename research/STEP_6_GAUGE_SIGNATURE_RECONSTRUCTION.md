@@ -1,3 +1,5 @@
+> **Historical-evidence warning (2026-12-07):** This reconstruction campaign targeted the previous finite endpoint with the mis-scaled quaternion orientation field. Its measured finite endpoint results must be rerun against the corrected exact SO(3) matrix endpoint before being treated as current evidence. The ideal gauge-reduction identity itself is unchanged.
+
 # SABNAM Cryptographic Research — Step 6: Gauge-Signature Reconstruction Attack
 
 **Branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
