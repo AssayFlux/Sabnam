@@ -340,6 +340,14 @@
         "archived_at": "provenance/source-alpha/.github/workflows/tests.yml",
         "note": "Active push trigger additionally includes this research branch."
       }
+    ],
+    "publication_identical_files_archived_with_alpha_source": [
+      {
+        "path": "pyproject.toml",
+        "blob_sha": "794398eefcc290778c76251c73df46c4c1daf22f",
+        "stored_at": "provenance/source-alpha/pyproject.toml",
+        "note": "Alpha and Publication v0.1.0 had identical source bytes at this path; the exact shared source blob is archived once because the active target copy has branch-specific metadata corrections."
+      }
     ]
   },
   "policy": {

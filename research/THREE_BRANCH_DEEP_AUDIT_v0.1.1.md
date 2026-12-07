@@ -18,12 +18,12 @@ Both source refs were re-read during this audit and remained at the exact SHAs a
 
 The source trees were enumerated recursively (neither source tree was truncated) and compared by path, blob SHA, and Git file mode.
 
-- 87 Publication paths had identical blobs to Alpha and are represented once.
+- 87 Publication paths had identical blobs to Alpha. Those source versions are deduplicated; the shared original `pyproject.toml` blob is preserved at `provenance/source-alpha/pyproject.toml` because the active target copy was branch-specifically updated.
 - 8 Publication-only files were added at their original paths.
 - 32 same-path/different-blob Publication versions were preserved byte-for-byte under `provenance/source-publication-v0.1.0/`.
 - 14 Alpha-only paths remain in the working tree.
 - Alpha's original README, package metadata and CI workflow are preserved at `provenance/source-alpha/` with their exact original blobs.
-- Every one of the 133 Alpha source blobs and 127 Publication source blobs is preserved at its expected active or provenance path. The original Alpha README, `pyproject.toml` and `.github/workflows/tests.yml` are archived verbatim because the active target versions were deliberately corrected.
+- Every one of the 133 Alpha source blobs and 127 Publication source blobs is preserved at its expected active or provenance path. The identical Alpha/Publication `pyproject.toml` source blob is preserved once in the Alpha provenance archive. The original Alpha README, `pyproject.toml` and `.github/workflows/tests.yml` are archived verbatim because the active target versions were deliberately corrected.
 - No source-file blob or Git file mode mismatch was found in this comparison.
 - The initial consolidation tree contained 178 tracked files. After the audit report and exact Alpha-source archives for the README, package metadata and CI workflow were added, the audited target tree contains 181 tracked files and is not truncated.
 
