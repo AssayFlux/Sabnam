@@ -15,6 +15,10 @@ from sabnam.rolling_holonomy import (
     point_contact_rectangle_holonomy,
     rational_point_contact_rectangle_holonomy,
     point_contact_support_point,
+    coordinate_edge_displacement,
+    path_endpoint,
+    finite_path_endpoint,
+    FINITE_ENDPOINT_SCALE,
 )
 
 
@@ -173,3 +177,50 @@ def test_rational_rectangle_holonomy_is_exact_tan_half_angle_form():
         -2 * epsilon * t / denominator,
         -2 * epsilon * t*t / denominator,
     )
+
+
+
+def _simpson_coordinate_edge(start, axis, target_parameter, intervals=4000):
+    """Independent numerical line integral of the direct no-slip oracle."""
+    angles = [2. * math.atan(float(value)) for value in start]
+    target = 2. * math.atan(float(target_parameter))
+    left, right = angles[axis], target
+    step = (right - left) / intervals
+    total = [0., 0.]
+    for index in range(intervals + 1):
+        state = list(angles)
+        state[axis] = left + index * step
+        coeff = _independent_no_slip_coefficients(*state)[axis]
+        weight = 1 if index in (0, intervals) else (4 if index % 2 else 2)
+        total[0] += weight * coeff[0]
+        total[1] += weight * coeff[1]
+    return tuple(value * step / 3. for value in total)
+
+
+@pytest.mark.parametrize("axis", [0, 1, 2])
+def test_exact_coordinate_edge_integral_matches_independent_quadrature(axis):
+    start = (Fraction(1, 300), Fraction(-1, 400), Fraction(1, 500))
+    target = (Fraction(1, 250), Fraction(-1, 350), Fraction(1, 450))[axis]
+    exact = coordinate_edge_displacement(start, axis, target)
+    numerical = _simpson_coordinate_edge(start, axis, target)
+    assert exact.x.evaluate() == pytest.approx(numerical[0], abs=2e-12)
+    assert exact.y.evaluate() == pytest.approx(numerical[1], abs=2e-12)
+
+
+def test_finite_endpoint_translation_tracks_exact_symbolic_path_within_one_unit():
+    start = (Fraction(1, 500), Fraction(-1, 600), Fraction(1, 700))
+    controls = (
+        (0, Fraction(1, 250)),
+        (1, Fraction(-1, 350)),
+        (2, Fraction(1, 450)),
+        (0, Fraction(1, 275)),
+    )
+    exact = path_endpoint(start, controls)
+    finite = finite_path_endpoint(start, controls)
+    exact_xy = (exact.horizontal_translation.x.evaluate(),
+                exact.horizontal_translation.y.evaluate())
+    finite_xy = tuple(value / FINITE_ENDPOINT_SCALE
+                      for value in finite.horizontal_translation_q)
+    # The documented Taylor remainder is < half a fixed-point unit, followed
+    # by nearest/ties-to-even rounding (< another half unit).
+    assert finite_xy == pytest.approx(exact_xy, abs=1.01 / FINITE_ENDPOINT_SCALE)
