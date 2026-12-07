@@ -85,3 +85,16 @@ def test_segment_body_angular_velocity_is_horizontal_to_support_direction(sx, sz
     q, a, b = _tie_point(y, sx, sz)
     d = _segment_direction(q, a, b)
     assert sum(d[i]*q[i] for i in range(3)) == pytest.approx(0.0, abs=3e-14)
+
+
+
+@pytest.mark.parametrize("q", [
+    (1.0, 0.0, 0.0),
+    (0.3, -0.4, math.sqrt(0.75)),
+    (-0.2, 0.7, math.sqrt(0.47)),
+])
+def test_proper_half_turn_exchanges_the_two_support_branches(q):
+    x, y, z = q
+    transformed = (z, -y, x)  # rotation by pi about (1,0,1)
+    assert _delta(transformed) == pytest.approx(-_delta(q), abs=3e-14)
+    assert (transformed[2], -transformed[1], transformed[0]) == pytest.approx(q)
