@@ -27,9 +27,15 @@ The [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 - Local rolling holonomy: nonzero curvature and path dependence are mathematically supported, but gauge reduction exposes a compact signature and the corrected finite endpoint still admits demonstrated equivalent-preimage reconstruction on the tested families.
 - A new SU(2) connection: not uniquely selected by oloid geometry/contact constraints alone; an additional constitutive or variational selection principle is required.
 - Larger state spaces/matrix algebras: established mathematical extensions, with no derived hardness scaling law.
-- Full hybrid contact mechanics: important open mechanics work, but not a defined cryptographic search relation.
+- Full hybrid contact mechanics: a closed segment-stratum orbit, elliptic period, SU(2) geometric phase and translational holonomy scaling are now derived for one constrained stratum; the translation vector's closed form and the broader hybrid path classification remain open. The result is not a cryptographic search relation.
 
 **Internal result:** NO-GO for candidate promotion after corrected endpoint revalidation. No candidate is promoted to Stage 2. This is a bounded finding about the examined baseline, not a universal impossibility theorem. External specialist review of the derivations, topology/reachability and cryptanalysis remains outstanding.
+
+## New hybrid segment-stratum result
+
+The exact segment-contact tie curve supports a periodic no-slip orbit. Its normalized period is \(2\sqrt2 K(-1/8)\). The one-cycle horizontal translation is phase-invariant along the same horizontal lift, covariant under world yaw, linear in oloid radius, and changes sign under reversed traversal. The displacement is part of the full SE(3) endpoint; it is not an independent path-history coordinate. The vector integral itself remains open in closed form. See [the translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md).
+
+This positive mechanics result does not change the finite point-contact candidate's Stage 1 NO-GO and does not unblock Stage 2.
 
 ## Completed mathematical and cryptanalytic foundation
 
