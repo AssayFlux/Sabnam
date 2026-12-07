@@ -4,7 +4,7 @@
 >
 > This branch is an independently organized research snapshot. It does not modify or merge Alpha or the canonical Mathematics Foundation publication branch.
 >
-> **Branch:** Publication/Cryptographic-Capabilities/v0.1.1 · **Repository:** AssayFlux/Sabnam · **Stages 1–3:** scoped mathematical audits complete · **Cryptographic decision:** NO-GO for a primitive.
+> **Branch:** Publication/Cryptographic-Capabilities/v0.1.1 · **Repository:** AssayFlux/Sabnam · **Stages 1–4:** scoped audits complete; Stage 4 found no defensible asymptotic hard candidate · **Cryptographic decision:** NO-GO for a primitive.
 
 <div align="center">
 
@@ -36,6 +36,7 @@ A mathematical and computational research framework for oloid geometry, rigid-bo
 | Gauge reduction / Stage 3 information audit | **Stage 3 passed within the local chart and finite endpoint scope:** exact endpoint equivalence, rank bound and public leakage are characterized |
 | SU(2) matrix transport | Conjugation is reversible when the propagator is known |
 | Tested finite rolling-path candidates | Equivalent-preimage reconstruction attacks succeed on reported instances |
+| Parameterized finite problem | Stage 4 completed: current finite relation and required scaling are specified; no defensible asymptotic hardness basis emerged |
 | Parameterized hard problem | Not established |
 | Classical cryptographic security | Not established |
 | Quantum / post-quantum security | Not established |
@@ -58,8 +59,9 @@ These documents are the current navigation and decision authorities for this bra
 | 7 | [Rolling-connection equation audit](research/ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) | Scope, sign conventions, completed local checks and remaining review boundary |
 | 8 | [Cryptographic capabilities index](research/CRYPTOGRAPHIC_CAPABILITIES_INDEX.md) | Claim-to-evidence index for the whole research programme |
 | 9 | [Branch guide](docs/CRYPTOGRAPHIC_CAPABILITIES_BRANCH_GUIDE.md) | Branch boundaries, source snapshots and working rules |
-| 11 | [Stage 3 information surviving gauge reduction](research/STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md) | Exact information map, endpoint equivalence, linear rank and public leakage |
-| 10 | [Source-branch reconciliation](research/SOURCE_BRANCH_RECONCILIATION.md) | How source material was consolidated and where provenance is recorded |
+| 10 | [Stage 3 information surviving gauge reduction](research/STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md) | Exact information map, endpoint equivalence, linear rank and public leakage |
+| 11 | [Stage 4 parameterized finite-problem feasibility](research/STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md) | Finite inversion relation, security-parameter requirements, DP upper bound and NO-GO assessment |
+| 12 | [Source-branch reconciliation](research/SOURCE_BRANCH_RECONCILIATION.md) | How source material was consolidated and where provenance is recorded |
 
 **Authority rule:** use the assumptions/security-claims document for claim wording, the security-gate document for the current decision, and the master plan for work order. Older dated reports remain historical evidence; they are not silently rewritten as current results.
 
@@ -279,4 +281,4 @@ Copyright © 2026 Md Safarujjaman. All rights reserved. See [LICENSE](LICENSE), 
 
 **Last README restructuring:** 2026-12-07  
 **Controlling research decision:** NO-GO for a cryptographic primitive or post-quantum security claim.  
-**Next technical milestone:** Stage 4 must decide whether any defensible asymptotic finite problem remains after the Stage 3 information reduction; no current fixed-alphabet candidate is suitable for a cryptographic primitive.
+**Stage 4 result:** the current finite relation is specified, but the fixed-alphabet family admits a polynomial-in-length formal-state DP upper bound and no justified growing-dimension family or hardness assumption has emerged. The primitive decision remains NO-GO. **Next technical milestone:** Stage 5 adversarial cryptanalysis of the current finite map and explicitly labelled research variants.
