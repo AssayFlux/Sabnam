@@ -64,16 +64,19 @@ Tasks are intentionally sequential. A later stage cannot be marked complete mere
 **Exit gate:** independent derivation and reproducible symbolic/numerical checks agree; unresolved global assumptions remain explicitly open.
 
 ### Stage 2 — Global contact and path model
-**Status: NOT STARTED.**
+**Status: FORMAL MODEL SPECIFIED; regression verification pending.**
 
-- [ ] Define the state space and admissible control/path domain.
-- [ ] Define transitions between smooth point-contact and segment-contact modes.
-- [ ] Specify guard conditions, reset/continuity rules, singularity handling and path termination.
-- [ ] Prove or state conditions for existence, uniqueness and continuous dependence where applicable.
-- [ ] Verify frame covariance and coordinate-chart consistency.
-- [ ] Establish which path observables are invariant and which depend on gauge, chart or parameterization.
+The controlled kinematic model, contact-mode discriminator, transition/continuity semantics, conditional ODE well-posedness scope, frame covariance, invariants and explicit non-claims are recorded in [Stage 2 Global Contact and Admissible Path Model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md). This deliberately closes the prescribed-path kinematic object only; it does not claim a general force-driven Coulomb hybrid solver. New regression tests cover frame covariance, point/segment support modes and segment-twist compatibility. Stage 2 is not marked complete until the exact commit's CI run passes and the tests are inspected.
 
-**Exit gate:** one unambiguous mathematical object with explicit domain, transition semantics and testable invariants.
+- [x] Define the state space and admissible control/path domain.
+- [x] Define transitions between smooth point-contact and segment-contact modes.
+- [x] Specify the support-tie guard, identity pose reset, continuity rule, admissibility conditions and path termination.
+- [x] State conditional existence, uniqueness and continuous-dependence results for prescribed controls, with force-driven hybrid dynamics explicitly excluded.
+- [x] Derive frame covariance and distinguish global observables from chart/gauge-dependent quantities.
+- [x] Establish the domain of the contact-axis winding observable and its failure at point contact.
+- [ ] Pass the new Stage 2 regression tests on the exact branch commit and inspect CI.
+
+**Exit gate:** one unambiguous mathematical object with explicit domain, transition semantics and testable invariants, plus passing exact-commit regression CI. Independent review remains a separate gate.
 
 ### Stage 3 — Determine what information survives
 **Status: NOT STARTED.**
@@ -149,10 +152,12 @@ Tasks are intentionally sequential. A later stage cannot be marked complete mere
 | Date | Stage | Result |
 |---|---|---|
 | 2026-12-07 | Baseline inspection | Target branch HEAD reconfirmed as `88e689097f402e5a0639ac261248a793345cc4df`; existing attack and gate records reviewed |
+| 2026-12-07 | Stage 2 model specification | Global prescribed-control contact/path model and regression tests added; CI verification pending |
 | 2026-12-07 | Documentation consolidation | README, assumptions/security-claims specification, equation-audit checklist, master plan, map, index and gate status committed; README reorganized at `4b265811c5a1d02708a34d921055e1a0c4b49446`; CI run [47763721449](https://github.com/AssayFlux/Sabnam/actions/runs/47763721449) passed on that exact commit across Python 3.10–3.13 |
 
 ## 6. Authoritative documents
 
+- [Stage 2 global contact and admissible path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md)
 - [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md)
 - [Rolling-connection equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md)
 - [Documentation map](CRYPTOGRAPHIC_DOCUMENTATION_MAP.md)
