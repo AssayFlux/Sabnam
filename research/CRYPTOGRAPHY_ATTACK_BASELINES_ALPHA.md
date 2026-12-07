@@ -57,6 +57,24 @@ A bounded order result of None means only that no identity power was found up to
 
 These measurements are necessary but insufficient. Next analyses must investigate generated subgroup structure, relations among generators, normal forms, and whether the endpoint representation admits an efficient algebraic reconstruction algorithm.
 
+## 4.1 Direct algebraic inversion of two closed-loop translation generators
+
+The mechanics-derived rational rectangle blocks return to the same orientation. Their endpoints are vectors in Q^2, and composition is addition. For two fixed generators v_0,v_1 and a known word length L, an endpoint y satisfies
+\[
+y=n_0v_0+n_1v_1,\qquad n_0+n_1=L.
+\]
+Therefore
+\[
+y-Lv_1=n_0(v_0-v_1).
+\]
+Choose a coordinate where v_0-v_1 is nonzero, divide exactly in Q, and check that n_0 is an integer in [0,L] and that the other coordinate also matches. Then output the canonical equivalent word consisting of n_0 copies of symbol 0 followed by n_1 copies of symbol 1.
+
+If L is not supplied and v_0,v_1 are linearly independent, solve the 2x2 rational linear system for n_0,n_1 and check nonnegative integrality.
+
+This is polynomial-time exact reconstruction for the two-generator closed-loop translation restriction. The implementation is recover_two_translation_generator_preimage in src/sabnam/crypto_attacks.py, with tests using the rational holonomy blocks from src/sabnam/rolling_holonomy.py.
+
+**Conclusion:** closed-loop-only translation blocks are broken as a candidate one-way map under this natural equivalent-preimage game. This is a useful negative result and does not constitute an attack on a future, separately specified mixed open-path construction.
+
 ## 5. Interpretation rules
 
 1. A collision is not automatically a cryptographic break; the actual security game must specify whether any equivalent preimage is acceptable.
