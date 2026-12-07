@@ -27,7 +27,7 @@ def main() -> None:
     )
     start = (zero, zero, zero)
     results = []
-    for length in (1, 2, 3):
+    for length in (1, 2, 3, 4):
         endpoints = enumerate_finite_coordinate_path_endpoints(
             start, alphabet, length
         )
@@ -44,6 +44,9 @@ def main() -> None:
         }
         results.append({
             "word_length": length,
+            "enumeration_method": "exhaustive finite-endpoint bucket census",
+            "equivalent_preimage_game": "any word of the declared length with the same canonical endpoint",
+            "normal_form_rule": "collapse consecutive controls on the same Euler axis to the final target",
             "alphabet_size": len(alphabet),
             "total_words": total_words,
             "distinct_endpoints": distinct_endpoints,
@@ -67,8 +70,9 @@ def main() -> None:
         ],
         "results": results,
         "warning": (
-            "Tiny exhaustive negative-control census only; not a hardness "
-            "estimate and not a post-quantum security assessment."
+            "Exhaustive finite-instance negative-control census only. "
+            "Length four is 1296 words; no extrapolation to larger lengths, "
+            "hardness estimate, or post-quantum security assessment is justified."
         ),
     }, indent=2, sort_keys=True))
 
