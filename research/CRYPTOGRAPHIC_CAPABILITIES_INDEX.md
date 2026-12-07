@@ -1,6 +1,6 @@
 # SABNAM Cryptographic Capabilities Research Index
 
- > **Current decision:** Stage 1 is reopened after a finite-endpoint orientation defect; corrected attack reruns are pending. Stage 2 is blocked and Stage 3 is on hold. No secure primitive or post-quantum claim is established.
+ > **Current decision:** Stage 1 is complete as an internal NO-GO after correcting the endpoint orientation and rerunning attacks. Stage 2 is blocked and Stage 3 is on hold. No secure primitive or post-quantum claim is established.
 
 **Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **SABNAM expansion:** Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
@@ -30,7 +30,7 @@
 
 - **SU(2) conjugation:** explicit inverse when the propagator is known; closed orientation loops have trivial conjugation holonomy.
 - **Contact-axis winding:** standard degree of (S^1\to S^1), not a secret or hardness assumption; published one-cycle branch has zero winding.
-- **Local rolling holonomy:** genuine local path dependence, but the gauge-reduced signature remains; previous finite reconstruction results are pending rerun after the orientation correction.
+- **Local rolling holonomy:** genuine local path dependence, but the gauge-reduced signature remains; corrected-endpoint equivalent-preimage reconstruction succeeds on the documented tested families.
 - **New SU(2) connection:** geometry/contact constraints alone do not uniquely select a connection.
 - **Larger matrix/state spaces:** no mechanics-derived hardness scaling law is established.
 - **Full hybrid contact dynamics:** global well-posedness remains open; it is not a defined cryptographic search problem.
@@ -79,4 +79,4 @@ CI establishes only the software behaviours exercised at the exact commit. It do
 
 ## Decision
 
-**Current result: Stage 1 reopened; no primitive claim.** Revalidate the corrected finite endpoint and attacks before proceeding to Stage 3. Any later positive attempt must be a separate research effort and must not rewrite this evidence.
+**Current result: Stage 1 complete, internal NO-GO; no primitive claim.** The correction is a positive mathematical/implementation result, not evidence of cryptographic hardness. Stage 3 remains on hold. Any later positive attempt must be a separate research effort and must not rewrite this evidence.
