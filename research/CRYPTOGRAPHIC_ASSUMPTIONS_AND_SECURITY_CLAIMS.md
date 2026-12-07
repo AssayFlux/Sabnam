@@ -67,6 +67,8 @@ The exact active bounds and serialization are specified in the finite-encoding a
 
 A formal symbolic key used by an attack implementation is not automatically a complete decision procedure for equality between arbitrary real expressions. Distinguish exact finite encoding, symbolic normal forms and approximate mechanical quantities.
 
+The [Stage 4 parameterized finite-problem feasibility audit](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md) defines the equivalent-preimage search abstraction and required scaling fields. It derives a polynomial-in-length formal-state upper bound for each fixed rational alphabet and concludes that no mechanics-justified asymptotic hard family is currently established. This is a negative feasibility result, not a proof that every possible future SABNAM-derived family is insecure.
+
 ## 4. Evidence-backed findings
 
 The current branch records the following negative evidence:
