@@ -318,6 +318,68 @@ def coordinate_path_preimages(
     endpoints = enumerate_coordinate_path_endpoints(start, alphabet, length)
     return endpoints.get(target.formal_key(), [])
 
+def reduce_flat_b_coordinate_controls(
+    start: EulerState,
+    controls: Sequence[Control],
+) -> tuple[Control, ...]:
+    """Reduce exact path equivalences implied by F_ab = F_bc = 0.
+
+    On the declared smooth chart, the translational connection has zero
+    curvature in the (a,b) and (b,c) coordinate planes. Consequently a
+    b-coordinate edge can be commuted across any a- or c-coordinate edge
+    without changing the exact integrated translation. Move all b edges to
+    the end, telescope them to their final target, then reduce the remaining
+    a/c sequence by deleting zero edges and telescoping adjacent same-axis
+    edges. The non-flat a/c ordering is preserved.
+
+    This is a chart-local exact path-equivalence rewrite. It is not claimed
+    to be a complete normal form for every possible a/c path identity.
+    """
+    if len(start) != 3:
+        raise ValueError("start must contain (a,b,c) half-angle parameters")
+    initial = tuple(
+        _validate_parameter(value, f"start[{index}]")
+        for index, value in enumerate(start)
+    )
+    current_ac = {0: initial[0], 2: initial[2]}
+    b_target = initial[1]
+    saw_b = False
+    # Entries are (axis, final target, coordinate value before this edge).
+    stack: list[tuple[int, Fraction, Fraction]] = []
+
+    for index, control in enumerate(controls):
+        if len(control) != 2:
+            raise ValueError(f"control[{index}] must be (axis, target)")
+        axis, raw_target = control
+        if not isinstance(axis, int) or isinstance(axis, bool) or axis not in (0, 1, 2):
+            raise ValueError(f"control[{index}] axis must be 0, 1, or 2")
+        target = _validate_parameter(raw_target, f"control[{index}] target")
+
+        if axis == 1:
+            saw_b = True
+            b_target = target
+            continue
+
+        before = current_ac[axis]
+        if target == before:
+            continue
+
+        if stack and stack[-1][0] == axis:
+            _, _, base = stack[-1]
+            stack.pop()
+            if target != base:
+                stack.append((axis, target, base))
+            current_ac[axis] = target
+        else:
+            stack.append((axis, target, before))
+            current_ac[axis] = target
+
+    reduced: list[Control] = [(axis, target) for axis, target, _ in stack]
+    if saw_b and b_target != initial[1]:
+        reduced.append((1, b_target))
+    return tuple(reduced)
+
+
 # Fixed finite endpoint model -------------------------------------------------
 
 FINITE_ENDPOINT_FRACTION_BITS = 128
