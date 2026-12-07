@@ -50,7 +50,9 @@ These documents are the current navigation and decision authorities for this bra
 
 | Order | Document | What it answers |
 |---:|---|---|
-| 1 | [Stage 1 mathematical opportunity audit](research/STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md) | Six candidate directions; internal NO-GO decision |\n| 2 | [Three-stage remaining plan](research/THREE_STAGE_REMAINING_PLAN.md) | Current work order and negative-publication path |\n| 3 | [Mathematical assumptions and security claims](research/CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) | Controlling assumptions, known weaknesses and prohibited claims |
+| 1 | [Stage 1 mathematical opportunity audit](research/STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md) | Six candidate directions; internal NO-GO decision |
+| 2 | [Three-stage remaining plan](research/THREE_STAGE_REMAINING_PLAN.md) | Current work order and negative-publication path |
+| 3 | [Mathematical assumptions and security claims](research/CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) | Controlling assumptions, known weaknesses and prohibited claims |
 | 4 | [Security gate status](research/SECURITY_GATE_STATUS.md) | Stage 1 negative decision, Stage 2 blocked, Stage 3 publication direction |
 
 | 5 | [Cryptographic research master plan](research/CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) | Current research decision and completed-foundation summary |
