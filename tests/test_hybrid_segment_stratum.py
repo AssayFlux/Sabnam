@@ -204,3 +204,49 @@ def test_second_order_grazing_control_selects_either_point_side():
     assert negative_side < 0.0
     # The coefficient of wdot along q x d in Delta_ddot is |q x d|^2 = 3.
     assert positive_side-negative_side == pytest.approx(6.0*lam, abs=2e-3)
+
+
+def _rotation_about_axis(axis, angle):
+    length = math.sqrt(sum(v*v for v in axis))
+    x, y, z = (v/length for v in axis)
+    c, s = math.cos(angle), math.sin(angle)
+    k = ((0.0, -z, y), (z, 0.0, -x), (-y, x, 0.0))
+    k2 = tuple(
+        tuple(sum(k[i][m]*k[m][j] for m in range(3)) for j in range(3))
+        for i in range(3)
+    )
+    return tuple(
+        tuple((1.0 if i == j else 0.0) + s*k[i][j] + (1.0-c)*k2[i][j]
+              for j in range(3))
+        for i in range(3)
+    )
+
+
+def test_point_mode_two_pi_spin_loop_has_identity_pose_and_negative_spinor_lift():
+    # q is strictly in the C1 point-support region: Delta = 1/2 - sqrt(3)/2 < 0.
+    q = (math.sqrt(3.0)/2.0, 0.0, 0.5)
+    assert _delta(q) < 0.0
+    a = math.hypot(q[0], q[1])
+    b1 = (-q[0]/a, -0.5-q[1]/a, 0.0)
+    n = q
+    steps = 4000
+    dtheta = 2.0*math.pi/steps
+    displacement = [0.0, 0.0, 0.0]
+    for j in range(steps):
+        theta = (j+0.5)*dtheta
+        rotation = _rotation_about_axis(n, theta)
+        rb = tuple(sum(rotation[i][k]*b1[k] for k in range(3))
+                   for i in range(3))
+        velocity_per_angle = _cross(n, rb)
+        for i in range(3):
+            displacement[i] -= velocity_per_angle[i]*dtheta
+
+    assert displacement == pytest.approx((0.0, 0.0, 0.0), abs=2e-12)
+    final_rotation = _rotation_about_axis(n, 2.0*math.pi)
+    assert final_rotation == pytest.approx(
+        ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)),
+        abs=2e-15,
+    )
+    # Fundamental SU(2) lift of a 2*pi rotation is -1, although SO(3) is identity.
+    spinor_end = (math.cos(math.pi), *(math.sin(math.pi)*v for v in n))
+    assert spinor_end == pytest.approx((-1.0, 0.0, 0.0, 0.0), abs=2e-15)
