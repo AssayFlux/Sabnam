@@ -152,3 +152,17 @@ The Python 3.12 job collected **231 tests**, all passed. The four Python matrix 
 The added tests verify fixed-point integer fields, deterministic serialization, input-bound rejection, bounded preimage equality and a structural equivalent-path attack. In the one-coordinate alphabet `((a,+1/5000),(a,-1/5000))) at length two, four words map to two distinct endpoints with multiplicity two each. The two positive-final-angle words have exactly equal symbolic endpoints; the collision is not caused by quantization.
 
 **Interpretation:** the bounded finite equality specification is implemented and tested. The one-axis negative control is demonstrably weak. Mixed-axis collision structure, meet-in-the-middle attacks, scaling and quantum analysis remain open. This evidence does not establish a cryptographic primitive or post-quantum security.
+
+## 12. Fixed-width binary endpoint verification — Alpha
+
+**Exact tested snapshot:** `8ffbb51ba6807ac7d26d0feb5cad6959a6e716ef`  
+**GitHub Actions run:** [47736871407](https://github.com/AssayFlux/Sabnam/actions/runs/47736871407)  
+**Result:** PASS on Python 3.10, 3.11, 3.12 and 3.13
+
+This snapshot includes the fixed-point endpoint function, its 12-term rational arctangent approximation and error guard, the seven-integer 128-fractional-bit endpoint, and the canonical 168-byte encoding (seven signed 192-bit big-endian integers). It also includes the overflow rejection test and the one-coordinate equivalent-path attack.
+
+The Python 3.12 job collected **232 tests**, all passed. All four Python-version matrix jobs succeeded.
+
+The test suite verifies that the canonical byte string has exactly 168 bytes and is deterministic, and that values outside the signed 192-bit range are rejected. The bounded input and approximation-error conditions are enforced in the implementation. The one-axis negative-control result remains: four words map to two endpoint tuples, multiplicity two each.
+
+This is implementation and regression evidence for the named snapshot. It is not a cryptographic security proof. Mixed-axis collision analysis, optimized reconstruction, scaling and quantum attack assessment remain open.
