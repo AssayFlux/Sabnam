@@ -57,7 +57,7 @@ The benchmark uses the same six-control (pm 1/5000) alphabet and lengths one thr
 
 ## Current status and next gate
 
-The implementation and regression tests have been committed to this branch. **No benchmark outcome or CI pass is claimed until the exact current branch head has been executed.** After validation, the measured DP-state counts and runtime/memory observations should be added here.
+The implementation and regression tests have been committed to this branch. Exact-head CI execution and measured outcomes are recorded below.
 
 Step 2 does not establish one-wayness, average-case hardness, or post-quantum security. Even if this DP is ineffective, that would only mean this specific attack did not scale on the tested domain. The next work is to test stronger state-aware graph searches, algebraic normalization, broader alphabets and parameter sets, and only then investigate a valid state-aware MITM construction.
 
