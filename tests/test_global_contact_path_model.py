@@ -54,8 +54,14 @@ def test_world_rotation_covariance_of_segment_contact_path_law():
     assert transformed.translation_derivative == pytest.approx(
         mat_vec(world_rotation, base.translation_derivative), abs=2e-8
     )
-    assert transformed.rotation_derivative == pytest.approx(
-        _matmul(world_rotation, base.rotation_derivative), abs=2e-8
+    actual_rotation_derivative = tuple(
+        value for row in transformed.rotation_derivative for value in row
+    )
+    expected_rotation_derivative = tuple(
+        value for row in _matmul(world_rotation, base.rotation_derivative) for value in row
+    )
+    assert actual_rotation_derivative == pytest.approx(
+        expected_rotation_derivative, abs=2e-8
     )
 
 
