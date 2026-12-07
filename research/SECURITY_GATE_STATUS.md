@@ -29,7 +29,7 @@ The full candidate-by-candidate analysis is [STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 | Local rolling holonomy | Nonzero local curvature/path dependence; corrected finite endpoint attacks still reconstruct equivalent preimages on tested families | NO-GO for current finite map |
 | New SU(2) connection | Geometry/contact constraints alone do not select a unique connection | NOT DEFINED |
 | Larger matrix/state dimensions | Standard mathematical extensions; no mechanics-derived hardness scaling | NOT JUSTIFIED |
-| Hybrid segment-stratum orbit | One closed tie-set orbit, exact translational holonomy, and exact local switching geometry derived; global multi-switch classification remains open; no security game | NOT A CRYPTO CANDIDATE |
+| Hybrid point/segment path family | Exact segment orbit and translation, local grazing switches, and a Z2 spinor path-class collision derived; global multi-switch classification and force-driven dynamics remain open; no hard security game | NOT A CRYPTO CANDIDATE |
 
 **Stage 1 outcome:** COMPLETE — internal NO-GO for candidate promotion after corrected endpoint validation. No candidate is promoted to Stage 2. External mathematical and cryptographic review remains outstanding. The internal audit must not be represented as external peer review.
 
