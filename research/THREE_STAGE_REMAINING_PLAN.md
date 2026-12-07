@@ -1,5 +1,8 @@
 # SABNAM Cryptographic Research — Three-Stage Remaining Plan
 
+**Reopening update (2026-12-07):** Stage 1 is reopened after a finite-endpoint orientation encoding defect was discovered. The old finite endpoint represented twice the declared Euler angle in its quaternion field. The implementation has been corrected to an exact rational SO(3) matrix; the finite attack campaign and Stage 1 decision must be rerun before closing the stage. Stage 2 remains blocked pending that result.
+
+
 **Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Repository:** `AssayFlux/Sabnam`  
 **Revision:** 2026-12-07  
