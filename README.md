@@ -1,10 +1,10 @@
 > **SABNAM — Cryptographic Capabilities Research Snapshot v0.1.1**
 >
-> **Research status: exploratory mathematical and cryptanalytic work only. No cryptographic primitive or post-quantum security claim is established.**
+> **Research status: exploratory mathematical and cryptanalytic work only. No cryptographic primitive or post-quantum security claim is established. Stage 1 has been reopened after a finite-endpoint orientation defect; attack reruns are pending.**
 >
 > This branch is an independently organized research snapshot. It does not modify or merge Alpha or the canonical Mathematics Foundation publication branch.
 >
-> **Branch:** Publication/Cryptographic-Capabilities/v0.1.1 · **Repository:** AssayFlux/Sabnam · **Completed foundation:** former Stages 1–5 are documented; Stage 5 is a negative cryptanalysis result · **Remaining plan:** three stages · **Cryptographic decision:** NO-GO for a primitive.
+> **Branch:** Publication/Cryptographic-Capabilities/v0.1.1 · **Repository:** AssayFlux/Sabnam · **Research record:** former Stages 1–5 are documented; Stage 1 is reopened for corrected endpoint validation · **Remaining plan:** three stages · **Cryptographic decision:** no primitive claim.
 
 <div align="center">
 
@@ -35,8 +35,8 @@ A mathematical and computational research framework for oloid geometry, rigid-bo
 | Global point/segment kinematic path model | **Stage 2 passed:** support modes, tie transitions, continuity, conditional well-posedness and frame covariance specified and regression-tested; force-driven Coulomb dynamics remain out of scope |
 | Gauge reduction / Stage 3 information audit | **Stage 3 passed within the local chart and finite endpoint scope:** exact endpoint equivalence, rank bound and public leakage are characterized |
 | SU(2) matrix transport | Conjugation is reversible when the propagator is known |
-| Tested finite rolling-path candidates | Equivalent-preimage reconstruction attacks succeed on reported instances |
-| Parameterized finite problem | Stage 4 completed: current finite relation and required scaling are specified; no defensible asymptotic hardness basis emerged |
+| Previous finite rolling-path candidates | Historical equivalent-preimage attacks; revalidation pending after orientation correction |
+| Parameterized finite problem | Stage 4 specification updated to the corrected endpoint; scaling and attack evidence under revalidation |
 | Parameterized hard problem | Not established |
 | Classical cryptographic security | Not established |
 | Quantum / post-quantum security | Not established |
@@ -50,10 +50,10 @@ These documents are the current navigation and decision authorities for this bra
 
 | Order | Document | What it answers |
 |---:|---|---|
-| 1 | [Stage 1 mathematical opportunity audit](research/STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md) | Six candidate directions; internal NO-GO decision |
+| 1 | [Stage 1 mathematical opportunity audit](research/STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md) | Reopened after endpoint orientation defect; corrected attack reruns pending |
 | 2 | [Three-stage remaining plan](research/THREE_STAGE_REMAINING_PLAN.md) | Current work order and negative-publication path |
 | 3 | [Mathematical assumptions and security claims](research/CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) | Controlling assumptions, known weaknesses and prohibited claims |
-| 4 | [Security gate status](research/SECURITY_GATE_STATUS.md) | Stage 1 negative decision, Stage 2 blocked, Stage 3 publication direction |
+| 4 | [Security gate status](research/SECURITY_GATE_STATUS.md) | Stage 1 reopened, Stage 2 blocked, Stage 3 on hold |
 | 5 | [Cryptographic research master plan](research/CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) | Current research decision and completed-foundation summary |
 | 6 | [Stage 5 adversarial cryptanalysis](research/STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) | Consolidated attacks, quantum-query boundary, untested methods and negative assessment |
 | 7 | [Cryptographic documentation map](research/CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) | Derivations, implementation, attacks, tests, figures and provenance |
