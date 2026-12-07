@@ -80,16 +80,19 @@ The controlled kinematic model, contact-mode discriminator, transition/continuit
 **Exit gate: PASSED for the prescribed-control kinematic path model.** The model has an explicit domain, transition semantics, testable invariants and passing exact-commit regression/example jobs. Independent review and the separate Stage 1 local-equation audit remain open; no force-driven global dynamics theorem is claimed.
 
 ### Stage 3 — Determine what information survives
-**Status: NOT STARTED.**
+**Status: PASS for the declared smooth point-contact path family and current finite endpoint interface.**
 
-- [ ] Characterize the exact kernel/equivalence relation of endpoint and augmented-observable maps.
-- [ ] Determine which information is removed by gauge reduction and which survives it.
-- [ ] Test whether additional observables follow from the existing mechanics rather than arbitrary appended terms.
-- [ ] Analyze whether global contact-mode transitions add independent information or still admit compact normal forms.
-- [ ] Quantify leakage from orientation, translation, contact height, traces, determinants, eigenvalues and other public outputs.
-- [ ] Reject any proposed observable that is efficiently derivable from the existing public signature or has no derivation.
+The complete information map, endpoint kernel/equivalence relation, rank/leakage analysis and scope boundaries are recorded in [Stage 3 — Information Surviving Gauge Reduction](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md).
 
-**Exit gate:** a precise candidate information map and an explicit account of its equivalence classes and leakage.
+- [x] Characterize the ideal endpoint kernel and the operational finite-output equivalence relation.
+- [x] Derive the exact factorization through final chart state and level-wise net a-increments.
+- [x] Determine which path details disappear under gauge reduction and which weighted sums survive.
+- [x] Establish the three-row leakage matrix rank bound and the exact nonsingular determinant for the tested three-level family.
+- [x] Inventory orientation, translation, contact-height, mode metadata, encoding and separate SU(2) conjugation leakage.
+- [x] Interpret the existing 74-target exhaustive small census, 88/88 longer-path reconstructions and wider fixed-alphabet DP results against the information map.
+- [x] State realizability, quantization, formal-arctangent and global/hybrid boundaries without overclaiming.
+
+**Exit gate: PASSED within the declared local path family and finite endpoint interface.** This characterizes information and equivalence classes; it does not establish hardness. Current fixed-alphabet candidates remain NO-GO.
 
 ### Stage 4 — Parameterized finite problem definition
 **Status: NOT STARTED; conditional on Stages 1–3.**
@@ -154,12 +157,14 @@ The controlled kinematic model, contact-mode discriminator, transition/continuit
 |---|---|---|
 | 2026-12-07 | Baseline inspection | Target branch HEAD reconfirmed as `88e689097f402e5a0639ac261248a793345cc4df`; existing attack and gate records reviewed |
 | 2026-12-07 | Stage 2 model specification and verification | Prescribed-control global contact/path model passed its test and worked-example matrix on Python 3.10–3.13; code/test commit `453064dced0ba9d3a6d7d100525d6669e6a056f1`, workflow [47765320681](https://github.com/AssayFlux/Sabnam/actions/runs/47765320681). Ancillary research jobs were still running when recorded. |
+| 2026-12-07 | Stage 3 information-survival audit | Exact gauge factorization, ideal and finite equivalence relations, rank bound, three-level determinant, public leakage inventory and scope limitations recorded in [Stage 3 report](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md); current fixed-alphabet candidates remain NO-GO. |
 | 2026-12-07 | Stage 1 local equation audit | Independent support-branch, no-slip coefficient, gauge-potential, curvature, rectangle-holonomy and coordinate-edge derivations recorded in [the verification report](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md); independent oracle tests added and finalized in code/test commit `afaca607a4d436ff7b3e00685ae392cbb13622f5`. GitHub Actions run [47773865782](https://github.com/AssayFlux/Sabnam/actions/runs/47773865782) passed all 271 tests and worked examples on Python 3.10, 3.11, 3.12 and 3.13. The run's ancillary research/build jobs are tracked separately; they do not alter the local-equation result. External expert review remains open. |
 | 2026-12-07 | Documentation consolidation | README, assumptions/security-claims specification, equation-audit checklist, master plan, map, index and gate status committed; README reorganized at `4b265811c5a1d02708a34d921055e1a0c4b49446`; CI run [47763721449](https://github.com/AssayFlux/Sabnam/actions/runs/47763721449) passed on that exact commit across Python 3.10–3.13 |
 
 ## 6. Authoritative documents
 
 - [Stage 2 global contact and admissible path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md)
+- [Stage 3 information surviving gauge reduction](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md)
 - [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md)
 - [Independent rolling-connection verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md)\n- [Rolling-connection equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md)
 - [Documentation map](CRYPTOGRAPHIC_DOCUMENTATION_MAP.md)
