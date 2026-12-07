@@ -22,7 +22,7 @@ Can we define a mathematically precise system that combines:
 
 ## What SABNAM is — today
 
-SABNAM now has a formal contact-reduced geometric–algebraic reference theory: exact contact-face definitions, a segment-contact twist proposition, standard internal matrix transport, an endpoint-factorization limitation, and a contact-axis winding descriptor. These results form a coherent model, but they do not establish a new branch of mathematics or a theorem-level novelty claim. The physical reachability of nonzero winding and a new contact-dependent transport law remain open. SABNAM is not a cryptographic system.
+SABNAM now has a formal contact-reduced geometric–algebraic reference theory: exact contact-face definitions, a segment-contact twist proposition, standard internal matrix transport, an endpoint-factorization limitation, and a contact-axis winding descriptor. These results form a coherent model, but they do not establish a new branch of mathematics or a theorem-level novelty claim. The physical reachability of nonzero contact-axis winding and a new contact-dependent internal matrix coupling remain open. The separately derived local translational one-form is documented as a point-contact kinematic result, not an internal-state law. SABNAM is not a cryptographic system.
 
 ## What SABNAM is not
 
