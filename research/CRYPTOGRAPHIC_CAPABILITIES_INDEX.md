@@ -58,7 +58,7 @@ The consolidated attack findings, exact restricted-map failures, mixed-axis coll
 
 ## Step 2 state-aware reconstruction
 
-The state-dependent reconstruction DP is implemented in `src/sabnam/rolling_path_attacks.py`, with a reproducible driver at `benchmarks/rolling_path_state_dp_attack.py` and regression coverage in `tests/test_rolling_path_words.py`. Its method and interpretation limits are documented in [STEP_2_STATE_AWARE_ATTACK.md](STEP_2_STATE_AWARE_ATTACK.md). It merges only prefixes with the same current Euler state and exact formal accumulated translation; it does not reuse the invalid state-independent quaternion/group MITM join. Exact-head execution and measured outcomes are pending.
+The state-dependent reconstruction DP is implemented in `src/sabnam/rolling_path_attacks.py`, with a reproducible driver at `benchmarks/rolling_path_state_dp_attack.py` and regression coverage in `tests/test_rolling_path_words.py`. Its method and interpretation limits are documented in [STEP_2_STATE_AWARE_ATTACK.md](STEP_2_STATE_AWARE_ATTACK.md). It merges only prefixes with the same current Euler state and exact formal accumulated translation; it does not reuse the invalid state-independent quaternion/group MITM join. Exact-head CI run [47752436250](https://github.com/AssayFlux/Sabnam/actions/runs/47752436250) passed on `fb5921a6c1b55174beadc5fe2af2a691aef93c2c`; Python 3.12 reported 236 tests passed. At length four, 1,296 words compressed to 70 final DP states and 70 finite endpoints, with maximum preimage multiplicity 56. This is a bounded attack result, not a complexity or security proof.
 
 ## Decision
 
