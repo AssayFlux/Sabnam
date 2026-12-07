@@ -157,7 +157,7 @@ def test_connection_coefficients_differentiate_to_declared_curvature():
 
 def test_rational_mechanical_holonomy_has_exact_fraction_encoding():
     epsilon = Fraction(1, 50)
-    t = Fraction(1, 100)
+    t = Fraction(1, 200)
     dx, dy = rational_point_contact_rectangle_holonomy(epsilon, t)
     denominator = 1 + t * t
     assert dx == -2 * epsilon * t / denominator
@@ -168,10 +168,10 @@ def test_rational_mechanical_holonomy_has_exact_fraction_encoding():
 
 def test_rational_closed_loop_translations_commute():
     first = rational_point_contact_rectangle_holonomy(
-        Fraction(1, 50), Fraction(1, 100)
+        Fraction(1, 50), Fraction(1, 200)
     )
     second = rational_point_contact_rectangle_holonomy(
-        Fraction(1, 60), Fraction(1, 120)
+        Fraction(1, 60), Fraction(1, 240)
     )
     assert (first[0] + second[0], first[1] + second[1]) == (
         second[0] + first[0], second[1] + first[1]
