@@ -18,7 +18,7 @@ Stage 4 asks whether the existing mechanics-derived endpoint can be stated as a 
 
 A finite API with large integers is not enough. Nor is an alphabet that happens to be large. A valid parameterized problem must specify how all relevant dimensions grow with \(\lambda\), and its security claim must survive algorithms that exploit the exact gauge factorization.
 
-**Result:** the current implementation does not satisfy this standard. A formal parameterized *family of endpoint inversion tasks* can be written down, but the family is either fixed-dimensional (and has a polynomial formal-state DP upper bound as path length grows) or allows dimensions to grow without any demonstrated hardness. The existing fixed 168-byte, maximum-64-edge API is not an asymptotic family.
+**Result:** the current implementation does not satisfy this standard. A formal parameterized *family of endpoint inversion tasks* can be written down, but the family is either fixed-dimensional (and has a polynomial formal-state DP upper bound as path length grows) or allows dimensions to grow without any demonstrated hardness. The existing fixed 288-byte, maximum-64-edge API is not an asymptotic family.
 
 ## 2. Current finite map: exact interface, no security parameter
 
@@ -27,8 +27,8 @@ The current finite interface is defined on:
 - reduced rational half-angle tokens with numerator and denominator bounded to 16 bits and \(|t|<1/100\);
 - a fixed 12-term rational arctangent approximation;
 - 128 fractional output bits with nearest/ties-to-even rounding;
-- seven signed 192-bit integer fields; and
-- exactly 168 canonical output bytes.
+- twelve signed 192-bit integer fields; and
+- exactly 288 canonical output bytes.
 
 This is a deterministic bounded function
 \[
