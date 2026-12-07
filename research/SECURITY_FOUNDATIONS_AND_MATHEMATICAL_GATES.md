@@ -234,7 +234,7 @@ Do not move to an encryption implementation until these gates have been passed.
 | G1 — Mechanics | Reproduce published oloid geometry, contact set, and no-slip motion | Open |
 | G2 — Coupling | Define a non-arbitrary, frame-consistent internal coupling from geometric data | Open; a translational no-slip one-form is derived locally, but no coupling to the internal matrix state is established |
 | G3 — Mathematics | Prove well-posedness, exact reversibility conditions, and any claimed invariants | Baseline plus a proved nonzero local point-contact translational curvature; global contact-mode analysis remains open |
-| G4 — Discrete model | Define exact finite domains, encodings, parameters, and algorithms | Local finite coordinate-edge path prototype added with exact symbolic integration; semantic equality of arctangent expressions and a complete bit-level security model remain open |
+| G4 — Discrete model | Define exact finite domains, encodings, parameters, and algorithms | Bounded finite fixed-point endpoint implemented with integer equality and a rational approximation error guard; collision analysis, security game and hardness remain open |
 | G5 — Hardness | State a concrete problem and analyze classical and quantum attacks | Not started; generic exhaustive and meet-in-the-middle attack harness exists, but no candidate hardness claim |
 | G6 — Cryptographic security | Specify and prove an appropriate security notion, then obtain independent review | Not started |
 
@@ -242,7 +242,7 @@ A failed or equivalent-to-known result is useful research and must be recorded r
 
 ## 8. Immediate next work
 
-1. Resolve semantic equality for the symbolic arctangent endpoint expressions, or specify a fixed-point output model with explicit rounding and collision analysis.
+1. Measure collision multiplicities and reconstruction complexity for the canonical fixed-point endpoint map, including quantization-induced collisions.
 2. Reproduce the local path integrals independently and extend the finite control family only within explicitly certified contact-mode charts.
 3. Analyse bounded path reconstruction, including exhaustive, meet-in-the-middle, algebraic and graph-based attacks.
 4. Determine whether any geometry-derived coupling to the internal matrix state is justified; do not introduce an arbitrary SU(2) connection.
