@@ -68,6 +68,10 @@ The bounded scaling benchmark is `benchmarks/rolling_path_dp_scaling.py`; its de
 
 The local curvature identities `F_ab = F_bc = 0` imply that a b-coordinate edge commutes with a/c edges on the declared smooth chart. The exact reducer `reduce_flat_b_coordinate_controls` moves b-axis history to the end, telescopes it, and reduces zero or consecutive same-axis edges while preserving the non-flat a/c order. Exhaustive exact-symbolic regression tests passed on exact-head CI run [47753736223](https://github.com/AssayFlux/Sabnam/actions/runs/47753736223); Python 3.12 reported 238 tests passed. The DP state cap is enforced during layer expansion. This exposes another structured equivalent-preimage relation; it is not a security proof. See [STEP_4_FLAT_DIRECTION_REDUCTION.md](STEP_4_FLAT_DIRECTION_REDUCTION.md). This exposes another structured equivalent-preimage relation; it is not a security proof.
 
+## Step 5 exact gauge reduction
+
+The local connection admits the exact decomposition `A = d(Phi) + (sin(c), -cos(c)) da`, with `Phi` given in [STEP_5_GAUGE_REDUCTION.md](STEP_5_GAUGE_REDUCTION.md). The implementation `rolling_path_gauge_signature` groups the exact net angular change in `a` by the current `c`-level. This factors the path integral through a compact weighted signature and motivates an algebraic reconstruction attack. Final-head CI validation is pending; no security claim is made.
+
 ## Decision
 
 **Current result: no-go for a cryptographic primitive; continue mathematical redesign and falsification research only.** Current evidence does not demonstrate one-wayness, average-case hardness, a cryptographic primitive, or post-quantum security.
