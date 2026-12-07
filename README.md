@@ -54,10 +54,10 @@ These documents are the current navigation and decision authorities for this bra
 | 3 | [Cryptographic research master plan](research/CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) | Ordered work, dependencies, exit criteria and execution log |
 | 4 | [Cryptographic documentation map](research/CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) | Where the mathematical derivations, implementation, attacks, tests, figures and provenance records live |
 | 5 | [Stage 2 global contact and admissible path model](research/STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) | Global support modes, point/segment transitions, no-slip path rules, covariance and Stage 2 verification evidence |
-| 6 | [Rolling-connection equation audit](research/ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) | Equations, conventions, scope and the independent-verification checklist |
-| 7 | [Cryptographic capabilities index](research/CRYPTOGRAPHIC_CAPABILITIES_INDEX.md) | Claim-to-evidence index for the whole research programme |
-| 8 | [Branch guide](docs/CRYPTOGRAPHIC_CAPABILITIES_BRANCH_GUIDE.md) | Branch boundaries, source snapshots and working rules |
-| 9 | [Source-branch reconciliation](research/SOURCE_BRANCH_RECONCILIATION.md) | How source material was consolidated and where provenance is recorded |
+| 6 | [Independent rolling-connection verification](research/INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md) | Independent support-branch, no-slip, gauge, curvature, holonomy and coordinate-edge derivation |\n| 7 | [Rolling-connection equation audit](research/ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md) | Scope, sign conventions, completed local checks and remaining review boundary |
+| 8 | [Cryptographic capabilities index](research/CRYPTOGRAPHIC_CAPABILITIES_INDEX.md) | Claim-to-evidence index for the whole research programme |
+| 9 | [Branch guide](docs/CRYPTOGRAPHIC_CAPABILITIES_BRANCH_GUIDE.md) | Branch boundaries, source snapshots and working rules |
+| 10 | [Source-branch reconciliation](research/SOURCE_BRANCH_RECONCILIATION.md) | How source material was consolidated and where provenance is recorded |
 
 **Authority rule:** use the assumptions/security-claims document for claim wording, the security-gate document for the current decision, and the master plan for work order. Older dated reports remain historical evidence; they are not silently rewritten as current results.
 
@@ -136,7 +136,7 @@ The documented gauge representation is:
 \end{pmatrix} da.
 \]
 
-These statements are restricted to their stated chart, support-point branch, sign convention and assumptions. They show local path dependence; they do not prove cryptographic hardness. The current equation-audit document explicitly marks the independent symbolic rerun as pending.
+These statements are restricted to their stated chart, support-point branch, sign convention and assumptions. They show local path dependence; they do not prove cryptographic hardness. The independent derivation is now recorded in [the local equation verification report](research/INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md). It confirms the support branch, three coefficients, gauge potential, curvature sign and closed-loop displacement for the declared local chart. External expert review remains open.
 
 ### 4.2 Internal matrix transport
 
@@ -277,4 +277,4 @@ Copyright © 2026 Md Safarujjaman. All rights reserved. See [LICENSE](LICENSE), 
 
 **Last README restructuring:** 2026-12-07  
 **Controlling research decision:** NO-GO for a cryptographic primitive or post-quantum security claim.  
-**Next technical milestone:** complete the independent local-equation verification and global hybrid-contact model before initiating another security test campaign.
+**Next technical milestone:** characterize the information and equivalence classes that survive the verified gauge reduction; the local-equation derivation and prescribed-control Stage 2 model are complete within their stated scopes.
