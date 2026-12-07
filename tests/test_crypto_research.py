@@ -50,3 +50,58 @@ def test_enumeration_records_all_words_and_collisions():
 def test_duplicate_alphabet_elements_are_rejected():
     with pytest.raises(ValueError):
         make_alphabet(((0, 0, 0), (0, 0, 0)))
+\n
+
+from sabnam.crypto_attacks import (
+    bounded_generator_order,
+    endpoint_collision_report,
+    exhaustive_preimages as attack_exhaustive_preimages,
+    meet_in_middle_preimages,
+)
+
+
+def test_meet_in_middle_finds_equivalent_path_exactly():
+    alphabet = make_alphabet(((1, 0, 0), (0, 1, 0), (0, 0, 1)))
+    secret = (0, 1, 2, 0, 1)
+    target = path_endpoint(alphabet, secret)
+    recovered = meet_in_middle_preimages(alphabet, len(secret), target)
+    assert recovered
+    assert all(path_endpoint(alphabet, word) == target for word in recovered)
+
+
+def test_meet_in_middle_matches_exhaustive_preimage_set():
+    alphabet = make_alphabet(((1, 0, 0), (0, 1, 0)))
+    target = path_endpoint(alphabet, (0, 1, 0))
+    exhaustive = set(attack_exhaustive_preimages(alphabet, 3, target))
+    mitm = set(meet_in_middle_preimages(alphabet, 3, target))
+    assert mitm == exhaustive
+
+
+def test_meet_in_middle_respects_result_limit():
+    alphabet = make_alphabet(((0, 0, 0), (1, 0, 0)))
+    target = path_endpoint(alphabet, (0, 0, 0))
+    recovered = meet_in_middle_preimages(
+        alphabet, 3, target, max_results=2
+    )
+    assert len(recovered) == 2
+
+
+def test_collision_report_counts_duplicate_endpoints():
+    alphabet = make_alphabet(((0, 0, 0), (1, 0, 0)))
+    report = endpoint_collision_report(alphabet, 2)
+    assert report["total_words"] == 4
+    assert report["distinct_endpoints"] == 3
+    assert report["collision_excess"] == 1
+    assert report["maximum_preimage_count"] == 2
+
+
+def test_bounded_generator_order_reports_exact_small_order():
+    identity = rational_unit_quaternion((0, 0, 0))
+    order_two = rational_unit_quaternion((1, 0, 0))
+    assert bounded_generator_order(identity, order_limit=4) == 1
+    assert bounded_generator_order(order_two, order_limit=4) == 2
+
+
+def test_bounded_generator_order_does_not_claim_infinite_order():
+    generator = rational_unit_quaternion((1, 2, 3))
+    assert bounded_generator_order(generator, order_limit=2) is None
