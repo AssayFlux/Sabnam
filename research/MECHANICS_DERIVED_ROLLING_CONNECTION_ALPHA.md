@@ -83,7 +83,7 @@ A nonzero curvature would establish path dependence of the mechanically constrai
 
 ### 4.1 Explicit nonzero-curvature calculation near a point contact
 
-Take the horizontal plane normal n=e_3 and the local orientation chart
+Take the unit-radius oloid (the scale used by the reference implementation), horizontal plane normal n=e_3, and the local orientation chart
 \[
 R(a,b,c)=R_z(c)R_y(b)R_x(a).
 \]
@@ -129,9 +129,28 @@ For a positively oriented rectangle in the (a,c)-plane, with b=0 and side length
 \[
 \boxed{\Delta p_\parallel=(-\epsilon\sin\delta,\;-\epsilon(1-\cos\delta)).}
 \]
-In particular, its leading term is -epsilon delta e_1. The orientation returns to its starting value, while the centre has a nonzero horizontal displacement. This is a local, mechanics-derived holonomy result. The rectangle must be small enough to remain inside the same unique point-contact chart.
+In particular, its leading term is -epsilon delta e_1. The orientation returns to its starting value, while the centre has a nonzero horizontal displacement. For a general oloid radius r, the support point and displacement scale linearly by r. This is a local, mechanics-derived holonomy result. The rectangle must be small enough to remain inside the same unique point-contact chart.
 
 The result establishes path dependence of the rolling configuration. It does not establish that recovering a path from the resulting endpoint is computationally hard. The integral and the contact chart are explicitly defined, and an attacker may exploit their structure.
+
+### 4.2 Exact rational encoding and its immediate limitation
+
+Set t=tan(delta/2). The half-angle identities give
+\[
+\sin\delta=\frac{2t}{1+t^2},\qquad
+1-\cos\delta=\frac{2t^2}{1+t^2}.
+\]
+For rational epsilon and rational t, the rectangle displacement is therefore exactly rational:
+\[
+\boxed{
+\Delta p_\parallel=
+\left(-\frac{2\epsilon t}{1+t^2},
+-\frac{2\epsilon t^2}{1+t^2}\right)\in\mathbb Q^2.
+}
+\]
+The implementation src/sabnam/rolling_holonomy.py includes this exact encoding for 0<epsilon<1/10 and 0<t<1/100, which keeps the loop inside the declared chart.
+
+This creates a finite, exact test object, but also exposes an immediate weakness: when all blocks are closed orientation loops based at the same orientation, each block is a pure translation. Their composition is vector addition in the abelian group R^2 (or Q^2 under this encoding). Such a restricted endpoint map is not a plausible standalone cryptographic foundation; it is a negative control that the attack programme should break easily.
 
 ## 5. Segment contact is a constrained mode
 
@@ -163,7 +182,7 @@ Do not claim that the translation one-form automatically defines a new SU(2) con
 ## 7. Required mathematical tests
 
 1. Independently verify the support-circle dominance bounds on the declared local chart.
-2. Cross-check the symbolic connection coefficients and curvature with finite differences (the test suite now checks F_ac at a nonzero c).
+2. Cross-check the symbolic connection coefficients and curvature with finite differences (the test suite checks F_ac at a nonzero c).
 3. Numerically integrate the four rectangle edges and compare with the exact displacement formula.
 4. Integrate the full pose and verify the contact-plane constraint and no-slip residual along the loop.
 5. Compare loops with equal orientation endpoints and different enclosed areas.
@@ -184,4 +203,4 @@ The fact that two paths can produce different displacements is a mechanics resul
 
 ## 9. Current conclusion
 
-The current repository's equations imply a mechanics-derived translational one-form on a smooth point-contact chart, and the local calculation above proves its curvature is nonzero there. The exact local rectangle displacement is implemented in src/sabnam/rolling_holonomy.py and covered by focused tests. This is a genuine path-dependence result for rolling centre displacement. Segment contact remains a separate constrained mode. The result does not supply a cryptographic primitive, one-way function, or post-quantum property.
+The current repository's equations imply a mechanics-derived translational one-form on a smooth point-contact chart, and the local calculation above proves its curvature is nonzero there. The exact local rectangle displacement and its rational half-angle encoding are implemented in src/sabnam/rolling_holonomy.py and covered by focused tests. This is a genuine path-dependence result for rolling centre displacement. Segment contact remains a separate constrained mode. The result does not supply a cryptographic primitive, one-way function, or post-quantum property.
