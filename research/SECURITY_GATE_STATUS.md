@@ -35,7 +35,7 @@ The full candidate-by-candidate analysis is [STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 
 ## 2A. Later positive mechanics result
 
-The segment-contact tie stratum has a periodic no-slip orbit with exact normalized period \(2\sqrt2 K(-1/8)\). Its translational holonomy is phase-invariant along the same horizontal lift and scales linearly with radius. This is a positive kinematic result only; the translation vector's closed form remains open, and the displacement is already a component of the complete SE(3) endpoint. It does not change the Stage 1 NO-GO or unblock Stage 2. See [hybrid translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md).
+The segment-contact tie stratum has a periodic no-slip orbit with exact normalized period \(2\sqrt2 K(-1/8)\). Its translational holonomy is phase-invariant along the same horizontal lift and scales linearly with radius. This is a positive kinematic result only; the translation vector has an exact closed form, and the displacement is already a component of the complete SE(3) endpoint. It does not change the Stage 1 NO-GO or unblock Stage 2. See [hybrid translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md).
 
 ## 3. Three-stage ledger
 
