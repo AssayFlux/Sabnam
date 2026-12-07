@@ -318,7 +318,7 @@ For the full environment, CI and traceability protocol, see [Computational Repro
 | Literature and novelty assessment | Preliminary targeted audit; not exhaustive and not independent. |
 | Original mathematical novelty | Not established; no generally new theorem has passed independent review. |
 | General rigid Coulomb hybrid solver | Not implemented. |
-| Finite mechanics-derived endpoint map | Implemented on a bounded domain with exact integer equality and a documented approximation bound. |
+| Finite mechanics-derived endpoint map | Bounded 128-fractional-bit integer endpoint; canonical 168-byte fixed-width encoding and documented approximation bound. |
 | Fixed-point endpoint collision / reconstruction analysis | Initial bounded preimage tests implemented; systematic collision and scaling study remains open. |
 | Cryptographic primitive / hardness proof | Not established. |
 | Post-quantum security | Not established. |
