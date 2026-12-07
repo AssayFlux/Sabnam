@@ -85,7 +85,7 @@ flowchart TD
     I --> J["168-byte endpoint; collision and reconstruction attacks"]
 ```
 
-The finite path implementation is local to the certified smooth point-contact chart. It does not cover segment-contact mode transitions. The exact symbolic arctangent expression remains noncanonical. A separate bounded endpoint function uses a fixed 12-term rational polynomial and 128-bit quantization, with exact seven-integer equality and a 168-byte fixed-width encoding. Quantization collisions and reconstruction attacks remain open.
+The finite path implementation is local to the certified smooth point-contact chart. It does not cover segment-contact mode transitions. The six-control mixed-axis attack census currently yields 6, 22 and 46 distinct endpoints from 6, 36 and 216 words at lengths 1, 2 and 3; maximum multiplicity is 12. These are small negative-control measurements, not hardness evidence. The exact symbolic arctangent expression remains noncanonical. A separate bounded endpoint function uses a fixed 12-term rational polynomial and 128-bit quantization, with exact seven-integer equality and a 168-byte fixed-width encoding. Quantization collisions and reconstruction attacks remain open.
 
 ## 6. Research boundary
 
