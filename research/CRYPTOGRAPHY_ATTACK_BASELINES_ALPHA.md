@@ -100,7 +100,7 @@ The attacker's task is: given the public finite alphabet, start state, word leng
 - reconstruction success for randomly sampled words;
 - sensitivity to grid precision, alphabet design and word length.
 
-The current code supplies only bounded exhaustive enumeration for this fixed-point equality relation. No meet-in-the-middle or asymptotic security claim is implemented by this change. The fixed-width 168-byte encoder and its overflow test passed the Python 3.10–3.13 CI matrix at snapshot `8ffbb51ba6807ac7d26d0feb5cad6959a6e716ef` (run [47736871407](https://github.com/AssayFlux/Sabnam/actions/runs/47736871407); 232 tests passed on Python 3.12).
+The current code supplies only bounded exhaustive enumeration for this fixed-point equality relation. No meet-in-the-middle or asymptotic security claim is implemented by this change. The fixed-width encoder/decoder, overflow and round-trip tests, exact adjacent-axis reduction, and mixed-axis census passed the Python 3.10–3.13 CI matrix at snapshot `66b36f80843bc1bb2cec5a5353cd8fc9a9804dad` (run [47738245098](https://github.com/AssayFlux/Sabnam/actions/runs/47738245098); 234 tests passed on Python 3.12).
 
 The implementation also exposes `reduce_consecutive_same_axis_controls`, which removes intermediate waypoints from consecutive edges on the same Euler axis. The equality is exact because the one-form restricted to that coordinate line is integrated additively with the other coordinates fixed. A regression test verifies that a mixed-axis word and its reduced form have identical formal symbolic endpoints. This provides an explicit path-reduction rule for the attacker's normal-form search.
 
