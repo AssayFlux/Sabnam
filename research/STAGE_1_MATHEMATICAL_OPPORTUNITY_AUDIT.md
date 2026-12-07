@@ -23,6 +23,14 @@ The apparently promising candidates have specific limitations. The matrix-conjug
 
 **Conclusion:** no candidate is promoted to Stage 2. This is a negative result about the examined baseline and candidate mechanisms, not a theorem that all future SABNAM-derived cryptography is impossible.
 
+## 1B. Subsequent hybrid segment-stratum exploration (not a Stage 1 promotion)
+
+After the bounded Stage 1 decision, continued positive mathematical exploration derived a closed orbit on the point/segment support tie set. The segment no-slip field is tangent to this one-dimensional stratum; its normalized period is \(2\sqrt2 K(-1/8)\). The horizontal translation has exact phase invariance along a fixed periodic horizontal lift and scales linearly with geometric radius. Reversing traversal reverses the displacement. The translation is part of the full SE(3) endpoint and does not provide an extra independent coordinate once that endpoint is known.
+
+Primary evidence: [hybrid segment-stratum orbit audit](HYBRID_SEGMENT_STRATUM_ORBIT_AUDIT.md) and [hybrid translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md).
+
+This later result is positive mechanics/topology, but it does not define a public/secret computational problem, a scalable hardness family, or a security game. It has not passed a separate cryptographic opportunity review and is not promoted to Stage 2. The original Stage 1 NO-GO for the finite point-contact encoding remains intact. The exact two-component translation integral is still open in closed form.
+
 ## 1A. Correction and completed revalidation — finite endpoint orientation defect
 
 A deep implementation audit found that the previous finite endpoint's orientation field was not a faithful encoding of the stated Euler rotation. The path tokens define each Euler angle as `theta = 2*atan(t)`, but the old `orientation_quaternion` routine placed `(cos(theta), sin(theta))` in a unit-quaternion slot. Under the standard SU(2)/SO(3) convention, that pair represents a rotation by `2*theta`, not `theta`. The old test checked only unit norm and did not compare the represented rotation against the declared Euler matrix.
