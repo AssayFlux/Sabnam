@@ -117,7 +117,7 @@ A closed orientation rectangle with b=0 has exact horizontal displacement
 \]
 The orientation returns to its initial value but the centre is translated. This is a proved local mechanical holonomy result, documented in research/MECHANICS_DERIVED_ROLLING_CONNECTION_ALPHA.md and implemented in src/sabnam/rolling_holonomy.py.
 
-This result improves the mathematical research substrate: path dependence is no longer merely a proposed extension. It still does not define a cryptographic primitive. In particular, closed-loop blocks based at the same orientation yield pure translations in the plane; these commute and add, so that restricted construction is structurally weak and should be used as a negative control.
+This result improves the mathematical research substrate: path dependence is no longer merely a proposed extension. It still does not define a cryptographic primitive. In particular, closed-loop blocks based at the same orientation yield pure translations in the plane; these commute and add, so that restricted construction is structurally weak and should be used as a negative control. The a=0 subchart is even simpler: its translational one-form is exact, so displacement depends only on orientation endpoints. For two fixed rational closed-loop translation generators, an exact linear count-recovery attack reconstructs an equivalent path in polynomial time; this attack is implemented and tested on Alpha.
 
 The earlier abstract SU(2)-connection template
 \[
