@@ -49,6 +49,9 @@ jobs:
       - name: Run finite rolling-path endpoint collision census
         if: matrix.python-version == '3.12'
         run: python benchmarks/rolling_path_endpoint_attack.py
+      - name: Run state-aware rolling-path reconstruction attack
+        if: matrix.python-version == '3.12'
+        run: python benchmarks/rolling_path_state_dp_attack.py
       - name: Generate manuscript SVG figures
         if: matrix.python-version == '3.12'
         run: python paper/figures/generate_figures.py --benchmark-json benchmark-results/results.json --output-dir benchmark-results/figures
