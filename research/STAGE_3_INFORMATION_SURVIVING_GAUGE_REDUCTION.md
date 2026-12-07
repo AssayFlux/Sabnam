@@ -1,4 +1,4 @@
-> **Historical-evidence warning (2026-12-07):** This report's finite-endpoint details and attack measurements refer to the earlier seven-field/168-byte endpoint whose orientation quaternion encoded twice the declared Euler angle. The active implementation now stores the exact rational SO(3) rotation matrix in a 12-field/288-byte endpoint. Treat prior finite-endpoint collision counts, test results and reconstruction campaigns as historical until rerun against the corrected implementation. The underlying local rolling one-form and gauge identity are not changed by this correction.
+> **Revalidation update (2026-12-07):** The finite endpoint now stores the exact rational SO(3) matrix in a 12-field/288-byte record. The corrected collision and reconstruction campaigns passed; see [orientation endpoint correction and revalidation](ORIENTATION_ENDPOINT_CORRECTION_AND_REVALIDATION.md). The local rolling one-form and gauge identity are unchanged.
 
 # Stage 3 — Information Surviving Gauge Reduction
 
