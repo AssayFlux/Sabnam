@@ -2,27 +2,39 @@
 
 **Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Last reviewed:** 2026-12-07  
-**Active roadmap:** three remaining stages only  
-**Preservation rule:** navigation may be consolidated; unique derivations, attacks, tests and provenance are retained.
+**Current decision:** Stage 1 internal NO-GO; Stage 2 blocked; Stage 3 negative-publication preparation  
+**Preservation rule:** consolidate navigation but retain unique derivations, attacks, tests and provenance.
 
 ## Read these first
 
 | Order | Document | Authority |
 |---:|---|---|
-| 1 | [Three-stage remaining plan](THREE_STAGE_REMAINING_PLAN.md) | Sole active forward roadmap |
-| 2 | [Security gate status](SECURITY_GATE_STATUS.md) | Current NO-GO decision and evidence ledger |
-| 3 | [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) | Controlling assumptions, limitations and permitted claims |
-| 4 | [Cryptographic research master plan](CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) | Completed-foundation summary and pointer to the three-stage plan |
-| 5 | [Cryptographic capabilities index](CRYPTOGRAPHIC_CAPABILITIES_INDEX.md) | Claim-to-evidence index |
-| 6 | [Stage 5 adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) | Consolidated negative attack assessment |
+| 1 | [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md) | Six candidate directions and internal negative decision |
+| 2 | [Three-stage remaining plan](THREE_STAGE_REMAINING_PLAN.md) | Sole active roadmap and publication tracks |
+| 3 | [Security gate status](SECURITY_GATE_STATUS.md) | Current decision and gate ledger |
+| 4 | [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) | Claim boundaries and permitted wording |
+| 5 | [Cryptographic research master plan](CRYPTOGRAPHIC_RESEARCH_MASTERPLAN.md) | Completed foundation and current research decision |
+| 6 | [Stage 5 adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) | Demonstrated attacks and limitations |
 | 7 | [Complete mathematical reference](SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md) | Mathematical definitions and conventions |
-| 8 | [Branch guide](../docs/CRYPTOGRAPHIC_CAPABILITIES_BRANCH_GUIDE.md) | Branch isolation, provenance and repository layout |
+| 8 | [Branch guide](../docs/CRYPTOGRAPHIC_CAPABILITIES_BRANCH_GUIDE.md) | Branch isolation and repository layout |
+
+## Stage 1 opportunity findings
+
+The current internal audit examined:
+- SU(2) conjugation: standard and reversible when the propagator is known.
+- Contact-axis winding: standard degree descriptor; published one-cycle branch has zero winding; other physical reachability is open.
+- Local translational holonomy: path-dependent, but gauge reduction and the demonstrated finite reconstruction attacks prevent promotion of the current finite map.
+- New SU(2) connection: not uniquely selected by geometry/contact constraints alone.
+- State-space/matrix extensions: standard mathematics with no derived hardness scaling.
+- Full hybrid contact dynamics: important open mechanics work, not a defined cryptographic relation.
+
+See [Stage 1 opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md). External specialist review remains open.
 
 ## Completed foundation records
 
-These historical stage numbers identify completed evidence reports. They are not additional remaining milestones.
+Historical former-stage numbers identify completed evidence reports. They are not additional remaining roadmap milestones.
 
-| Historical record | Primary document |
+| Historical investigation | Primary document |
 |---|---|
 | Local independent equation verification | [Independent rolling-connection verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md) |
 | Prescribed-control global contact/path model | [Stage 2 global contact/path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md) |
@@ -46,10 +58,10 @@ These historical stage numbers identify completed evidence reports. They are not
 
 ## Historical and inherited material
 
-Files named `*_ALPHA.md`, older dated audits, former programme plans and provenance snapshots are retained when they record distinct source history, assumptions, implementation traces or attack evidence. They are not active roadmap authorities. The former Alpha research programme and source-publication snapshots are provenance/evidence material, not instructions to edit those branches.
+Files named `*_ALPHA.md`, older dated audits, former programme plans and provenance snapshots are retained when they record distinct source history, assumptions, implementation traces or attack evidence. They are not active roadmap authorities. Source snapshots are provenance/evidence material, not instructions to edit those source branches.
 
-The eight-gate completion dossier is explicitly historical and relates to a different mechanics programme. It is not part of the three-stage cryptographic roadmap.
+The eight-gate completion dossier is historical and relates to a different mechanics programme. It is not part of the three-stage cryptographic roadmap.
 
 ## Repository cleanup decision
 
-No unique mathematical derivation, attack report, test, figure source, historical source snapshot or provenance record is designated for deletion in this documentation pass. Removing these would erase auditability rather than improve clarity. Redundant forward-roadmap navigation has instead been consolidated into one three-stage plan, one master-plan summary, one security status and this map. Review this map before adding another index or summary document.
+No unique mathematical derivation, attack report, test, figure source, historical source snapshot or provenance record is designated for deletion. Removing these would erase auditability. Active roadmap navigation is consolidated into one three-stage plan, one master-plan summary, one security status, one candidate audit and this map. Avoid creating further overlapping indexes.
