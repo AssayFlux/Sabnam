@@ -232,3 +232,15 @@ The wider-alphabet experiments show substantially less compression and higher re
 - The per-layer DP state cap is now checked during unique-state insertion rather than only after a layer has been constructed.
 
 The flat-direction reduction is supported by the local identities (F_{ab}=F_{bc}=0). It is an exact chart-local path-equivalence attack; it does not establish a general complexity result or cryptographic security.
+
+
+## Step 5 exact gauge signature — 2026-12-07
+
+- Exact tested head: `a3f0dba91a0c89370b7c9a66719e10514d509318`
+- GitHub Actions: [47754575003](https://github.com/AssayFlux/Sabnam/actions/runs/47754575003) — all Python 3.10, 3.11, 3.12 and 3.13 jobs succeeded.
+- Python 3.12 test suite: **240 passed in 3.50s**.
+- Exhaustive gauge-signature equality check passed for every length-three word in the six-control alphabet.
+- A distinct-ordering test confirmed identical exact signatures and endpoints when final state and per-c-level net a-angle changes match.
+- State-aware DP attack and DP scaling benchmark passed on Python 3.12.
+
+The exact decomposition `A = d(Phi) + (sin(c), -cos(c)) da` factors the path-dependent translation through weighted a-angle increments grouped by c-level. This is a structural characterization, not a hardness proof.
