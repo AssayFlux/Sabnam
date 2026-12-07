@@ -255,12 +255,6 @@ The numerical evidence in this section belongs to its recorded benchmark snapsho
 
 That exact-head run passed after the README redesign: 196 tests, all 14 worked examples, the Python 3.10–3.13 matrix, benchmark execution, SVG generation, distribution build and Twine validation all succeeded.
 
-### 6.3 Alpha finite rolling-path research verification
-
-The separate Alpha research snapshot `66b36f80843bc1bb2cec5a5353cd8fc9a9804dad` passed GitHub Actions run [47738245098](https://github.com/AssayFlux/Sabnam/actions/runs/47738245098) on Python 3.10–3.13; Python 3.12 collected and passed 234 tests. The workflow also ran the finite endpoint collision census.
-
-For the six-control mixed-axis alphabet and lengths 1–3, the census found 6, 22 and 46 distinct endpoints from 6, 36 and 216 words. The exact adjacent-same-axis rewrite reduced the length-two and length-three word sets to 30 and 126 forms, respectively, but residual endpoint collisions remained. These are small negative-control results, not a cryptographic hardness estimate.
-
 ### 6.2 Selected benchmark findings
 
 - SU(2) round-trip checks produced a worst observed Frobenius reconstruction error of approximately \(1.51\times10^{-15}\) across the tested angular-velocity scales.
@@ -270,6 +264,13 @@ For the six-control mixed-axis alphabet and lengths 1–3, the census found 6, 2
 - Selected one- and three-candidate-contact frictionless impact checks satisfied their tested complementarity and energy diagnostics.
 
 Full parameters, results and limitations are recorded in the [Numerical Assessment Report](research/NUMERICAL_ASSESSMENT_REPORT.md) and the [Publication Readiness Assessment](research/PUBLICATION_READINESS_ASSESSMENT.md). Benchmark values are selected deterministic results, not exhaustive statistical characterization.
+
+### 6.3 Alpha finite rolling-path research verification
+
+The separate Alpha research snapshot `66b36f80843bc1bb2cec5a5353cd8fc9a9804dad` passed GitHub Actions run [47738245098](https://github.com/AssayFlux/Sabnam/actions/runs/47738245098) on Python 3.10–3.13; Python 3.12 collected and passed 234 tests. The workflow also ran the finite endpoint collision census.
+
+For the six-control mixed-axis alphabet and lengths 1–3, the census found 6, 22 and 46 distinct endpoints from 6, 36 and 216 words. The exact adjacent-same-axis rewrite reduced the length-two and length-three word sets to 30 and 126 forms, respectively, but residual endpoint collisions remained. These are small negative-control results, not a cryptographic hardness estimate.
+
 
 ## 7. Reproduce the software checks
 
