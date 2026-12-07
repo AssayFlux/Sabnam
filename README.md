@@ -89,6 +89,8 @@ flowchart TD
     J --> P["No-slip translational one-form A"]
     P --> Q["Horizontal path integral / holonomy"]
     Q --> R["Finite symbolic coordinate-edge paths (local chart)"]
+    R --> S["Bounded 128-bit fixed-point endpoint"]
+    S --> V["168-byte encoding; collision and reconstruction attacks"]
     G --> M["Closed contact-axis loop"]
     M --> N["Winding / degree, when defined"]
 ~~~
