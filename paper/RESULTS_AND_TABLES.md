@@ -1,3 +1,5 @@
+> **Historical-evidence warning (2026-12-07):** The finite endpoint results in this paper draft refer to the previous 168-byte endpoint with a mechanically inconsistent quaternion orientation field. The active implementation now uses an exact rational SO(3) matrix and 288-byte encoding. Treat the old finite collision/reconstruction measurements as historical until the corrected benchmarks are rerun.
+
 # SABNAM — Results and Tables
 
 **Frozen evidence snapshot:** `59a2e07c6b22a02a5d55f60936d33aa5e56b5143`  
