@@ -1,0 +1,121 @@
+# Hybrid Segment-Contact Stratum: Independent Orbit Audit
+
+**Branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
+**Date:** 2026-12-07  
+**Status:** positive kinematic result; not a cryptographic candidate  
+**Scope:** exact geometry of the ideal oloid point/segment support model already specified in Stage 2
+
+## 1. Result
+
+The segment-contact tie set is not merely a switching boundary with an instantaneous compatibility test. It contains a one-dimensional closed support-direction curve, and the segment no-slip constraint induces a tangent vector field on that curve. Thus nontrivial segment-contact rolling paths are kinematically admissible when their angular velocity is parallel to the active segment.
+
+This closes a geometric question left implicit in the earlier transition discussion. It does **not** establish a new cryptographic invariant, a force-driven trajectory, or additional hardness. The orbit is a mechanics-derived one-dimensional degree of freedom and must not be promoted to a security parameter.
+
+## 2. Exact tie-set parameterization
+
+Use the unit support direction (q=(x,y,z)=R^Tn), with
+[
+\rho_1=\sqrt{x^2+y^2},\qquad \rho_2=\sqrt{y^2+z^2}.
+]
+The tie condition (m_1=m_2) is
+[
+\rho_2-\rho_1=y.
+]
+Set (A=\rho_1), (B=\rho_2). Since (B-A=y), while
+[
+A^2+B^2=x^2+z^2+2y^2=1+y^2,
+]
+we obtain
+[
+A+B=\sqrt{2+y^2},\qquad
+A=\frac{\sqrt{2+y^2}-y}{2},\quad
+B=\frac{\sqrt{2+y^2}+y}{2}.
+]
+The remaining coordinates are
+[
+x=\varepsilon_x\sqrt{A^2-y^2},\qquad
+z=\varepsilon_z\sqrt{B^2-y^2},
+\qquad \varepsilon_x,\varepsilon_z\in\{-1,+1\}.
+]
+The nonnegative radicands require and are equivalent to
+[
+-\frac12\le y\le\frac12.
+]
+The four sign arcs join at their endpoints (where respectively (z=0) or (x=0)), giving a closed tie curve on the unit sphere. This parameterization is exact; the only square roots are the geometric coordinates themselves.
+
+## 3. Segment direction and admissible vector field
+
+The active body-frame support generators are
+[
+b_1=\left(-\frac{x}{A},-\frac12-\frac{y}{A},0\right),\qquad
+b_2=\left(0,\frac12-\frac{y}{B},-\frac{z}{B}\right).
+]
+Their difference is
+[
+d=b_2-b_1=
+\left(\frac{x}{A},1+\frac{y}{A}-\frac{y}{B},-\frac{z}{B}\right).
+]
+Because (AB=\tfrac12), this simplifies to
+[
+d=\left(\frac{x}{A},1+2y^2,-\frac{z}{B}\right),\qquad \|d\|=\sqrt3.
+]
+
+For spatial angular velocity parallel to the world segment, write
+[
+\omega_s=\kappa R d.
+]
+Differentiating (q=R^Tn), with fixed (n), gives
+[
+\dot q=-R^T(\omega_s\times n)
+       =-\kappa(d\times q).
+]
+The segment direction is therefore not an arbitrary control: once the scalar rate \(\kappa\) is selected, the support direction follows this vector field.
+
+The tie constraint is preserved by the field. On the positive-sign arc, for example,
+[
+\dot y=\kappa xz\left(\frac1A+\frac1B\right),
+]
+and the other sign arcs give the corresponding sign through (xz). Substitution of the expressions above yields the first integral
+[
+\boxed{\left(\frac{\dot y}{\kappa}\right)^2
+=2-7y^2-4y^4.}
+]
+The right-hand side is positive for (|y|<1/2) and vanishes at the two endpoints. The full vector field remains tangent there and joins adjacent sign arcs; the zero of \(\dot y\) is a turning point of this coordinate, not a zero of the geometric vector field.
+
+For constant nonzero \(\kappa\), the support direction traverses the closed tie curve periodically. Its period in the normalized parameter \(\tau=\int\kappa\,dt\) is
+[
+P=4\int_{-1/2}^{1/2}\frac{dy}{\sqrt{2-7y^2-4y^4}},
+]
+which is finite because the endpoint zeros are simple. Reversing the sign of \(\kappa\) reverses traversal. This is a kinematic orbit statement, not a force law.
+
+## 4. What is newly established here—and what is not
+
+**Positive result:** the point/segment support tie admits a closed one-dimensional support-direction orbit compatible with the exact segment no-slip condition. The transition constraints are therefore geometrically integrable along this stratum; the segment mode is not limited to an isolated static configuration.
+
+**Not established:**
+- a unique force-driven or friction-selected time law;
+- a nontrivial net pose holonomy after one complete orbit;
+- an observable independent of the existing endpoint after gauge reduction;
+- a scalable family, secret/public boundary, sampler, or hardness assumption;
+- a cryptographic primitive or post-quantum security.
+
+In particular, a closed loop in (q=R^Tn) does not imply that (R) returns to its initial value. The possible orientation/translation displacement after one orbit must be computed separately before claiming a holonomy. That calculation is the next mathematical gate.
+
+## 5. Independent regression coverage
+
+`tests/test_hybrid_segment_stratum.py` checks:
+1. unit norm and exact support tie across all four sign arcs;
+2. constant segment length \(\sqrt3\);
+3. tangency of the segment no-slip vector field to the tie curve;
+4. the quartic first integral for \(\dot y/\kappa\).
+
+These tests are numerical regression checks of the derived identities. They do not replace the algebraic derivation above or constitute external specialist review.
+
+## 6. Stage implications
+
+- **Stage 1:** the current finite point-contact cryptographic candidate remains NO-GO. This is a new mechanics-derived object outside that candidate's interface and merits a separate mathematical review; it does not retroactively change the prior Stage 1 decision.
+- **Stage 2:** the prescribed-control contact model remains as specified. This audit sharpens the segment-stratum geometry but does not claim force-driven dynamics.
+- **Stage 3:** the prior gauge-reduction result remains scoped to the smooth point-contact chart. Hybrid segment paths are not yet included in its information map.
+- **Next gate:** derive and independently verify the full (SE(3)) displacement after one closed support-direction orbit, including dependence on the initial yaw/fiber coordinate and the scalar traversal. Only if a well-defined path observable survives endpoint/gauge reduction should a new Stage 1 review be opened.
+
+No previous reports or negative evidence are replaced.
