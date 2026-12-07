@@ -64,6 +64,10 @@ The state-dependent reconstruction DP is implemented in `src/sabnam/rolling_path
 
 The bounded scaling benchmark is `benchmarks/rolling_path_dp_scaling.py`; its design and measured results are documented in [STEP_3_DP_SCALING.md](STEP_3_DP_SCALING.md). Exact-head CI run [47753209894](https://github.com/AssayFlux/Sabnam/actions/runs/47753209894) passed on `6538f37a0a495e1c2fd48297a13874c324e76a6a`. The six-control alphabet reached length seven (279,936 words, 142 final DP states); the 12-control length-five run reached 2,988 states; the 18-control length-four run reached 4,914 states. Wider alphabets sharply increase runtime and state count. These finite experiments do not establish asymptotic complexity or security.
 
+## Step 4 exact flat-direction reduction
+
+The local curvature identities `F_ab = F_bc = 0` imply that a b-coordinate edge commutes with a/c edges on the declared smooth chart. The exact reducer `reduce_flat_b_coordinate_controls` moves b-axis history to the end, telescopes it, and reduces zero or consecutive same-axis edges while preserving the non-flat a/c order. Exhaustive exact-symbolic regression tests are added; final-head CI validation is pending. See [STEP_4_FLAT_DIRECTION_REDUCTION.md](STEP_4_FLAT_DIRECTION_REDUCTION.md). This exposes another structured equivalent-preimage relation; it is not a security proof.
+
 ## Decision
 
 **Current result: no-go for a cryptographic primitive; continue mathematical redesign and falsification research only.** Current evidence does not demonstrate one-wayness, average-case hardness, a cryptographic primitive, or post-quantum security.
