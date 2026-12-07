@@ -32,6 +32,10 @@ The current internal audit examined:
 
 See [Stage 1 opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md). Stage 1 is complete internally; external specialist review remains open.
 
+## Corrected finite endpoint
+
+- [Orientation endpoint correction and revalidation](ORIENTATION_ENDPOINT_CORRECTION_AND_REVALIDATION.md) — exact SO(3) encoding, exact-head CI, collision census and complete corrected attack results.
+
 ## Completed foundation records
 
 Historical former-stage numbers identify completed evidence reports. They are not additional remaining roadmap milestones.
