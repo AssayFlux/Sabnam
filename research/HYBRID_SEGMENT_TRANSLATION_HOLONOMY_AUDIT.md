@@ -2,7 +2,7 @@
 
 **Branch:** \`Publication/Cryptographic-Capabilities/v0.1.1\`  
 **Date:** 2026-12-07  
-**Status:** exact structural results; translation vector closed-form evaluation remains open  
+**Status:** exact orbit period and exact elementary one-cycle translation derived; broader hybrid path classification remains open  
 **Scope:** the existing ideal oloid segment-contact stratum; no new mechanics or coupling
 
 ## 1. Executive result
