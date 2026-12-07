@@ -245,3 +245,18 @@ def test_a_zero_subchart_has_an_exact_endpoint_potential():
     assert (end[0] - after_b[0], end[1] - after_b[1]) == c_edge
     assert end[0] - start[0] == b_edge[0] + c_edge[0]
     assert end[1] - start[1] == b_edge[1] + c_edge[1]
+
+
+
+def test_illustrative_rational_quaternion_alphabet_has_no_short_collisions():
+    alphabet = make_alphabet(((1, 2, 3), (2, 3, 5), (3, 5, 7)))
+    for length in range(1, 7):
+        endpoints = enumerate_endpoints(alphabet, length)
+        assert len(endpoints) == len(alphabet) ** length
+
+
+def test_illustrative_quaternion_generators_have_no_small_bounded_order():
+    alphabet = make_alphabet(((1, 2, 3), (2, 3, 5), (3, 5, 7)))
+    assert tuple(
+        bounded_generator_order(q, order_limit=100) for q in alphabet
+    ) == (None, None, None)
