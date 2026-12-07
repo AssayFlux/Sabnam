@@ -1,5 +1,8 @@
 # SABNAM Cryptographic Security Gate Status
 
+**Revalidation update (2026-12-07):** Stage 1 is reopened. The old finite endpoint orientation field used `(cos(theta), sin(theta))` as a quaternion for `theta=2 atan(t)`, encoding a rotation by `2 theta`. It has been replaced by an exact rational SO(3) matrix. Previous finite endpoint attacks and counts are historical pending rerun; do not rely on them as current evidence until the corrected endpoint campaign passes.
+
+
 **Controlled branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Assessment date:** 2026-12-07  
 **Overall decision:** **NO-GO for a cryptographic primitive or post-quantum claim**  
