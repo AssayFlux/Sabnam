@@ -612,6 +612,10 @@ The finite endpoint is seven signed integers: four orientation coordinates, two 
 
 For the one-axis alphabet `((a,+1/5000),(a,-1/5000))` at word length two, the four possible words produce two distinct finite endpoints, each with multiplicity two. The words `((a,+t),(a,+t))` and `((a,-t),(a,+t))` have exactly the same symbolic endpoint because the path stays on one coordinate and the one-form restricted to that coordinate is an exact one-dimensional differential. The finite endpoint collision is therefore structural, not a quantization artifact. See `research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md`.
 
-### 6. Conclusion
+### 6. Mixed-axis census
 
-The previous symbolic semantic-equality blocker is closed for this explicitly bounded finite function. A simple one-axis negative control is broken; mixed-axis collision and reconstruction analysis remains the next gate. No cryptographic primitive or post-quantum security is established.
+A six-control alphabet using ±1/5000 half-angle steps on each Euler axis was exhaustively enumerated. At lengths 1, 2 and 3, the total word counts were 6, 36 and 216, while distinct finite endpoints numbered 6, 22 and 46. Maximum endpoint multiplicities were 1, 2 and 12. The formal symbolic-key counts matched the finite endpoint counts at each length, so no extra fixed-point quantization merges were observed. This is a tiny negative-control experiment; the formal key remains syntactic and the result is not a hardness estimate. Reproduction: `python benchmarks/rolling_path_endpoint_attack.py`.
+
+### 7. Conclusion
+
+The finite endpoint equality model and fixed-width encoding are implemented and tested. The one-axis negative control is broken, and the selected six-control mixed-axis family is also highly many-to-one at small lengths. The next gate is to identify and test structural path reductions and larger mixed-axis attacks. No cryptographic primitive or post-quantum security is established.
