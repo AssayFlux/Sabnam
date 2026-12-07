@@ -116,7 +116,7 @@ The exact mathematical core is src/sabnam/crypto_research.py. The classical atta
 | Gate | Required evidence | Status |
 |---|---|---|
 | R0 — Mathematical inventory | Existing objects and conventions mapped | Initial map recorded |
-| R1 — Exact finite encoding | Canonical finite alphabet and exact group operation | Prototype added |
+| R1 — Exact finite encoding | Canonical finite domain, endpoint equality and deterministic bit-level encoding | Partial: finite symbolic path prototype added, but semantic arctangent equality is unresolved |
 | R2 — Correctness | Unit norm, closure, inverse, composition, deterministic encoding tests | Full Alpha CI passed on Python 3.10–3.13 after the finite rolling-path tests were added; all four matrix jobs passed |
 | R3 — Structural attack | Subgroup, order, normal-form, collision analysis | Three illustrative generators proved infinite-order; no positive-word collisions through length 8; full subgroup/normal-form analysis pending |
 | R4 — Classical attack | Exhaustive, meet-in-the-middle, algebraic and optimization baselines | Exact exhaustive/MITM, two-generator translation inversion and finite symbolic path-preimage baselines implemented; local path edge tests passed on Python 3.10–3.13; larger scaling and semantic-equality attacks pending |
