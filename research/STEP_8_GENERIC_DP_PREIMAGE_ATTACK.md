@@ -2,7 +2,7 @@
 
 **Branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Date:** 2026-12-07  
-**Status:** generic solver, tests and CI benchmark committed; exact-head validation pending  
+**Status:** generic solver, tests and CI benchmark validated on exact branch head `8e434bab67122d3f18c0c0fcd653da3d71fa149d`  
 **Security claim:** none
 
 ## Attack
@@ -47,3 +47,15 @@ Each attack is accepted only after exact equality of the full finite endpoint. T
 If the benchmark succeeds, it shows that the generic exact-formal DP can construct same-length preimages for these wider-alphabet examples as well. Combined with the fixed-alphabet state bound, this is strong evidence that a fixed public rational alphabet does not supply the needed hardness in this model.
 
 It does not rule out every construction in which the alphabet itself grows with a security parameter. Such a redesign would need a new precise security game, sampling distribution, complexity analysis, and independent cryptanalysis.
+
+
+## Measured results — exact-head CI
+
+Workflow [47756517370](https://github.com/AssayFlux/Sabnam/actions/runs/47756517370) passed across Python 3.10, 3.11, 3.12 and 3.13. Python 3.12 reported **242 passed in 5.01 seconds**. The generic preimage benchmark completed with exact endpoint verification:
+
+| Fixed alphabet | Length | Possible words | Final DP states | Runtime | Exact verification |
+|---:|---:|---:|---:|---:|---|
+| 12 controls | 5 | 248,832 | 2,988 | 3.975 s | Pass |
+| 18 controls | 4 | 104,976 | 4,914 | 5.164 s | Pass |
+
+Both cases returned same-length witnesses whose complete finite endpoint tuples matched the targets. The state-aware DP and longer-path gauge reconstruction benchmarks also passed in the same workflow.
