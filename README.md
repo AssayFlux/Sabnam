@@ -51,6 +51,7 @@ These documents are the current navigation and decision authorities for this bra
 | Order | Document | What it answers |
 |---:|---|---|
 | 1 | [Stage 1 mathematical opportunity audit](research/STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md) | Complete internal NO-GO after corrected endpoint and attack revalidation |
+| 1A | [Orientation endpoint correction and revalidation](research/ORIENTATION_ENDPOINT_CORRECTION_AND_REVALIDATION.md) | Exact SO(3) correction, CI and corrected attack results |
 | 2 | [Three-stage remaining plan](research/THREE_STAGE_REMAINING_PLAN.md) | Current work order and negative-publication path |
 | 3 | [Mathematical assumptions and security claims](research/CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) | Controlling assumptions, known weaknesses and prohibited claims |
 | 4 | [Security gate status](research/SECURITY_GATE_STATUS.md) | Stage 1 complete internal NO-GO, Stage 2 blocked, Stage 3 on hold |
