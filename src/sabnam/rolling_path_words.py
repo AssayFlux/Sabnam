@@ -441,7 +441,13 @@ def rolling_path_gauge_signature(
             delta_a.scale(-c_c),
         )
 
-    translation = potential(final) - potential(initial) + remainder
+    final_potential = potential(final)
+    initial_potential = potential(initial)
+    potential_difference = ExactTranslation(
+        final_potential.x - initial_potential.x,
+        final_potential.y - initial_potential.y,
+    )
+    translation = potential_difference + remainder
     return final, translation, level_deltas
 
 
