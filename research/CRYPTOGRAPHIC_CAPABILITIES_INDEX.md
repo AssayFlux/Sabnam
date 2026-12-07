@@ -60,6 +60,10 @@ The consolidated attack findings, exact restricted-map failures, mixed-axis coll
 
 The state-dependent reconstruction DP is implemented in `src/sabnam/rolling_path_attacks.py`, with a reproducible driver at `benchmarks/rolling_path_state_dp_attack.py` and regression coverage in `tests/test_rolling_path_words.py`. Its method and interpretation limits are documented in [STEP_2_STATE_AWARE_ATTACK.md](STEP_2_STATE_AWARE_ATTACK.md). It merges only prefixes with the same current Euler state and exact formal accumulated translation; it does not reuse the invalid state-independent quaternion/group MITM join. Exact-head CI run [47752436250](https://github.com/AssayFlux/Sabnam/actions/runs/47752436250) passed on `fb5921a6c1b55174beadc5fe2af2a691aef93c2c`; Python 3.12 reported 236 tests passed. At length four, 1,296 words compressed to 70 final DP states and 70 finite endpoints, with maximum preimage multiplicity 56. This is a bounded attack result, not a complexity or security proof.
 
+## Step 3 DP scaling and parameter stress
+
+The bounded scaling benchmark is `benchmarks/rolling_path_dp_scaling.py`; its experimental design, resource cap and interpretation rules are documented in [STEP_3_DP_SCALING.md](STEP_3_DP_SCALING.md). It sweeps 6-, 12- and 18-control alphabets at increasing path lengths, records per-layer DP states, finite endpoint multiplicities, wall time and peak traced allocation, and stops a run at 100,000 states per layer. Final-head CI results are pending; no scaling conclusion is claimed yet.
+
 ## Decision
 
 **Current result: no-go for a cryptographic primitive; continue mathematical redesign and falsification research only.** Current evidence does not demonstrate one-wayness, average-case hardness, a cryptographic primitive, or post-quantum security.
