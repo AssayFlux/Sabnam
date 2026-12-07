@@ -44,6 +44,18 @@ A historical Git tag v0.1.0 points to an earlier source snapshot. The current ca
 The maintained development branch is `Alpha`; the Zenodo deposit source is the separate `Publication/Mathmatics-Foundation/v0.1.0` branch after its exact-head verification. Copyright © 2026 Md Safarujjaman. All rights reserved. No general reproduction, modification, redistribution or commercial-use license is granted. See the repository `LICENSE` and `RIGHTS_AND_REUSE.md`. The project is not MIT-licensed or OSI-approved open source. Physical-object testing is explicitly out of scope.
 
 
+## Alpha cryptography research update — 2026-12-07
+
+Alpha now contains a bounded finite rolling-path endpoint experiment with a canonical 168-byte encoding, a rational approximation-error guard, and exhaustive small-instance attack tooling. The initial six-control mixed-axis census produced 6, 22 and 46 distinct endpoints from 6, 36 and 216 words at lengths 1–3. This is preliminary negative cryptanalysis, not a security result. No cryptographic primitive, hardness reduction or post-quantum security is established.
+
+- [Finite rolling-path encoding specification](../research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md)
+- [Finite endpoint attack report](../research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md)
+- [Cryptography research programme](../research/CRYPTOGRAPHY_RESEARCH_PROGRAM_ALPHA.md)
+- [Attack baselines and census tooling](../research/CRYPTOGRAPHY_ATTACK_BASELINES_ALPHA.md)
+- [Current Alpha test execution evidence](../research/TEST_EXECUTION_REPORT.md)
+
+This development work is not part of the canonical v0.1.0 publication snapshot and does not modify the Publication branch.
+
 ## Shared research records
 
 - [Cryptographic potential assessment](../research/CRYPTOGRAPHIC_POTENTIAL_ASSESSMENT.md)
