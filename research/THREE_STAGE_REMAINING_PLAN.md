@@ -120,6 +120,7 @@ Stage 3 is not being started yet. The corrected endpoint is a positive mathemati
 | Finite problem and scaling feasibility | [Stage 4 feasibility](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md) |
 | Adversarial cryptanalysis | [Stage 5 cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) |
 | Assumptions and claim boundaries | [Security assumptions](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md) |
+| Corrected finite endpoint | [Orientation endpoint correction and revalidation](ORIENTATION_ENDPOINT_CORRECTION_AND_REVALIDATION.md) |
 | Current gate ledger | [Security gate status](SECURITY_GATE_STATUS.md) |
 | Documentation navigation | [Documentation map](CRYPTOGRAPHIC_DOCUMENTATION_MAP.md) |
 
