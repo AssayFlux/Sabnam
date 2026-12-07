@@ -105,3 +105,35 @@ def rational_point_contact_rectangle_holonomy(
         -2 * epsilon * t / denominator,
         -2 * epsilon * t * t / denominator,
     )
+
+
+
+def flat_point_contact_subchart_potential(
+    b_parameter: Fraction, c_parameter: Fraction
+) -> tuple[Fraction, Fraction]:
+    """Exact potential for the flat a=0 point-contact subchart.
+
+    Parameters are t=tan(angle/2). On a=0, the translational one-form is
+    exact: A=dPhi, where Phi=(sin(b)cos(c)+sin(c)/2,
+    sin(b)sin(c)+(1-cos(c))/2). Hence displacement depends only on
+    orientation endpoints in this restricted subchart.
+    """
+    for name, value in (
+        ("b_parameter", b_parameter),
+        ("c_parameter", c_parameter),
+    ):
+        if isinstance(value, bool) or not isinstance(value, (int, Fraction)):
+            raise TypeError(f"{name} must be an int or Fraction")
+        if not (Fraction(-1, 100) < Fraction(value) < Fraction(1, 100)):
+            raise ValueError(f"{name} must lie strictly between -1/100 and 1/100")
+    tb = Fraction(b_parameter)
+    tc = Fraction(c_parameter)
+    sin_b = 2 * tb / (1 + tb * tb)
+    cos_b = (1 - tb * tb) / (1 + tb * tb)
+    sin_c = 2 * tc / (1 + tc * tc)
+    cos_c = (1 - tc * tc) / (1 + tc * tc)
+    del cos_b
+    return (
+        sin_b * cos_c + sin_c / 2,
+        sin_b * sin_c + (1 - cos_c) / 2,
+    )
