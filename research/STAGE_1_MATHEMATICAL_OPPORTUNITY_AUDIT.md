@@ -155,9 +155,9 @@ Evidence: [Mathematical Steps 1–3](MATHEMATICAL_STEP_1_STATE_SPACE.md).
 
 ### Candidate F — Full hybrid contact mechanics as a computational problem
 
-The contact model has meaningful open mathematical questions. The general force-driven oloid hybrid system is not yet proved globally well-posed; event-time, friction, impact, non-Zeno and uniqueness conditions remain conditional or open. The contact-geometry-only SU(2) connection is also underdetermined.
+The prescribed-control global point/segment kinematic path model is specified. Subsequent exploration derived a closed segment-stratum orbit, exact elliptic period, exact elementary translational holonomy, local point/segment grazing-switch conditions, and a Z2 fundamental spinor path-class collision between identical SE(3) endpoints. The general force-driven oloid hybrid system is still not proved globally well-posed; friction, impact, non-Zeno and uniqueness conditions remain open. The contact-geometry-only SU(2) connection is also underdetermined.
 
-These are mechanics research questions, not a defined cryptographic search relation. Turning an unresolved physical model into a cryptographic assumption would be premature.
+These are positive mechanics/topology results, but not a defined hard cryptographic search relation. The spinor path bit is easily generated and is erased by the existing adjoint matrix observable. Turning an unresolved physical model or an elementary topological class into a cryptographic assumption would be premature.
 
 **Decision:** retain as a separate mechanics research programme. It is not a Stage 2 cryptographic candidate.
 
@@ -172,7 +172,7 @@ Evidence: [Hybrid contact and coupling completion](HYBRID_CONTACT_AND_COUPLING_C
 | Local translational holonomy | Nonzero local curvature and path dependence established | Gauge reduction and demonstrated equivalent-preimage reconstruction | NO-GO for current finite map |
 | New mechanics-derived SU(2) connection | Not uniquely selected | Geometry/contact constraints underdetermine the connection | NOT DEFINED |
 | Larger state/matrix dimension | Standard algebraic extension possible | No derived scaling law or hardness basis | NOT JUSTIFIED |
-| Full hybrid contact dynamics | Partial model; global well-posedness open | Not a defined cryptographic relation; mechanics closure incomplete | OUT OF SCOPE |
+| Hybrid contact/path family | Prescribed-control model specified; exact segment orbit/translation, local grazing switches and a Z2 spinor path class derived; force-driven global well-posedness open | No hard search relation; spinor bit is elementary and adjoint-invisible | NOT A CRYPTO CANDIDATE |
 
 ## 5. Why the present approach cannot be promoted to Stage 2
 
