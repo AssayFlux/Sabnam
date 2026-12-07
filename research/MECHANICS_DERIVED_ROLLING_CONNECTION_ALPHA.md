@@ -81,7 +81,63 @@ If F is nonzero, the horizontal displacement around a sufficiently small closed 
 
 A nonzero curvature would establish path dependence of the mechanically constrained centre displacement. It would **not** establish computational hardness. The integral may still be evaluated efficiently, and the endpoint may expose enough information to reconstruct the path.
 
-The next proof obligation is to compute dA explicitly for at least one nondegenerate oloid point-contact chart and determine whether it vanishes identically or not. A numerical loop experiment is useful for debugging but is not a substitute for this derivation.
+### 4.1 Explicit nonzero-curvature calculation near a point contact
+
+Take the horizontal plane normal n=e_3 and the local orientation chart
+\[
+R(a,b,c)=R_z(c)R_y(b)R_x(a).
+\]
+Then
+\[
+R^Te_3=(-\sin b,\;\sin a\cos b,\;\cos a\cos b).
+\]
+Near (a,b,c)=(0,0,0), the second generating circle is the unique active support circle. Its unique minimizing point is
+\[
+b(R)=\left(0,\frac12-\sin a,-\cos a\right),
+\]
+because the projected radius for that circle is \(\sqrt{q_y^2+q_z^2}=\cos b\) when \(|b|<\pi/2\). This chart is restricted to a sufficiently small neighborhood where circle 2 remains the unique active support.
+
+Write
+\[
+\mathcal A=A_a\,da+A_b\,db+A_c\,dc.
+\]
+Direct substitution into the no-slip one-form gives the following horizontal components on this chart:
+\[
+A_a=\begin{pmatrix}
+(1-\tfrac12\sin a)\sin c-\tfrac12\sin b\cos a\cos c\\
+-(1-\tfrac12\sin a)\cos c-\tfrac12\sin b\sin c
+\end{pmatrix},
+\]
+\[
+A_b=\frac{(2-\sin a)\cos b}{2}
+\begin{pmatrix}\cos c\\\sin c\end{pmatrix},
+\]
+\[
+A_c=\begin{pmatrix}
+\tfrac12\sin a\sin b\sin c-\sin b\sin c+\tfrac12\cos a\cos c\\
+-\tfrac12\sin a\sin b\cos c+\sin b\cos c+\tfrac12\sin c\cos a
+\end{pmatrix}.
+\]
+The translation group is abelian, so the curvature components are \(F_{ij}=\partial_iA_j-\partial_jA_i\). Differentiating gives
+\[
+F_{ab}=0,\qquad F_{bc}=0,\qquad
+\boxed{F_{ac}=\begin{pmatrix}-\cos c\\-\sin c\end{pmatrix}.}
+\]
+In particular, \(F_{ac}(0,0,0)=(-1,0)^T\ne0\). This proves that the derived point-contact translational one-form is not flat on this chart.
+
+For a sufficiently small positively oriented rectangle in the (a,c)-plane, with b=0 and side lengths epsilon and delta, Stokes' theorem gives
+\[
+\Delta p_\parallel
+=\oint\mathcal A
+=\iint F_{ac}\,da\,dc
+= -\epsilon\delta\,e_1
++o(\epsilon\delta).
+\]
+The orientation returns to its starting value, while the centre has a nonzero horizontal displacement. This is a local, mechanics-derived holonomy result. The rectangle must be small enough to remain inside the same unique point-contact chart.
+
+The result establishes path dependence of the rolling configuration. It does not establish that recovering a path from the resulting endpoint is computationally hard. The integral and the contact chart are explicitly defined, and an attacker may exploit their structure.
+
+## 5. Segment contact is a constrained mode
 
 ## 5. Segment contact is a constrained mode
 
@@ -135,4 +191,4 @@ The fact that two paths can produce different displacements is a mechanics resul
 
 ## 9. Current conclusion
 
-The current repository supports the derivation of A from the no-slip equations on a smooth point-contact chart. The explicit curvature dA has not yet been computed or proved nonzero. Segment contact is a separate constrained mode. No cryptographic primitive, one-way function, or post-quantum property follows at this stage.
+The current repository's equations imply a mechanics-derived translational one-form on a smooth point-contact chart, and the local calculation above proves its curvature is nonzero there. This is a genuine path-dependence result for rolling centre displacement. Segment contact remains a separate constrained mode. The result does not supply a cryptographic primitive, one-way function, or post-quantum property.
