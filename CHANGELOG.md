@@ -3,7 +3,7 @@
 ## 2026-12-07 — Hybrid spinor path-class endpoint collision
 - Derived a closed point-contact 2pi spin loop that returns to the same SE(3) pose with fundamental SU(2) lift -I.
 - Combined the point loop with the local grazing-switch construction to exhibit two hybrid paths with the same complete pose endpoint and opposite spinor signs.
-- Clarified that the Z2 path class is invisible to the existing adjoint matrix-conjugation transport and is not a cryptographic hardness basis.
+- Verified that the existing direct SU(2) lift API retains the sign when the lift is kept, while adjoint matrix-conjugation erases it; the Z2 class is not a cryptographic hardness basis.
 - Added a point-loop regression and synchronized README, Stage 1 follow-up, security status, three-stage plan and documentation map.
 
 ## 2026-12-07 — Exact hybrid point/segment switching geometry
