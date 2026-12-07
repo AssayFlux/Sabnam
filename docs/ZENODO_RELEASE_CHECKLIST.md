@@ -7,6 +7,8 @@
 **Rights:** Copyright © 2026 Md Safarujjaman. All rights reserved.  
 **Status:** publication candidate; do not publish until exact-head CI and final PDF inspection pass.
 
+> **Scope note for this branch:** this inherited checklist documents the separate `Publication/Mathmatics-Foundation/v0.1.0` publication candidate. It is not the release procedure or approval for the Cryptographic Capabilities branch. The cryptography branch follows [its three-stage remaining plan](../research/THREE_STAGE_REMAINING_PLAN.md); a cryptographic release is permitted only if Stage 2 reaches GO. If the outcome is negative or inconclusive, any publication must be framed as mathematical/cryptanalytic research and must not claim a secure primitive or post-quantum capability.
+
 ## 1. Preserve version provenance
 
 The final annotated `v0.1.0` tag has not yet been created for this audited snapshot. Create it only after the final publication branch head passes exact-head CI. The tag must identify the exact commit used to generate the source archive and checksums. Do not tag Alpha.
