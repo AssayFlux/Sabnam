@@ -3,6 +3,9 @@ import math
 
 import pytest
 
+from sabnam.algebra import I2
+from sabnam.transport import compose_lifts, su2_from_rotation_vector, transport_matrix
+
 
 def _tie_point(y, sx, sz):
     root = math.sqrt(2.0 + y*y)
@@ -251,3 +254,25 @@ def test_point_mode_two_pi_spin_loop_has_identity_pose_and_negative_spinor_lift(
     # Fundamental SU(2) lift of a 2*pi rotation is -1, although SO(3) is identity.
     spinor_end = (math.cos(math.pi), *(math.sin(math.pi)*v for v in n))
     assert spinor_end == pytest.approx((-1.0, 0.0, 0.0, 0.0), abs=2e-15)
+
+
+def test_existing_su2_lift_retains_sign_but_adjoint_transport_erases_it():
+    axis = (math.sqrt(3.0)/2.0, 0.0, 0.5)
+    lift = su2_from_rotation_vector(tuple(2.0*math.pi*v for v in axis))
+    negative_identity = ((-1.0+0.0j, 0.0j), (0.0j, -1.0+0.0j))
+    assert all(
+        abs(lift[i][j]-negative_identity[i][j]) < 2e-15
+        for i in range(2) for j in range(2)
+    )
+    composed = compose_lifts(lift)
+    assert all(
+        abs(composed[i][j]-negative_identity[i][j]) < 2e-15
+        for i in range(2) for j in range(2)
+    )
+    observable = ((1.0+2.0j, 0.5-0.3j), (-0.7j, 2.0-1.0j))
+    via_negative = transport_matrix(observable, lift)
+    via_positive = transport_matrix(observable, I2)
+    assert all(
+        abs(via_negative[i][j]-via_positive[i][j]) < 2e-14
+        for i in range(2) for j in range(2)
+    )
