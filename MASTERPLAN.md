@@ -85,6 +85,13 @@ The implementation record is [STEP_1_AND_2_IMPLEMENTATION_RECORD.md](research/ST
 
 Cryptography is a separate, conditional future direction. A candidate requires a finite bit-level problem, threat model, security definition, concrete parameters, defensible hardness assumption or reduction, classical/quantum attack analysis and independent cryptanalysis. Geometry, complex numbers, SU(2), reversibility and high runtime do not establish cryptographic hardness.
 
+
+### 7.1 Current exploratory cryptography research
+
+Alpha contains a mechanically derived local translational one-form and a finite coordinate-edge path prototype. This is a research/attack testbed only. Its symbolic endpoint includes named arctangent terms and does not yet have a proved complete real-equality procedure. It must not be described as a canonical cryptographic encoding or a hard inverse problem.
+
+The controlling records are [the cryptography research programme](research/CRYPTOGRAPHY_RESEARCH_PROGRAM_ALPHA.md) and [the finite rolling-path encoding specification](research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md). The immediate gate is semantic equality or a justified fixed-point encoding, followed by attack analysis—not encryption implementation.
+
 ## 8. Publication integrity
 
 The current manuscript is a draft. No new theorem is promised in advance. If candidate results are standard, attribute them; if equivalent to prior work, record the equivalence; if a conjecture fails, preserve the counterexample. An expository, computational or software contribution is preferable to an unsupported originality claim.
