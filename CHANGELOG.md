@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 — Hybrid spinor path-class endpoint collision
+- Derived a closed point-contact 2pi spin loop that returns to the same SE(3) pose with fundamental SU(2) lift -I.
+- Combined the point loop with the local grazing-switch construction to exhibit two hybrid paths with the same complete pose endpoint and opposite spinor signs.
+- Clarified that the Z2 path class is invisible to the existing adjoint matrix-conjugation transport and is not a cryptographic hardness basis.
+- Added a point-loop regression and synchronized README, Stage 1 follow-up, security status, three-stage plan and documentation map.
+
 ## 2026-12-07 — Exact hybrid point/segment switching geometry
 - Derived the tie-set identity grad(Delta) = -d and the exact directional derivative Delta_dot = w dot (q cross d).
 - Established the necessary first-order condition for C1 point/segment transitions; transversal point-side limits cannot match segment mode without a velocity corner.
