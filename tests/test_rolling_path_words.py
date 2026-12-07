@@ -136,7 +136,7 @@ def test_finite_endpoint_enforces_word_and_rational_input_bounds():
     zero = Fraction(0)
     with pytest.raises(ValueError, match="word length"):
         finite_path_endpoint((zero, zero, zero), ((0, zero),) * 65)
-    with pytest.raises(ValueError, match="numerator exceeds"):
+    with pytest.raises(ValueError, match="denominator exceeds"):
         finite_path_endpoint(
             (zero, zero, zero), ((0, Fraction(1, 1 << 17)),)
         )
