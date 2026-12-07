@@ -598,7 +598,7 @@ Can the local mechanics-derived rolling path map be made into a finite determini
 
 For |t|<1/100, the alternating-series remainder is bounded by |t|^25/25. The implementation sums the coefficient-weighted rational bounds for each translation coordinate and refuses to encode if either bound is at least 1/(2S). The translation approximation error is therefore less than half a grid unit, and final rounding contributes at most another half unit. Orientation and contact height are exact rationals rounded componentwise to the same grid.
 
-The finite endpoint is seven signed integers: four orientation coordinates, two horizontal translation coordinates, and contact height. Equality is ordinary tuple equality. This is a finite approximate endpoint map, not exact-real mechanics equality.
+The finite endpoint is seven signed integers: four orientation coordinates, two horizontal translation coordinates, and contact height. Equality is ordinary tuple equality. Canonical serialization is exactly 168 bytes, using seven signed 192-bit two's-complement big-endian integers; overflow is rejected. This is a finite approximate endpoint map, not exact-real mechanics equality.
 
 ### 4. Attack surface and tests
 
