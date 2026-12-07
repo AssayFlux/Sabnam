@@ -162,7 +162,8 @@ The complete analysis is in [Stage 4 — Parameterized Finite Problem Definition
 | Date | Stage | Result |
 |---|---|---|
 | 2026-12-07 | Baseline inspection | Target branch HEAD reconfirmed as `88e689097f402e5a0639ac261248a793345cc4df`; existing attack and gate records reviewed |
-| 2026-12-07 | Stage 5 adversarial cryptanalysis | Consolidated exhaustive collisions, gauge reconstruction, generic state-aware DP, wider-alphabet targets, full-map/MITM model boundary and generic Grover query baseline in [Stage 5 report](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md). Stage 5 is complete as a negative assessment; security exit gate NOT PASSED. Lattice/SAT/SMT, candidate-specific quantum resources and independent external review remain open; Stage 6 stays blocked. Exact-head software matrix [47775328665](https://github.com/AssayFlux/Sabnam/actions/runs/47775328665) passed Python 3.10–3.13 on `14724d5684722dd9dd7abee88c75f84ab34b8b36`. |\n| 2026-12-07 | Stage 4 parameterized finite-problem feasibility audit | Completed current interface specification, equivalent-preimage game, required scaling parameters and fixed-alphabet DP upper bound; no defensible asymptotic hard family emerged; cryptographic candidate remains NO-GO. |
+| 2026-12-07 | Stage 5 adversarial cryptanalysis | Consolidated exhaustive collisions, gauge reconstruction, generic state-aware DP, wider-alphabet targets, full-map/MITM model boundary and generic Grover query baseline in [Stage 5 report](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md). Stage 5 is complete as a negative assessment; security exit gate NOT PASSED. Lattice/SAT/SMT, candidate-specific quantum resources and independent external review remain open; Stage 6 stays blocked. Exact-head software matrix [47775328665](https://github.com/AssayFlux/Sabnam/actions/runs/47775328665) passed Python 3.10–3.13 on `14724d5684722dd9dd7abee88c75f84ab34b8b36`. |
+| 2026-12-07 | Stage 4 parameterized finite-problem feasibility audit | Completed current interface specification, equivalent-preimage game, required scaling parameters and fixed-alphabet DP upper bound; no defensible asymptotic hard family emerged; cryptographic candidate remains NO-GO. |
 | 2026-12-07 | Stage 3 information-survival audit | Completed local endpoint factorization, equivalence, rank and leakage analysis; scoped PASS, fixed-alphabet candidates remain NO-GO. |
 | 2026-12-07 | Stage 2 model specification and verification | Prescribed-control global contact/path model passed its test and worked-example matrix on Python 3.10–3.13; code/test commit `453064dced0ba9d3a6d7d100525d6669e6a056f1`, workflow [47765320681](https://github.com/AssayFlux/Sabnam/actions/runs/47765320681). Ancillary research jobs were still running when recorded. |
 | 2026-12-07 | Stage 3 information-survival audit | Exact gauge factorization, ideal and finite equivalence relations, rank bound, three-level determinant, public leakage inventory and scope limitations recorded in [Stage 3 report](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md); current fixed-alphabet candidates remain NO-GO. |
@@ -172,9 +173,12 @@ The complete analysis is in [Stage 4 — Parameterized Finite Problem Definition
 ## 6. Authoritative documents
 
 - [Stage 2 global contact and admissible path model](STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md)
-- [Stage 3 information surviving gauge reduction](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md)\n- [Stage 4 parameterized finite-problem feasibility](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md)\n- [Stage 5 adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md)
+- [Stage 3 information surviving gauge reduction](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md)
+- [Stage 4 parameterized finite-problem feasibility](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md)
+- [Stage 5 adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md)
 - [Mathematical assumptions and security claims](CRYPTOGRAPHIC_ASSUMPTIONS_AND_SECURITY_CLAIMS.md)
-- [Independent rolling-connection verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md)\n- [Rolling-connection equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md)
+- [Independent rolling-connection verification](INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md)
+- [Rolling-connection equation audit](ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07.md)
 - [Documentation map](CRYPTOGRAPHIC_DOCUMENTATION_MAP.md)
 - [Cryptographic capabilities index](CRYPTOGRAPHIC_CAPABILITIES_INDEX.md)
 - [Security gate status](SECURITY_GATE_STATUS.md)
