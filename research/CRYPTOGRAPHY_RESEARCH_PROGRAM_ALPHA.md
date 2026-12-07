@@ -79,7 +79,7 @@ A finite word-reconstruction problem is not automatically hard. A small generate
 
 Floating-point matrix arithmetic is unsuitable as a cryptographic definition. It introduces tolerance choices, platform variation, and precision leakage. The first experiment uses exact rational arithmetic and canonical tuples. This makes the problem unambiguous; it does not make it secure.
 
-The reference implementation is src/sabnam/crypto_research.py. It intentionally contains no key generation, encryption, signing, KEM, or claim of one-wayness.
+The exact mathematical core is src/sabnam/crypto_research.py. The classical attack harness is src/sabnam/crypto_attacks.py, specified in research/CRYPTOGRAPHY_ATTACK_BASELINES_ALPHA.md. These modules intentionally contain no key generation, encryption, signing, KEM, or claim of one-wayness.
 
 ## 5. Research gates
 
@@ -104,10 +104,10 @@ For real-world protection, use established, correctly implemented and protocol-r
 
 ## 7. Next technical sequence
 
-1. Run exact arithmetic tests and independently verify the rational parametrisation.
-2. Enumerate small alphabets and short path lengths; publish collision and subgroup statistics.
-3. Implement exhaustive and meet-in-the-middle reconstruction baselines.
-4. Determine whether the problem reduces to a known finite-group problem with efficient algorithms.
+1. Obtain a passing full Alpha CI run for the exact arithmetic and attack tests.
+2. Enumerate deliberately selected nontrivial rational generator sets and publish collision and subgroup statistics.
+3. Compare exhaustive and meet-in-the-middle work and memory over increasing word lengths.
+4. Determine whether the selected groups admit compact normal forms or efficient reconstruction.
 5. Only if a meaningful hard average-case problem survives, specify a security parameter and quantum adversary model.
 6. Do not design an encryption wrapper around an unvalidated inverse problem.
 
@@ -117,6 +117,8 @@ For real-world protection, use established, correctly implemented and protocol-r
 - Existing cryptographic limits: research/CRYPTOGRAPHIC_POTENTIAL_ASSESSMENT.md
 - Security requirements: research/SECURITY_FOUNDATIONS_AND_MATHEMATICAL_GATES.md
 - Exact finite experiment: src/sabnam/crypto_research.py
+- Classical attack harness: src/sabnam/crypto_attacks.py
+- Attack specification: research/CRYPTOGRAPHY_ATTACK_BASELINES_ALPHA.md
 - Tests: tests/test_crypto_research.py
 
 **Current conclusion:** Alpha now has an organised, falsifiable first experiment for exact finite path transport. It is a research prototype only. No cryptographic security or post-quantum property has been established.
