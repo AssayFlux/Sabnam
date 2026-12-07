@@ -54,7 +54,7 @@ Primitive-specific targets are listed in `research/SECURITY_FOUNDATIONS_AND_MATH
 
 ## Step 1 attack campaign
 
-The consolidated attack findings, exact restricted-map failures, mixed-axis collision data, quantum threat boundary and C0–C6 gate decisions are recorded in [STEP_1_ATTACK_CAMPAIGN_REPORT.md](STEP_1_ATTACK_CAMPAIGN_REPORT.md). The current restricted maps fail the inverse audit; average-case hardness, a rolling-path state-aware meet-in-the-middle attack and candidate-specific quantum costs remain unestablished. The length-four benchmark extension is committed but requires a fresh exact-head CI run before its output is cited as measured evidence.
+The consolidated attack findings, exact restricted-map failures, mixed-axis collision data, quantum threat boundary and C0–C6 gate decisions are recorded in [STEP_1_ATTACK_CAMPAIGN_REPORT.md](STEP_1_ATTACK_CAMPAIGN_REPORT.md). The current restricted maps fail the inverse audit; average-case hardness, a rolling-path state-aware meet-in-the-middle attack and candidate-specific quantum costs remain unestablished. The length-four benchmark extension passed exact-head CI run [47751933024](https://github.com/AssayFlux/Sabnam/actions/runs/47751933024); its length-four census is included in the measured Step 1 report.
 
 ## Step 2 state-aware reconstruction
 
@@ -82,7 +82,7 @@ The reconstruction scaling driver `benchmarks/rolling_path_preimage_reconstructi
 
 ## Step 8 generic fixed-alphabet DP preimage attack
 
-`recover_equivalent_preimage_state_dp` is a generic same-length preimage search for a fixed finite rational alphabet, using the exact state-aware DP. A polynomial state bound in path length is derived for any fixed alphabet; the degree grows with the number of independent arctangent parameters. The 12- and 18-control CI benchmark is `benchmarks/rolling_path_generic_preimage_attack.py`. Method and scope: [STEP_8_GENERIC_DP_PREIMAGE_ATTACK.md](STEP_8_GENERIC_DP_PREIMAGE_ATTACK.md). Exact-head validation is pending.
+`recover_equivalent_preimage_state_dp` is a generic same-length preimage search for a fixed finite rational alphabet, using the exact state-aware DP. A polynomial state bound in path length is derived for any fixed alphabet; the degree grows with the number of independent arctangent parameters. The 12- and 18-control CI benchmark is `benchmarks/rolling_path_generic_preimage_attack.py`. Method and scope: [STEP_8_GENERIC_DP_PREIMAGE_ATTACK.md](STEP_8_GENERIC_DP_PREIMAGE_ATTACK.md). Exact-head CI run [47756517370](https://github.com/AssayFlux/Sabnam/actions/runs/47756517370) passed across all four Python versions; Python 3.12 reported 242 tests passed. The generic DP attack recovered and exactly verified a target preimage for both the 12-control length-five and 18-control length-four experiments.
 
 ## Decision
 
