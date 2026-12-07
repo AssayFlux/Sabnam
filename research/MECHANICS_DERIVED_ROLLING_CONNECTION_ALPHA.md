@@ -1,6 +1,6 @@
 # SABNAM Alpha — Mechanics-Derived Rolling Connection and Holonomy
 
-**Status:** mathematical derivation target; not yet a cryptographic primitive  
+**Status:** local translational one-form derived; finite symbolic coordinate-edge model implemented; not a cryptographic primitive  
 **Branch:** Alpha  
 **Purpose:** replace arbitrary path-dependence proposals with a one-form derived from the existing no-slip equations
 
@@ -235,7 +235,7 @@ Do not claim that the translation one-form automatically defines a new SU(2) con
 
 ## 8. Cryptographic interpretation gate
 
-Only after the mechanical one-form and its holonomy are rigorously established may the project define a finite path encoding and ask whether endpoint data hides the path. That later problem must specify:
+A finite local coordinate-edge path encoding now exists as a research prototype. Before treating it as a cryptographic problem, the project must resolve semantic equality of its arctangent expressions or specify a fixed-point output model. Any later problem must specify:
 
 - finite control alphabet and path length distribution;
 - finite-precision or exact encoding of the endpoint;
@@ -248,4 +248,4 @@ The fact that two paths can produce different displacements is a mechanics resul
 
 ## 9. Current conclusion
 
-The current repository's equations imply a mechanics-derived translational one-form on a smooth point-contact chart, and the local calculation above proves its curvature is nonzero there. The exact local rectangle displacement, rational half-angle encoding, and flat-subchart potential are implemented in src/sabnam/rolling_holonomy.py and covered by focused tests. This is a genuine path-dependence result for rolling centre displacement. Segment contact remains a separate constrained mode. The result does not supply a cryptographic primitive, one-way function, or post-quantum property.
+The current repository's equations imply a mechanics-derived translational one-form on a smooth point-contact chart, and the local calculation above proves its curvature is nonzero there. The exact local rectangle displacement, rational half-angle encoding, and flat-subchart potential are implemented in src/sabnam/rolling_holonomy.py. The finite coordinate-edge path family and exact symbolic endpoint integration are implemented in src/sabnam/rolling_path_words.py, with independent quadrature and reconstruction tests. This is a local path-dependence result and a finite research testbed, not a global rolling theory. Segment contact remains a separate constrained mode. No cryptographic primitive, one-way function, hardness reduction or post-quantum property is established.
