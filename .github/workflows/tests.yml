@@ -46,6 +46,9 @@ jobs:
       - name: Run rational quaternion cryptography research experiment
         if: matrix.python-version == '3.12'
         run: python benchmarks/crypto_word_experiment.py
+      - name: Run finite rolling-path endpoint collision census
+        if: matrix.python-version == '3.12'
+        run: python benchmarks/rolling_path_endpoint_attack.py
       - name: Generate manuscript SVG figures
         if: matrix.python-version == '3.12'
         run: python paper/figures/generate_figures.py --benchmark-json benchmark-results/results.json --output-dir benchmark-results/figures
