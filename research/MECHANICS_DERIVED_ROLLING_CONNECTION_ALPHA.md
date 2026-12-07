@@ -91,7 +91,7 @@ Then
 \[
 R^Te_3=(-\sin b,\;\sin a\cos b,\;\cos a\cos b).
 \]
-Near (a,b,c)=(0,0,0), the second generating circle is the unique active support circle. Its unique minimizing point is
+On the implementation chart |a|<0.1 and |b|<0.1, the second generating circle is the unique active support circle: q_z=cos a cos b is greater than cos(0.1)^2, while the first-circle projected radius is at most sqrt(2) sin(0.1); these bounds keep the second-circle minimum strictly below the first-circle minimum. Its unique minimizing point is
 \[
 b(R)=\left(0,\frac12-\sin a,-\cos a\right),
 \]
@@ -125,19 +125,13 @@ F_{ab}=0,\qquad F_{bc}=0,\qquad
 \]
 In particular, \(F_{ac}(0,0,0)=(-1,0)^T\ne0\). This proves that the derived point-contact translational one-form is not flat on this chart.
 
-For a sufficiently small positively oriented rectangle in the (a,c)-plane, with b=0 and side lengths epsilon and delta, Stokes' theorem gives
+For a positively oriented rectangle in the (a,c)-plane, with b=0 and side lengths epsilon and delta (both in (0,0.1)), the curvature integrates exactly:
 \[
-\Delta p_\parallel
-=\oint\mathcal A
-=\iint F_{ac}\,da\,dc
-= -\epsilon\delta\,e_1
-+o(\epsilon\delta).
+\boxed{\Delta p_\parallel=(-\epsilon\sin\delta,\;-\epsilon(1-\cos\delta)).}
 \]
-The orientation returns to its starting value, while the centre has a nonzero horizontal displacement. This is a local, mechanics-derived holonomy result. The rectangle must be small enough to remain inside the same unique point-contact chart.
+In particular, its leading term is -epsilon delta e_1. The orientation returns to its starting value, while the centre has a nonzero horizontal displacement. This is a local, mechanics-derived holonomy result. The rectangle must be small enough to remain inside the same unique point-contact chart.
 
 The result establishes path dependence of the rolling configuration. It does not establish that recovering a path from the resulting endpoint is computationally hard. The integral and the contact chart are explicitly defined, and an attacker may exploit their structure.
-
-## 5. Segment contact is a constrained mode
 
 ## 5. Segment contact is a constrained mode
 
@@ -168,13 +162,12 @@ Do not claim that the translation one-form automatically defines a new SU(2) con
 
 ## 7. Required mathematical tests
 
-1. Derive b(R) explicitly from the oloid support formula on a chosen smooth point-contact chart.
-2. Express A in local coordinates and calculate dA symbolically.
-3. Prove whether dA is identically zero; if not, identify a point and tangent pair where it is nonzero.
-4. Construct a closed orientation loop that stays inside the same contact-mode chart and evaluate its displacement.
-5. Compare two paths with the same orientation endpoints and different enclosed area; verify the predicted holonomy.
-6. Check the contact-plane constraint and no-slip residual along both paths.
-7. Treat segment-contact and mode-switch paths separately.
+1. Independently verify the support-circle dominance bounds on the declared local chart.
+2. Cross-check the symbolic connection coefficients and curvature with finite differences.
+3. Numerically integrate the four rectangle edges and compare with the exact displacement formula.
+4. Integrate the full pose and verify the contact-plane constraint and no-slip residual along the loop.
+5. Compare loops with equal orientation endpoints and different enclosed areas.
+6. Treat segment-contact and mode-switch paths separately, including transition matching.
 
 ## 8. Cryptographic interpretation gate
 
@@ -191,4 +184,4 @@ The fact that two paths can produce different displacements is a mechanics resul
 
 ## 9. Current conclusion
 
-The current repository's equations imply a mechanics-derived translational one-form on a smooth point-contact chart, and the local calculation above proves its curvature is nonzero there. This is a genuine path-dependence result for rolling centre displacement. Segment contact remains a separate constrained mode. The result does not supply a cryptographic primitive, one-way function, or post-quantum property.
+The current repository's equations imply a mechanics-derived translational one-form on a smooth point-contact chart, and the local calculation above proves its curvature is nonzero there. The exact local rectangle displacement is implemented in src/sabnam/rolling_holonomy.py and covered by focused tests. This is a genuine path-dependence result for rolling centre displacement. Segment contact remains a separate constrained mode. The result does not supply a cryptographic primitive, one-way function, or post-quantum property.
