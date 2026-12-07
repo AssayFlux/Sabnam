@@ -102,18 +102,31 @@ One abstract research template is:
 6. Search for efficient classical and quantum algorithms, algebraic reductions, meet-in-the-middle methods, optimization attacks, differential attacks and side-channel leakage.
 7. Reject the construction if the inverse is polynomial-time, if a low-dimensional invariant leaks the secret, or if parameter growth makes honest evaluation impractical.
 
-A path-sensitive connection is a possible object of mathematical study:
+A mechanics-derived path-dependent object has now been obtained locally from the existing no-slip equations, without inventing an SU(2) connection. For a smooth point-contact chart, the horizontal centre displacement is governed by the R^2-valued one-form
+\[
+\mathcal A_R(\dot R)
+=-\Pi_n\left((\dot R R^T)^\vee\times Rb(R^Tn)\right),
+\]
+where b is the unique body support point and Pi_n projects onto the contact plane. In the chart R=R_z(c)R_y(b)R_x(a), n=e_3, its curvature includes
+\[
+F_{ac}=(-\cos c,-\sin c)^T\ne0.
+\]
+A closed orientation rectangle with b=0 has exact horizontal displacement
+\[
+\Delta p_\parallel=(-\epsilon\sin\delta,-\epsilon(1-\cos\delta)).
+\]
+The orientation returns to its initial value but the centre is translated. This is a proved local mechanical holonomy result, documented in research/MECHANICS_DERIVED_ROLLING_CONNECTION_ALPHA.md and implemented in src/sabnam/rolling_holonomy.py.
+
+This result improves the mathematical research substrate: path dependence is no longer merely a proposed extension. It still does not define a cryptographic primitive. In particular, closed-loop blocks based at the same orientation yield pure translations in the plane; these commute and add, so that restricted construction is structurally weak and should be used as a negative control.
+
+The earlier abstract SU(2)-connection template
 \[
 \dot U(t)=-A_{q(t)}(\dot q(t))U(t),\qquad
-U(T)=\mathcal P\exp\left(-\int_0^T A_{q(t)}(\dot q(t))\,dt\right).
+U(T)=\mathcal P\exp\left(-\int_0^T A_{q(t)}(\dot q(t))\,dt\right)
 \]
-Here (A) would be a specified Lie-algebra-valued one-form and (mathcal P) denotes path ordering. Its curvature is
-\[
-F_A=dA+A\wedge A.
-\]
+remains a generic mathematical template, not a uniquely derived SABNAM SU(2) law. The new translational one-form is a different object. A coupling between translational holonomy and internal matrix transport would require its own physical or mathematical justification.
 
-This equation alone is not a cryptographic construction. The current project does not derive a unique physically justified (A), and a known path and known connection make forward transport computable. If the public endpoint is used as a commitment to a hidden path, the central question becomes whether path recovery is hard under the exact finite encoding and leakage model. That must be tested, not assumed. The connection, path space, equivalence relation and output precision must all be specified before a security claim is meaningful.
-
+The next defensible investigation is to define finite admissible rolling path blocks in the full pose/contact model, specify their exact finite output encoding, and attack the resulting endpoint reconstruction problem. The adversary's task must distinguish recovering the original path from finding any equivalent preimage. All endpoint pose data, contact modes, winding information, precision choices and metadata count as potential leakage. Efficient classical and quantum reconstruction, subgroup structure, and meet-in-the-middle attacks must be tested before any hardness claim.
 ## 5. Formal requirements for a future candidate
 
 Before calling any SABNAM-derived object a cryptographic primitive, the project must provide all of the following.
