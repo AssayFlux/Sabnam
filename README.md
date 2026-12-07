@@ -33,7 +33,7 @@ A mathematical and computational research framework for oloid geometry, rigid-bo
 | Oloid geometry and rigid-body kinematics | Mathematical definitions, derivations and implementations exist |
 | Smooth point-contact rolling connection | Local chart model and path-dependent holonomy are documented |
 | Global point/segment kinematic path model | **Stage 2 passed:** support modes, tie transitions, continuity, conditional well-posedness and frame covariance specified and regression-tested; force-driven Coulomb dynamics remain out of scope |
-| Hybrid segment-stratum orbit | Closed tie-curve orbit, elliptic period, SU(2) geometric phase and exact elementary translational holonomy established |
+| Hybrid point/segment path family | Exact tie-curve orbit and translation, local grazing switches, and a Z2 spinor path-class collision established; no cryptographic hardness |
 | Gauge reduction / Stage 3 information audit | Local mathematical factorization and rank bound remain documented; corrected finite-endpoint equivalence and attack revalidation are complete |
 | SU(2) matrix transport | Conjugation is reversible when the propagator is known |
 | Corrected finite rolling-path candidate | Equivalent-preimage attacks still succeed on tested families; no hardness claim |
