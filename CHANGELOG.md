@@ -4,7 +4,8 @@
 - Derived a closed point-contact 2pi spin loop that returns to the same SE(3) pose with fundamental SU(2) lift -I.
 - Combined the point loop with the local grazing-switch construction to exhibit two hybrid paths with the same complete pose endpoint and opposite spinor signs.
 - Verified that the existing direct SU(2) lift API retains the sign when the lift is kept, while adjoint matrix-conjugation erases it; the Z2 class is not a cryptographic hardness basis.
-- Added a point-loop regression and synchronized README, Stage 1 follow-up, security status, three-stage plan and documentation map.
+- Classified the fixed-plane contact-pose set as SO(3) x R2 with fundamental group Z2; both loop classes have admissible hybrid no-slip representatives.
+- Added point-loop and direct-lift regressions and synchronized README, Stage 1 follow-up, security status, three-stage plan and documentation map.
 
 ## 2026-12-07 — Exact hybrid point/segment switching geometry
 - Derived the tie-set identity grad(Delta) = -d and the exact directional derivative Delta_dot = w dot (q cross d).
