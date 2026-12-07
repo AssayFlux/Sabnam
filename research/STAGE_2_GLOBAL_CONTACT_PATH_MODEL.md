@@ -96,7 +96,7 @@ For body angular velocity \(w=R^T\omega_s\), \(\dot q=-w\times q\), hence
 \]
 A segment-compatible twist \(w=\kappa d\) therefore has \(\dot\Delta=0\). A transversal point-side limit with nonzero \(\dot\Delta\) cannot be matched to segment mode by a globally \(C^1\) pose path. A continuous-velocity (grazing) switch is locally possible: the common twist is \(\kappa d\), and a transverse derivative of \(w\) along \(q\times d\) controls the sign of the second-order departure. A piecewise-\(C^1\) transversal switch can instead have a one-sided velocity jump, while the pose remains continuous.
 
-The pose transition map remains the identity; the mode is recomputed from \(\operatorname{sign}\Delta\). This is local transition geometry, not a theorem of arbitrary switching reachability. Full derivation and regression coverage: [Hybrid point/segment switching audit](HYBRID_POINT_SEGMENT_SWITCHING_AUDIT.md), tests/test_hybrid_segment_stratum.py.
+The pose transition map remains the identity; the mode is recomputed from \(\operatorname{sign}\Delta\). This is local transition geometry, not a theorem of arbitrary switching reachability. The separate constrained path-homotopy classification for the prescribed-control, piecewise-C1 model is now resolved as Z2; this does not establish force-driven reachability. See FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md. Full derivation and regression coverage: [Hybrid point/segment switching audit](HYBRID_POINT_SEGMENT_SWITCHING_AUDIT.md), tests/test_hybrid_segment_stratum.py.
 
 ## 5. Existence, uniqueness and continuous dependence
 

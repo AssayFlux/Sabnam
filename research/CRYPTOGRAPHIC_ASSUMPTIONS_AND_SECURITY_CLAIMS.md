@@ -123,7 +123,7 @@ A larger alphabet, longer word, larger state count, numerical instability, chaot
 ## 7. Current gate decision
 
 - Mathematical local-chart results: retain with hypotheses and reproducibility boundaries.
-- Global point/segment hybrid-contact closure: open.
+- Global force-driven point/segment dynamics closure and arbitrary switching reachability: open. The separate prescribed-control, piecewise-C1 hybrid path-homotopy classification is resolved as Z2; see FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md.
 - A uniquely justified internal SU(2) coupling: not established.
 - Parameterized hard problem: not defined.
 - Classical/quantum security: not established.
