@@ -25,6 +25,7 @@
 | Internal matrix transport | `MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md`, `src/sabnam/algebra.py`, `src/sabnam/transport.py` |
 | Local rolling connection | `INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md`, `src/sabnam/rolling_holonomy.py` |
 | Contact-axis winding | `SABNAM_CONTACT_REDUCED_THEORY.md`, `src/sabnam/rolling.py`; standard degree descriptor, published branch has zero winding |
+| Hybrid point/segment path topology | `HYBRID_SEGMENT_STRATUM_ORBIT_AUDIT.md`, `HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md`, `HYBRID_POINT_SEGMENT_SWITCHING_AUDIT.md`, `HYBRID_SPINOR_PATH_CLASS_AUDIT.md`; exact orbit, translation, local switches and Z2 spinor path class |
 
 ## Stage 1 candidate findings
 
@@ -33,7 +34,7 @@
 - **Local rolling holonomy:** genuine local path dependence, but the gauge-reduced signature remains; corrected-endpoint equivalent-preimage reconstruction succeeds on the documented tested families.
 - **New SU(2) connection:** geometry/contact constraints alone do not uniquely select a connection.
 - **Larger matrix/state spaces:** no mechanics-derived hardness scaling law is established.
-- **Full hybrid contact dynamics:** global well-posedness remains open; it is not a defined cryptographic search problem.
+- **Hybrid point/segment paths:** exact segment orbit and translational holonomy, local grazing-switch geometry and a Z2 spinor path-class collision are derived. The fixed-plane contact-pose set is homeomorphic to SO(3) x R2, so its fundamental group is Z2 and both classes have admissible hybrid no-slip representatives. Force-driven global well-posedness remains open; the path bit is elementary and not a cryptographic search problem.
 
 Full reasoning and scope: [Stage 1 mathematical opportunity audit](STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT.md).
 
@@ -57,6 +58,10 @@ The former Stages 1–5 are closed evidence records, not remaining roadmap stage
 - [Former Stage 3 — information surviving gauge reduction](STAGE_3_INFORMATION_SURVIVING_GAUGE_REDUCTION.md)
 - [Former Stage 4 — parameterized finite-problem feasibility](STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md)
 - [Former Stage 5 — adversarial cryptanalysis](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md)
+- [Hybrid segment-stratum orbit and geometric phase](HYBRID_SEGMENT_STRATUM_ORBIT_AUDIT.md)
+- [Exact hybrid translational holonomy](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md)
+- [Exact point/segment switching geometry](HYBRID_POINT_SEGMENT_SWITCHING_AUDIT.md)
+- [Hybrid fundamental spinor path class](HYBRID_SPINOR_PATH_CLASS_AUDIT.md)
 
 ## Required conditions before any future primitive
 
