@@ -93,6 +93,6 @@ The next audit must compare distinct admissible switching schedules with identic
 - zero first-order discriminator velocity for every segment-compatible twist;
 - a transverse point-side twist has \(|\dot\Delta|=3\) for the normalized test direction and therefore cannot be \(C^1\)-matched to segment mode.
 
-The second-order grazing argument is an analytic local controllability calculation; the tests above validate its first-order identities. A separate second-order numerical Taylor regression and global multi-switch integration remain future work.
+The second-order grazing argument is an analytic local controllability calculation; the the tests also include a second-order Taylor regression showing that opposite transverse angular-control derivatives produce opposite signs of the quadratic support-discriminator departure, with the predicted coefficient \(3\) per unit derivative along \(q\times d\). Global multi-switch integration remains future work.
 
 This is a positive exact transition-geometry result, not a force-driven switching theorem, a unique physical trajectory law, a cryptographic candidate, or a security claim. Stage 1's existing finite point-contact NO-GO is unchanged; Stage 2 remains the prescribed-control kinematic model, not a general frictional dynamics solver.
