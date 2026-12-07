@@ -6,7 +6,7 @@ All notable SABNAM software and research-documentation changes are recorded here
 - Added a bounded finite endpoint map with 16-bit rational half-angle inputs, a 64-control word limit, a 12-term exact-rational arctangent polynomial, a 128-bit fixed-point output grid and nearest/ties-to-even rounding.
 - Added a rigorous alternating-series remainder guard and finite integer-tuple equality/preimage tests. This closes the symbolic-equality specification gap for the bounded approximate map; quantization-collision analysis and cryptographic hardness remain open.
 - Added a reproducible one-coordinate equivalent-path attack: four length-two words collapse to two endpoint tuples. This rejects the single-axis restriction as a hard-problem candidate.
-- Defined canonical endpoint bytes as exactly 168 bytes (seven signed 192-bit big-endian integers), added overflow rejection, and verified the updated 232-test suite across Python 3.10–3.13.
+- Defined canonical endpoint bytes as exactly 168 bytes (seven signed 192-bit big-endian integers), added strict decoding, round-trip and overflow rejection tests, and verified 233 tests across Python 3.10–3.13.
 - Added a deterministic mixed-axis collision-census benchmark for a six-control alphabet and word lengths 1–3, wired into the Python 3.12 CI job. The measured distinct endpoint counts were 6, 22 and 46 for 6, 36 and 216 words respectively; no additional fixed-point merges over formal symbolic keys were observed.
 
 
