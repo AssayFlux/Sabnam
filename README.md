@@ -146,7 +146,7 @@ Their centres are separated by R. The combined convex hull has coordinate extent
 **Animation validation gate.** A smooth-looking GIF is not proof of no-slip motion. Before using a rendered trajectory as evidence, compare its pose and translation against the repository's authoritative rolling model and report maximum contact-gap and no-slip residuals, time-step sensitivity, and the exact simulation parameters. Until that check is complete, use the animation as an illustrative visualization only.
 
 
-### 2.2 Geometry-to-state dependency
+### 2.3 Geometry-to-state dependency
 
 ~~~mermaid
 flowchart TD
@@ -171,7 +171,7 @@ flowchart TD
     M --> N["Winding / degree, when defined"]
 ~~~
 
-### 2.3 Separate mechanical models
+### 2.4 Separate mechanical models
 
 ~~~mermaid
 flowchart TD
@@ -189,7 +189,7 @@ flowchart TD
 
 These are distinct models. A compliant penalty force is not an exact rigid-contact law; an instantaneous frictionless impact map is not a persistent-contact integrator; and a supplied-wrench acceleration evaluator does not infer unknown contact reactions.
 
-### 2.4 Evidence and publication path
+### 2.5 Evidence and publication path
 
 ~~~mermaid
 flowchart LR
@@ -202,7 +202,7 @@ flowchart LR
     G --> H["Evidence-backed manuscript / release"]
 ~~~
 
-### 2.5 Reversibility and information boundary
+### 2.6 Reversibility and information boundary
 
 ~~~mermaid
 flowchart LR
