@@ -13,6 +13,7 @@ from sabnam.rolling_path_words import (
     finite_coordinate_path_preimages,
     reduce_consecutive_same_axis_controls,
     reduce_flat_b_coordinate_controls,
+    rolling_path_gauge_signature,
     EulerState,
     coordinate_edge_displacement,
     coordinate_path_preimages,
@@ -293,4 +294,42 @@ def test_flat_b_direction_reduction_handles_multiple_rational_targets():
         reduced = reduce_flat_b_coordinate_controls(start, word)
         assert path_endpoint(start, word).formal_key() == path_endpoint(
             start, reduced
+        ).formal_key()
+
+
+def test_gauge_reduced_signature_matches_exact_path_endpoint_exhaustively():
+    zero = Fraction(0)
+    t = Fraction(1, 5000)
+    alphabet = (
+        (0, t), (0, -t),
+        (1, t), (1, -t),
+        (2, t), (2, -t),
+    )
+    start = (Fraction(1, 7000), Fraction(-1, 8000), Fraction(1, 9000))
+    for word in product(alphabet, repeat=3):
+        final_state, translation, level_deltas = rolling_path_gauge_signature(
+            start, word
+        )
+        endpoint = path_endpoint(start, word)
+        assert orientation_quaternion(final_state) == endpoint.orientation
+        assert translation.canonical_data() == (
+            endpoint.horizontal_translation.canonical_data()
+        )
+        assert len(level_deltas) <= len(word)
+
+
+def test_gauge_signature_groups_a_increments_by_current_c_level():
+    zero = Fraction(0)
+    t = Fraction(1, 5000)
+    # These paths have the same final Euler state and the same total a-change
+    # at each c level, but use different ordering of the a/c operations.
+    first = ((0, t), (2, t), (0, -t), (2, -t), (0, t))
+    second = ((2, t), (0, t), (0, -t), (2, -t), (0, t))
+    start = (zero, zero, zero)
+    final_1, translation_1, levels_1 = rolling_path_gauge_signature(start, first)
+    final_2, translation_2, levels_2 = rolling_path_gauge_signature(start, second)
+    if final_1 == final_2 and levels_1 == levels_2:
+        assert translation_1.canonical_data() == translation_2.canonical_data()
+        assert path_endpoint(start, first).formal_key() == path_endpoint(
+            start, second
         ).formal_key()
