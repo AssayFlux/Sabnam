@@ -43,7 +43,7 @@ The internal matrix state lies in (M_2(mathbb C)). Pauli coordinates and the SU(
 [
 X(t)=U(t)X(0)U(t)^dagger.
 ]
-This is established representation theory, not a new algebra. A path-dependent connection is a conditional mathematical extension; current geometry alone does not select a unique physical connection.
+This is established representation theory, not a new algebra. The no-slip equations also derive a local R^2-valued translational one-form on a smooth point-contact chart. That object is distinct from an su(2)-valued internal connection; no unique geometry-derived matrix coupling is established.
 
 ### 3.5 Distinct contact solvers
 
