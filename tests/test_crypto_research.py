@@ -16,6 +16,7 @@ from sabnam.rolling_holonomy import (
     point_contact_rectangle_holonomy,
     point_contact_support_point,
     rational_point_contact_rectangle_holonomy,
+    flat_point_contact_subchart_potential,
 )
 from sabnam.crypto_research import (
     IDENTITY,
@@ -214,3 +215,19 @@ def test_two_generator_translation_attack_without_length():
     recovered = recover_two_translation_generator_preimage(alphabet, target)
     assert recovered is not None
     assert translation_endpoint(alphabet, recovered) == target
+
+
+
+def test_a_zero_subchart_has_an_exact_endpoint_potential():
+    b0, b1, c0, c1 = (
+        Fraction(0), Fraction(1, 300), Fraction(-1, 400), Fraction(1, 500)
+    )
+    start = flat_point_contact_subchart_potential(b0, c0)
+    after_b = flat_point_contact_subchart_potential(b1, c0)
+    end = flat_point_contact_subchart_potential(b1, c1)
+    total = (
+        (after_b[0] - start[0]) + (end[0] - after_b[0]),
+        (after_b[1] - start[1]) + (end[1] - after_b[1]),
+    )
+    direct = (end[0] - start[0], end[1] - start[1])
+    assert total == direct
