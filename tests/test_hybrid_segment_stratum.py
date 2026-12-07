@@ -174,3 +174,33 @@ def test_transverse_point_mode_twist_cannot_be_c1_matched_to_segment_mode():
         _delta_gradient(q)[i]*segment_qdot[i] for i in range(3)
     )
     assert segment_derivative == pytest.approx(0.0, abs=2e-14)
+
+
+def test_second_order_grazing_control_selects_either_point_side():
+    q, a, b = _tie_point(0.23, 1, -1)
+    d = _segment_direction(q, a, b)
+    kappa = 0.4
+    w0 = tuple(kappa*v for v in d)
+    transverse = _cross(q, d)
+    eps = 1e-4
+    lam = 20.0
+
+    def second_order_delta(lam_value):
+        wdot = tuple(lam_value*v for v in transverse)
+        qdot = tuple(-v for v in _cross(w0, q))
+        w_cross_qdot = _cross(w0, qdot)
+        wdot_cross_q = _cross(wdot, q)
+        qddot = tuple(-wdot_cross_q[i]-w_cross_qdot[i] for i in range(3))
+        trial = tuple(
+            q[i]+eps*qdot[i]+0.5*eps*eps*qddot[i] for i in range(3)
+        )
+        length = math.sqrt(sum(v*v for v in trial))
+        trial = tuple(v/length for v in trial)
+        return 2.0*_delta(trial)/(eps*eps)
+
+    positive_side = second_order_delta(lam)
+    negative_side = second_order_delta(-lam)
+    assert positive_side > 0.0
+    assert negative_side < 0.0
+    # The coefficient of wdot along q x d in Delta_ddot is |q x d|^2 = 3.
+    assert positive_side-negative_side == pytest.approx(6.0*lam, abs=2e-3)
