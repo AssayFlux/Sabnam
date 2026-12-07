@@ -69,7 +69,24 @@ flowchart LR
     G --> H["Does not encode detailed contact history"]
 ```
 
-## 5. Research boundary
+
+## 5. Mechanics-derived translational holonomy and finite path family
+
+```mermaid
+flowchart TD
+    A["Smooth point-contact chart R=Rz(c)Ry(b)Rx(a)"] --> B["No-slip: p_dot = -omega_s × Rb(Rᵀn)"]
+    B --> C["Horizontal translational one-form A"]
+    C --> D["Curvature F=dA; F_ac=(-cos c,-sin c)"]
+    C --> E["Coordinate-edge path controls"]
+    E --> F["Exact rational trig values + symbolic 2 atan(t) terms"]
+    F --> G["Endpoint: orientation quaternion + translation + contact height"]
+    G --> H["Bounded formal-preimage enumeration"]
+    H --> I["Attack baseline; semantic equality still incomplete"]
+```
+
+The finite path implementation is local to the certified smooth point-contact chart. It does not cover segment-contact mode transitions. The arctangent expression is deterministic syntax, but no complete equality oracle for all real identities is claimed.
+
+## 6. Research boundary
 
 - The matrix transport is standard SU(2) conjugation.
 - The contact-axis winding is standard circle-map degree.
