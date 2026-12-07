@@ -81,7 +81,13 @@ The current branch records the following negative evidence:
 
 These findings defeat preimage-resistance claims for the tested fixed finite candidates. They do not prove that every future construction derived from SABNAM mechanics is insecure.
 
-### 4.1 Stage 5 adversarial assessment\n\nThe [Stage 5 adversarial cryptanalysis report](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) consolidates the measured equivalent-preimage attacks. Gauge-signature reconstruction and generic state-aware DP recover exact same-length finite endpoints on their documented target sets, including 88/88 targets in the longer-path campaign and the reported 12-control / 18-control benchmarks. The pure quaternion MITM routine is not a valid full-map attack because it omits the state-dependent path translation. Lattice, integer-optimization and SAT/SMT attacks against the full endpoint are not demonstrated.\n\nThe only quantum statement currently supported is the generic Grover query baseline (O(\\sqrt{N/M})) for an ideal unstructured search oracle. No reversible endpoint circuit, logical-qubit estimate, gate count/depth or error-correction resource estimate exists. No average-case or multi-target success estimate is available without a defined instance sampler. Stage 5 is complete as a negative assessment; the security exit gate is not passed and external independent cryptanalysis remains open.\n\n## 5. Security claims: allowed and prohibited wording
+### 4.1 Stage 5 adversarial assessment
+
+The [Stage 5 adversarial cryptanalysis report](STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md) consolidates the measured equivalent-preimage attacks. Gauge-signature reconstruction and generic state-aware DP recover exact same-length finite endpoints on their documented target sets, including 88/88 targets in the longer-path campaign and the reported 12-control / 18-control benchmarks. The pure quaternion MITM routine is not a valid full-map attack because it omits the state-dependent path translation. Lattice, integer-optimization and SAT/SMT attacks against the full endpoint are not demonstrated.
+
+The only quantum statement currently supported is the generic Grover query baseline (O(\sqrt{N/M})) for an ideal unstructured search oracle. No reversible endpoint circuit, logical-qubit estimate, gate count/depth or error-correction resource estimate exists. No average-case or multi-target success estimate is available without a defined instance sampler. Stage 5 is complete as a negative assessment; the security exit gate is not passed and external independent cryptanalysis remains open.
+
+## 5. Security claims: allowed and prohibited wording
 
 | Claim | Current status | Permitted wording |
 |---|---|---|
