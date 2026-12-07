@@ -2,6 +2,12 @@ from fractions import Fraction
 
 import pytest
 
+from sabnam.crypto_attacks import (
+    bounded_generator_order,
+    endpoint_collision_report,
+    exhaustive_preimages as attack_exhaustive_preimages,
+    meet_in_middle_preimages,
+)
 from sabnam.crypto_research import (
     IDENTITY,
     conjugate,
@@ -50,7 +56,7 @@ def test_enumeration_records_all_words_and_collisions():
 def test_duplicate_alphabet_elements_are_rejected():
     with pytest.raises(ValueError):
         make_alphabet(((0, 0, 0), (0, 0, 0)))
-\n
+
 
 def test_meet_in_middle_finds_equivalent_path_exactly():
     alphabet = make_alphabet(((1, 0, 0), (0, 1, 0), (0, 0, 1)))
@@ -89,9 +95,9 @@ def test_collision_report_counts_duplicate_endpoints():
 
 def test_bounded_generator_order_reports_exact_small_order():
     identity = rational_unit_quaternion((0, 0, 0))
-    order_two = rational_unit_quaternion((1, 0, 0))
+    order_four = rational_unit_quaternion((1, 0, 0))
     assert bounded_generator_order(identity, order_limit=4) == 1
-    assert bounded_generator_order(order_two, order_limit=4) == 2
+    assert bounded_generator_order(order_four, order_limit=4) == 4
 
 
 def test_bounded_generator_order_does_not_claim_infinite_order():
