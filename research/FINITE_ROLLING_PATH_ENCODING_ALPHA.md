@@ -105,36 +105,41 @@ Neither choice is automatically cryptographically hard.
 
 ## 4.1 Canonical finite fixed-point endpoint
 
-The symbolic endpoint above remains useful for derivation and exact algebraic checks, but it is not used as the equality relation in the new finite model. The implementation now provides `finite_path_endpoint`, which maps the bounded control word to a fixed-size tuple of signed integers.
+The symbolic endpoint above remains useful for derivation and exact algebraic checks, but it is not used as the equality relation in the new finite model. The implementation now provides finite_path_endpoint, which maps the bounded control word to a fixed-size tuple of signed integers.
 
 The finite domain is explicitly bounded:
 
 - At most 64 coordinate-edge controls per word.
-- Each rational half-angle token is reduced by Python's `Fraction` representation, has numerator and denominator of at most 16 bits, and satisfies `|t| < 1/100).
+- Each rational half-angle token is reduced by Python's Fraction representation, has numerator and denominator of at most 16 bits, and satisfies \(|t|<1/100\).
 - The starting chart state obeys the same token restrictions.
-- Each output scalar uses 128 fractional bits, i.e. scale (S=2^{128}).
+- Each output scalar uses 128 fractional bits, i.e. scale \(S=2^{128}\).
 - Every arctangent is evaluated using the fixed 12-term rational polynomial
-  [
+  \[
   P_{12}(t)=\sum_{k=0}^{11}\frac{(-1)^k t^{2k+1}}{2k+1}.
-  ]
-  The result is rounded to the nearest integer after multiplication by (S), with ties to even.
+  \]
+  The result is rounded to the nearest integer after multiplication by \(S\), with ties to even.
 
 The exact rational quaternion and contact height are also rounded to the same fixed-point grid. The finite endpoint is therefore the integer tuple
-[
+\[
 \bigl(\operatorname{rnd}(S q_0),\ldots,\operatorname{rnd}(S q_3),
 \operatorname{rnd}(S x_{12}),\operatorname{rnd}(S y_{12}),
 \operatorname{rnd}(S h)\bigr),
-]
-where (x_{12},y_{12}) use the specified rational arctangent polynomial. Equality is ordinary equality of these seven integers. Its canonical byte encoding is exactly 168 bytes: seven signed 192-bit two's-complement integers, big-endian, in the order shown above. Values outside the signed 192-bit range are rejected. The JSON-shaped `canonical_data()` form is diagnostic only and is not the canonical byte encoding.
+\]
+where \(x_{12},y_{12}\) use the specified rational arctangent polynomial. Equality is ordinary equality of these seven integers. Its canonical byte encoding is exactly 168 bytes: seven signed 192-bit two's-complement integers, big-endian, in the order shown above. Values outside the signed 192-bit range are rejected. The JSON-shaped canonical_data() form is diagnostic only and is not the canonical byte encoding.
 
-This is a **defined finite approximation map**, not a claim that the rounded values equal the exact real mechanical endpoint. For (|t|<1/100), the alternating-series bound is
-[
+This is a **defined finite approximation map**, not a claim that the rounded values equal the exact real mechanical endpoint. For \(|t|<1/100\), the alternating-series bound is
+\[
 |\arctan(t)-P_{12}(t)|\leq
 \frac{|t|^{25}}{25}.
-]
-For a path of at most 64 edges, the implementation computes the exact rational sum of the coefficient-weighted remainder bounds and refuses to encode if it is not below (1/(2S)) for either translation coordinate. Thus the arctangent truncation contributes less than half a fixed-point unit; nearest/ties-to-even rounding contributes at most another half unit. The total translation error relative to the exact real endpoint is consequently strictly below one output unit (S^{-1}). Quaternion and height rounding errors are at most (1/(2S)) componentwise.
+\]
+For a path of at most 64 edges, the implementation computes the exact rational sum of the coefficient-weighted remainder bounds and refuses to encode if it is not below \(1/(2S)\) for either translation coordinate. Thus the arctangent truncation contributes less than half a fixed-point unit; nearest/ties-to-even rounding contributes at most another half unit. The total translation error relative to the exact real endpoint is consequently strictly below one output unit \(S^{-1}\). Quaternion and height rounding errors are at most \(1/(2S)\) componentwise.
 
-The approximation and its bounds are part of the function definition. This removes the earlier *semantic equality of symbolic arctangent expressions* blocker for this finite experiment, but introduces quantization collisions by design. On the declared domain, each a-edge contributes at most two arctangent coefficients of magnitude at most one per translation coordinate, so the sum of absolute coefficients is at most 128 over 64 edges. Thus each translation remainder is bounded above by \(256(1/100)^{25}/25<1.1\times10^{-49}\), which is far below \(1/(2S)\approx1.47\times10^{-39}\). Also, using \(|\Delta\theta|<0.2\), \(|\Delta\sin|,|\Delta\cos|\le2\), and trigonometric magnitudes at most one, each coordinate-edge translation component is below 4 in magnitude; the 64-edge sum is below 256. Orientation components and contact height have magnitude below 2. Therefore every valid-domain output fits comfortably in signed 192-bit fields, and the overflow check is a defensive invariant. Such collisions are not automatically a weakness or a strength; their rate and exploitable structure must be measured. The map is many-to-one even before any cryptographic interpretation, and no hardness follows from fixed-point encoding.
+The approximation and its bounds are part of the function definition. This removes the earlier *semantic equality of symbolic arctangent expressions* blocker for this finite experiment, but introduces quantization collisions by design. On the declared domain, each a-edge contributes at most two arctangent coefficients of magnitude at most one per translation coordinate, so the sum of absolute coefficients is at most 128 over 64 edges. Thus each translation remainder is bounded above by
+\[
+256(1/100)^{25}/25<1.1\times10^{-49},
+\]
+which is far below \(1/(2S)\approx1.47\times10^{-39}\). Also, using \(|\Delta\theta|<0.2\), \(|\Delta\sin|,|\Delta\cos|\le2\), and trigonometric magnitudes at most one, each coordinate-edge translation component is below 4 in magnitude; the 64-edge sum is below 256. Orientation components and contact height have magnitude below 2. Therefore every valid-domain output fits comfortably in signed 192-bit fields, and the overflow check is a defensive invariant. Such collisions are not automatically a weakness or a strength; their rate and exploitable structure must be measured. The map is many-to-one even before any cryptographic interpretation, and no hardness follows from fixed-point encoding.
+
 
 ## 5. Implemented attack baseline
 
