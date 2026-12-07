@@ -129,10 +129,8 @@ def flat_point_contact_subchart_potential(
     tb = Fraction(b_parameter)
     tc = Fraction(c_parameter)
     sin_b = 2 * tb / (1 + tb * tb)
-    cos_b = (1 - tb * tb) / (1 + tb * tb)
     sin_c = 2 * tc / (1 + tc * tc)
     cos_c = (1 - tc * tc) / (1 + tc * tc)
-    del cos_b
     return (
         sin_b * cos_c + sin_c / 2,
         sin_b * sin_c + (1 - cos_c) / 2,
