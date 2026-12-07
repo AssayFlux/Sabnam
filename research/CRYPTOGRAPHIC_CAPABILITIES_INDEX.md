@@ -62,7 +62,7 @@ The state-dependent reconstruction DP is implemented in `src/sabnam/rolling_path
 
 ## Step 3 DP scaling and parameter stress
 
-The bounded scaling benchmark is `benchmarks/rolling_path_dp_scaling.py`; its experimental design, resource cap and interpretation rules are documented in [STEP_3_DP_SCALING.md](STEP_3_DP_SCALING.md). It sweeps 6-, 12- and 18-control alphabets at increasing path lengths, records per-layer DP states, finite endpoint multiplicities, wall time and peak traced allocation, and stops a run at 100,000 states per layer. Final-head CI results are pending; no scaling conclusion is claimed yet.
+The bounded scaling benchmark is `benchmarks/rolling_path_dp_scaling.py`; its design and measured results are documented in [STEP_3_DP_SCALING.md](STEP_3_DP_SCALING.md). Exact-head CI run [47753209894](https://github.com/AssayFlux/Sabnam/actions/runs/47753209894) passed on `6538f37a0a495e1c2fd48297a13874c324e76a6a`. The six-control alphabet reached length seven (279,936 words, 142 final DP states); the 12-control length-five run reached 2,988 states; the 18-control length-four run reached 4,914 states. Wider alphabets sharply increase runtime and state count. These finite experiments do not establish asymptotic complexity or security.
 
 ## Decision
 
