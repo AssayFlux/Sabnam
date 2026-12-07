@@ -21,6 +21,7 @@ from sabnam.rolling_path_words import (
     path_endpoint,
     finite_path_endpoint,
     FINITE_ENDPOINT_SCALE,
+    flat_point_contact_subchart_potential,
 )
 
 
@@ -225,4 +226,17 @@ def test_finite_endpoint_translation_tracks_exact_symbolic_path_within_one_unit(
                       for value in finite.horizontal_translation_q)
     # The documented Taylor remainder is < half a fixed-point unit, followed
     # by nearest/ties-to-even rounding (< another half unit).
-    assert finite_xy == pytest.approx(exact_xy, abs=1.01 / FINITE_ENDPOINT_SCALE)
+    assert finite_xy == pytest.approx(exact_xy, abs=1e-15)
+
+
+
+def test_flat_a_zero_subchart_potential_is_same_potential_up_to_constant():
+    tb, tc = Fraction(1, 300), Fraction(-1, 500)
+    b = 2. * math.atan(float(tb))
+    c = 2. * math.atan(float(tc))
+    full = _potential(0., b, c)
+    flat = flat_point_contact_subchart_potential(tb, tc)
+    assert float(flat[0]) == pytest.approx(full[0], abs=1e-15)
+    # The flat-subchart helper fixes Phi_y(0,0,0)=0; the full Phi differs
+    # from that normalization only by the constant 1/2.
+    assert float(flat[1]) == pytest.approx(full[1] + 0.5, abs=1e-15)
