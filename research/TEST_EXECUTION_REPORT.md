@@ -175,11 +175,11 @@ This is implementation and regression evidence for the named snapshot. It is not
 
 The Python 3.12 job collected **233 tests**, all passed. The workflow also ran the new deterministic mixed-axis census over six controls: positive and negative 1/5000 half-angle steps on each of the three Euler axes, at word lengths one, two and three.
 
-| Length | Words | Distinct endpoints | Excess colliding words | Maximum multiplicity |
-|---:|---:|---:|---:|---:|
-| 1 | 6 | 6 | 0 | 1 |
-| 2 | 36 | 22 | 14 | 2 |
-| 3 | 216 | 46 | 170 | 12 |
+| Length | Words | Adjacent-axis reduced words | Distinct endpoints | Excess colliding words | Maximum multiplicity |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 6 | 6 | 6 | 0 | 1 |
+| 2 | 36 | 30 | 22 | 14 | 2 |
+| 3 | 216 | 126 | 46 | 170 | 12 |
 
 The benchmark separately counted formal symbolic keys and fixed-point endpoints. Those distinct counts agreed at all three lengths, so the census observed **zero additional quantization merges**. The collisions in this tiny sample were already present at the formal symbolic-key level. This does not prove semantic equality completeness for arbitrary arctangent expressions.
 
