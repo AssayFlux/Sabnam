@@ -117,3 +117,60 @@ def test_exact_horizontal_translation_integrand(sx, sz, y):
     )
     expected = tuple(h*v for v in _cross(d, q))
     assert projected == pytest.approx(expected, abs=4e-14)
+
+
+def _delta_gradient(q):
+    x, y, z = q
+    a = math.hypot(x, y)
+    b = math.hypot(y, z)
+    return (-x/a, y/b-y/a-1.0, z/b)
+
+
+def test_support_discriminator_gradient_equals_negative_segment_direction_on_tie():
+    for sx, sz in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+        for y in (-0.43, -0.19, 0.0, 0.24, 0.45):
+            q, a, b = _tie_point(y, sx, sz)
+            d = _segment_direction(q, a, b)
+            grad = _delta_gradient(q)
+            assert grad == pytest.approx(tuple(-v for v in d), abs=4e-14)
+            assert sum(grad[i]*q[i] for i in range(3)) == pytest.approx(
+                0.0, abs=5e-14
+            )
+
+
+def test_exact_directional_derivative_of_support_discriminator():
+    eps = 1e-7
+    for sx, sz in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+        for y in (-0.38, -0.11, 0.16, 0.42):
+            q, a, b = _tie_point(y, sx, sz)
+            d = _segment_direction(q, a, b)
+            for w in ((0.7, -0.2, 0.4), d, tuple(-2.0*v for v in d)):
+                qdot = tuple(-v for v in _cross(w, q))
+                qp = tuple(q[i]+eps*qdot[i] for i in range(3))
+                qm = tuple(q[i]-eps*qdot[i] for i in range(3))
+                numerical = (_delta(qp)-_delta(qm))/(2.0*eps)
+                predicted = sum(
+                    _delta_gradient(q)[i]*qdot[i] for i in range(3)
+                )
+                assert numerical == pytest.approx(predicted, abs=2e-7)
+            # Every segment-compatible twist is tangent to the tie curve.
+            qdot_segment = tuple(-v for v in _cross(d, q))
+            assert sum(_delta_gradient(q)[i]*qdot_segment[i]
+                       for i in range(3)) == pytest.approx(0.0, abs=2e-14)
+
+
+def test_transverse_point_mode_twist_cannot_be_c1_matched_to_segment_mode():
+    q, a, b = _tie_point(0.23, 1, -1)
+    d = _segment_direction(q, a, b)
+    # q x d is tangent to S^2 and transverse to the tie curve.
+    transverse = _cross(q, d)
+    qdot = tuple(-v for v in _cross(transverse, q))
+    derivative = sum(_delta_gradient(q)[i]*qdot[i] for i in range(3))
+    assert abs(derivative) == pytest.approx(3.0, abs=2e-13)
+    # A C1 segment-side continuation requires body angular velocity parallel d,
+    # for which the derivative is zero; the transverse point-side limit fails.
+    segment_qdot = tuple(-v for v in _cross(d, q))
+    segment_derivative = sum(
+        _delta_gradient(q)[i]*segment_qdot[i] for i in range(3)
+    )
+    assert segment_derivative == pytest.approx(0.0, abs=2e-14)
