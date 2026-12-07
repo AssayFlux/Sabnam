@@ -150,8 +150,7 @@ The two halves therefore combine as
 \[
 e^{i(\alpha_\uparrow-\alpha_0)}
 +e^{i(\alpha_\downarrow-\alpha_0)}
-=2i e^{i(\beta(y)-\beta_0)}\cos(\beta(y)-\pi/2)
-=2i e^{i(\beta(y)-\beta_0)}\sin\beta(y).
+=2i e^{-i\beta_0}\sin\beta(y).
 \]
 Because \(R\,dq=n\times e\,ds\), the quarter-cycle horizontal translation is the complex-plane integral of \(i h e^{i\alpha}\sqrt3\,ds\). Substituting the two half-arcs gives
 \[
