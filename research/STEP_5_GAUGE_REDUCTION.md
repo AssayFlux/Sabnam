@@ -2,7 +2,7 @@
 
 **Branch:** `Publication/Cryptographic-Capabilities/v0.1.1`  
 **Date:** 2026-12-07  
-**Status:** exact gauge-signature implementation and regression tests committed; final-head CI validation pending  
+**Status:** exact gauge-signature implementation and regression tests validated on exact branch head `a3f0dba91a0c89370b7c9a66719e10514d509318`  
 **Security claim:** none
 
 ## Exact one-form identity
@@ -87,3 +87,8 @@ python -m pytest tests/test_rolling_path_words.py
 ## Decision
 
 The gauge identity is a mathematically meaningful simplification of the current candidate. It increases the burden on any future security argument: raw path-word count is not a valid measure of the effective secret space. The next step is to turn the level-wise signature into an explicit reconstruction algorithm and measure it against the fixed-point endpoint map.
+
+
+## Validation result
+
+Exact-head workflow [47754575003](https://github.com/AssayFlux/Sabnam/actions/runs/47754575003) completed successfully across Python 3.10, 3.11, 3.12 and 3.13. Python 3.12 reported **240 passed in 3.50 seconds**. The exhaustive gauge-signature comparison, same-level reordering equivalence, Step 2 DP attack and Step 3 scaling benchmark all completed successfully on Python 3.12.
