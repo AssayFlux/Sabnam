@@ -33,6 +33,10 @@ The full candidate-by-candidate analysis is [STAGE_1_MATHEMATICAL_OPPORTUNITY_AU
 
 **Stage 1 outcome:** COMPLETE — internal NO-GO for candidate promotion after corrected endpoint validation. No candidate is promoted to Stage 2. External mathematical and cryptographic review remains outstanding. The internal audit must not be represented as external peer review.
 
+## 2B. Hybrid spinor path-class result
+
+The hybrid path family admits a closed point-contact 2pi spin loop with identity SE(3) endpoint and fundamental spinor lift -I. Composing it with a local grazing excursion produces identical SE(3) endpoints with opposite spinor signs. The sign is erased by the existing adjoint matrix conjugation and is an elementary Z2 path class, not a cryptographic hardness basis. This does not change Stage 1's NO-GO or unblock Stage 2. See [HYBRID_SPINOR_PATH_CLASS_AUDIT.md](HYBRID_SPINOR_PATH_CLASS_AUDIT.md).
+
 ## 2A. Later positive mechanics result
 
 The segment-contact tie stratum has a periodic no-slip orbit with exact normalized period \(2\sqrt2 K(-1/8)\). Its translational holonomy is phase-invariant along the same horizontal lift and scales linearly with radius. This is a positive kinematic result only; the translation vector has an exact closed form, and the displacement is already a component of the complete SE(3) endpoint. It does not change the Stage 1 NO-GO or unblock Stage 2. See [hybrid translational holonomy audit](HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md).
