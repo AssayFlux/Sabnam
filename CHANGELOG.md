@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 — Continuous SU(2) lifting across hybrid switches
+- Applied the standard covering-space path-lifting theorem to continuous point/segment hybrid orientation paths; the lift is unique after fixing its initial sheet and has no switch reset.
+- Verified chronological left-composition for spatial angular-velocity increments and documented the adjoint quotient SU(2)/{±I} ≅ SO(3).
+- Added regressions for a noncommuting excursion / 2π loop / reverse excursion and time-partition invariance.
+- Added the continuous-lift research audit and synchronized README, documentation map and security gate status; cryptographic gates remain unchanged.
+
+
 ## 2026-12-07 — Hybrid spinor path-class endpoint collision
 - Derived a closed point-contact 2pi spin loop that returns to the same SE(3) pose with fundamental SU(2) lift -I.
 - Combined the point loop with the local grazing-switch construction to exhibit two hybrid paths with the same complete pose endpoint and opposite spinor signs.
