@@ -16,7 +16,7 @@ Start at \((a,b,c)=(0,0,0)\). Use the two-control alphabet
 \[
 S=\{(a,+t),(a,-t)\},\qquad t=1/5000,
 \]
-and fix the word length to two. The endpoint includes the final orientation, horizontal centre translation and support-plane height, all encoded by the finite 128-fractional-bit map.
+and fix the word length to two. The endpoint includes the final orientation, horizontal centre translation and support-plane height, all encoded by the finite 128-fractional-bit map using a canonical 168-byte fixed-width binary record.
 
 Two distinct words are
 \[
