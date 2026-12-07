@@ -84,7 +84,23 @@ The bounded exhaustive routines enumerate a finite control alphabet and return w
 
 The full derivation, encoding and caveat are in research/FINITE_ROLLING_PATH_ENCODING_ALPHA.md. Tests compare each exact edge formula against independent midpoint quadrature and verify the closed (a,c) rectangle, edge reversal and deterministic endpoint serialization.
 
-**Interpretation:** this finite family is mechanically derived within one smooth chart, but it is not yet a cryptographic computational problem with a complete semantic equality oracle. Resolve that issue before making collision or hardness claims.
+**Interpretation:** the bounded fixed-point model now has a complete integer equality relation. It is a finite computational problem, but not yet a cryptographic candidate: collision structure, efficient reconstruction, average-case distributions and quantum attacks remain open.
+
+## 4.1 Canonical fixed-point rolling endpoint attack target
+
+The finite path module now exposes `finite_path_endpoint` and `finite_coordinate_path_preimages`. The endpoint consists of seven signed integers on the (2^{-128}) grid: four orientation components, two horizontal translation components and contact height. The input domain is bounded to 64 controls and rational half-angle tokens with at most 16-bit numerator and denominator, each strictly inside ((-1/100,1/100)).
+
+Arctangent terms are evaluated by the fixed 12-term rational Taylor polynomial, followed by nearest/ties-to-even integer rounding. The implementation computes a rational alternating-series error bound and rejects any endpoint whose translation approximation bound reaches half an output unit. This makes endpoint equality exact integer equality for the specified finite map. It does not make the map equal to the exact real-valued mechanics map.
+
+The attacker's task is: given the public finite alphabet, start state, word length and encoded target endpoint, find **any** word in the declared domain with the same seven-integer endpoint. Count:
+- total words and distinct endpoint tuples;
+- endpoint multiplicity histogram and maximum multiplicity;
+- exhaustive work and memory;
+- meet-in-the-middle work and memory;
+- reconstruction success for randomly sampled words;
+- sensitivity to grid precision, alphabet design and word length.
+
+The current code supplies only bounded exhaustive enumeration for this fixed-point equality relation. No meet-in-the-middle or asymptotic security claim is implemented by this change.
 
 ## 5. Interpretation rules
 
@@ -103,12 +119,12 @@ The full derivation, encoding and caveat are in research/FINITE_ROLLING_PATH_ENC
 - Finite rolling-path model: src/sabnam/rolling_path_words.py
 - Finite rolling-path tests: tests/test_rolling_path_words.py
 
-The finite rolling-path implementation and tests passed the full Alpha Python 3.10–3.13 CI matrix at code commit 4e2dbce3ff079224500075c70a64ecacac9f25e9. This verifies the selected edge-integral, rectangle, reversal, quaternion-norm and formal-preimage tests; it does not resolve semantic equality of arctangent expressions.
+The finite rolling-path implementation and tests passed the full Alpha Python 3.10–3.13 CI matrix at code commit 4e2dbce3ff079224500075c70a64ecacac9f25e9. This verifies the selected edge-integral, rectangle, reversal, quaternion-norm and formal symbolic preimage tests for that earlier code snapshot; it predates the new fixed-point endpoint map.
 
 ## 7. Next gates
 
-1. Resolve semantic equality for arctangent expressions or specify a fixed-point endpoint encoding.
-2. Publish reproducible exhaustive versus meet-in-the-middle work, endpoint counts and collisions for the finite rolling-path graph.
+1. Publish reproducible endpoint counts, multiplicity histograms and reconstruction success for the fixed-point map.
+2. Implement and benchmark meet-in-the-middle reconstruction; compare it with exhaustive search.
 3. Add bounded relation/subgroup analysis with explicit limits and no unsupported infinity claims.
 4. Determine whether the selected rational quaternion generators have exploitable algebraic structure.
 5. Reject or redesign any candidate if a compact normal form or efficient reconstruction is found.
