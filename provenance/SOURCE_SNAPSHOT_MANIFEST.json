@@ -320,7 +320,27 @@
         "blob_sha": "363c013289cdfa281eba2bff8fa5c6d56e40cde7"
       }
     ],
-    "alpha_readme_archived_at": "provenance/source-alpha/README.md"
+    "alpha_readme_archived_at": "provenance/source-alpha/README.md",
+    "alpha_modified_working_files": [
+      {
+        "path": "README.md",
+        "original_alpha_blob_sha": "1c7b01711fdc93ab91f5a9e873ad8996b1f43558",
+        "archived_at": "provenance/source-alpha/README.md",
+        "note": "Original Alpha README preserved verbatim; active README adds consolidation navigation and corrects stale branch statements."
+      },
+      {
+        "path": "pyproject.toml",
+        "original_alpha_blob_sha": "794398eefcc290778c76251c73df46c4c1daf22f",
+        "archived_at": "provenance/source-alpha/pyproject.toml",
+        "note": "Active metadata URLs and description point to this research branch."
+      },
+      {
+        "path": ".github/workflows/tests.yml",
+        "original_alpha_blob_sha": "e0aaa0388cebb89b5df86f18339ceaa8185e2734",
+        "archived_at": "provenance/source-alpha/.github/workflows/tests.yml",
+        "note": "Active push trigger additionally includes this research branch."
+      }
+    ]
   },
   "policy": {
     "source_branches_modified": false,

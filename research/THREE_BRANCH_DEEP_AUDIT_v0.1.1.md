@@ -22,12 +22,14 @@ The source trees were enumerated recursively (neither source tree was truncated)
 - 8 Publication-only files were added at their original paths.
 - 32 same-path/different-blob Publication versions were preserved byte-for-byte under `provenance/source-publication-v0.1.0/`.
 - 14 Alpha-only paths remain in the working tree.
-- Alpha's original README is preserved at `provenance/source-alpha/README.md`.
-- Every one of the 133 Alpha source blobs and 127 Publication source blobs was found at its expected active or provenance path.
+- Alpha's original README, package metadata and CI workflow are preserved at `provenance/source-alpha/` with their exact original blobs.
+- Every one of the 133 Alpha source blobs and 127 Publication source blobs is preserved at its expected active or provenance path. The original Alpha README, `pyproject.toml` and `.github/workflows/tests.yml` are archived verbatim because the active target versions were deliberately corrected.
 - No source-file blob or Git file mode mismatch was found in this comparison.
-- The target tree contains 178 tracked files and is not truncated.
+- The initial consolidation tree contained 178 tracked files. After the audit report and exact Alpha-source archives for the README, package metadata and CI workflow were added, the audited target tree contains 181 tracked files and is not truncated.
 
 ## Defects found and corrected during this audit
+
+The exact original Alpha blobs for the three deliberately modified root files are retained under `provenance/source-alpha/`; the source snapshot manifest lists their SHA values and archive paths.
 
 1. **CI branch filter omitted the target branch.** The active `.github/workflows/tests.yml` only triggered pushes for Alpha and Publication v0.1.0. It now includes `Publication/Cryptographic-Capabilities/v0.1.1`, so a push to this branch can run the test matrix.
 2. **Package metadata linked to the wrong branch.** `pyproject.toml` Documentation and Changelog URLs pointed to the Publication branch. They now point to this cryptographic-research branch. The package version remains 0.1.0; the v0.1.1 suffix is a branch identifier, not a release.
