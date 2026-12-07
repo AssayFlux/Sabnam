@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 — Restricted point-mode integer winding audit
+- Proved the strict \(C_1\) point-mode orientation domain is an open disk base with \(SO(2)\) fibre and fundamental group \(\mathbb Z\).
+- Constructed strict point-mode no-slip loops with 1 and 3 turns that share complete pose endpoints and SU(2) endpoint \(-I\), while differing in integer winding under homotopies confined to that mode.
+- Added regression coverage for spinor parity, identity orientation endpoint and zero net point no-slip translation for the one- and three-turn examples.
+- Explicitly left the full hybrid tie-crossing constrained-homotopy question open; no cryptographic candidate or hardness claim is promoted.
+
+
 ## 2026-12-07 — Continuous SU(2) lifting across hybrid switches
 - Applied the standard covering-space path-lifting theorem to continuous point/segment hybrid orientation paths; the lift is unique after fixing its initial sheet and has no switch reset.
 - Verified chronological left-composition for spatial angular-velocity increments and documented the adjoint quotient SU(2)/{±I} ≅ SO(3).
