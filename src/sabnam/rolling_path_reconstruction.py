@@ -202,6 +202,7 @@ def _reconstruct_word_from_counts(
     # Key is (current Euler state, accumulated net a-angle units per c level).
     initial_key = (start, (0, 0, 0))
     layer: dict[tuple[object, ...], tuple[Control, ...]] = {initial_key: ()}
+    layer_sizes = [1]
 
     for depth in range(length):
         remaining = length - depth - 1
@@ -227,13 +228,14 @@ def _reconstruct_word_from_counts(
                         )
                     next_layer[key] = witness + ((axis, target),)
         layer = next_layer
+        layer_sizes.append(len(layer))
         if not layer:
             break
 
     target_key = (final, target_counts)
     if target_key not in layer:
         raise ValueError("no same-length preimage found within reconstruction DP")
-    return layer[target_key]
+    return layer[target_key], layer_sizes
 
 
 def recover_equivalent_preimage_three_c_levels(
@@ -284,7 +286,7 @@ def recover_equivalent_preimage_three_c_levels(
     counts, inverse, theta = _recover_level_change_counts(
         initial, final, c_levels, step, target
     )
-    word = _reconstruct_word_from_counts(
+    word, dp_layer_sizes = _reconstruct_word_from_counts(
         initial, controls, length, final, c_levels, counts,
         max_states=max_states,
     )
@@ -304,6 +306,7 @@ def recover_equivalent_preimage_three_c_levels(
             [value.numerator, value.denominator] for value in c_levels
         ],
         "level_change_counts": list(counts),
+        "reconstruction_dp_states_by_layer": dp_layer_sizes,
         "theta_approximation": [theta.numerator, theta.denominator],
         "word": [
             [axis, [parameter.numerator, parameter.denominator]]
