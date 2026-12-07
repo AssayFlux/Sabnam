@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 — Stage 1 mathematical opportunity audit
+- Added a candidate-by-candidate audit of the unchanged SABNAM mathematics: SU(2) conjugation, contact-axis winding, local rolling holonomy, possible SU(2) connection selection, state-space extensions and hybrid contact mechanics.
+- Recorded an internal NO-GO: no naturally derived scalable cryptographic candidate is currently justified; external specialist review remains open.
+- Kept Stage 2 blocked and directed Stage 3 toward a reproducible negative-cryptanalysis / mathematical research publication.
+- Clarified the former Stage 6 reference in the historical Stage 5 report; preserved all original attack evidence and the original formula.
+- Updated the README, three-stage plan, master plan, security status, assumptions/claims, documentation map, capabilities index and branch guide.
+
 ## 2026-12-07 — Cryptographic roadmap consolidation
 - Replaced the former seven-stage forward roadmap with one canonical three-stage remaining plan: mathematical opportunity and independent review; cryptographic feasibility and Go/No-Go; final validation and publication.
 - Synchronized the cryptography README, master plan, security-gate status, assumptions/security-claims specification, documentation map, capabilities index and branch guide.
