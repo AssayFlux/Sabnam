@@ -6,6 +6,7 @@ All arithmetic is exact over Fraction; no floating-point tolerances are used.
 """
 from __future__ import annotations
 
+from fractions import Fraction
 from itertools import product
 from typing import Sequence
 
@@ -138,3 +139,97 @@ def bounded_generator_order(
         if value == IDENTITY:
             return order
     return None
+
+
+
+RationalTranslation = tuple[Fraction, Fraction]
+
+
+def translation_endpoint(
+    alphabet: Sequence[RationalTranslation], word: Sequence[int]
+) -> RationalTranslation:
+    """Compose closed-loop translations; the group law is vector addition."""
+    if not alphabet:
+        raise ValueError("translation alphabet must not be empty")
+    x = Fraction(0)
+    y = Fraction(0)
+    for vector in alphabet:
+        if len(vector) != 2:
+            raise ValueError("each translation must have two coordinates")
+        if not all(isinstance(value, (int, Fraction)) for value in vector):
+            raise TypeError("translation coordinates must be exact rational values")
+    for index in word:
+        if not isinstance(index, int) or isinstance(index, bool):
+            raise ValueError("word indices must be integers")
+        if index < 0 or index >= len(alphabet):
+            raise ValueError("word contains an invalid translation index")
+        x += Fraction(alphabet[index][0])
+        y += Fraction(alphabet[index][1])
+    return x, y
+
+
+def recover_two_translation_generator_preimage(
+    alphabet: Sequence[RationalTranslation],
+    target: RationalTranslation,
+    *,
+    length: int | None = None,
+) -> tuple[int, ...] | None:
+    """Recover a canonical equivalent word for two rational translation blocks.
+
+    With a declared length, solve n0+n1=length and
+    n0*v0+n1*v1=target. Without a length, solve the 2x2 rational system.
+    This is an exact polynomial-time attack on the two-generator,
+    translation-only closed-loop restriction; it is not a general attack on
+    arbitrary rolling paths.
+    """
+    if len(alphabet) != 2:
+        raise ValueError("exactly two translation generators are required")
+    if any(len(vector) != 2 for vector in alphabet) or len(target) != 2:
+        raise ValueError("translations and target must be two-dimensional")
+    if not all(
+        isinstance(value, (int, Fraction))
+        for vector in (*alphabet, target)
+        for value in vector
+    ):
+        raise TypeError("translation coordinates must be exact rational values")
+
+    v0 = tuple(Fraction(value) for value in alphabet[0])
+    v1 = tuple(Fraction(value) for value in alphabet[1])
+    t = tuple(Fraction(value) for value in target)
+
+    if length is not None:
+        if not isinstance(length, int) or isinstance(length, bool) or length < 0:
+            raise ValueError("length must be a non-negative integer")
+        difference = (v0[0] - v1[0], v0[1] - v1[1])
+        offset = (t[0] - length * v1[0], t[1] - length * v1[1])
+        coordinate = 0 if difference[0] != 0 else 1
+        if difference[coordinate] == 0:
+            if offset != (Fraction(0), Fraction(0)):
+                return None
+            count0 = 0
+        else:
+            quotient = offset[coordinate] / difference[coordinate]
+            if quotient.denominator != 1:
+                return None
+            count0 = int(quotient)
+        count1 = length - count0
+        if count0 < 0 or count1 < 0:
+            return None
+        if (
+            count0 * v0[0] + count1 * v1[0] != t[0]
+            or count0 * v0[1] + count1 * v1[1] != t[1]
+        ):
+            return None
+    else:
+        determinant = v0[0] * v1[1] - v1[0] * v0[1]
+        if determinant == 0:
+            return None
+        n0 = (t[0] * v1[1] - v1[0] * t[1]) / determinant
+        n1 = (v0[0] * t[1] - t[0] * v0[1]) / determinant
+        if n0.denominator != 1 or n1.denominator != 1:
+            return None
+        count0, count1 = int(n0), int(n1)
+        if count0 < 0 or count1 < 0:
+            return None
+
+    return (0,) * count0 + (1,) * count1
