@@ -5,6 +5,11 @@ import pytest
 from sabnam.rolling_holonomy import point_contact_connection_coefficients
 from sabnam.rolling_path_words import (
     ExactScalar,
+    FINITE_ENDPOINT_FRACTION_BITS,
+    FINITE_ENDPOINT_SCALE,
+    FiniteRollingPathEndpoint,
+    finite_path_endpoint,
+    finite_coordinate_path_preimages,
     EulerState,
     coordinate_edge_displacement,
     coordinate_path_preimages,
@@ -91,3 +96,60 @@ def test_orientation_quaternion_is_exact_unit_quaternion():
     state = (Fraction(1, 1000), Fraction(-1, 2000), Fraction(1, 3000))
     q = orientation_quaternion(state)
     assert sum(value * value for value in q) == 1
+
+def test_fixed_point_endpoint_is_canonical_finite_integer_record():
+    zero = Fraction(0)
+    word = ((0, Fraction(1, 2000)), (2, Fraction(1, 3000)),
+            (0, zero), (2, zero))
+    endpoint = finite_path_endpoint((zero, zero, zero), word)
+    assert isinstance(endpoint, FiniteRollingPathEndpoint)
+    assert len(endpoint.orientation_q) == 4
+    assert len(endpoint.horizontal_translation_q) == 2
+    assert all(isinstance(value, int) for value in endpoint.orientation_q)
+    assert all(isinstance(value, int) for value in endpoint.horizontal_translation_q)
+    assert isinstance(endpoint.contact_height_q, int)
+    assert endpoint.canonical_data()["fraction_bits"] == FINITE_ENDPOINT_FRACTION_BITS
+    assert endpoint.canonical_bytes() == finite_path_endpoint(
+        (zero, zero, zero), word
+    ).canonical_bytes()
+    assert FINITE_ENDPOINT_SCALE == 1 << 128
+
+
+def test_finite_endpoint_preimage_search_uses_quantized_endpoint_equality():
+    zero = Fraction(0)
+    t = Fraction(1, 4000)
+    alphabet = ((0, zero), (1, zero), (0, t))
+    target_word = ((0, zero), (1, zero))
+    target = finite_path_endpoint((zero, zero, zero), target_word)
+    preimages = finite_coordinate_path_preimages(
+        (zero, zero, zero), alphabet, 2, target
+    )
+    assert target_word in preimages
+    assert ((1, zero), (0, zero)) in preimages
+    assert all(
+        finite_path_endpoint((zero, zero, zero), word).key() == target.key()
+        for word in preimages
+    )
+
+
+def test_finite_endpoint_enforces_word_and_rational_input_bounds():
+    zero = Fraction(0)
+    with pytest.raises(ValueError, match="word length"):
+        finite_path_endpoint((zero, zero, zero), ((0, zero),) * 65)
+    with pytest.raises(ValueError, match="numerator exceeds"):
+        finite_path_endpoint(
+            (zero, zero, zero), ((0, Fraction(1, 1 << 17)),)
+        )
+
+
+def test_finite_endpoint_fixed_point_values_are_bounded_and_stable():
+    zero = Fraction(0)
+    endpoint = finite_path_endpoint(
+        (zero, zero, zero),
+        ((0, Fraction(1, 1000)), (2, Fraction(-1, 2000))),
+    )
+    assert all(abs(value) < 2 * FINITE_ENDPOINT_SCALE
+               for value in endpoint.horizontal_translation_q)
+    assert abs(endpoint.contact_height_q) < 2 * FINITE_ENDPOINT_SCALE
+    assert abs(endpoint.orientation_q[0]) <= FINITE_ENDPOINT_SCALE
+
