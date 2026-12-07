@@ -4,7 +4,7 @@
 **Overall decision:** **NO-GO** for a cryptographic primitive or post-quantum claim  
 **Stage 1:** COMPLETE — internal NO-GO for examined finite candidate  
 **Stage 2:** BLOCKED — no justified candidate  
-**Stage 3:** ON HOLD — publication/deposit not authorized
+**Stage 3:** PREPARATION IN PROGRESS — manuscript drafted; deposit remains pending final author approval
 
 ## 1. Decision
 
@@ -38,7 +38,7 @@ The earlier construction using positive-duration segment-flow arcs at arbitrary 
 |---|---|---|
 | 1 — Mathematical Opportunity and Independent Review | **Complete — internal NO-GO** | Internal assessment and corrected endpoint attack revalidation complete; external review open |
 | 2 — Cryptographic Feasibility and Go/No-Go | **Blocked** | Justified scalable problem, precise security game and defensible hardness basis |
-| 3 — Final Research Validation and Publication | **On hold** | Explicit publication decision, reproducibility and release audit |
+| 3 — Final Research Validation and Publication | **Preparation in progress** | External review where feasible, author declarations, final archive/tag verification and explicit deposit approval |
 
 The positive homotopy theorem does not reopen Stage 2.
 
@@ -73,4 +73,4 @@ The positive homotopy theorem does not reopen Stage 2.
 
 The recorded Python 3.10–3.13 CI run passed all four jobs for the then-current code/test commit; later recorded commits changed documentation only. Verify exact workflow/head before asserting a newer code revision was tested. CI is not proof, security, novelty or external review.
 
-No Zenodo deposit, DOI assignment, primitive release or public security claim is authorized. Preserve positive and negative evidence together with explicit scope.
+Manuscript preparation is authorized and underway. Zenodo deposit, DOI assignment and primitive release remain separate actions requiring final author approval. Preserve positive and negative evidence together with explicit scope.

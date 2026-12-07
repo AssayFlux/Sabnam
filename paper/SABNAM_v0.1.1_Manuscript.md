@@ -154,6 +154,38 @@ The construction contracts a based 4 pi orientation bubble using a unit-quaterni
 
 The result does not classify arbitrary hybrid paths, positive-duration segment intervals, globally C1 twist-continuous paths or force-driven frictional dynamics. Under a stricter regularity convention, the theorem does not apply. Integer winding remains invariant for homotopies confined to the strict point-mode domain, but not for this explicit full-hybrid pair. This is a positive kinematic/topological result only.
 
+### 5.5 Proof architecture and exact translation closure
+
+The pairwise theorem uses the original support discriminator and no-slip law. Let n = e3 and define the proper rotation S(x,y,z) = (z,−y,x). Then S² = I, det(S) = 1, R0 = S and q0 = R0-transpose n = e1. At this base point the documented discriminator satisfies Delta(q0) = −1, so the boundary loops lie strictly in point mode C1. Define Rk(t) = Zn(2 pi k t)R0 for k = 1,3. The support direction is constant, and integrating the original point no-slip law gives zero net translation for each integer-turn loop.
+
+The winding-three loop differs from the winding-one loop by a based 4 pi orientation bubble. Its unit-quaternion lift is
+
+    Q(t) = (cos(2 pi t), 0, 0, sin(2 pi t)).
+
+A based contraction is obtained by taking e0 = (1,0,0,0), m = (0,1,0,0), x_s(t) = (1−s)Q(t)+s e0 and
+
+    Q_s(t) = [2 x_s(t) + (||x_s(t)||²−1)m] / (||x_s(t)||²+1).
+
+This remains on S3, fixes the endpoints and contracts the 4 pi bubble. Projecting to SO(3) and concatenating after the first 2 pi turn gives the based orientation homotopy.
+
+The tie set Sigma = {R : Delta(R-transpose n)=0} is a smooth embedded hypersurface. The projection R -> R-transpose n is a submersion and the previously derived tie identity grad_q Delta = −d, with ||d|| = sqrt(3), makes zero a regular value. Relative transversality, fixing tie-free boundary collars, and a generic Morse perturbation of the homotopy parameter make each slice meet Sigma at finitely many isolated times. No slice contains a positive-duration tie interval.
+
+On each open point-mode interval, set omega_s = (partial_t R_s R_s-transpose) vee and integrate the original law p_dot_s = −omega_s cross (R_s b_active). At an isolated tie time the value of the integrand is immaterial. The pose is continuous and piecewise C1; one-sided translational derivatives may have a corner at a transversal point-to-point switch. Dominated convergence away from the finite tie-time set proves continuity of the integrated translation family. The intermediate endpoint error D(s) is continuous, bounded and lies in the support plane because the orientation endpoints and contact height are fixed.
+
+For exact endpoint correction, use the already-derived local connection in the symmetry-transformed strict point chart. A closed b=0 rectangle in (a,c) has holonomy
+
+    H(alpha,delta) = alpha [u(0)−u(delta)]
+                   = alpha (−sin(delta), cos(delta)−1).
+
+Choose epsilon = 0.04, v1 = H(1,epsilon), and v2 = H(1,2 epsilon). Then
+
+    det[v1 v2] = 2 sin(epsilon)(1−cos(epsilon)) > 0.
+
+Thus v1 and v2 span the two-dimensional contact plane. Solve (alpha(s),beta(s)) = −[v1 v2]^{-1}D(s). The coefficients are continuous and bounded. Choose a finite N large enough that |alpha(s)|/N and |beta(s)|/N are below 0.1 for every s, and append N small rectangles of each type. Their total displacement is exactly −D(s). Each correction remains in the strict transformed point chart, and the correction widths vanish at the two homotopy boundaries. The complete SE(3) endpoint is therefore fixed throughout.
+
+This proof depends essentially on the Stage 2 piecewise-C1 transversal-switch convention. It does not prove a homotopy through globally C1 twists or through paths with positive-duration segment-flow intervals.
+
+
 ## 6. Discussion
 
 The evidence supports a bounded negative conclusion about the current finite endpoint candidate. The gauge decomposition compresses path information into endpoint and level-wise aggregate data. The corrected implementation removes an orientation-representation defect, but the corrected endpoint remains reconstructible on the reported attack sets. The finite output size and maximum path length do not supply an asymptotic security family. The absence of an instance sampler prevents meaningful average-case success estimates. The absence of a candidate-specific quantum circuit prevents resource estimates. No reduction or defensible hardness assumption has been stated.
@@ -218,9 +250,7 @@ SABNAM v0.1.1 records a mathematical and computational framework, a positive pai
 2. Kuleshov AS, Hubbard M, Peterson DL, Gede G. Motion of the oloid on the horizontal plane. Russ J Nonlinear Dyn. 2011;7(4):825-835. doi:10.20537/nd1104006.
 3. Safarujjaman M. SABNAM v0.1.0: Mathematical foundations, computational formulations, and reproducible numerical studies [preprint]. 2026. Repository: https://github.com/AssayFlux/Sabnam.
 4. Katz J, Lindell Y. Introduction to modern cryptography. 3rd ed. Boca Raton: CRC Press; 2020.
-5. Lee JM. Introduction to smooth manifolds. 2nd ed. New York: Springer; 2012. doi:10.1007/978-1-4419-9982-5.
+5. Hatcher A. Algebraic topology. Cambridge: Cambridge University Press; 2002.
 6. Grover LK. A fast quantum mechanical algorithm for database search. In: Proceedings of the Twenty-Eighth Annual ACM Symposium on Theory of Computing; 1996 May 22-24; Philadelphia, PA. New York: ACM; 1996. p. 212-219. doi:10.1145/237814.237866.
 7. National Institute of Standards and Technology. Module-lattice-based key-encapsulation mechanism standard. FIPS 203. Gaithersburg (MD): NIST; 2024. doi:10.6028/NIST.FIPS.203.
-8. National Institute of Standards and Technology. Module-lattice-based digital signature standard. FIPS 204. Gaithersburg (MD): NIST; 2024. doi:10.6028/NIST.FIPS.204.
-9. National Institute of Standards and Technology. Stateless hash-based digital signature standard. FIPS 205. Gaithersburg (MD): NIST; 2024. doi:10.6028/NIST.FIPS.205.
-10. Hall BC. Lie groups, Lie algebras, and representations: an elementary introduction. 2nd ed. Cham: Springer; 2015. doi:10.1007/978-3-319-13467-3.
+8. Hall BC. Lie groups, Lie algebras, and representations: an elementary introduction. 2nd ed. Cham: Springer; 2015. doi:10.1007/978-3-319-13467-3.

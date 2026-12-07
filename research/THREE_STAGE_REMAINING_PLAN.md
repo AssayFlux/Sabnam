@@ -43,10 +43,11 @@ No arbitrary coupling, hidden key, replacement equation, unsupported state varia
 
 ### Stage 3 — Final Research Validation and Publication
 
-**Status: ON HOLD — no release or deposit authorized**
+**Status: PREPARATION IN PROGRESS — manuscript and archive materials drafted; deposit not yet authorized**
 
 **Track A — bounded negative-cryptanalysis publication**
-- freeze exact evidence commit;
+- freeze and identify the exact code/evidence commit separately from documentation-only publication commits;
+- prepare the Vancouver manuscript, editable source, PDF, DOCX, metadata, rights notice and checksums;
 - describe finite encoding, threat model, demonstrated attacks, positive mathematical results, scope limits and untested methods;
 - reproduce tests/attacks from a clean environment;
 - obtain external review where feasible;
@@ -68,7 +69,7 @@ Zenodo is archival, not peer review. Never invent or pre-assign a DOI.
 |---|---|---|
 | 1 — Mathematical Opportunity and Independent Review | **Complete — internal NO-GO** | External review open |
 | 2 — Cryptographic Feasibility and Go/No-Go | **Blocked** | Justified scalable candidate |
-| 3 — Final Research Validation and Publication | **On hold** | User authorization and release audit |
+| 3 — Final Research Validation and Publication | **Preparation in progress** | External review where feasible, author declarations and final explicit deposit approval |
 
 ## 4. Evidence map
 

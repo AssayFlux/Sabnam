@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-07 — v0.1.1 cryptography research manuscript preparation
+- Added a Vancouver-style research preprint documenting the mathematical foundation, bounded equivalent-preimage attacks, corrected finite endpoint encoding and the pairwise hybrid homotopy theorem with its exact piecewise-C1 scope.
+- Added standalone Vancouver references, BibTeX data, Zenodo metadata draft and publication-readiness checklist.
+- Replaced the stale Alpha/v0.1.0 paper-workspace navigation with the current cryptography-branch manuscript entry point; retained the separate v0.1.0 mathematics-foundations manuscript.
+- Updated the root README and Stage 3 gate language to distinguish authorized manuscript preparation from a Zenodo deposit, which still requires final author approval.
+- No source-code or original mechanics formula changed; no tag, DOI, Zenodo deposit, PR, merge or new branch was created.
+
+
 ## 2026-12-07 — Foundation preservation and documentation consolidation
 - Added a controlling foundation-status and document-governance record.
 - Reorganized the root README into a text-first overview and canonical reading order.
