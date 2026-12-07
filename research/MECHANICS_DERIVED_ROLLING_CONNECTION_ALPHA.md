@@ -91,7 +91,7 @@ Then
 \[
 R^Te_3=(-\sin b,\;\sin a\cos b,\;\cos a\cos b).
 \]
-On the implementation chart |a|<0.1 and |b|<0.1, the second generating circle is the unique active support circle: q_z=cos a cos b is greater than cos(0.1)^2, while the first-circle projected radius is at most sqrt(2) sin(0.1); these bounds keep the second-circle minimum strictly below the first-circle minimum. Its unique minimizing point is
+On the implementation chart |a|<0.1 and |b|<0.1, the second generating circle is the unique active support circle. The difference between the two circle minima is m_1-m_2=rho_2-rho_1-q_y, with rho_2=cos b, rho_1<=sqrt(2)sin(0.1), and q_y<=sin(0.1). Hence m_1-m_2>=cos(0.1)-(sqrt(2)+1)sin(0.1)>0. This certifies strict dominance of circle 2 throughout the declared chart. Its unique minimizing point is
 \[
 b(R)=\left(0,\frac12-\sin a,-\cos a\right),
 \]
@@ -163,7 +163,7 @@ Do not claim that the translation one-form automatically defines a new SU(2) con
 ## 7. Required mathematical tests
 
 1. Independently verify the support-circle dominance bounds on the declared local chart.
-2. Cross-check the symbolic connection coefficients and curvature with finite differences.
+2. Cross-check the symbolic connection coefficients and curvature with finite differences (the test suite now checks F_ac at a nonzero c).
 3. Numerically integrate the four rectangle edges and compare with the exact displacement formula.
 4. Integrate the full pose and verify the contact-plane constraint and no-slip residual along the loop.
 5. Compare loops with equal orientation endpoints and different enclosed areas.
