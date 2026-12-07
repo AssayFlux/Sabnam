@@ -342,3 +342,34 @@ def test_gauge_signature_groups_a_increments_by_current_c_level():
     assert path_endpoint(start, first).formal_key() == path_endpoint(
         start, second
     ).formal_key()
+
+
+def test_gauge_signature_attack_recovers_same_length_preimages_for_all_small_endpoints():
+    from sabnam.rolling_path_reconstruction import (
+        recover_equivalent_preimage_three_c_levels,
+    )
+
+    zero = Fraction(0)
+    t = Fraction(1, 5000)
+    start = (zero, zero, zero)
+    alphabet = (
+        (0, t), (0, -t),
+        (1, t), (1, -t),
+        (2, t), (2, -t),
+    )
+    for length in (1, 2, 3):
+        endpoint_buckets = enumerate_finite_coordinate_path_endpoints(
+            start, alphabet, length
+        )
+        for words in endpoint_buckets.values():
+            target = finite_path_endpoint(start, words[0])
+            attack = recover_equivalent_preimage_three_c_levels(
+                start, alphabet, length, target
+            )
+            recovered_word = tuple(
+                (axis, Fraction(parameter[0], parameter[1]))
+                for axis, parameter in attack["word"]
+            )
+            assert len(recovered_word) == length
+            assert finite_path_endpoint(start, recovered_word).key() == target.key()
+            assert attack["verified_exact_finite_endpoint"] is True
