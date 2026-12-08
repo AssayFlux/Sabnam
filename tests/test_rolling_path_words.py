@@ -285,3 +285,77 @@ def test_exact_symbolic_endpoint_json_has_separate_domain_and_version():
     assert data["domain"] == "org.assayflux.sabnam.exact-symbolic-endpoint"
     assert data["schema_version"] == 1
     assert b"exact-symbolic-endpoint" in endpoint.canonical_bytes()
+
+
+def test_finite_endpoint_binary_decoder_rejects_every_truncation_and_trailing_byte():
+    endpoint = FiniteRollingPathEndpoint((0,) * 9, (0, 0), 0)
+    encoded = endpoint.canonical_bytes()
+    assert len(encoded) == FINITE_ENDPOINT_BINARY_SIZE == 298
+    for end in range(len(encoded)):
+        with pytest.raises(ValueError, match="exactly 298 bytes"):
+            FiniteRollingPathEndpoint.from_canonical_bytes(encoded[:end])
+    with pytest.raises(ValueError, match="exactly 298 bytes"):
+        FiniteRollingPathEndpoint.from_canonical_bytes(encoded + b"\\x00")
+
+
+def test_finite_endpoint_signed_192_bit_integer_boundaries_round_trip():
+    minimum = -(1 << 191)
+    maximum = (1 << 191) - 1
+    endpoint = FiniteRollingPathEndpoint(
+        (minimum, maximum, 0, 1, -1, maximum, minimum, 17, -17),
+        (maximum, minimum),
+        maximum,
+    )
+    encoded = endpoint.canonical_bytes()
+    assert len(encoded) == 298
+    assert FiniteRollingPathEndpoint.from_canonical_bytes(encoded) == endpoint
+    too_small = FiniteRollingPathEndpoint((minimum - 1,) + (0,) * 8, (0, 0), 0)
+    too_large = FiniteRollingPathEndpoint((maximum + 1,) + (0,) * 8, (0, 0), 0)
+    for invalid in (too_small, too_large):
+        with pytest.raises(ValueError, match="192-bit"):
+            invalid.canonical_bytes()
+
+
+def test_finite_endpoint_binary_header_mutations_are_rejected():
+    endpoint = FiniteRollingPathEndpoint((0,) * 9, (0, 0), 0)
+    encoded = endpoint.canonical_bytes()
+    for index in range(len(FINITE_ENDPOINT_MAGIC)):
+        changed = bytearray(encoded)
+        changed[index] ^= 0x01
+        with pytest.raises(ValueError, match="domain magic"):
+            FiniteRollingPathEndpoint.from_canonical_bytes(bytes(changed))
+    for version in (0, FINITE_ENDPOINT_SCHEMA_VERSION + 1, 65535):
+        changed = encoded[:8] + version.to_bytes(2, "big") + encoded[10:]
+        with pytest.raises(ValueError, match="unsupported.*schema version"):
+            FiniteRollingPathEndpoint.from_canonical_bytes(changed)
+
+
+def test_finite_endpoint_deterministic_randomized_round_trip():
+    import random
+
+    rng = random.Random(20261208)
+    zero = Fraction(0)
+    for _ in range(100):
+        start = tuple(
+            Fraction(rng.randint(-50, 50), rng.randint(5001, 10000))
+            for _ in range(3)
+        )
+        controls = tuple(
+            (rng.randrange(3), Fraction(rng.randint(-50, 50), rng.randint(5001, 10000)))
+            for _ in range(rng.randint(0, 12))
+        )
+        endpoint = finite_path_endpoint(start, controls)
+        encoded = endpoint.canonical_bytes()
+        assert len(encoded) == 298
+        assert FiniteRollingPathEndpoint.from_canonical_bytes(encoded) == endpoint
+
+
+def test_finite_endpoint_constructor_rejects_bool_and_non_integer_fields():
+    invalid_values = (True, False, 1.0, "1", None)
+    for value in invalid_values:
+        with pytest.raises(TypeError, match="must be integers"):
+            FiniteRollingPathEndpoint((0,) * 8 + (value,), (0, 0), 0)
+        with pytest.raises(TypeError, match="must be integers"):
+            FiniteRollingPathEndpoint((0,) * 9, (value, 0), 0)
+        with pytest.raises(TypeError, match="must be integers"):
+            FiniteRollingPathEndpoint((0,) * 9, (0, 0), value)

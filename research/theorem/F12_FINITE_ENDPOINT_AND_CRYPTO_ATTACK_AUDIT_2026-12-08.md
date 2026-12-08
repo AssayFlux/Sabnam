@@ -232,3 +232,17 @@ The active finite schema v1 and separate exact-symbolic JSON domain tags are imp
 A preceding attempt at the exact-symbolic JSON schema tag failed because its constants were not inserted; the failing run is preserved as CI run `48031308001`. The constants were then defined in a follow-up commit and the complete run above passed. This failure is recorded rather than silently erased.
 
 The finite schema now has version/domain separation and structural decoder checks. Broad fuzzing, exhaustive malformed-input testing, all attack-family re-execution beyond the current regression/benchmark suite, pathwise SU(2) coupling, and cryptographic security remain open or explicitly NO-GO.
+
+
+## 2026-12-08 schema-v1 decoder boundary expansion
+
+The active binary record is 298 bytes: the 8-byte `SABNAMFE` domain magic, a 2-byte big-endian schema version, and twelve signed 192-bit integers. The fixed-size decoder checks exact total length, domain magic and supported version before decoding. It is a deterministic encoding, not an authenticated message format: payload bit changes can decode to another integer record and no integrity/authentication property is claimed.
+
+The theorem-branch regression suite has now been expanded to cover:
+- every truncated prefix length from 0 through 297 bytes and one trailing-byte extension;
+- signed 192-bit minimum/maximum round trips and one-step overflow on both sides;
+- mutation of each magic byte and unsupported versions 0, 2 and 65535;
+- 100 deterministic randomized valid endpoint round trips;
+- constructor rejection of booleans, floats, strings and nulls in each scalar field.
+
+These are deterministic boundary/property-style tests, not a substitute for coverage-guided fuzzing or a formal proof of the parser. The encoding remains a finite endpoint representation only; it does not encode a continuous path, SU(2) lift, or cryptographic secret.

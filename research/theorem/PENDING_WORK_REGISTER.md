@@ -231,3 +231,10 @@ C0 version/domain separation and current regression execution are closed for sch
 
 - F4's earlier single-interior-state test description applied to frozen-source tests. The theorem branch now has the 42-state two-mass-model closure grid and near-endpoint stress tests cited in the F4 audit. Full-domain numerical error certification remains open.
 - F5 already has meaningful analytic-reference regressions: free fall, a stiff linear spring with closed-form solution, fourth-order refinement, quaternion norm preservation and minimum-step failure. These are not a broad randomized adversarial study of the coupled multi-contact/frictional solver; that remains open.
+
+
+## Additional Step-1 validation work — 2026-12-08
+
+The finite endpoint schema-v1 decoder test suite was expanded with exhaustive byte-length truncation checks, trailing-byte rejection, signed-192-bit boundary round trips/overflow rejection, per-byte magic mutation, unsupported-version cases, 100 seeded randomized valid round trips, and strict constructor type rejection. This is implementation validation only; it does not close F12 cryptographic questions or prove a mechanical endpoint theorem.
+
+A separate candidate-triage report records the distinction between source coverage, exact-line deduplication, formula extraction and semantic verification. The 15,753 line candidates must not be called 15,753 distinct formulas. Step 1 remains open until every mathematical candidate/claim has a defensible disposition and traceability record.
