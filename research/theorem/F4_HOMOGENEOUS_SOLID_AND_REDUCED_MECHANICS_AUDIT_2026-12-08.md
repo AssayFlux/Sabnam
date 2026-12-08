@@ -151,3 +151,175 @@ For a compatible split, the remaining self-stress changes the two tangential for
 | Experimental validity and material friction feasibility | Not established |
 
 No formula in this audit establishes that a manufactured oloid has either assumed mass distribution. No friction feasibility claim follows without a measured material coefficient. The thin-lamina and homogeneous-solid models remain separate throughout.
+
+
+## 7. Two-contact reaction reconstruction and endpoint-regularized metric
+
+### 7.1 Contact kinematics
+
+For the body-frame contacts,
+\[
+r_a=R(\sin\theta,-(1/2+\cos\theta),0),
+\]
+\[
+r_b=R\left(0,\frac12-\frac{\cos\theta}{1+\cos\theta},
+-\frac{\sqrt{1+2\cos\theta}}{1+\cos\theta}\right),
+\qquad d=r_b-r_a.
+\]
+The exact identities are
+\[
+\|d\|=\sqrt3R,\qquad d\cdot n=0,
+\]
+where
+\[
+n=\frac{(-\sin\theta,\cos\theta,\sqrt{1+2\cos\theta})}
+{2\cos(\theta/2)}
+\]
+is the unit body support normal on \(-2\pi/3<\theta<2\pi/3\).
+
+Write \(\widehat d=d/(\sqrt3R)\) and \(q=\sqrt{1+2\cos\theta}\). Differentiating the support normal gives the exact kinematic relation
+\[
+\boxed{
+\frac{\sqrt3}{2q}\widehat d\times n=-n'(\theta).
+}
+\]
+Thus the body angular velocity required by the two-contact rolling branch is
+\[
+\omega_b=\kappa\dot\theta\widehat d,
+\qquad \kappa=\frac{\sqrt3}{2q}.
+\]
+The no-slip condition at A gives \(v_C^b=-\omega_b\times r_a\); since \(\omega_b\parallel d\), the B contact velocity is also zero. The derivative of the body-frame COM velocity is not just its componentwise derivative: the inertial acceleration expressed in body coordinates includes the transport term \(\omega_b\times v_C^b\). This is the origin of the final cross-product term in the implementation's `a_com` formula.
+
+The angular acceleration is
+\[
+\alpha_b=\frac{d}{dt}\omega_b
+=\dot\theta^2\frac{d}{d\theta}(\kappa\widehat d)
++\ddot\theta\kappa\widehat d.
+\]
+The derivative \(\widehat d'\) and \(\kappa'=\sqrt3\sin\theta/(2q^3)\) in the source agree with direct differentiation.
+
+### 7.2 Required wrench and exact compatibility
+
+For the chosen reduced trajectory, Newton–Euler requires
+\[
+F=m(a_C^b+g n),\qquad
+\tau=I_b\alpha_b+\omega_b\times(I_b\omega_b).
+\]
+The gravity sign is positive in this expression because the body-frame gravity vector is \(-gn\). These are the total contact force and torque about the centre of mass.
+
+The two stationary contact points imply that the total contact wrench does zero instantaneous power on the admissible rolling twist:
+\[
+F\cdot v_C^b+\tau\cdot\omega_b=0.
+\]
+Using \(v_C^b=-\omega_b\times r_a\) and \(\omega_b\parallel d\), this becomes
+\[
+d\cdot(\tau-r_a\times F)=0.
+\]
+Since \(d=r_b-r_a\) and \(d\cdot(d\times F)=0\), it is equivalent to the code's compatibility condition
+\[
+\boxed{\chi=d\cdot(r_b\times F-\tau)=0.}
+\]
+The reduced Euler–Lagrange equation is the scalar virtual-work equation that enforces this condition for the exact reduced trajectory. This is a structural proof for the ideal one-degree-of-freedom model, not a numerical tolerance statement.
+
+### 7.3 Two-contact force split
+
+Put
+\[
+b=r_b\times F-\tau.
+\]
+Force and torque balance require
+\[
+F_a+F_b=F,\qquad
+r_a\times F_a+r_b\times F_b=\tau,
+\]
+equivalently
+\[
+d\times F_a=b.
+\]
+When \(d\cdot b=0\), the complete solution is
+\[
+F_{a,0}=-\frac{d\times b}{\|d\|^2},\qquad
+F_a=F_{a,0}+\lambda\widehat d,\qquad
+F_b=F-F_a.
+\]
+The free scalar \(\lambda\) is the one-dimensional internal self-stress. If the compatibility residual is nonzero, the displayed particular solution only solves the projection of the moment equation perpendicular to \(d\); it does not close the full wrench. The implementation returns \(\chi\) as a diagnostic but still returns the projected split. Therefore consumers must require a sufficiently small compatibility residual before interpreting the reported forces as a valid reaction solution.
+
+### 7.4 Coulomb minimax and numerical solver
+
+Let \(N_a=F_{a,0}\cdot n\), \(N_b=F_{b,0}\cdot n\), and let \(t_a,t_b\) be their tangential components. If either normal is nonpositive, no compressive two-contact solution exists and the code returns infinite friction demand.
+
+For a compatible split, \(t_a\cdot\widehat d=0\) and
+\[
+t_a(\lambda)=t_a+\lambda\widehat d,\qquad
+t_b(\lambda)=t_b-\lambda\widehat d.
+\]
+With \(p=t_b\cdot\widehat d\),
+\[
+\|t_a(\lambda)\|^2=\|t_a\|^2+\lambda^2,
+\]
+\[
+\|t_b(\lambda)\|^2
+=\|t_b-p\widehat d\|^2+(p-\lambda)^2.
+\]
+The objective
+\[
+f(\lambda)=\max\left(
+\frac{\|t_a(\lambda)\|}{N_a},
+\frac{\|t_b(\lambda)\|}{N_b}
+\right)
+\]
+is convex. Outside the interval with endpoints 0 and \(p\), both component magnitudes are no smaller than at the nearest interval endpoint. A global minimizer therefore lies in \([\min(0,p),\max(0,p)]\), the interval used by the implementation. Ternary search is valid for this one-dimensional convex/unimodal objective; after 96 iterations its ideal interval width is at most \((2/3)^{96}|p|\). Floating-point rounding and ill-conditioning are not covered by that exact contraction factor.
+
+**Disposition:** the contact kinematics, required wrench, compatibility identity, force-split family and convex minimax interval are algebraically justified for the ideal two-contact reduced branch. The implementation is a floating-point minimizer and diagnostic; it does not enforce a compatibility tolerance before returning projected forces. Existing tests check wrench closure at one interior state for each mass model, not a dense parameter sweep or near-endpoint conditioning.
+
+### 7.5 Endpoint-regularized metric
+
+The extended coordinate is defined by
+\[
+\sin(\theta/2)=a_0\sin\chi,\qquad a_0=\sqrt3/2.
+\]
+Then
+\[
+1+2\cos\theta=3\cos^2\chi,
+\qquad
+\theta'(\chi)=
+\frac{2a_0\cos\chi}{\sqrt{1-a_0^2\sin^2\chi}}.
+\]
+For either diagonal-inertia mass model, the reduced coefficient has endpoint asymptotic
+\[
+A(\theta)(1+2\cos\theta)
+\longrightarrow
+MR^2\frac{3(4j_\perp+12j_\parallel+9)}{64}.
+\]
+Since \(\sqrt{1-a_0^2}=1/2\) at \(\cos\chi=0\), the product
+\[
+s'(\chi)=\sqrt{A(\theta)}\,|\theta'(\chi)|
+\]
+has the finite endpoint value
+\[
+\boxed{
+s'(\chi_*)=
+\frac{\sqrt M R}{4}
+\sqrt{3(4j_\perp+12j_\parallel+9)}.
+}
+\]
+This is the analytic limit implemented at \(\chi=(2k+1)\pi/2\). The regularized first-order system
+\[
+\dot\chi=\frac{v}{s'(\chi)},\qquad
+\dot v=-\frac{V'(\theta)\theta'(\chi)}{s'(\chi)}
+\]
+is the standard energy-coordinate form with \(v=ds/dt\). It regularizes the reduced one-coordinate chart; it does not introduce a contact-mode switch or prove a new hybrid continuation theorem.
+
+## 8. Updated F4 disposition
+
+| Claim | Status |
+|---|---|
+| Thin-lamina and homogeneous-solid inertia models | Separately checked |
+| Reduced inertia and analytic derivative | Symbolically checked |
+| Two-contact kinematic twist and body acceleration | Re-derived |
+| Required Newton–Euler wrench and virtual-power compatibility | Re-derived for exact reduced E-L motion |
+| General two-contact force split | Exact when compatibility holds |
+| Coulomb minimax interval | Convexity and interval restriction proved |
+| 96-step floating ternary minimizer | Numerically plausible; no rigorous floating-point error certificate |
+| Endpoint-regularized metric and finite limit | Re-derived |
+| Reaction solver across full parameter domain and near endpoints | Still requires independent dense/adversarial tests |
