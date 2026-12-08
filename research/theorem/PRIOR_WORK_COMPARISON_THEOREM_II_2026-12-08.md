@@ -164,7 +164,7 @@ The two papers do not, in the passages checked, state the full closed-\(4\pi\)-o
 
 The two compared papers give explicit rolling motions, but do not formulate the closed tie orbit as a loop in \(SO(3)\), nor discuss the endpoint of its continuous \(SU(2)\) lift. SABNAM's use of spherical holonomy to show identity return in \(SO(3)\) and a sign change in \(SU(2)\) is an application of standard covering and parallel-transport theory to this particular closed support-normal curve.
 
-This is not a new theorem about \(SO(3)\), \(SU(2)\), or spherical holonomy. It may be a useful model-specific observation, but the novelty question requires searching beyond the two oloid references, especially work on rolling holonomy, geometric phases, and reconstruction phases of rigid bodies.
+This is not a new theorem about \(SO(3)\), \(SU(2)\), or spherical holonomy. Mark Levi's 1993 paper explicitly studies convex surfaces rolling along a fixed plane and relates their kinematics to parallel transport, Gauss–Bonnet, and geometric phases in \(SO(3)\). This makes the holonomy method itself established prior theory. The remaining possible contribution is the exact computation for this particular oloid support-normal loop, whose priority remains unresolved pending a broader comparison.
 
 ## 10. Phase convention correction required in the manuscript
 
