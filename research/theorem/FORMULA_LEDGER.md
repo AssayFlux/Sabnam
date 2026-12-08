@@ -106,3 +106,16 @@ abla_{S^2}delta=-d) on tie set | Switching audit blob `4bbbde0ee1381c2295ce7dda8
 | HYB-004 | Transversal point-side approach with nonzero (dotdelta) cannot enter a positive-duration segment interval with a common continuous twist | Same switching audit | Segment constraint forces limiting (wparallel d), hence (dotdelta=0) | Necessary C¹ junction obstruction; not a full continuation theorem |
 
 The detailed derivations are in `research/theorem/F1_F2_F3_SUPPORT_AND_SWITCHING_AUDIT.md`. Global tie-curve connectedness, full four-arc reconstruction, and higher-order junction continuation remain open.
+
+
+## F5 regularized contact ODE — 2026-12-08
+
+| ID | Statement | Source | Independent check / code mapping | Status |
+|---|---|---|---|---|
+| CONT-001 | `δ=(-g)_+`, `a=δ/(δ+ℓ)`, `N=kδ+ca(-u_n)_+`, `T=−μN u_t/sqrt(||u_t||²+v_s²)` | Archived `REGULARIZED_CONTACT_MODEL_AND_WELLPOSEDNESS.md`, blob `2897e5eeb9846f2e0659f6ede7de3137961a0f02` | Re-derived from constitutive definitions; code `compliant_contact.py::_contact_forces`, blob `052e9939981aacf2f710886eef2529500c890fce` | Conditionally verified for finite-site regularized law |
+| CONT-002 | `T·u_t≤0`, damping power `ca(-u_n)_+u_n≤0`, spring power cancels penalty-energy derivative | Same source, energy section | Direct sign calculation for each contact pair | Verified for continuous ODE |
+| CONT-003 | Quaternion norm invariant under `q̇=½q⊗(0,ω_b)` | Same source; implementation `_rhs` | Pure-quaternion right multiplication is skew with respect to Euclidean inner product | Verified for continuous ODE; implementation also projects/normalizes stages |
+| CONT-004 | Finite-site force/torque linear-growth bound and Gronwall continuation | Same source, global existence proof | Bounded rotation, finite contact sets, `a≤1`, friction factor norm ≤1, SPD rotational-energy estimate | Conditionally verified; no continuum/set-valued extension |
+| CONT-005 | Unique global solution for all (t≥0) under stated finite-site, positive-parameter, SPD-inertia assumptions | Same source theorem | Local Lipschitz + quaternion invariant + linear-growth continuation; code map reviewed | Model-specific theorem conditionally verified; external review and adversarial numerical checks pending |
+
+Detailed proof and implementation correspondence: `research/theorem/F5_REGULARIZED_CONTACT_ODE_AUDIT.md`.
