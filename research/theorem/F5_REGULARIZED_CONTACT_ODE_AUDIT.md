@@ -86,3 +86,26 @@ The mathematical theorem concerns the continuous ODE. It does not prove a global
 - compare energy dissipation using a high-accuracy independent integrator.
 
 **Verdict:** conditionally verified for the stated finite-site regularized vector field. No claim is made about exact rigid Coulomb contact, impact, physical specimens or cryptographic security.
+
+
+## 6. Quaternion ODE and numerical integration formula audit
+
+Frozen root implementation: `src/sabnam/compliant_contact.py`, blob `052e9939981aacf2f710886eef2529500c890fce`; adaptive integrator: `src/sabnam/integration.py`, blob `ed8d9df87866ee83228fca4c123b388a66c17774`; tests: `tests/test_integration.py`, blob `b1093f7d0f9ac6eded5880637cbbdde04408cd44`.
+
+For scalar-first unit quaternion \(q\) mapping body to world and body angular velocity \(\omega_b\), the implemented kinematic equation
+\[
+\dot q=\frac12q\otimes(0,\omega_b)
+\]
+is the standard convention. Since the scalar part of \(q\otimes(0,\omega_b)\) is zero, \(q\cdot\dot q=0\) and \(d\|q\|^2/dt=0\). The rotation action uses the corresponding scalar-first matrix formula and is invariant under \(q\mapsto-q\).
+
+The adaptive solver:
+- applies classical RK4 weights \((1/6,1/3,1/3,1/6)\);
+- normalizes intermediate stage quaternions and the final quaternion;
+- compares one full step with two half steps;
+- divides their scaled difference by \(2^4-1=15\);
+- uses a controller exponent \(-1/5\), appropriate to the local error order of a fourth-order method;
+- measures orientation discrepancy by \(2\arccos(|q_1\cdot q_2|)\), the sign-invariant shortest \(SO(3)\) geodesic angle.
+
+The normalization of internal RK stages is a projected-stage variant, not literally the unprojected textbook RK4 tableau on \(\mathbb R^4\). The archived regression test recovers observed order greater than 3 for a free constant-spin case, and separate tests cover free fall, unit-quaternion preservation, a stiff scalar spring reference and minimum-step failure. They do not constitute a formal fourth-order proof for the full nonlinear state-dependent contact ODE.
+
+**Disposition:** quaternion kinematics, sign-invariant orientation metric, step-doubling factor and controller exponent are formula-consistent. Full coupled-contact convergence order, event/impact coupling and near-singular stiffness remain numerical validation obligations. The method is explicitly a compliant regularized ODE integrator, not an event-driven rigid-impact solver.

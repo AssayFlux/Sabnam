@@ -160,3 +160,13 @@ The code implements the stated Pauli matrices, decomposition, exponential, conju
 - F8 sampled winding needs a continuous-path sampling certificate; F9 is verified only on its strict local point-contact chart; F10 full-cycle translation phase assembly is now verified for the one-dimensional segment orbit.
 - F11 is limited to the specified pairwise homotopy; global hybrid classification is not part of this formula audit.
 - F12 endpoint encoding and cryptographic experiments require separate corrected-serialization verification. No security claim is made.
+
+
+## 2.5 Baseline complex-plane reversible flow
+
+The separate baseline module `src/sabnam/complex_flow.py`, blob `364f2a467b966505d5e159923a14cb4ca5163f66`, implements the standard ODE
+\[
+\dot z=i\omega z,\qquad
+z(t)=z_0e^{i\omega t}.
+\]
+The inverse is \(z_0=z(t)e^{-i\omega t}\), and composition obeys \(\Phi_{t_2}\circ\Phi_{t_1}=\Phi_{t_1+t_2}\) for constant \(\omega\). Magnitude is preserved because \(|e^{i\omega t}|=1\). Tests: `tests/test_complex_flow.py`, blob `f57483b2b53f51b3e9b8ae297095070dd4ec1ac7`, check the closed form, magnitude, inverse, negative time and non-finite parameter rejection. This is explicitly standard reversible complex rotation, not a new SABNAM formula.
