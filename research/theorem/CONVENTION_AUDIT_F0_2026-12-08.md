@@ -160,3 +160,8 @@ v_b=R^T\dot p
 =R^T(v_s+\omega_s\times p).
 \]
 Equivalently, \(v_s=Rv_b+p\times\omega_s\). The shortcut \(v_b=R^Tv_s\) omits the translational adjoint term and is valid only in special cases. The frozen source reference states the spatial convention; this correction is derived from \(T^{-1}\dot T\), not attributed to an explicit erroneous equation in that source.
+
+
+## 9. Cross-family notation collision resolved
+
+The frozen preliminary manuscript used \(v_s\) in two unrelated roles: the linear component of the spatial twist in the \(SE(3)\) convention, and the positive slip-regularization speed in the compliant-contact law. The theorem-branch F5 audit now denotes the latter by \(v_{\mathrm{reg}}\), consistent with the implementation field `slip_regularization_speed`). The spatial-twist symbol \(v_s\) retains its F0 meaning. Formula matching must preserve this distinction rather than treating the identical printed symbol as a shared variable.

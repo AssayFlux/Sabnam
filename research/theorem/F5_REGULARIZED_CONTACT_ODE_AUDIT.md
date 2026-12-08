@@ -5,7 +5,7 @@
 
 ## 1. Model
 
-The state consists of centre position/velocity, a body-to-world unit quaternion and body angular velocity. Assume positive mass, symmetric positive-definite body inertia, a finite set of body contact samples, a finite set of fixed support planes, positive stiffness \(k\), positive regularization scales \(\ell,v_s\), and nonnegative damping/friction coefficients.
+The state consists of centre position/velocity, a body-to-world unit quaternion and body angular velocity. Assume positive mass, symmetric positive-definite body inertia, a finite set of body contact samples, a finite set of fixed support planes, positive stiffness \(k\), positive regularization scales \(\ell,v_{\mathrm{reg}}\), and nonnegative damping/friction coefficients.
 
 For a sample-plane pair, let
 \[
@@ -20,7 +20,7 @@ a(\delta)=\frac{\delta}{\delta+\ell},
 \]
 \[
 N=k\delta+c\,a(\delta)(-u_n)_+,\qquad
-T=-\mu N\frac{u_t}{\sqrt{\|u_t\|^2+v_s^2}},
+T=-\mu N\frac{u_t}{\sqrt{\|u_t\|^2+v_{\mathrm{reg}}^2}},
 \qquad F=Nn+T.
 \]
 This is a finite-site compliant penalty ODE. It is not exact rigid unilateral contact, set-valued Coulomb friction, or an impact reset model.
@@ -39,7 +39,7 @@ c\,a(\delta)(-u_n)_+u_n\le0,
 and the regularized tangential contribution is
 \[
 T\cdot u_t
-=-\mu N\frac{\|u_t\|^2}{\sqrt{\|u_t\|^2+v_s^2}}\le0.
+=-\mu N\frac{\|u_t\|^2}{\sqrt{\|u_t\|^2+v_{\mathrm{reg}}^2}}\le0.
 \]
 Summing over the finite sample-plane pairs and adding gravitational potential gives \(\dot E\le0\) for the stated continuous ODE with constant gravity and no other applied loads.
 
@@ -47,7 +47,7 @@ This continuous-time inequality does not imply that a finite-step numerical inte
 
 ## 3. Local Lipschitz property
 
-The positive-part map is Lipschitz. The activation \(a(\delta)=\delta/(\delta+\ell)\) is Lipschitz on \(\delta\ge0\) for \(\ell>0\). The regularized tangential denominator is bounded below by \(v_s>0\). Quaternion-to-rotation entries are polynomial in quaternion components. Finite sums, products and compositions of these maps are locally Lipschitz.
+The positive-part map is Lipschitz. The activation \(a(\delta)=\delta/(\delta+\ell)\) is Lipschitz on \(\delta\ge0\) for \(\ell>0\). The regularized tangential denominator is bounded below by \(v_{\mathrm{reg}}>0\). Quaternion-to-rotation entries are polynomial in quaternion components. Finite sums, products and compositions of these maps are locally Lipschitz.
 
 Thus the declared finite-dimensional vector field is locally Lipschitz on the relevant state domain, subject to the stated parameter and normalization rules.
 
@@ -137,3 +137,8 @@ the position equation and translational/rotational kinetic-energy equations ther
 for a finite constant (C_1) on the stated model. Grönwall yields
 (Y(t)\le Y(0)e^{C_1t}) on every finite time interval. The quaternion remains on the compact unit sphere, so no state component can blow up in finite time. This makes the continuation step explicit; it remains conditional on a finite set of fixed planes/contact samples and the declared positive regularization scales.
 
+
+
+### 1.1 Notation normalization
+
+The frozen preliminary manuscript reused \(v_s\) for both the spatial-twist linear component and the slip-regularization speed. These are unrelated quantities. This theorem-branch audit writes the latter as \(v_{\mathrm{reg}}>0\), matching the code field `slip_regularization_speed`). The spatial-twist component remains \(v_s\) in the F0 convention audit. No model or numerical value is changed by this notation correction.

@@ -396,3 +396,8 @@ For the full \(2\pi\)-periodic signed two-contact chart, the ground-plane angula
 \]
 Using \(\int_0^{2\pi}(4-3\sin^2\chi)^{-1}d\chi=\pi\) gives
 \(\int_0^{2\pi}\rho\,d\chi=0\). Since the world axis is a unit horizontal vector, this is zero degree for that closed signed-chart path. The result is distinct from TOP-001's \(7/9\) semicircle bound for the published Kuleshov path, and neither result covers arbitrary hybrid paths. See F8 audit §7.
+
+
+### Notation crosswalk — spatial twist versus compliant slip scale
+
+In the frozen preliminary manuscript, \(v_s\) was overloaded: F0 uses \(v_s\) for the spatial-twist linear component, while the compliant-contact regularization formula used \(v_s\) for a positive slip speed. The theorem-branch F5 audit renames the latter \(v_{\mathrm{reg}}\), matching the code field `slip_regularization_speed`). These quantities have different dimensions and roles and must never be merged during semantic formula deduplication.
