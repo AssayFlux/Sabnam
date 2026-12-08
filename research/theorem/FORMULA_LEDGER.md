@@ -52,3 +52,26 @@
 ## Required expansion
 
 This seed is only the high-level family index. Phase 1 of the master plan must expand it into one record per distinct formula and one occurrence record per branch/file/line. Every source-code equation, manuscript occurrence, example, test oracle, benchmark formula and figure annotation must be linked. No family is closed by this seed table.
+
+
+## Segment-stratum occurrence-level expansion — 2026-12-08
+
+The following records expand the initial SEG/HYB family seeds. Source paths below refer to the immutable archived v0.1.1 snapshot in this branch. Blob SHAs identify the exact source contents; line ranges are 1-based in those files. These records are internally cross-reconciled with the new synthesis at `research/theorem/SEGMENT_STRATUM_FLOW_AND_HYBRID_EXTENSION_ANALYSIS.md`. They are **not** marked fully verified: a second independent derivation and specialist review remain open.
+
+| ID | Exact mathematical statement | Frozen source occurrence | Hypotheses / scope | Current status and remaining check |
+|---|---|---|---|---|
+| SEG-008 | `d·q=0`, `||d||=√3`; `ω_s=κRd`; `q̇=−κ(d×q)` for unit radius | `provenance/Publication-Cryptographic-Capabilities-v0.1.1/research/HYBRID_SEGMENT_STRATUM_ORBIT_AUDIT.md`, lines 46–75; blob `15f0c0fb2a9cd0202c0e3e8ee5f50414d9bfe615` | Unit radius, tie set, active support segment, prescribed scalar angular rate | Model-specific derivation recorded. Independently rederive all four sign arcs and check vector orientation/sign. |
+| SEG-009 | `(dy/dτ)²=2−7y²−4y⁴`; `P=4∫[-1/2,1/2]dy/√(2−7y²−4y⁴)=2√2 K(−1/8)` | Orbit audit lines 76–90; blob `15f0c0fb2a9cd0202c0e3e8ee5f50414d9bfe615`; exact elliptic reduction in `HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md`, lines 25–52; blob `f9c6dc1c91c9ae980f13b9e0307c6f55efda906e` | Unit-radius normalized orbit time; complete-elliptic-integral parameter convention (K(m)), not modulus | Exact derivation present. Independently verify the substitution, endpoint multiplicity and parameter convention. |
+| SEG-010 | Equal-area tie curve gives (SO(3)) holonomy (2π) (identity); continuous (SU(2)) lift (U_{cycle}=−I) | Orbit audit lines 148–178; blob `15f0c0fb2a9cd0202c0e3e8ee5f50414d9bfe615` | Standard horizontal/parallel transport on the unit sphere; tie curve bounds equal-area regions | Standard Gauss–Bonnet/parallel-transport result applied to model. Independently verify curve simplicity, region area, orientation convention and spinor sign. |
+| SEG-011 | `Δp∥=∮h(q)R(q)dq`; reference vector ((40π/27,−8π√2/27,0)); magnitude (8π√3/9) | Orbit audit lines 183–215; blob `15f0c0fb2a9cd0202c0e3e8ee5f50414d9bfe615`; exact evaluation in translation audit lines 121–186; blob `f9c6dc1c91c9ae980f13b9e0307c6f55efda906e` | Unit radius, declared initial phase/frame, complete one-cycle horizontal lift | Exact integral claimed and algebraically reduced in source. Independently verify `α̇=4y`, quarter-cycle integral, four-lobe symmetry and vector components. Numerical agreement is corroboration only. |
+| SEG-012 | `Δp∥(r)=rΔp∥(1)`; reverse traversal negates displacement; (N) repeated same-direction circuits add (NΔp) | Translation audit lines 53–119; blob `f9c6dc1c91c9ae980f13b9e0307c6f55efda906e` | Geometrically similar bodies; full (SO(3)) orientation closes after each complete circuit | Exact dimensional and concatenation argument recorded. Independently verify frame/phase conventions and that no unrecorded rotation remains. |
+| HYB-003 | At a (C^1) point/segment junction, (omega_s=κRd), hence (dot Δ=0); a point-side transversal limit with (dot Δ\ne0) cannot be matched by a common continuous twist | `provenance/Publication-Cryptographic-Capabilities-v0.1.1/research/STAGE_2_GLOBAL_CONTACT_PATH_MODEL.md`, lines 87–99; blob `9da33cec152889c2219c0d036ae7c07c64f21108` | (C^1) pose/twist matching at a positive-duration segment interval; contrast with piecewise-(C^1) point-to-point corners | Necessary first-order junction condition. Higher-order local continuation and sign-side conditions remain open. |
+
+### Occurrence and chronology notes
+
+1. The earlier portion of the orbit audit (lines 93–102 and 126–143) explicitly labels full-pose closure and exact translation as unresolved at that time. Its later follow-up §§8–10 and the companion translation audit §§2–6 supersede that *status assessment* with later derivations; they do not erase the historical chronology.
+2. The exact reference translation vector has norm (8π√3/9). The earlier numerical approximation ((4.6542,-1.3164,0)) agrees with its components. The magnitude is approximately (4.8367983), not (4.6542).
+3. The spinor sign (-I) is invisible to the existing adjoint conjugation (X\mapsto UXU^\dagger). It must not be described as an observable of that matrix representation.
+4. The one-cycle translation is part of the complete (SE(3)) endpoint. It is not an extra independent invariant when that endpoint is retained.
+5. These segment records do not close the hybrid theorem: concatenation with arbitrary point-mode intervals, endpoint-preserving homotopy completeness, and the chosen global path-space topology remain open.
+
