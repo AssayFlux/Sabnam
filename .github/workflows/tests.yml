@@ -63,6 +63,9 @@ jobs:
       - name: Extract frozen formula occurrence candidates
         if: matrix.python-version == '3.12'
         run: python scripts/formula_occurrence_census.py --output-dir benchmark-results/formula-census
+      - name: Extract Python AST formula-expression candidates
+        if: matrix.python-version == '3.12'
+        run: python scripts/formula_ast_census.py --output-dir benchmark-results/formula-census
       - name: Upload frozen formula occurrence candidate index
         if: matrix.python-version == '3.12'
         uses: actions/upload-artifact@v4
