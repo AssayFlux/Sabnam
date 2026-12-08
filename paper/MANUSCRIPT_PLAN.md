@@ -2,13 +2,15 @@
 
 ## Proposed title
 
-**SABNAM Hybrid Path Classification Theorem I**
+**SABNAM Hybrid Path Classification Theorem**
 
 ### Descriptive subtitle
 
 Endpoint-preserving homotopy of hybrid contact paths in an oloid support model
 
 This is installment I in the planned series. The series title is SABNAM Hybrid Path Classification Theorem; later installments will be II, III, and so on. The series title does not imply that the global classification is already proved.
+
+The current manuscript's restricted pairwise homotopy result is numbered **Theorem III** in the theorem series. The full global classification is Theorem IV and remains open. See [THEOREM_SERIES.md](../mathematics/THEOREM_SERIES.md).
 
 ## Proposed paper structure
 
