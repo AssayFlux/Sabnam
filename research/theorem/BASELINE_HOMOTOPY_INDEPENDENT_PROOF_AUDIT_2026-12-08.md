@@ -205,15 +205,16 @@ H(\alpha,\delta)
 \]
 The formula holds for signed \(\alpha\), with negative width represented by the reverse-oriented rectangle.
 
-Choose \(\epsilon=0.04\), and define
+Choose \(\epsilon=0.04\), and define the *per-unit-width holonomy vectors*
 \[
-v_1=H(1,\epsilon),\qquad v_2=H(1,2\epsilon).
+v_1:=(-\sin\epsilon,\cos\epsilon-1),\qquad
+v_2:=(-\sin(2\epsilon),\cos(2\epsilon)-1).
 \]
-Both rectangles lie strictly inside the chart. Their determinant is
+These are the coefficients in \(H(\alpha,\delta)=\alpha v(\delta)\), not claims that a width-one rectangle is contained in the local chart. Their determinant is
 \[
 \det[v_1\ v_2]=2\sin\epsilon(1-\cos\epsilon)>0.
 \]
-Thus \(v_1,v_2\) form a basis of \(n^\perp\). Write
+Thus \(v_1,v_2\) form a basis of \(n^\perp\). An actual rectangle of width \(w\) and height \(\epsilon\) has displacement \(w v_1\), and similarly for height \(2\epsilon\); all realized rectangles below are subdivided to have width strictly below \(0.1\). Write
 \[
 \begin{pmatrix}\alpha(s)\\\beta(s)\end{pmatrix}
 =-[v_1\ v_2]^{-1}D(s).
