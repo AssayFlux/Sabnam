@@ -326,9 +326,16 @@ The latest CI run `48044089353` passed on the Python 3.10–3.13 matrix and gene
 
 ## Gate A — expanded source coverage and review queue (2026-12-08)
 
-CI run \`48046043184\` succeeded on Python 3.10–3.13. The pipeline now accounts for all 500 frozen branch/path inventory rows and preserves 33,933 candidate extractor rows. It groups overlapping candidates into 7,226 source-location groups, and has a 1,540-expression unique Markdown review register. Markdown family routing has zero unhinted spans, but all 1,540 unique expressions and all 7,226 source-location groups remain unreviewed; 128 source-path occurrences have no extractor candidates and 2,029 source-location groups have no family hint. Line-level and Python-AST unhinted candidate rows remain 3,354 and 2,165. These are review queues, not formula classifications. Gate A is **OPEN**.
+CI run `48046043184` succeeded on Python 3.10–3.13. The pipeline now accounts for all 500 frozen branch/path inventory rows and preserves 33,933 candidate extractor rows. It groups overlapping candidates into 7,226 source-location groups, and has a 1,540-expression unique Markdown review register. Markdown family routing has zero unhinted spans, but all 1,540 unique expressions and all 7,226 source-location groups remain unreviewed; 128 source-path occurrences have no extractor candidates and 2,029 source-location groups have no family hint. Line-level and Python-AST unhinted candidate rows remain 3,354 and 2,165. These are review queues, not formula classifications. Gate A is **OPEN**.
 
 
 ## Gate A — detector correction follow-up (2026-12-08)
 
 The line-level TeX command detector was corrected after a frozen-source audit found a missed command boundary (backslash-times followed immediately by digits). CI run 48047441091 passed on Python 3.10–3.13. The refreshed census has 34,081 unified candidate rows, 7,317 overlapping source-location groups, 373/500 source-path occurrences with candidates, 127 without candidates, and 1,540 unique delimited Markdown expressions. Zero Markdown expressions remain unrouted. These are still candidate/review queues: every source-location group and no-candidate path requires disposition, and canonical IDs/semantic deduplication are not complete. Gate A remains **OPEN**.
+
+
+## CRY-007 / NUM-001 — schema-quarantined attacks and adverse numerical observation
+
+- **CRY-006:** the fixed-alphabet DP formal-state bound is independently re-derived for a fixed finite rational alphabet and the implemented coordinate-setting transition model. It is not uniform in alphabet size, does not decide real arctangent identities and is not a security theorem.
+- **CRY-007:** Step 2, Step 3, Step 7 and Step 8 measured attack results use the retired 168-byte seven-integer quaternion endpoint. Rerun the state-aware DP census, scaling, generic preimage and reconstruction-scaling experiments against the active 298-byte versioned matrix endpoint. Keep historical collision/multiplicity and 88/88 reconstruction results quarantined.
+- **NUM-001:** recover or reproduce the reported 4.6313% relative error for a rotated SPD inertia family at condition number \(10^8\). The available report omits the underlying matrices, error metric, solver configuration and raw artifact; do not claim the ill-conditioned numerical issue is resolved.

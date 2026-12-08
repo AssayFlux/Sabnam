@@ -399,6 +399,15 @@ G A_i+B_i s\ge0.
 \]
 For \(B_i>0\), this gives a lower bound \(s\ge-GA_i/B_i\); for \(B_i<0\), it gives an upper bound \(s\le GA_i/(-B_i)\) and requires a nonnegative right-hand side; for \(B_i=0\), it requires \(GA_i\ge0\). Intersecting these inequalities with \(s\ge0\) gives an interval (possibly empty or unbounded) for \(|u|=\sqrt{s}\). This is an exact algebraic reduction for the stated reduced two-contact branch. The active floating-point helper applies explicit tolerances to near-zero coefficients and negative loads; it is therefore a numerical feasibility diagnostic, not a uniform exact-arithmetic certificate near degenerate coefficients.
 
-Implementation: \`src/sabnam/dynamics.py\`, \`oloid_extended_unilateral_speed_interval\`, lines 1303–1361, blob \`e82fcbfe1606303b7f924581acc741cadec6dc05\`. Tests: \`tests/test_oloid_extended_contact_branch.py\`, lines 264–312, blob \`4135ddc04b8f25f08cdbb582936f2c3cb9bf689b\`; both mass models are checked against direct reaction evaluations and a finite contact-loss threshold.
+Implementation: `src/sabnam/dynamics.py`, `oloid_extended_unilateral_speed_interval`, lines 1303–1361, blob `e82fcbfe1606303b7f924581acc741cadec6dc05`. Tests: `tests/test_oloid_extended_contact_branch.py`, lines 264–312, blob `4135ddc04b8f25f08cdbb582936f2c3cb9bf689b`; both mass models are checked against direct reaction evaluations and a finite contact-loss threshold.
 
 **Scope:** this is normal-load feasibility only. It does not certify Coulomb friction feasibility, contact persistence under perturbations, impacts, or experimental material behavior.
+
+
+## 11. Adverse rotated-SPD numerical result preserved
+
+The frozen `NUMERICAL_ASSESSMENT_REPORT.md` records a 4.6313% relative error for a rotated SPD inertia family at condition number \(10^8\). This is an adverse observation and is not erased by the later positive closure-grid tests.
+
+The available report blob contains only a section-9 reconciliation note; the original matrices, error metric definition, solver configuration and raw benchmark artifact are missing. The cited historical benchmark commit contains a manifest and analytical benchmark note but not the underlying rotated-SPD result. The observation is therefore preserved as unreproduced, not accepted as a verified measurement and not treated as solved.
+
+See `FROZEN_SOURCE_UNDELIMITED_MATH_REVIEW_2026-12-08.md`, §5. Closure requires recovering the original artifact or rebuilding the rotated-SPD family, defining the error metric, and rerunning against independent high-precision references over a condition-number sweep.

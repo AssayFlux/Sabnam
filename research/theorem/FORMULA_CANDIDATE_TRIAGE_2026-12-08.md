@@ -137,12 +137,12 @@ The fallback routes rows by source path and hierarchical heading when the origin
 ## 14. Expanded Gate A occurrence reconciliation — CI run 48046043184
 
 The frozen-source extraction pipeline now produces four linked review products:
-1. \`UNIFIED_FORMULA_OCCURRENCE_INDEX.csv\`: all extractor rows with provenance and routing.
-2. \`FROZEN_SOURCE_OCCURRENCE_RECONCILIATION.csv\`: overlapping source-line intervals joined by source blob/path, with branch copies collapsed only when the underlying blob and line intervals coincide.
-3. \`FROZEN_SOURCE_PATH_COVERAGE.csv\`: every row in the frozen path inventory, including files with no heuristic candidate.
-4. \`MARKDOWN_MATH_SEMANTIC_REVIEW_REGISTER.csv\`: one row per whitespace-normalized unique delimited Markdown expression, with syntactic triage class and all source locations.
+1. `UNIFIED_FORMULA_OCCURRENCE_INDEX.csv`: all extractor rows with provenance and routing.
+2. `FROZEN_SOURCE_OCCURRENCE_RECONCILIATION.csv`: overlapping source-line intervals joined by source blob/path, with branch copies collapsed only when the underlying blob and line intervals coincide.
+3. `FROZEN_SOURCE_PATH_COVERAGE.csv`: every row in the frozen path inventory, including files with no heuristic candidate.
+4. `MARKDOWN_MATH_SEMANTIC_REVIEW_REGISTER.csv`: one row per whitespace-normalized unique delimited Markdown expression, with syntactic triage class and all source locations.
 
-Verified output from CI run \`48046043184\` (all Python 3.10–3.13 jobs succeeded):
+Verified output from CI run `48046043184` (all Python 3.10–3.13 jobs succeeded):
 - Frozen path inventory: **500 branch/path occurrences** across the three frozen source heads.
 - Paths with at least one extractor candidate: **372**.
 - Paths with no extractor candidates: **128**. This means no heuristic match was emitted; it is not proof that the file contains no mathematical content.
@@ -174,3 +174,18 @@ The refreshed exact frozen-source run passed on Python 3.10–3.13:
 This correction demonstrates why the no-candidate file set cannot be assumed non-mathematical. The 127 remaining no-candidate path occurrences are still subject to manual source review; the new detector is not a completeness proof. All 7,317 source-location groups remain unreviewed, and semantic deduplication and canonical formula-ID assignment remain open.
 
 **Gate A remains OPEN.**
+
+
+## 15. Manual no-candidate review and historical endpoint evidence
+
+The latest path-coverage run records 127 no-candidate path occurrences (82 distinct path/blob pairs). No-candidate means no heuristic match, not no mathematics.
+
+Targeted manual review found:
+- plain-text state-aware DP and scaling descriptions in Step 2/3;
+- Step 7 reconstruction results explicitly tied to the mis-scaled quaternion endpoint;
+- Step 8's fixed-alphabet polynomial formal-state bound (CRY-006);
+- finite-endpoint parameter details in the test execution report;
+- standard SU(2)/SO(3) and contact-topology statements in the three-branch audit;
+- an unreproduced 4.6313% rotated-SPD error at condition number \(10^8\) (NUM-001).
+
+The Step 2/3/7/8 empirical endpoint measurements are quarantined under CRY-007 because their exact source heads used the retired quaternion schema. Full path-by-path disposition of all 127 no-candidate occurrences remains open.

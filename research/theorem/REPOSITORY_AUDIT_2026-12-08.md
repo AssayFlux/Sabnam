@@ -191,3 +191,10 @@ Using hierarchical heading and source-module fallback, family routing now yields
 - Markdown math: 4,710 heuristically routed / 638 unrouted.
 
 There are 33,843 exact same-source-location groups and only 33 groups observed in multiple extractor layers. The unified index preserves extractor provenance and leaves all rows `UNREVIEWED` / `PENDING_SEMANTIC_REVIEW`. The family hints are not canonical formula IDs. Gate A remains open.
+
+
+## 2026-12-08 no-candidate and attack-schema reconciliation
+
+The latest exact-head run `48047441091` produced 34,081 unified candidate rows from 500 frozen path occurrences. The path-coverage report records 373 paths with candidates and 127 with no heuristic candidates. There are 82 distinct no-candidate path/blob pairs; all path reviews remain open.
+
+Manual review found plain-text mathematical/algorithmic statements in the Step 2/3/7 reports and an adverse 4.6313% rotated-SPD numerical observation. The fixed-alphabet DP bound is independently re-derived in CRY-006; the Step 2/3/7/8 endpoint attack measurements are quarantined under CRY-007 because they used the retired quaternion schema. See `FROZEN_SOURCE_UNDELIMITED_MATH_REVIEW_2026-12-08.md`.

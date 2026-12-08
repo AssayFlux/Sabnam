@@ -12,7 +12,7 @@
 | `Publication/Mathmatics-Foundation/v0.1.0` | `f723ed17b3bcf7cd723f46123cf642fbcc4b31e7` | 127 | 67 | 42 |
 | `Publication/Cryptographic-Capabilities/v0.1.1` | `482483f56dfe1ac756e8b1e6987c8b63e32e7830` | 240 | 141 | 65 |
 
-The initial rebuild audit recorded 516 tracked files, then 518 after the first documentation-control update. The current tree has 541 tracked files: 174 active files outside provenance and 367 frozen provenance files. It contains 97 active Markdown documents outside provenance, 206 provenance Markdown snapshots and 164 Python files across the tree.
+The initial rebuild audit recorded 516 tracked files, then 518 after the first documentation-control update. The current tree has 542 tracked files: 175 active files outside provenance and 367 frozen provenance files. It contains 98 active Markdown documents outside provenance, 206 provenance Markdown snapshots and 164 Python files across the tree.
 
 ## 2. Snapshot integrity
 

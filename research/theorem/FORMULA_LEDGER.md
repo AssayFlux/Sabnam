@@ -1,7 +1,7 @@
 # SABNAM formula ledger — occurrence register
 
 **Status:** PARTIAL. This is a controlled register, not a complete formula census or proof certificate.  
-**Frozen sources:** Alpha \`26d10410c1a5a51f8ca1a58b8d2a1ba42921ed1f\`; Mathematics Foundation \`f723ed17b3bcf7cd723f46123cf642fbcc4b31e7\`; Cryptographic Capabilities \`482483f56dfe1ac756e8b1e6987c8b63e32e7830\`.
+**Frozen sources:** Alpha `26d10410c1a5a51f8ca1a58b8d2a1ba42921ed1f`; Mathematics Foundation `f723ed17b3bcf7cd723f46123cf642fbcc4b31e7`; Cryptographic Capabilities `482483f56dfe1ac756e8b1e6987c8b63e32e7830`.
 
 ## 1. Acceptance rule
 
@@ -43,7 +43,9 @@ The family index below is provisional. A family entry does not imply that every 
 | INV-002 | General co-moving trace/norm derivative identities and sufficient preservation/dissipation conditions | Standard matrix calculus | No nonlinear physical term selected or implemented |
 | SEG-001–012 | Tie-orbit parameterization, flow, period, spinor lift and translation holonomy | Model-specific derivations / standard holonomy | Complete occurrence mapping, code correspondence and remaining spinor/connection conventions |
 | HOM-001–005 | Quaternion contraction, transversality, translation continuity, endpoint correction and restricted pairwise homotopy | Internally re-derived restricted theorem | External specialist review and global constrained path-space classification |
-| CRY-001–002 | Finite endpoint encoding and bounded attack experiments | Algorithmic/computational evidence | Coverage-guided serialization fuzzing and further attack-family reruns; cryptographic NO-GO retained |
+| CRY-001–002 | Finite endpoint encoding and bounded attack experiments | Algorithmic/computational evidence | Coverage-guided serialization fuzzing and current-schema attack reruns; cryptographic NO-GO retained |
+| CRY-006 | Fixed-finite-rational-alphabet state-aware DP has polynomial formal-state count O(L^(2d)), d=1+|P| | Model-specific exact-state counting lemma | Fixed alphabet and formal syntax only; no uniform bound as alphabet grows; no security claim |
+| CRY-007 | Step 2/3/7/8 DP and reconstruction measurements | Historical evidence against retired seven-integer quaternion endpoint | Quarantine measured endpoint results; rerun against active 298-byte matrix schema |
 
 ## 3. Current occurrence-level records
 
@@ -51,20 +53,20 @@ The family index below is provisional. A family entry does not imply that every 
 
 | ID | Expression/result | Frozen source occurrence | Scope/status |
 |---|---|---|---|
-| SEG-008 | \(d\cdot q=0,\ \|d\|=\sqrt3,\ \omega_s=\kappa Rd,\ \dot q=-\kappa(d\times q)\) | Archived v0.1.1 \`research/HYBRID_SEGMENT_STRATUM_ORBIT_AUDIT.md\`, blob \`15f0c0fb2a9cd0202c0e3e8ee5f50414d9bfe615\` | Unit-radius tie set; four sign arcs and first integral independently re-derived in the segment-stratum note |
-| SEG-009 | \((dy/d\tau)^2=2-7y^2-4y^4\), \(P=2\sqrt2K(-1/8)\) | Orbit audit blob above; translation audit blob \`f9c6dc1c91c9ae980f13b9e0307c6f55efda906e\` | Verified for normalized orbit; complete source mapping remains |
+| SEG-008 | \(d\cdot q=0,\ \|d\|=\sqrt3,\ \omega_s=\kappa Rd,\ \dot q=-\kappa(d\times q)\) | Archived v0.1.1 `research/HYBRID_SEGMENT_STRATUM_ORBIT_AUDIT.md`, blob `15f0c0fb2a9cd0202c0e3e8ee5f50414d9bfe615` | Unit-radius tie set; four sign arcs and first integral independently re-derived in the segment-stratum note |
+| SEG-009 | \((dy/d\tau)^2=2-7y^2-4y^4\), \(P=2\sqrt2K(-1/8)\) | Orbit audit blob above; translation audit blob `f9c6dc1c91c9ae980f13b9e0307c6f55efda906e` | Verified for normalized orbit; complete source mapping remains |
 | SEG-010 | One-cycle \(SO(3)\) orientation return; spinor lift \(-I\) | Orbit audit blob above | Standard equal-area holonomy under simple-loop hypotheses; implementation convention audit remains |
 | SEG-011 | \(\Delta p_\parallel=(40\pi/27,-8\pi\sqrt2/27,0)\), norm \(8\pi\sqrt3/9\) | Translation audit blob above | Exact four-lobe phase assembly and full-cycle vector independently proved in segment derivation §10 |
 | SEG-012 | Radius scaling, reversal and repeated-circuit translation law | Translation audit blob above and independent segment derivation §10 | Verified for the one-dimensional segment-orbit family; not a global hybrid invariant |
-| HYB-003 | A globally \(C^1\) point/segment junction requires \(\dot\delta=0\) | Archived v0.1.1 Stage 2 global model, blob \`9da33cec152889c2219c0d036ae7c07c64f21108\` | Necessary first-order condition only |
+| HYB-003 | A globally \(C^1\) point/segment junction requires \(\dot\delta=0\) | Archived v0.1.1 Stage 2 global model, blob `9da33cec152889c2219c0d036ae7c07c64f21108` | Necessary first-order condition only |
 
 ### 3.2 Conventions and thin-lamina mechanics
 
 | ID | Expression/result | Source | Current status |
 |---|---|---|---|
-| CONV-001 | \(T=(R,p)\), \(\dot T T^{-1}=(\widehat{\omega_s},v_s)\) | Archived consolidated reference blob \`96f8d5874504861e854c48162c36ae4d2847821a\` | Algebraically checked; all source occurrences not scanned |
+| CONV-001 | \(T=(R,p)\), \(\dot T T^{-1}=(\widehat{\omega_s},v_s)\) | Archived consolidated reference blob `96f8d5874504861e854c48162c36ae4d2847821a` | Algebraically checked; all source occurrences not scanned |
 | CONV-002 | \(\omega_b=R^T\omega_s,\ v_b=R^T\dot p=R^T(v_s+\omega_s\times p)\); spatial/body adjoint conversion | Derived from \(T^{-1}\dot T\) and the declared spatial twist | **Corrected:** the earlier \(v_b=R^Tv_s\) transcription omitted the adjoint translation term; exhaustive call-site scan remains open |
-| MECH-001 | \(I_b=MR^2\operatorname{diag}(5/8,1/4,5/8)\) | Reduced Lagrangian blob \`4b213bfffa486fb190b2936ce95b9ab9c6440dd4\` | Verified for two uniform thin laminae only |
+| MECH-001 | \(I_b=MR^2\operatorname{diag}(5/8,1/4,5/8)\) | Reduced Lagrangian blob `4b213bfffa486fb190b2936ce95b9ab9c6440dd4` | Verified for two uniform thin laminae only |
 | MECH-002 | \(A(\theta)=MR^2(2+2c-c^2)(5c^2+12c+12)/[32(1+c)^2(1+2c)]\) | Same source | Symbolically checked under stated kinematics and mass model |
 | MECH-003 | Analytic \(A'(\theta)\) | Same source | Symbolically checked |
 | MECH-004 | Corrected \(V=MgR(2+\cos\theta)/(4\cos(\theta/2))\) and derivative | Same source | Symbolically checked; old unnormalized potential withdrawn |
@@ -75,7 +77,7 @@ The family index below is provisional. A family entry does not imply that every 
 | ID | Expression/result | Source | Current status |
 |---|---|---|---|
 | GEO-002 | \(m_1=-rq_y/2-r\rho_1,\ m_2=rq_y/2-r\rho_2\) | Archived consolidated reference blob above | Direct circle minimization checked |
-| GEO-003 | \(B-A=y,\ AB=1/2,\ A+B=\sqrt{2+y^2}\) | Switching audit blob \`4bbbde0ee1381c2295ce7dda8b7d2cbcd92c19eb\` | Algebraically checked on unit tie set |
+| GEO-003 | \(B-A=y,\ AB=1/2,\ A+B=\sqrt{2+y^2}\) | Switching audit blob `4bbbde0ee1381c2295ce7dda8b7d2cbcd92c19eb` | Algebraically checked on unit tie set |
 | GEO-004 | \(d=(x/A,1+y/A-y/B,-z/B)\), \(d\cdot q=0,\|d\|=\sqrt3\) | Same switching audit | Algebraically checked on tie set |
 | HYB-001 | \(\nabla_{S^2}\delta=-d\), \(\delta=B-A-y\) | Same switching audit | Verified for normalized discriminator; \(\nabla\Delta=-rd\) unnormalized |
 | HYB-002 | \(\dot\delta=w\cdot(q\times d)\) | Same switching audit | First-order kinematic identity checked |
@@ -85,7 +87,7 @@ The family index below is provisional. A family entry does not imply that every 
 
 | ID | Expression/result | Source | Current status |
 |---|---|---|---|
-| CONT-001 | \(\delta=(-g)_+\), \(a=\delta/(\delta+\ell)\), \(N=k\delta+ca(-u_n)_+\), \(T=-\mu N u_t/\sqrt{\|u_t\|^2+v_s^2}\) | Archived regularized-contact note blob \`2897e5eeb9846f2e0659f6ede7de3137961a0f02\` | Conditional model-law/code match |
+| CONT-001 | \(\delta=(-g)_+\), \(a=\delta/(\delta+\ell)\), \(N=k\delta+ca(-u_n)_+\), \(T=-\mu N u_t/\sqrt{\|u_t\|^2+v_s^2}\) | Archived regularized-contact note blob `2897e5eeb9846f2e0659f6ede7de3137961a0f02` | Conditional model-law/code match |
 | CONT-002 | Spring-energy cancellation and nonpositive damping/friction power | Same source | Continuous-time dissipation checked |
 | CONT-003 | Quaternion norm invariance | Same source | Continuous ODE identity checked |
 | CONT-004 | Linear-growth bound and Grönwall continuation | Same source | Conditional finite-site proof; external review open |
@@ -97,12 +99,12 @@ The detailed derivation is recorded in [INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2
 
 | ID | Exact source occurrence | Independent audit result | Current status |
 |---|---|---|---|
-| SEG-008 | Archived orbit audit, blob \`15f0c0fb2a9cd0202c0e3e8ee5f50414d9bfe615\`, lines 22–83 | Re-derived \(A,B\) parameterization, four-arc closure, \(d\cdot q=0\), \(\|d\|=\sqrt3\), scalar-flow reduction and quartic first integral | **Verified for stated ideal kinematic model**; excludes force-driven timing |
-| SEG-009 | Archived orbit audit, same blob, lines 80–96; translation audit blob \`f9c6dc1c91c9ae980f13b9e0307c6f55efda906e\`, lines 31–51 | Re-derived four-arc period and \(P=2\sqrt2K(-1/8)\), with parameter \(m\) convention | **Verified for stated normalized flow** |
+| SEG-008 | Archived orbit audit, blob `15f0c0fb2a9cd0202c0e3e8ee5f50414d9bfe615`, lines 22–83 | Re-derived \(A,B\) parameterization, four-arc closure, \(d\cdot q=0\), \(\|d\|=\sqrt3\), scalar-flow reduction and quartic first integral | **Verified for stated ideal kinematic model**; excludes force-driven timing |
+| SEG-009 | Archived orbit audit, same blob, lines 80–96; translation audit blob `f9c6dc1c91c9ae980f13b9e0307c6f55efda906e`, lines 31–51 | Re-derived four-arc period and \(P=2\sqrt2K(-1/8)\), with parameter \(m\) convention | **Verified for stated normalized flow** |
 | SEG-010 | Archived orbit audit, same blob, lines 128–151; translation audit, lines 54–80 | Equal-area argument and standard spherical holonomy imply identity in \(SO(3)\), continuous lift \(-I\in SU(2)\) | **Standard result under stated simple-loop/connection hypotheses**; convention and implementation audit still open |
 | SEG-011 | Archived orbit audit, same blob, lines 174–228; translation audit, lines 83–185 | Re-derived projected translation one-form, angular-rate identity, paired positive-lobe integral and explicit negative-lobe phase relation; all four lobe contributions have the same world-frame phase and value | **Verified for the stated unit-radius prescribed-control segment orbit** |
-| SEG-012 | Archived translation audit, blob \`f9c6dc1c91c9ae980f13b9e0307c6f55efda906e\`, lines 83–124 and 187–205 | Dimensional radius scaling follows from \(d(r)=rd(1)\), \(b_i(r)=rb_i(1)\), \(ds/dt=\kappa r\); reversal follows from line-integral orientation | **Conditionally verified**; repeated-cycle composition requires the full-cycle orientation/translation result and phase convention |
-| HYB-003 | Archived switching audit blob \`4bbbde0ee1381c2295ce7dda8b7d2cbcd92c19eb\` and Stage 2 model blob \`9da33cec152889c2219c0d036ae7c07c64f21108\` | Not re-audited in this pass | **Unreviewed in pass 1** |
+| SEG-012 | Archived translation audit, blob `f9c6dc1c91c9ae980f13b9e0307c6f55efda906e`, lines 83–124 and 187–205 | Dimensional radius scaling follows from \(d(r)=rd(1)\), \(b_i(r)=rb_i(1)\), \(ds/dt=\kappa r\); reversal follows from line-integral orientation | **Conditionally verified**; repeated-cycle composition requires the full-cycle orientation/translation result and phase convention |
+| HYB-003 | Archived switching audit blob `4bbbde0ee1381c2295ce7dda8b7d2cbcd92c19eb` and Stage 2 model blob `9da33cec152889c2219c0d036ae7c07c64f21108` | Not re-audited in this pass | **Unreviewed in pass 1** |
 
 ### Evidence boundary
 
@@ -116,7 +118,7 @@ Detailed source-to-code reconciliation is recorded in [CONVENTION_AUDIT_F0_2026-
 
 | ID | Source occurrences | Result | Status |
 |---|---|---|---|
-| CONV-003 | Consolidated reference blob \`96f8d5874504861e854c48162c36ae4d2847821a\`, lines 20–38 and 92–115; geometry blob \`b5fd757827f494c521c1ce2e2d096a85363df6ae\`, lines 108–169 and 208–242; rolling blob \`9e40b11b9bf893c06634a98e5a24abbc1f21c2bc\`, lines 44–94; compliant-contact blob \`052e9939981aacf2f710886eef2529500c890fce\`, lines 1–5 and 147–198 | Spatial/body angular velocity, spatial twist linear component, world COM velocity, quaternion ordering and rotation derivatives reconciled; no core sign/frame contradiction found | **Conditionally verified for inspected core modules**; exhaustive occurrence scan remains open |
+| CONV-003 | Consolidated reference blob `96f8d5874504861e854c48162c36ae4d2847821a`, lines 20–38 and 92–115; geometry blob `b5fd757827f494c521c1ce2e2d096a85363df6ae`, lines 108–169 and 208–242; rolling blob `9e40b11b9bf893c06634a98e5a24abbc1f21c2bc`, lines 44–94; compliant-contact blob `052e9939981aacf2f710886eef2529500c890fce`, lines 1–5 and 147–198 | Spatial/body angular velocity, spatial twist linear component, world COM velocity, quaternion ordering and rotation derivatives reconciled; no core sign/frame contradiction found | **Conditionally verified for inspected core modules**; exhaustive occurrence scan remains open |
 | ALG-001–003 | Consolidated reference blob above, lines 117–165; algebra blob `eabc9362d06403db071b5050b800e9cd87db3e88`, lines 23–26 and 54–74; transport blob `76130c3e18db85c4e61ace2ce5f8efd6c775ec28`, lines 13–30 and 32–48; test blob `dd0414957f269e53eafd2be6b54c2b3ba35154f8`, lines 14–46 | Pauli basis, `-i/2` exponential sign and adjoint action are mutually consistent | **Verified as standard representation identities** |
 
 **Source-quality warning:** the frozen consolidated reference blob contains control characters at lines 33, 58–59, 63, 67, 139, 147, 171, 175–176, 203 and 207. TeX command prefixes are corrupted there. The provenance snapshot remains unchanged; see the F0 audit note for exact character codes and affected commands.
@@ -128,9 +130,9 @@ Detailed derivations and implementation caveats are recorded in [SUPPORT_FACE_AN
 
 | ID | Source occurrences | Result | Status |
 |---|---|---|---|
-| GEO-008 | Contact-closure blob \`ab505b10ac6317eb052921d1bf64ee3462dd0b70\`, lines 14–49; geometry blob \`b5fd757827f494c521c1ce2e2d096a85363df6ae\`, lines 67–106 | Both circle minima, minimizers, convex-hull minimum and point/segment classification re-derived including zero projected directions | **Verified for stated convex-hull model** |
-| GEO-009 | Contact-closure blob above, lines 51–68; rolling test blob \`85a10af6a3522969e06bb11fc8a7262093b8e975\`, lines 23–40 | Tie condition gives \(\rho_1\rho_2=1/2\), then exact segment length \(r\sqrt3\) | **Verified for stated unit-normal support model**; reproduced known oloid property |
-| KIN-005 | Contact-closure blob above, lines 70–108; geometry blob \`b5fd757827f494c521c1ce2e2d096a85363df6ae\`, lines 138–169 and 185–242 | Point contact fixes spatial \(v_s\) for any supplied \(\omega_s\); segment no-slip is equivalent to \(\omega_s\times d=0\) | **Verified for instantaneous ideal no-slip kinematics** |
+| GEO-008 | Contact-closure blob `ab505b10ac6317eb052921d1bf64ee3462dd0b70`, lines 14–49; geometry blob `b5fd757827f494c521c1ce2e2d096a85363df6ae`, lines 67–106 | Both circle minima, minimizers, convex-hull minimum and point/segment classification re-derived including zero projected directions | **Verified for stated convex-hull model** |
+| GEO-009 | Contact-closure blob above, lines 51–68; rolling test blob `85a10af6a3522969e06bb11fc8a7262093b8e975`, lines 23–40 | Tie condition gives \(\rho_1\rho_2=1/2\), then exact segment length \(r\sqrt3\) | **Verified for stated unit-normal support model**; reproduced known oloid property |
+| KIN-005 | Contact-closure blob above, lines 70–108; geometry blob `b5fd757827f494c521c1ce2e2d096a85363df6ae`, lines 138–169 and 185–242 | Point contact fixes spatial \(v_s\) for any supplied \(\omega_s\); segment no-slip is equivalent to \(\omega_s\times d=0\) | **Verified for instantaneous ideal no-slip kinematics** |
 
 **Implementation qualification:** support-face activation and contact-gap detection use numerical tolerances. Exact theorem statements concern exact minima equality and exact contact. The finite-precision tolerance band is not itself a mathematical segment-contact stratum.
 
@@ -141,7 +143,7 @@ Detailed derivations are recorded in [KINEMATICS_AND_FRAME_COVARIANCE_AUDIT_F2_2
 
 | ID | Source occurrences | Result | Status |
 |---|---|---|---|
-| KIN-006 | Contact-closure blob \`ab505b10ac6317eb052921d1bf64ee3462dd0b70\`, lines 70–108; geometry blob \`b5fd757827f494c521c1ce2e2d096a85363df6ae\`, lines 138–169 and 208–242; rolling blob \`9e40b11b9bf893c06634a98e5a24abbc1f21c2bc\`, lines 71–94 | Spatial/body twist adjoint conversion, point/segment pose derivatives, affine segment interpolation and rigid world-frame covariance re-derived | **Verified as mathematical identities**; direct code-level covariance regression remains open |
+| KIN-006 | Contact-closure blob `ab505b10ac6317eb052921d1bf64ee3462dd0b70`, lines 70–108; geometry blob `b5fd757827f494c521c1ce2e2d096a85363df6ae`, lines 138–169 and 208–242; rolling blob `9e40b11b9bf893c06634a98e5a24abbc1f21c2bc`, lines 71–94 | Spatial/body twist adjoint conversion, point/segment pose derivatives, affine segment interpolation and rigid world-frame covariance re-derived | **Verified as mathematical identities**; direct code-level covariance regression remains open |
 
 
 
@@ -151,10 +153,10 @@ Detailed derivation is recorded in [SWITCHING_REGULARITY_AUDIT_F3_2026-12-08.md]
 
 | ID | Source occurrences | Result | Status |
 |---|---|---|---|
-| HYB-001 | Switching audit blob \`4bbbde0ee1381c2295ce7dda8b7d2cbcd92c19eb\`, lines 12–24 | \(\nabla_{S^2}\Delta=-d\) on the tie set | **Verified for the stated support model** |
+| HYB-001 | Switching audit blob `4bbbde0ee1381c2295ce7dda8b7d2cbcd92c19eb`, lines 12–24 | \(\nabla_{S^2}\Delta=-d\) on the tie set | **Verified for the stated support model** |
 | HYB-002 | Same blob, lines 26–33 | \(\dot\Delta=w\cdot(q\times d)\) | **Verified for the stated kinematic convention** |
 | HYB-003 / HYB-004 | Same blob, lines 35–45 | A common C1 twist at a point/segment junction must be segment-compatible; a transversal point-side limit is obstructed | **Verified as a necessary local condition**, not a global continuation theorem |
-| HYB-005 | Same blob, lines 47–65; test blob \`19b7312113604c2e0fe8f7dd86bfc22eb45d2ec1\`, lines 182–210 | Transverse derivative of angular control enters \(\ddot\Delta\) with coefficient \(\|q\times d\|^2=3\), permitting either sign of local quadratic departure | **Verified as a local prescribed-control calculation**; global continuation open |
+| HYB-005 | Same blob, lines 47–65; test blob `19b7312113604c2e0fe8f7dd86bfc22eb45d2ec1`, lines 182–210 | Transverse derivative of angular control enters \(\ddot\Delta\) with coefficient \(\|q\times d\|^2=3\), permitting either sign of local quadratic departure | **Verified as a local prescribed-control calculation**; global continuation open |
 
 The pairwise winding-1/winding-3 homotopy uses its own piecewise-C1 path convention with isolated point-to-point switches and one-sided velocity corners. It must not be conflated with the C1 point/segment junction condition or with positive-duration segment-flow arcs.
 
@@ -165,8 +167,8 @@ Detailed independent derivation is recorded in [BASELINE_HOMOTOPY_INDEPENDENT_PR
 
 | ID | Source occurrences | Result | Status |
 |---|---|---|---|
-| HOM-001 | Constructive proof blob \`1b247154741c39e7772c08d6b02a410f44e6cde4\`, lines 7–49 | Based \(S^3\) contraction and exact \(SO(3)\) boundary loops; tie preimage is a compact 1-manifold after relative transversality | **Verified for the specified loop pair**, with boundary-fixed genericity |
-| HOM-002 | Same blob, lines 92–189; rolling-connection verification blob \`4a9222b9fab36bed36003673a4bd4478be690092\`, lines 108–181 and 183–202 | Point-mode translation lift is continuous in homotopy parameter; two exact rectangle holonomies span the contact plane and cancel the complete translation endpoint; zero-width boundary retraces are contracted in the exact flat subchart | **Verified for the specified loop pair** |
+| HOM-001 | Constructive proof blob `1b247154741c39e7772c08d6b02a410f44e6cde4`, lines 7–49 | Based \(S^3\) contraction and exact \(SO(3)\) boundary loops; tie preimage is a compact 1-manifold after relative transversality | **Verified for the specified loop pair**, with boundary-fixed genericity |
+| HOM-002 | Same blob, lines 92–189; rolling-connection verification blob `4a9222b9fab36bed36003673a4bd4478be690092`, lines 108–181 and 183–202 | Point-mode translation lift is continuous in homotopy parameter; two exact rectangle holonomies span the contact plane and cancel the complete translation endpoint; zero-width boundary retraces are contracted in the exact flat subchart | **Verified for the specified loop pair** |
 | HOM-003 | Theorem-branch proof audit, section 4 | Smooth nonnegative defining function for the tie hypersurface yields an endpoint-fixing reparameterization with zero speed at every isolated tie time | **Explicit regularity strengthening**; avoids ambiguity at grazing ties |
 
 The result is pairwise only. It does not prove a complete classification of all admissible hybrid paths or paths with positive-duration segment-flow intervals. External review and end-to-end regression remain open.
@@ -405,7 +407,7 @@ These are standard mathematical results/limitations applied to the declared mode
 ### A.5 LIFT-001 and LIFT-002 — spinor path lifting and unrestricted contact-pose topology
 
 The proofs and scope boundary are recorded in
-\`SPINOR_PATH_LIFT_AND_CONTACT_POSE_TOPOLOGY_AUDIT_2026-12-08.md\`.
+`SPINOR_PATH_LIFT_AND_CONTACT_POSE_TOPOLOGY_AUDIT_2026-12-08.md`.
 
 - LIFT-001 is the standard path-lifting theorem for the double cover \(SU(2)\to SO(3)\). A continuous pose orientation path has a unique continuous lift once its initial lift is fixed; a continuous point/segment switch does not create a sign reset.
 - LIFT-002 follows from \(\mathcal C_n\cong SO(3)\times\mathbb R^2\), hence \(\pi_1(\mathcal C_n)\cong\mathbb Z_2\). The endpoint spinor sheet distinguishes the two unrestricted continuous path-homotopy classes.
@@ -415,9 +417,18 @@ The proofs and scope boundary are recorded in
 ### A.6 ALG-005, CONN-005 and CONN-006 — endpoint no-go and conditional connection theory
 
 The proof and source mapping are in
-\`INTERNAL_CONNECTION_AND_CONTACT_POWER_AUDIT_2026-12-08.md\`, §§6–8.
+`INTERNAL_CONNECTION_AND_CONTACT_POWER_AUDIT_2026-12-08.md`, §§6–8.
 
 - ALG-005: the current adjoint-only endpoint-conjugation state cannot retain closed-path history when the lift endpoint is central/trivial; this is a no-go for that observable, not for an enlarged state.
 - CONN-005: for a specified continuous \(\mathfrak{su}(2)\)-valued connection along a prescribed piecewise-\(C^1\) path, the linear transport ODE has a unique global solution in \(SU(2)\), with the stated generator continuous-dependence bound.
 - CONN-006: the curvature \(F_A=dA+A\wedge A\) controls leading small-loop holonomy; the explicit \(A=\kappa xT_3\,dy\) example is mathematical only and is not a physical oloid law.
 - INV-001/002: standard unitary-similarity invariants and general co-moving derivative identities; neither supplies a new physical invariant or nonlinear coupling.
+
+
+### A.7 CRY-006 / CRY-007 — fixed-alphabet DP bound and attack-evidence schema reconciliation
+
+The derivation and source mapping are in
+`FROZEN_SOURCE_UNDELIMITED_MATH_REVIEW_2026-12-08.md`, §§3–4.
+
+- CRY-006: for a fixed finite rational half-angle alphabet and fixed start state, the current Euler state ranges over a constant finite set. Each of two formal translation coordinates has \(d=1+|P|\) rational coefficients. After \(L\) transitions, the scaled integer coefficients are \(O(L)\), giving \(O(L^{2d})\) formal DP states per layer. The result is a model-specific formal-syntax bound, not a semantic equality oracle.
+- CRY-007: Step 2/3/7/8 empirical endpoint attack results were measured against the retired seven-integer quaternion schema. The active theorem-branch binary schema is 298 bytes (10-byte magic/version header plus twelve signed 24-byte matrix entries). Historical endpoint collision/multiplicity/reconstruction results are quarantined pending active-schema reruns.

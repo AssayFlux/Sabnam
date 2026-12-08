@@ -70,3 +70,10 @@ Earlier sections 1–5 document historical CI runs and their exact test counts; 
 **Python 3.12 research steps:** line census, Python AST census, Markdown math census, hierarchical family routing, unified index generation and artifact upload all passed.
 
 The unified artifact contains 33,933 candidate rows: 15,753 line-level, 12,832 Python AST and 5,348 delimited Markdown math occurrences. It preserves all extractor rows and does not perform semantic deduplication. Family hints are heuristic only. Gate A remains open.
+
+
+## 8. No-candidate source and historical endpoint attack review
+
+The exact-head run `48047441091` passed the Python 3.10–3.13 matrix and generated the 34,081-row unified index. It records 127 source-path occurrences without heuristic candidates; this is not proof of no mathematics.
+
+The new `FROZEN_SOURCE_UNDELIMITED_MATH_REVIEW_2026-12-08.md` maps the plain-text Step 2/3/7 attack descriptions, the Step 8 fixed-alphabet formal-state bound, and the unreproduced 4.6313% rotated-SPD observation. The Step 2/3/7/8 measured attack outcomes are quarantined because their exact source heads used the retired 168-byte quaternion endpoint. The active schema is 298 bytes. Current-schema DP/scaling/reconstruction reruns remain open.

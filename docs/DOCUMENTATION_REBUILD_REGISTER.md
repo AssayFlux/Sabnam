@@ -5,9 +5,9 @@
 
 ## 1. Inventory and disposition
 
-The current theorem branch contains **97 active Markdown documents outside provenance/**. Of these:
+The current theorem branch contains **98 active Markdown documents outside provenance/**. Of these:
 - **79 pre-existing active documents** have been freshly rewritten for the theorem-branch research programme;
-- **17 new audit/control and research documents** have been added across the rebuild and subsequent mathematical audits;
+- **18 new audit/control and research documents** have been added across the rebuild and subsequent mathematical audits;
 - **1 authorial dedication** was reviewed and intentionally retained unchanged.
 
 The active inventory is grouped as follows:
@@ -20,7 +20,7 @@ The active inventory is grouped as follows:
 | research/ including research/theorem/ | 63 | All rewritten or newly created |
 | `benchmarks/` | 1 | Rewritten |
 | `experiments/` | 1 | Rewritten |
-| **Total** | **97** | **96 rewritten/created; 1 retained** |
+| **Total** | **98** | **97 rewritten/created; 1 retained** |
 
 ## 2. Freshly rebuilt documentation areas
 
@@ -58,7 +58,7 @@ The three source branches remain read-only. The archived Mathematics Foundation 
 
 ## 5. Completion boundary
 
-The active Markdown-document rewrite pass is complete; subsequent family audits, the formula-candidate triage and internal-connection audit bring the current active total to 97 Markdown files. This does **not** mean the mathematical formula audit, code audit, literature review, proof re-derivation or external review is complete. Those remain listed in `research/theorem/PENDING_WORK_REGISTER.md`.
+The active Markdown-document rewrite pass is complete; subsequent family audits, the formula-candidate triage and internal-connection audit bring the current active total to 98 Markdown files. This does **not** mean the mathematical formula audit, code audit, literature review, proof re-derivation or external review is complete. Those remain listed in `research/theorem/PENDING_WORK_REGISTER.md`.
 
 
 ## 6. Subsequent mathematical audit log
@@ -83,7 +83,7 @@ The independent pairwise homotopy proof audit is recorded in research/theorem/BA
 
 ## 7. Current inventory and subsequent audit work — 2026-12-08
 
-The current Git tree contains **541 tracked files**: 174 active files outside `provenance/` and 367 frozen provenance files. It contains **97 active Markdown documents outside provenance**, 206 provenance Markdown snapshots, and 164 Python files across the full tree. Directory counts for active Markdown are root 9, `docs/` 5, `paper/` 9, `research/` 71, `benchmarks/` 1 and `experiments/` 1.
+The current Git tree contains **542 tracked files**: 175 active files outside `provenance/` and 367 frozen provenance files. It contains **98 active Markdown documents outside provenance**, 206 provenance Markdown snapshots, and 164 Python files across the full tree. Directory counts for active Markdown are root 9, `docs/` 5, `paper/` 9, `research/` 73, `benchmarks/` 1 and `experiments/` 1.
 
 Subsequent mathematical audits now include:
 - F4: homogeneous-solid mechanics, endpoint conditioning, ideal-real minimax objective-gap bound and affine unilateral normal-load/speed-interval formula DYN-005;

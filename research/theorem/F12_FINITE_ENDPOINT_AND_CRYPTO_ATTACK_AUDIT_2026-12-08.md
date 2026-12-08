@@ -101,7 +101,7 @@ The historical Alpha source remains unchanged and recoverable from its frozen co
 
 ### 3.2 Critical Alpha quaternion orientation error
 
-The Alpha-root implementation's \`orientation_quaternion\` is **mathematically incorrect for its stated Euler orientation**. For \(t=\tan(\theta/2)\), \`_sin_cos_half_parameter(t)\` returns \((\sin\theta,\cos\theta)\). But \`_axis_quaternion\` assigns
+The Alpha-root implementation's `orientation_quaternion` is **mathematically incorrect for its stated Euler orientation**. For \(t=\tan(\theta/2)\), `_sin_cos_half_parameter(t)` returns \((\sin\theta,\cos\theta)\). But `_axis_quaternion` assigns
 \[
 q_{\rm code}=(\cos\theta,\sin\theta\,\hat e_i).
 \]
@@ -123,9 +123,9 @@ For rational \(t=\tan(\theta/2)\), these components are generally
 \]
 which are not generally rational. Thus the Alpha implementation cannot keep its claimed exact-rational quaternion representation on this token domain without changing the number field or changing the orientation representation.
 
-The Alpha test \`test_orientation_quaternion_is_exact_unit_quaternion\` checks only \(\|q\|=1\); it does not compare the represented rotation with \(R_z(c)R_y(b)R_x(a)\). The other Alpha endpoint tests use closed paths or same-final-state comparisons, which do not expose the factor-of-two error.
+The Alpha test `test_orientation_quaternion_is_exact_unit_quaternion` checks only \(\|q\|=1\); it does not compare the represented rotation with \(R_z(c)R_y(b)R_x(a)\). The other Alpha endpoint tests use closed paths or same-final-state comparisons, which do not expose the factor-of-two error.
 
-The later Cryptographic-Capabilities version corrects this representation by storing the exact rational \(SO(3)\) matrix. Its \`orientation_matrix\` uses the rational \(\sin\theta,\cos\theta\) entries directly, and its tests check exact row orthonormality, determinant \(+1\), and the explicit \(R_z(c)R_y(b)R_x(a)\) matrix. This is a substantive mathematical correction, not just a serialization-width change.
+The later Cryptographic-Capabilities version corrects this representation by storing the exact rational \(SO(3)\) matrix. Its `orientation_matrix` uses the rational \(\sin\theta,\cos\theta\) entries directly, and its tests check exact row orthonormality, determinant \(+1\), and the explicit \(R_z(c)R_y(b)R_x(a)\) matrix. This is a substantive mathematical correction, not just a serialization-width change.
 
 **Disposition:** the Alpha-root exact symbolic quaternion field and 168-byte finite quaternion field are **needs correction / invalid as physical orientation encodings**. Their translation and contact-height formulas may still be correct independently, but the combined endpoint does not faithfully encode the stated pose. The 288-byte matrix representation is the correct representation among the two audited versions. It represents only the final \(SO(3)\) orientation matrix, not a pathwise \(SU(2)\) lift. Therefore it cannot preserve the central spinor sign of a loop whose \(SO(3)\) endpoint is the identity. The Alpha quaternion is neither a correct Euler orientation nor a pathwise lift; the separate rational-quaternion word experiment in §4 is not mechanically coupled to the rolling path. The Alpha branch remains frozen and unchanged. Its 168-byte collision result is a statement about that historical finite map only; it is not evidence that the map correctly encodes physical pose. The active theorem-branch matrix schema retains a corresponding same-axis collision regression, now exercised through the versioned 298-byte envelope.
 
@@ -182,20 +182,20 @@ The bounded attack experiments are counterexamples to any broad claim that the p
 ## 7. Source and test mapping
 
 Alpha-root source and tests:
-- \`src/sabnam/rolling_path_words.py\`, blob \`2b889921b6ac4fea868264af4001112c55c2dc57\` (168-byte quaternion form);
-- \`tests/test_rolling_path_words.py\`, blob \`363c013289cdfa281eba2bff8fa5c6d56e40cde7\`;
-- \`benchmarks/rolling_path_endpoint_attack.py\`, blob \`3181bb897835253c25d1a72399d16cd107348ec5\`;
-- Alpha source report \`research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md\`, frozen blob \`68f9e8fccaf7833700dc0344a6c0845efc26ad8a\`.
+- `src/sabnam/rolling_path_words.py`, blob `2b889921b6ac4fea868264af4001112c55c2dc57` (168-byte quaternion form);
+- `tests/test_rolling_path_words.py`, blob `363c013289cdfa281eba2bff8fa5c6d56e40cde7`;
+- `benchmarks/rolling_path_endpoint_attack.py`, blob `3181bb897835253c25d1a72399d16cd107348ec5`;
+- Alpha source report `research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md`, frozen blob `68f9e8fccaf7833700dc0344a6c0845efc26ad8a`.
 
 Cryptographic-Capabilities v0.1.1 source and tests:
-- \`src/sabnam/rolling_path_words.py\`, blob \`d93375efb76d8d688c81ec7a44b372ec653fe9e0\` (288-byte matrix form);
-- \`src/sabnam/rolling_path_reconstruction.py\`, blob \`e868c5d23048bd3333016797f55da0f88c0fb28a\`;
-- \`src/sabnam/rolling_path_attacks.py\`, blob \`93439e1a9b2ba11d39ec805eaa96e4a55833ac2a\`;
-- \`src/sabnam/crypto_research.py\`, blob \`201fec22838aaa5832c836132d1b5a834a94a102\`;
-- \`src/sabnam/crypto_attacks.py\`, blob \`6df3ff21a5a8f983f9ce2fd571e02922c142e441\`;
-- \`tests/test_rolling_path_words.py\`, blob \`c69cd696fe16c1ce7b73c58f9a87e3032974078d\`;
-- \`tests/test_crypto_research.py\`, blob \`081d0a8862ff2225fa2cfab1b12d4d785d232eb4\`;
-- \`benchmarks/crypto_word_experiment.py\`, blob \`4c085f484a6fb8727a16dbdfda1c24a81662921f\`.
+- `src/sabnam/rolling_path_words.py`, blob `d93375efb76d8d688c81ec7a44b372ec653fe9e0` (288-byte matrix form);
+- `src/sabnam/rolling_path_reconstruction.py`, blob `e868c5d23048bd3333016797f55da0f88c0fb28a`;
+- `src/sabnam/rolling_path_attacks.py`, blob `93439e1a9b2ba11d39ec805eaa96e4a55833ac2a`;
+- `src/sabnam/crypto_research.py`, blob `201fec22838aaa5832c836132d1b5a834a94a102`;
+- `src/sabnam/crypto_attacks.py`, blob `6df3ff21a5a8f983f9ce2fd571e02922c142e441`;
+- `tests/test_rolling_path_words.py`, blob `c69cd696fe16c1ce7b73c58f9a87e3032974078d`;
+- `tests/test_crypto_research.py`, blob `081d0a8862ff2225fa2cfab1b12d4d785d232eb4`;
+- `benchmarks/crypto_word_experiment.py`, blob `4c085f484a6fb8727a16dbdfda1c24a81662921f`.
 
 The repository's tests inspect exact rational norms, orientation orthogonality/determinant, path ordering, finite serialization round trips, endpoint equivalence, bounded preimage recovery, DP census and state caps. They were inspected but not executed in this audit pass. The source SHA list was checked against the corresponding frozen trees during this audit.
 
@@ -246,3 +246,14 @@ The theorem-branch regression suite has now been expanded to cover:
 - constructor rejection of booleans, floats, strings and nulls in each scalar field.
 
 These are deterministic boundary/property-style tests, not a substitute for coverage-guided fuzzing or a formal proof of the parser. The encoding remains a finite endpoint representation only; it does not encode a continuous path, SU(2) lift, or cryptographic secret.
+
+
+## 9. Fixed-alphabet DP bound and retired-schema attack quarantine
+
+The plain-text Step 2/3/7 reports and the Step 8 generic DP report have now been reconciled in `FROZEN_SOURCE_UNDELIMITED_MATH_REVIEW_2026-12-08.md`, §§2–4.
+
+- **CRY-006:** the fixed-finite-rational-alphabet DP has \(O(L^{2d})\) formal states per layer, \(d=1+|P|\), under the exact coordinate-setting transition model. The Euler state factor is constant because each coordinate is one of the fixed start/target values. This is a model-specific formal-syntax bound; it is not uniform in alphabet size, does not decide real arctangent identities, and does not establish cryptographic security.
+- **CRY-007:** the Step 2, Step 3, Step 7 and Step 8 measured attack results were produced against the retired seven-integer quaternion endpoint. The active theorem-branch schema is the 298-byte versioned twelve-integer matrix endpoint. Historical endpoint collision/multiplicity/reconstruction measurements are quarantined and must be rerun against the active schema.
+- The Step 7 88/88 reconstruction result is explicitly not current-schema evidence. The Step 2/3/8 state-count and exact endpoint results are also historical measurements; the formal DP counting proof is independent of the serializer, subject to the stated unchanged transition model.
+
+The cryptographic NO-GO remains. Rerunning bounded attacks on the active schema is still open.
