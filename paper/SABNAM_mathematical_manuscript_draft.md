@@ -74,7 +74,7 @@ Do not identify an (SO(3)) identity return with a trivial (SU(2)) lift: the cent
 
 ### Restricted endpoint-preserving homotopy theorem
 
-For the unit-radius support model, the specified strict point-contact loop with fibre winding (1) and the specified strict point-contact loop with fibre winding (3) are homotopic through admissible point-contact paths with the complete (SE(3)) endpoint fixed throughout the homotopy, under the prescribed-control, continuous-pose, piecewise-(C^1) path convention and the isolated tie-stopping construction stated in the independent proof.
+For the unit-radius support model, the specified strict point-contact loop with fibre winding (1) and the specified strict point-contact loop with fibre winding (3) are homotopic through admissible point-contact paths with the complete (SE(3)) endpoint fixed throughout the homotopy, in the globally (C^1), finite-schedule path space. The construction uses relative transversality/Morse tie zeros, the corrected inverse-singular-density tie-stop, and endpoint-flat exact translation corrections.
 
 The construction keeps the boundary loops fixed, makes the full twist vanish at isolated tie instants, preserves contact, and corrects the intermediate horizontal translation by exact strict-point-mode rectangle holonomies.
 

@@ -92,7 +92,7 @@ For the specifically constructed based loops in the strict \(C_1\) point mode, w
 - are homotopic through the stated prescribed-control hybrid no-slip contact paths;
 - preserve the complete endpoints throughout the homotopy.
 
-The construction uses a based orientation homotopy, relative transversality to obtain finitely many isolated tie instants, a tie-stopping reparameterization that makes the twist zero at each tie instant, continuous point-mode translation integration, and exact point-mode rectangle holonomies spanning the horizontal translation plane to cancel the endpoint displacement.
+The construction uses a based orientation homotopy, relative transversality and Morse projection to obtain simple/fold isolated tie zeros, the corrected inverse-singular-density reparameterization that makes the twist zero at the actual tie preimages, continuous point-mode translation integration, and exact point-mode rectangle holonomies with endpoint-flat edge/concatenation reparameterizations to cancel the endpoint displacement.
 
 **Consequence:** the integer fibre winding is not invariant under this particular hybrid equivalence.
 

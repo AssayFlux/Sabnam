@@ -11,7 +11,7 @@ This file separates established dependencies, internally derived model-specific 
 5. Its scalar first integral is \((dy/d\tau)^2=(1-4y^2)(2+y^2)\).
 6. Its normalized period is \(P=2\sqrt2K(-1/8)\), with the elliptic parameter convention stated in FOUNDATIONS_AND_CONVENTIONS.md.
 7. Under the stated frame and phase conventions, one segment cycle returns to the identity in \(SO(3)\), has continuous lift \(-I\) in \(SU(2)\), and produces translation \((40\pi/27,-8\pi\sqrt2/27,0)\) at unit radius.
-8. A specific pair of strict point-mode loops with fibre winding 1 and 3 are endpoint-preserving homotopic under the prescribed-control, continuous-pose, piecewise-\(C^1\) hybrid convention. The construction includes isolated tie-stopping and exact translation correction.
+8. A specific pair of strict point-mode loops with fibre winding 1 and 3 are endpoint-preserving homotopic in the globally \(C^1\), finite-schedule path space. The proof uses the corrected inverse-singular-density tie-stop under simple/fold transversality and endpoint-flat rectangle concatenation.
 
 ## Standard mathematical dependencies
 
@@ -38,10 +38,9 @@ The conjecture that this invariant is complete (exactly two components) remains 
 
 1. Construct a relative orientation homotopy for arbitrary same-parity boundary paths, with finite tie slices and jointly continuous angular velocity after tie-stopping.
 2. Prove equal-parity injectivity in the declared path space, or find a counterexample/invariant refining parity.
-3. Verify that Theorem III's complete construction belongs to the stricter globally-C1 path space.
-4. Compare the result with \(C^1\), \(W^{1,p}\), and hybrid Skorohod topologies.
-5. Determine the classification for paths with velocity corners, infinitely many switches, or Zeno accumulation.
-6. Determine whether the classification generalizes beyond the oloid.
+3. Compare the result with \(C^1\), \(W^{1,p}\), and hybrid Skorohod topologies.
+4. Determine the classification for paths with velocity corners, infinitely many switches, or Zeno accumulation.
+5. Determine whether the classification generalizes beyond the oloid.
 
 ## Explicit non-claims
 

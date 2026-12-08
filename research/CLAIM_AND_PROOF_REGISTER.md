@@ -55,7 +55,7 @@ A finite numerical test can expose a false identity but cannot establish a unive
 | SEG-06 | Segment flow is a scalar reparameterization of one tie-curve vector field | Proved for the ideal segment mode | Does not make arbitrary tie points mutually reachable |
 | SEG-07 | Exact segment period and translation holonomy | Re-derived under stated phase/frame conventions | Not a global path classification |
 | POINT-01 | Point-mode translation one-form has nonzero local curvature | Exact local chart result | Must remain inside the strict unique-support chart |
-| HOM-04 | Tie-stopping reparameterization repairs isolated tie-time instantaneous no-slip | Included in the restricted pairwise proof audit | No positive-duration segment interval is introduced |
+| HOM-04 | Corrected inverse-singular-density reparameterization makes the actual tie preimages zero-twist in the winding-1/winding-3 homotopy | Proved under simple/fold tie-zero and strict-boundary-collar hypotheses | The earlier direct-cumulative formula is withdrawn; see TIE_STOPPING_REPARAMETERIZATION_CORRECTION_2026-12-08.md |
 | HOM-05 | Exact point-mode rectangle corrections span the translation plane | Proved with subdivided local rectangles | Per-unit-width vectors are coefficients, not width-one loops in the local chart |
 
 See the [equation-by-equation proof ledger](../mathematics/EQUATION_BY_EQUATION_PROOF_LEDGER.md), [theorem series](../mathematics/THEOREM_SERIES.md), and [Theorem IV path-space proof gate](theorem/FULL_HYBRID_PATH_SPACE_AND_CLASSIFICATION_GATE_2026-12-08.md).

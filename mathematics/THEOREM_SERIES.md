@@ -20,9 +20,9 @@ The series title is fixed as **SABNAM Hybrid Path Classification Theorem**. Its 
 
 ## Theorem III — Restricted endpoint-preserving hybrid homotopy
 
-**Statement.** The two specifically constructed strict point-mode loops with fibre winding numbers 1 and 3 are homotopic through admissible contact paths with the complete SE(3) endpoint fixed, under the exact prescribed-control, continuous-pose, piecewise-C¹ convention in the current independent proof audit. The construction uses an explicit based orientation homotopy, relative transversality, isolated tie times, tie-stopping reparameterization, point-mode no-slip translation lifting, and exact local rectangle corrections subdivided to stay inside the strict support chart.
+**Statement.** The two specifically constructed strict point-mode loops with fibre winding numbers 1 and 3 are homotopic through admissible contact paths with the complete SE(3) endpoint fixed, in the globally C¹, finite-schedule path space defined for Theorem IV. The construction uses a based orientation homotopy, relative transversality and Morse projection of the tie preimage, the corrected inverse-singular-density tie-stop for simple/fold tie zeros, point-mode no-slip translation lifting, and exact local rectangle corrections with endpoint-flat edge and concatenation reparameterizations.
 
-**Status:** Proved only for this specified pair and convention, subject to final independent specialist review. It does not classify all admissible paths and does not include positive-duration segment-flow intervals.
+**Status:** Proved for this specified pair in the declared globally C¹ path space, subject to final independent specialist review. The proof audit includes the corrected family tie-stop and endpoint-flat rectangle concatenation. It does not classify all admissible paths and does not include positive-duration segment-flow intervals.
 
 ## Theorem IV — Full fixed-endpoint hybrid path classification
 
@@ -37,7 +37,7 @@ The series title is fixed as **SABNAM Hybrid Path Classification Theorem**. Its 
 
 **Candidate, not theorem.** The path space may have exactly two components when nonempty and when both parities are represented. This is a conjecture only; no completeness result is claimed.
 
-**Status:** Open. Positive-duration segment intervals can now be removed by a fixed-complete-endpoint normal push-off homotopy (Gate A); arbitrary-base exact translation correction (Gate C), representation of both relative orientation parities when the space is nonempty (Gate E), and conditional translation-lift continuity for jointly continuous tie-compatible velocity families (Gate B) are proved. Remaining work: verify Theorem III inclusion in the stricter path space; construct a relative orientation homotopy for arbitrary same-parity boundary paths with the required regularity; prove equal-parity injectivity; and compare path-space topologies. Thus the path space has at least two components when nonempty, but no upper bound is yet proved.
+**Status:** Open. Positive-duration segment intervals can now be removed by a fixed-complete-endpoint normal push-off homotopy (Gate A); arbitrary-base exact translation correction (Gate C), representation of both relative orientation parities when the space is nonempty (Gate E), and conditional translation-lift continuity for jointly continuous tie-compatible velocity families (Gate B) are proved. Remaining work: construct a relative orientation homotopy for arbitrary same-parity boundary paths with the required regularity; prove equal-parity injectivity; and compare path-space topologies. Thus the path space has at least two components when nonempty, but no upper bound is yet proved.
 
 ## Later theorems
 
