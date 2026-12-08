@@ -1,66 +1,56 @@
-# SABNAM — theorem research branch
+# SABNAM — pure mathematics research
 
 **Full name:** Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
-**Research namespace:** AssayFlux  
-**Author:** Md Safarujjaman  
-**Repository:** [AssayFlux/Sabnam](https://github.com/AssayFlux/Sabnam)  
-**Controlled branch:** `Publication/Novel-Theorem/v0.1.2`
+**Research author:** Md Safarujjaman  
+**Research repository:** [AssayFlux/Sabnam](https://github.com/AssayFlux/Sabnam)  
+**Working branch:** `Publication/Novel-Theorem/v0.1.2`
 
-> **Research status:** foundational results are being independently re-audited. The global hybrid contact-path classification theorem is a research target, not an established result. No novelty, physical validation, or cryptographic-security claim is made.
+## What SABNAM means here
 
-## Purpose
+SABNAM is the name of the mathematical research programme. This branch is its pure-mathematics record: definitions, geometric structures, constrained transformations, exact derivations, lemmas, propositions, theorem statements, proofs, counterexamples, and mathematical references.
 
-This branch is the single working destination for a rigorous, traceable investigation of the repository's mathematical foundations and the classification of admissible point/segment contact paths. It consolidates the mathematical record, audits every formula occurrence in the frozen source branches, and determines which claims can be proved, corrected, narrowed, or rejected.
+The present mathematical object is the support geometry and admissible contact-path structure of the convex hull of two congruent circles in perpendicular planes. The programme studies its point and segment support strata, rigid-pose kinematics, constrained segment flow, holonomy, and endpoint-preserving homotopy.
 
-## Branch governance
+The name is a research identity, not a claim that a complete new mathematical discipline or a global classification theorem has already been established.
 
-- All new work for this programme is committed only to this branch.
-- The source branches `Alpha`, `Publication/Mathmatics-Foundation/v0.1.0`, and `Publication/Cryptographic-Capabilities/v0.1.1` are read-only inputs.
-- No additional branches and no pull requests are to be created.
-- Historical source snapshots under `provenance/` are immutable evidence. Audit them; do not rewrite them.
-- Do not create tags, releases, or DOI records as part of this research programme.
+## Current theorem status
 
-## Research map
+A restricted, pairwise endpoint-preserving homotopy has been independently reconstructed for two specified strict point-contact loops (fibre windings 1 and 3), under the exact prescribed-control and piecewise-`C^1` hypotheses in the proof audit.
 
-| Document | Purpose |
-|---|---|
-| [Masterplan](MASTERPLAN.md) | Scope, governance and proof standards |
-| [North Star](NORTH_STAR.md) | Scientific purpose and claim boundaries |
-| [Roadmap](ROADMAP.md) | Ordered work programme and exit gates |
-| [Theorem research plan](THEOREM_RESEARCH_PLAN.md) | Main theorem question and proof obligations |
-| [Branch provenance](BRANCH_PROVENANCE.md) | Frozen source heads and preservation policy |
-| [Three-branch audit](docs/BRANCH_AUDIT_2026-12-08.md) | Current structural and documentary comparison |
-| [Mathematical architecture](docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md) | Definitions and model dependency |
-| [Research architecture](docs/SABNAM_RESEARCH_ARCHITECTURE.md) | Evidence and verification workflow |
-| [Formula ledger](research/theorem/FORMULA_LEDGER.md) | Occurrence-level formula register |
-| [Pending work register](research/theorem/PENDING_WORK_REGISTER.md) | Outstanding verification and theorem tasks |
-| [Baseline theorem boundary](research/theorem/BASELINE_THEOREM_AND_EXTENSION_TARGET.md) | Existing restricted result and exclusions |
-| [Segment-stratum analysis](research/theorem/SEGMENT_STRATUM_FLOW_AND_HYBRID_EXTENSION_ANALYSIS.md) | Segment-mode flow reduction and open hybrid extension |
+The full classification of admissible hybrid paths, especially paths containing positive-duration segment-contact intervals, remains **open**. The restricted result must not be promoted to a global classification or a universal `Z_2` theorem.
 
-## Current mathematical position
+## Pure-mathematics boundary
 
-The frozen source work contains established convex geometry, rigid-body kinematics, standard Lie-group and matrix representations, model-specific mechanics, numerical solvers, and restricted topological results. These are not automatically new mathematics.
+Included:
+- convex support geometry and exposed-face stratification;
+- precise pose, frame, twist, and no-slip definitions;
+- point/segment contact constraints and junction regularity;
+- the constrained segment-stratum flow and its exact first integral;
+- orientation and translational holonomy under stated conventions;
+- covering-space and homotopy arguments needed by the theorem;
+- proofs, counterexamples, limitations, and references.
 
-A previously documented homotopy connects a particular winding-1 and winding-3 pair under a prescribed-control, piecewise-(C^1) convention that permits isolated transversal point-mode switches with velocity corners. It does not classify all paths and does not insert positive-duration segment-flow intervals.
+Excluded from the active branch:
+- software packages, implementations, tests, build workflows, and benchmarks;
+- force/friction constitutive models, mass-distribution dynamics, compliant-contact ODEs, and impact solvers;
+- cryptographic encodings, attack experiments, and security claims;
+- experimental or specimen-validation claims.
 
-The segment-contact tie stratum also admits a constrained tangent flow. Its orbit and holonomy must be treated as a separate mode, with exact junction conditions. The central open question is whether the enlarged admissible path space has a complete endpoint-preserving classification, or whether counterexamples prevent one.
+These exclusions do not erase the original work: the earlier source branches remain unchanged. This branch is deliberately the mathematical record only.
 
-## Evidence rules
+## Reading order
 
-A derivation, implementation, unit test, benchmark, literature comparison and independent review are different forms of evidence. No one substitutes for another. Each formula must be tied to a frozen source occurrence, definitions, domain, derivation, independent check, implementation mapping and status.
+1. [Mathematical foundations and conventions](mathematics/FOUNDATIONS_AND_CONVENTIONS.md)
+2. [Established results and open questions](mathematics/RESULTS_AND_OPEN_QUESTIONS.md)
+3. [Source provenance and mathematical document map](mathematics/SOURCE_MAP.md)
+4. [Current mathematical manuscript](paper/SABNAM_mathematical_manuscript_draft.md)
+5. [Restricted homotopy theorem and proof audit](research/theorem/BASELINE_HOMOTOPY_INDEPENDENT_PROOF_AUDIT_2026-12-08.md)
+6. [Independent segment-stratum derivation](research/theorem/INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2026-12-08.md)
 
-The three diagrams in [research/theorem/figures/](research/theorem/figures/) are explanatory proof maps. They are not experimental evidence.
+## Research discipline
 
-## Reproduction
+Every nonstandard claim must have explicit hypotheses, definitions, a derivation or proof, and a stated boundary. Standard results from convex geometry, differential geometry, Lie groups, covering-space theory, and algebraic topology must be identified as standard dependencies rather than presented as new SABNAM results.
 
-The repository's Python package and tests can be explored with the project metadata in `pyproject.toml`. Before reporting a test result, record the exact commit, Python version, command, and output. A test run on a different commit does not certify this branch head.
+A calculation, diagram, symbolic manipulation, or numerical check may support a proof but does not replace it. No result is called complete until its exact mathematical statement and proof have been checked.
 
-## Current limitations
-
-- The global hybrid path-space classification is not proved.
-- Full formula extraction and independent verification are incomplete.
-- External mathematical review and equation-level novelty assessment remain outstanding.
-- The reduced mechanics are idealized mathematical models, not specimen validation.
-- No cryptographic primitive or post-quantum security result is established.
-
-See [CHANGELOG.md](CHANGELOG.md) for changes on this branch. Historical files under `provenance/` preserve source-branch content and are not active guidance.
+No new branch or pull request is part of this programme. Work is committed directly to the existing working branch; the original source branches are read-only.
