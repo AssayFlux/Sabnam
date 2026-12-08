@@ -1,0 +1,143 @@
+# F12 finite endpoint encoding and bounded attack audit
+
+**Controlled branch:** Publication/Novel-Theorem/v0.1.2  
+**Audit date:** 2026-12-08  
+**Frozen source:** Cryptographic Capabilities v0.1.1, commit 482483f56dfe1ac756e8b1e6987c8b63e32e7830  
+**Review class:** exact-algebra and finite-map audit; not cryptographic security review  
+**Status:** encoding arithmetic and bounded attack equations re-derived; broad semantic equivalence, security and protocol design remain open/NO-GO
+
+## 1. Keep the three mathematical objects separate
+
+The repository contains three distinct objects that must not be conflated:
+
+1. A local smooth point-contact rolling connection on one strict support chart.
+2. An exact symbolic path endpoint whose translation contains rational linear combinations of formal \(2\arctan(t)\) terms.
+3. A deterministic finite endpoint map obtained by a fixed Taylor approximation and fixed-point rounding.
+
+The finite map is not the exact real mechanical endpoint. The exact symbolic syntax key is not a complete decision procedure for equality of real arctangent expressions. Neither object is a cryptographic primitive.
+
+## 2. Exact local endpoint formulas
+
+For a rational half-angle token \(t=\tan(\theta/2)\),
+\[
+\sin\theta=\frac{2t}{1+t^2},\qquad
+\cos\theta=\frac{1-t^2}{1+t^2}.
+\]
+Therefore the coordinate rotations in \(R=R_z(c)R_y(b)R_x(a)\) are rational matrices when the three half-angle parameters are rational. Their exact product is in \(SO(3,\mathbb Q)\); the code stores nine matrix entries rather than incorrectly claiming a rational unit quaternion.
+
+The chart connection has
+\[
+\mathcal A=d\Phi+(\sin c,-\cos c)\,da,
+\]
+where
+\[
+\Phi_x=(1-\tfrac12\sin a)\sin b\cos c
++\tfrac12\cos a\sin c,
+\]
+\[
+\Phi_y=(1-\tfrac12\sin a)\sin b\sin c
+-\tfrac12\cos a\cos c.
+\]
+Thus the exact path translation is
+\[
+\Delta p=\Phi(a_f,b_f,c_f)-\Phi(a_0,b_0,c_0)
++\sum_{c_*}(\sin c_*,-\cos c_*)\,\Delta a(c_*),
+\]
+where \(\Delta a(c_*)\) is the net angular change accumulated on a-edges at the current c-level. Each angular increment is represented formally as a difference of \(2\arctan(t)\) terms. The implementation combines equal rational parameters and rational coefficients, but does not simplify general transcendental identities. Formal-key equality is therefore sound when keys agree and incomplete when keys differ.
+
+The flat-direction rewrite is justified by \(F_{ab}=F_{bc}=0\) on the simply connected chart: b-edges can be moved across a/c edges without changing the integrated translation, then telescoped. The non-flat a/c ordering is preserved. This is a chart-local rewrite, not a complete normal form for all path identities.
+
+## 3. Fixed finite endpoint map
+
+The declared domain is:
+- at most 64 controls;
+- each reduced rational half-angle parameter has numerator and denominator bit lengths at most 16;
+- every parameter satisfies \(|t|<1/100\);
+- twelve output scalars are rounded to signed fixed-point integers with scale \(S=2^{128}\).
+
+The arctangent is approximated by the fixed 12-term polynomial
+\[
+P_{12}(t)=\sum_{j=0}^{11}\frac{(-1)^j t^{2j+1}}{2j+1}.
+\]
+For \(|t|<1/100\), the alternating-series bound is
+\[
+|\arctan(t)-P_{12}(t)|
+\le\frac{|t|^{25}}{25}.
+\]
+For an exact scalar \(r+\sum_j c_j 2\arctan(t_j)\), the code uses the conservative error bound
+\[
+\varepsilon\le
+\sum_j |c_j|\frac{2|t_j|^{25}}{25}.
+\]
+With at most 64 edges and all \(|t_j|<10^{-2}\), even the crude bound \(|c_j|\le64\) gives
+\[
+\varepsilon<\frac{128}{25}10^{-50}
+<\frac{1}{2\cdot2^{128}}.
+\]
+Thus the assertion that the translation approximation error is below half a fixed-point output unit is valid throughout the declared domain. Nearest/ties-to-even rounding adds at most another half unit, so the stored translation integer differs from the exact real translation rounded at the same scale by at most one integer unit. The finite map itself is deterministic and is defined by the specified Taylor polynomial followed by the specified rounding.
+
+The orientation matrix and contact height are rational on the input domain and are rounded directly. The endpoint record contains 9 orientation integers, 2 translation integers and 1 height integer. Each is serialized as a signed 24-byte big-endian integer, so the canonical byte string is exactly \(12\times24=288\) bytes. The decoder's exact-length check and inverse signed-integer decoding are consistent with that layout.
+
+**Serialization caution:** the 288-byte format has no explicit magic value or version field. The fixed-point scale is present in the JSON-style canonical data but is not serialized into the 288-byte binary string. This is acceptable for the current fixed research format, but any future protocol must add version/domain separation before treating the bytes as a long-lived identifier or cryptographic input.
+
+## 4. Rational quaternion experiment and exact group composition
+
+For \((a,b,c)\in\mathbb Q^3\), with \(s=a^2+b^2+c^2\), the stereographic map
+\[
+q=\left(\frac{1-s}{1+s},
+\frac{2a}{1+s},\frac{2b}{1+s},\frac{2c}{1+s}\right)
+\]
+satisfies \(\|q\|^2=1\) exactly. Hamilton multiplication is associative, and for unit quaternions the conjugate \(q^*=(q_0,-q_1,-q_2,-q_3)\) is the inverse. With chronological word \((i_1,\ldots,i_L)\), the endpoint is
+\[
+q_{i_L}\cdots q_{i_1}.
+\]
+The implementation follows that order. Exact exhaustive enumeration and meet-in-the-middle are valid for the finite quaternion alphabet; the meet-in-the-middle split uses \(S=target\,P^{-1}\).
+
+The bounded generator-order routine returns an order only if an identity power is found within the supplied limit. A `None` result is not a proof of infinite order. The exact two-generator translation attack solves a 2×2 rational linear system (or its fixed-length count equation) and returns an equivalent word in the translation-only abelian model. It is a polynomial-time attack on that deliberately restricted model.
+
+## 5. Bounded reconstruction attacks
+
+The three-c-level reconstruction attack uses the gauge-reduced signature. Under its explicit restrictions \(a\in\{-t,0,t\}\), exactly three c-levels, a nonsingular 3×3 coefficient matrix, and a target produced by the declared finite map, it:
+1. recovers a unique final Euler state from the quantized orientation among the finite candidate coordinate values;
+2. subtracts the exact endpoint potential from the two quantized translation coordinates;
+3. inverts the rational matrix with rows \((\sin c_j)_j\), \((-\cos c_j)_j\), and \((1)_j\);
+4. recovers integer net a-angle counts using the fixed Taylor angle increment;
+5. propagates the two fixed-point rounding errors through the exact inverse and requires the count uncertainty to be below one quarter;
+6. uses a bounded state-aware DP to find a same-length word;
+7. recomputes the endpoint and checks exact finite-key equality.
+
+The count-error bound is the row sum of the absolute first two inverse-matrix coefficients divided by \(2S\) and by the positive Taylor step. The third equation (total a-change) is exact under the same finite Taylor convention. The algorithm's final bit-for-bit re-evaluation is the decisive correctness check.
+
+The generic state-aware DP merges only equal current Euler states and equal exact formal accumulated translations. This is a sound merge for future coordinate-edge costs in the implemented formal representation. It is not a complete semantic equality merge for arbitrary real arctangent expressions and can still grow exponentially; its state cap is a real failure boundary, not an extrapolation license.
+
+## 6. Audit findings and explicit NO-GO boundary
+
+| Item | Result |
+|---|---|
+| Rational half-angle trigonometry and exact \(SO(3)\) matrices | Verified |
+| Exact gauge-reduced path translation | Verified on the local chart |
+| Formal symbolic key | Sound syntax equality; incomplete real equality oracle |
+| 12-term Taylor remainder and 128-bit fixed-point error bound | Verified on declared bounded domain |
+| 288-byte signed-integer serialization | Verified; future protocol needs version/domain separation |
+| Rational stereographic unit quaternion and Hamilton product | Verified |
+| Chronological composition and meet-in-the-middle equation | Verified |
+| Three-c-level reconstruction | Correct under stated restrictions; exact finite endpoint is rechecked |
+| Generic state-aware DP | Sound restricted merge; incomplete semantic equivalence and potentially exponential |
+| Cryptographic one-wayness, collision resistance, pseudorandomness, post-quantum security | **Not established; NO-GO** |
+
+The bounded attack experiments are counterexamples to any broad claim that the present finite endpoint representation is already a secure one-way function. No security parameter, adversarial model, hardness reduction, side-channel analysis, or independent cryptographic review is supplied. The research code itself explicitly says it is not cryptographic code.
+
+## 7. Source and test mapping
+
+Frozen source files:
+- `src/sabnam/rolling_path_words.py`, blob `d93375c8d50f1d2023c9e83a0e94f219cdd2b0d7`;
+- `src/sabnam/rolling_path_reconstruction.py`, blob `e8680ec56cfd7fd96b0b0502c1f6f85b49cb6d49`;
+- `src/sabnam/rolling_path_attacks.py`, blob `9349bbd37b1c03f31ce16a2dd1c81e0869c6a7d1`;
+- `src/sabnam/crypto_research.py`, blob `201fec223c9a7c7cba64e8f4e28f0a8a0a8a0a8a`;
+- `src/sabnam/crypto_attacks.py`, blob `6dfd4b0eaf4f92c3cba2a1c0a4df2e3a2b4b9d1d`.
+
+The repository's tests inspect exact rational norms, orientation orthogonality/determinant, path ordering, finite serialization round trips, endpoint equivalence, bounded preimage recovery, DP census and state caps. They were inspected but not executed in this audit pass. The source SHA list is a provenance locator; verify it against the frozen tree before any later replacement.
+
+## 8. Scope
+
+These are finite symbolic and finite-bit experiments over a local point-contact chart. They do not cover positive-duration segment contact, hybrid mode switches, a global rolling connection, force-driven path generation, a physically coupled SU(2) state, or arbitrary real-valued controls. No cryptographic or post-quantum claim follows.
