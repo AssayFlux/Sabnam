@@ -5,7 +5,7 @@
 
 ## 1. Inventory and disposition
 
-The current theorem branch contains **82 active Markdown documents outside \`provenance/\`**. Of these:
+The current theorem branch contains **83 active Markdown documents outside provenance/**. Of these:
 - **79 pre-existing active documents** have been freshly rewritten for the theorem-branch research programme;
 - **3 new audit/control and research documents** were added;
 - **1 authorial dedication** was reviewed and intentionally retained unchanged.
@@ -17,7 +17,7 @@ The active inventory is grouped as follows:
 | Repository root | 9 | 8 rewritten; \`DEDICATION.md\` retained unchanged |
 | \`docs/\` | 5 | All rewritten or newly created |
 | \`paper/\` | 9 | All rewritten |
-| \`research/\` including \`research/theorem/\` | 57 | All rewritten |
+| research/ including research/theorem/ | 58 | All rewritten or newly created |
 | \`benchmarks/\` | 1 | Rewritten |
 | \`experiments/\` | 1 | Rewritten |
 | **Total** | **83** | **82 rewritten/created; 1 retained** |
