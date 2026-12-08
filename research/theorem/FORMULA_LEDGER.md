@@ -285,3 +285,11 @@ The 288-byte finite endpoint stores only the final (SO(3)) matrix and therefore 
 The support/no-slip derivation is now mapped to the active root implementation: `src/sabnam/geometry.py` blob `b5fd757827f494c521c1ce2e2d096a85363df6ae`, `src/sabnam/rolling.py` blob `9e40b11b9bf893c06634a98e5a24abbc1f21c2bc`; regression files `tests/test_oloid_geometry.py` blob `15e05b8e037023ae40353703364d4843204b72ee` and `tests/test_rolling_constraints.py` blob `85a10af6a3522969e06bb11fc8a7262093b8e975`.
 
 The implementation matches the derived support minima, contact minimizers, tie segment, segment no-slip compatibility, point no-slip velocity and spatial pose derivative. Frozen Alpha CI passed these tests, but the theorem branch has not been rerun and the tests do not prove global hybrid continuation.
+
+
+## 3.19 F5 adaptive integration and F7 complex-flow formula entries (2026-12-08)
+
+| ID | Source | Independent check | Status |
+|---|---|---|---|
+| ODE-004 | `src/sabnam/integration.py`, blob `ed8d9df87866ee83228fca4c123b388a66c17774`; `src/sabnam/compliant_contact.py`, blob `052e9939981aacf2f710886eef2529500c890fce`; tests `tests/test_integration.py`, blob `b1093f7d0f9ac6eded5880637cbbdde04408cd44` | Scalar-first quaternion ODE, unit-norm invariant, sign-invariant (SO(3)) error angle, RK4 weights, step-doubling divisor 15 and (h\propto error^{-1/5}) controller checked | **Formula-consistent**; projected internal quaternion stages need a full coupled-contact convergence proof/experiment |
+| ALG-004 | `src/sabnam/complex_flow.py`, blob `364f2a467b966505d5e159923a14cb4ca5163f66`; tests `tests/test_complex_flow.py`, blob `f57483b2b53f51b3e9b8ae297095070dd4ec1ac7` | (z(t)=z_0e^{i\omega t}), inverse, composition and norm preservation re-derived | **Verified standard reversible complex rotation; not a novel SABNAM result** |
