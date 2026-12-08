@@ -226,3 +226,4 @@ Thus the displayed reference translation vector is consistent. Using \(\arg(e_0)
 
 - Dirnböck, H. and Stachel, H. (1997). “The Development of the Oloid.” *Journal for Geometry and Graphics* 1(2), 105–118. [Publisher PDF](https://www.heldermann-verlag.de/jgg/jgg01_05/jgg0113.pdf).
 - Kuleshov, A. S., Hubbard, M., Peterson, D. L. and Gede, G. (2011). “Motion of the oloid on the horizontal plane.” *Russian Journal of Nonlinear Dynamics* 7(4), 825–835. DOI: [10.20537/nd1104006](https://doi.org/10.20537/nd1104006). [Full text](https://www.mathnet.ru/php/archive.phtml?jrnid=nd&option_lang=eng&paperid=294&wshow=paper).
+- Levi, M. (1993). “Geometric phases in the motion of rigid bodies.” *Archive for Rational Mechanics and Analysis* 122(3), 213–229. DOI: [10.1007/BF00380255](https://doi.org/10.1007/BF00380255).
