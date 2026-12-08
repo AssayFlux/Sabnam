@@ -34,8 +34,10 @@ The family index below is provisional. A family entry does not imply that every 
 | IMP-002 | Single frictionless normal-impact restitution energy loss | Standard impact mechanics | Restricted to one normal contact and Newton restitution |
 | ALG-001–003 | Pauli algebra, SU(2) exponential and conjugation inverse | Standard mathematics | Convention/code correspondence |
 | TOP-001–002 | Contact-axis degree/winding | Standard topology under hypotheses | Sampling certificate for an underlying continuous path; broader hybrid path family |
+| LIFT-001 | Unique continuous SU(2) lift of an SO(3) path after fixing initial lift | Standard covering-space path lifting | General path-ordered numerical lift not implemented |
+| LIFT-002 | Unrestricted fixed-plane contact-pose manifold is SO(3)×R² with fundamental group Z₂ | Standard topology | Does not classify the constrained no-slip hybrid path space |
 | SEG-001–012 | Tie-orbit parameterization, flow, period, spinor lift and translation holonomy | Model-specific derivations / standard holonomy | Complete occurrence mapping, code correspondence and remaining spinor/connection conventions |
-| HOM-001–005 | Quaternion contraction, transversality, translation continuity, endpoint correction and restricted homotopy | Restricted theorem construction | Independent line-by-line re-proof |
+| HOM-001–005 | Quaternion contraction, transversality, translation continuity, endpoint correction and restricted pairwise homotopy | Internally re-derived restricted theorem | External specialist review and global constrained path-space classification |
 | CRY-001–002 | Finite endpoint encoding and bounded attack experiments | Algorithmic/computational evidence | Corrected serialization reruns; cryptographic NO-GO retained |
 
 ## 3. Current occurrence-level records
@@ -393,3 +395,13 @@ The full derivation and scope boundaries are recorded in
 - **CONN-004:** the set of connections on a fixed principal \(SU(2)\) bundle is affine over \(\Omega^1(Q;\operatorname{ad}P)\). For positive-dimensional \(Q\), nonzero adjoint-valued one-forms exist locally with compact support, so geometry/contact constraints alone cannot select a unique internal connection. The F9 translational rolling connection and F7 orientation lift are different objects.
 
 These are standard mathematical results/limitations applied to the declared model, not a new physical internal coupling.
+
+
+### A.5 LIFT-001 and LIFT-002 — spinor path lifting and unrestricted contact-pose topology
+
+The proofs and scope boundary are recorded in
+\`SPINOR_PATH_LIFT_AND_CONTACT_POSE_TOPOLOGY_AUDIT_2026-12-08.md\`.
+
+- LIFT-001 is the standard path-lifting theorem for the double cover \(SU(2)\to SO(3)\). A continuous pose orientation path has a unique continuous lift once its initial lift is fixed; a continuous point/segment switch does not create a sign reset.
+- LIFT-002 follows from \(\mathcal C_n\cong SO(3)\times\mathbb R^2\), hence \(\pi_1(\mathcal C_n)\cong\mathbb Z_2\). The endpoint spinor sheet distinguishes the two unrestricted continuous path-homotopy classes.
+- Neither result classifies the finer no-slip constrained hybrid path space. The current H1 proof is only the specified winding-1/winding-3 pairwise theorem; the global constrained classification remains open.

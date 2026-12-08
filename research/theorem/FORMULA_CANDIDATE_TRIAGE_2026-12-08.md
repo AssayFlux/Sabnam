@@ -80,3 +80,12 @@ Two independent syntax passes were added to CI:
 - Delimited Markdown math pass: 275 Markdown path occurrences, 151 distinct Markdown blobs, 5,348 `\(...\)` / `\[...\]` / math-environment spans, 1,540 exact whitespace-normalized expression fingerprints, zero unclosed display delimiters and zero control characters inside extracted spans (run `48039940647`).
 
 The Markdown pass finds delimited math in 67 distinct blobs; 3,663 spans contain a relation/operator token, but this is still a heuristic rather than a formula count. The AST pass includes ordinary program arithmetic and visualization code. Neither pass performs semantic equivalence, hypothesis reconciliation, proof checking or source-to-test mapping. Their counts overlap with the line-level census and must not be summed.
+
+
+## 11. Spinor path-lift and contact-pose topology disposition
+
+The frozen spinor audits contribute two standard topological records:
+- **LIFT-001:** unique continuous lift of a continuous \(SO(3)\) path to \(SU(2)\) after fixing the initial lift; a continuous contact-mode switch creates no independent lift reset;
+- **LIFT-002:** unrestricted fixed-plane contact-pose manifold \(\mathcal C_n\cong SO(3)\times\mathbb R^2\), hence \(\pi_1(\mathcal C_n)\cong\mathbb Z_2\).
+
+These results do not classify the constrained no-slip hybrid path space. The current H1 theorem proves only the designated winding-1/winding-3 pairwise homotopy. Historical wording suggesting a complete global \(\mathbb Z_2\) classification is explicitly superseded by the active proof audit.

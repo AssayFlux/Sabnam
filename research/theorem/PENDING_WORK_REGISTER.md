@@ -296,3 +296,8 @@ The independent proofs and limitations are in `INTERNAL_CONNECTION_AND_CONTACT_P
 ## Markdown mathematical-expression extraction — 2026-12-08
 
 The new CI parser `scripts/markdown_math_census.py` processed all 275 frozen Markdown path occurrences (151 distinct Markdown blobs) and emitted 5,348 delimited math spans / 1,540 exact whitespace-normalized fingerprints. It reported zero unclosed display delimiters and zero control characters inside extracted math spans. The heuristic relation/operator subset contains 3,663 spans / 1,213 exact fingerprints. These are not formula counts; un-delimited mathematical prose and semantic equivalence remain open.
+
+
+## LIFT-001 / LIFT-002 source-formula reconciliation — 2026-12-08
+
+The continuous SU(2) path-lifting theorem and the unrestricted fixed-plane contact-pose topology are now recorded as standard results. \(\mathcal C_n\cong SO(3)\times\mathbb R^2\) gives \(\pi_1(\mathcal C_n)=\mathbb Z_2\), but this is not a classification of the no-slip constrained hybrid path space. The old frozen wording that the full constrained class is exactly \(\mathbb Z_2\) is superseded; only the specified winding-1/winding-3 pairwise homotopy is proved in the active theorem branch.
