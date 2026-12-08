@@ -31,29 +31,35 @@ OPEN_RE = re.compile(
 )
 INLINE_PAREN_RE = re.compile(r"(?<!\\)\\\((.+?)(?<!\\)\\\)")
 INLINE_DOLLAR_RE = re.compile(r"(?<!\\)(?<!\$)\$(?!\$)(.+?)(?<!\\)\$(?!\$)")
-HEADING_RE = re.compile(r"^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$")
+HEADING_RE = re.compile(r"^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$")
 FENCE_RE = re.compile(r"^\s*(\x60{3,}|~{3,})")
 
 FAMILY_RULES = [
-    ("CONN-004", re.compile(r"connection underdetermination|internal.{0,24}connection|gauge connection", re.I)),
-    ("CONTACT-001", re.compile(r"distributed contact traction|maximum.dissipation|contact power|coulomb.{0,24}traction", re.I)),
-    ("IMP-002", re.compile(r"single.contact impact|single.{0,20}normal impact|impact energy identity", re.I)),
-    ("FLOW-001", re.compile(r"complex.plane|complex flow|constant.angular.velocity", re.I)),
-    ("F12", re.compile(r"finite endpoint|endpoint encoding|cryptograph|security|attack|hard problem|gauge reduction", re.I)),
+    ("CONN-004", re.compile(r"connection underdetermination|internal.{0,24}connection|gauge connection|covariance requirement for any future coupling", re.I)),
+    ("CONN-005", re.compile(r"conditional connection model|prescribed.path transport|continuous dependence on the generator|global existence and uniqueness theorem", re.I)),
+    ("CONN-006", re.compile(r"curvature and holonomy|small.loop holonomy|explicit mathematical example", re.I)),
+    ("CONTACT-001", re.compile(r"distributed contact traction|maximum.dissipation|contact power|non.positive frictional power|coulomb.{0,24}traction", re.I)),
+    ("IMP-002", re.compile(r"single.contact impact|single.{0,20}normal impact|impact energy identity|single.contact restitution", re.I)),
+    ("FLOW-001", re.compile(r"complex.plane|complex flow|constant.angular.velocity|baseline example.{0,30}complex rotation", re.I)),
+    ("LIFT-001", re.compile(r"path.lifting|continuous.{0,20}su\(2\).{0,20}lift|spinor path|closed orientation path|lift and internal transport", re.I)),
+    ("LIFT-002", re.compile(r"contact.pose manifold|fundamental group|unrestricted contact.pose", re.I)),
+    ("ALG-005", re.compile(r"endpoint.factorization|endpoint.only|conjugation transport", re.I)),
+    ("INV-002", re.compile(r"general co.moving nonlinear term|co.moving derivative", re.I)),
+    ("INV-001", re.compile(r"invariant audit|unitary conjugation|standard invariants|preserved standard structure", re.I)),
+    ("F12", re.compile(r"finite endpoint|endpoint encoding|cryptograph|security|attack|hard problem|gauge reduction|finite chart coordinates|linear leakage|algorithmic upper bound", re.I)),
     ("F11", re.compile(r"homotopy|path space|path.class|classification", re.I)),
-    ("F10", re.compile(r"segment orbit|elliptic|first integral|one.cycle translation|segment.contact twist|translation holonomy", re.I)),
-    ("F8", re.compile(r"winding|contact.axis|turning density|zero turning", re.I)),
-    ("F9", re.compile(r"rolling connection|curvature|gauge potential|point.contact connection|rectangle holonomy", re.I)),
-    ("F7", re.compile(r"su\(2\)|pauli|spinor|internal matrix|matrix transport|complex.valued state", re.I)),
+    ("F10", re.compile(r"segment orbit|elliptic|first integral|one.cycle translation|segment.contact twist|translation holonomy|exact orbit period|radius scaling", re.I)),
+    ("F8", re.compile(r"winding|contact.axis|turning density|zero turning|published ground.plane contact trajectory|one.parameter contact benchmark", re.I)),
+    ("F9", re.compile(r"rolling connection|curvature|gauge potential|point.contact connection|rectangle holonomy|point.contact chart", re.I)),
+    ("F7", re.compile(r"su\(2\)|pauli|spinor|internal matrix|matrix transport|complex.valued state|internal algebra|matrix representation|baseline evolution equation|co.moving internal state|spatial rotation action|closed.form transport", re.I)),
     ("F6", re.compile(r"impact|restitution|delassus|complementarity|impulse", re.I)),
-    ("F5", re.compile(r"compliant|regularized contact|dissipation|gr[oö]nwall|well.posedness", re.I)),
-    ("F4", re.compile(r"lagrangian|inertia|reaction|normal load|speed interval|coulomb friction|kinetic energy", re.I)),
-    ("F3", re.compile(r"switch|junction|grazing|transversal", re.I)),
-    ("F2", re.compile(r"kinematic|no.slip|pose derivative|spatial twist|frame covariance", re.I)),
-    ("F1", re.compile(r"support|exposed face|contact.face|tie segment|oloid geometry", re.I)),
-    ("F0", re.compile(r"convention|frame|quaternion|se\(3\)|spatial pose", re.I)),
+    ("F5", re.compile(r"compliant|regularized contact|dissipation|gr[oö]nwall|well.posedness|constitutive law|ballistic free fall", re.I)),
+    ("F4", re.compile(r"lagrangian|inertia|reaction|normal load|speed interval|coulomb friction|kinetic energy|newton.euler|mechanics baseline|reduced one.coordinate mechanics|homogeneous solid|signed two.contact endpoint continuation|contact forces as an external wrench", re.I)),
+    ("F3", re.compile(r"switch|junction|grazing|transversal|hybrid path|transition semantics|hybrid solution concept", re.I)),
+    ("F2", re.compile(r"kinematic|no.slip|pose derivative|spatial twist|frame covariance|contact.reduced twist|pose evolution|rolling constraint boundary|exact no.slip compatibility", re.I)),
+    ("F1", re.compile(r"support|exposed face|contact.face|tie segment|oloid geometry|reference body|unit oloid|support geometry|unilateral plane contact|geometry and contact state", re.I)),
+    ("F0", re.compile(r"convention|frame|quaternion|se\(3\)|spatial pose|state space|mathematical assumptions|modelling assumptions|modeling assumptions", re.I)),
 ]
-
 
 def _mask_inline_code(line: str) -> str:
     return re.sub(r"(\x60+).*?\1", lambda m: " " * len(m.group(0)), line)
@@ -89,6 +95,7 @@ def extract_markdown_math(
     occurrences: list[dict[str, Any]] = []
     anomalies: list[dict[str, Any]] = []
     heading = ""
+    heading_stack: list[str] = []
     fence_char: str | None = None
     fence_size = 0
     state: dict[str, Any] | None = None
@@ -133,7 +140,10 @@ def extract_markdown_math(
 
         heading_match = HEADING_RE.match(original)
         if heading_match:
-            heading = heading_match.group(1)
+            level = len(heading_match.group(1))
+            heading_stack = heading_stack[: level - 1]
+            heading_stack.append(heading_match.group(2))
+            heading = " > ".join(heading_stack)
 
         line = _mask_inline_code(original)
         if state is not None:

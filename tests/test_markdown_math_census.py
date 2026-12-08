@@ -94,3 +94,18 @@ def test_family_router_distinguishes_internal_su2_and_pose_conventions():
     assert route_family_hints(
         "research/frames.md", "SE(3) frames and spatial twist", "T(t)"
     ).split(";") == ["F2", "F0"]
+
+
+def test_markdown_census_tracks_parent_headings_for_family_routing():
+    source = r"""# Step 3
+## Internal algebra
+### Derivation
+\[
+\dot X=[\Omega,X]
+\]
+"""
+    rows, anomalies = _extract(source)
+    assert len(rows) == 1
+    assert rows[0]["heading_context"] == "Step 3 > Internal algebra > Derivation"
+    assert rows[0]["family_hints"] == "F7"
+    assert not anomalies
