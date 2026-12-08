@@ -4,7 +4,7 @@
 **Audit date:** 2026-12-08  
 **Source snapshot:** Cryptographic Capabilities v0.1.1, commit 482483f56dfe1ac756e8b1e6987c8b63e32e7830  
 **Scope:** support tie geometry, segment vector field, scalar first integral, normalized period, horizontal-lift angular rate, and one positive-lobe translation integral  
-**Status:** exact identities re-derived for the stated ideal kinematic model; complete four-lobe translation assembly and global hybrid classification remain open
+**Status:** exact identities re-derived for the stated ideal kinematic model, including four-lobe translation assembly; explicit source/code boundary mapped; global hybrid classification and a code-level pathwise spinor lift remain open
 
 ## 1. Conventions and scope
 
@@ -359,3 +359,19 @@ and hence
 \]
 
 This closes the exact four-lobe phase assembly for the stated unit-radius prescribed-control segment orbit. Radius scaling, reversal and repetition remain as stated in the archived translation audit; the displacement is part of the full \(SE(3)\) endpoint, not an independent extra invariant. This does not prove the global hybrid path classification.
+
+
+## 11. Active implementation correspondence and non-implementation boundary
+
+The exact segment-stratum derivation is an analytical reduction; it must not be confused with an implemented segment-orbit integrator.
+
+| Mathematical object | Active implementation correspondence | Boundary |
+|---|---|---|
+| Support minima and point/segment exposed-face classification | src/sabnam/geometry.py, lines 82–140; src/sabnam/rolling.py, lines 44–69 | Evaluates the instantaneous support face; does not integrate the tie-orbit ODE |
+| Instantaneous segment no-slip compatibility | src/sabnam/rolling.py, lines 71–94; src/sabnam/geometry.py, lines 154–205 | Accepts a supplied angular velocity; it is not a force law or orbit solver |
+| Contact-axis sample degree | src/sabnam/rolling.py, lines 165–214 | Polygonal degree; continuous-path equality is conditional on a separately justified bound |
+| SU(2) rotation-vector increment and chronological product | src/sabnam/transport.py, lines 13–52 | Generic algebra helper; no continuous segment trajectory is wired into it |
+| Segment tie-orbit vector field, normalized period and full-cycle translation | This document, §§2–6 and 10 | Analytically derived; no matching production integrator or end-to-end numerical regression currently exists |
+| One-cycle SU(2) lift -I | Standard spherical holonomy argument in §7 | Analytic lift under the stated horizontal-lift convention; not encoded in the finite endpoint and not accumulated by active rolling code |
+
+The spatial convention is Rdot = hat(omega_s) R, with omega_s = kappa r R d and q = R^T n. The generic transport helper uses U(r) = exp(-i r·sigma/2) and left chronological composition U_new U_old. These conventions are mathematically compatible as a chosen double-cover representation only after fixing the Pauli-to-angular-velocity sign convention; the repository has not yet added a test that feeds an integrated rolling angular-velocity path into this SU(2) helper and compares the induced SO(3) action. Therefore this mapping is documentary and exposes the remaining integration proof/test rather than claiming that it is closed.
