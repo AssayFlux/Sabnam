@@ -20,12 +20,12 @@
 | Priority | Workstream | Remaining work | Exit condition |
 |---|---|---|---|
 | D0 | Documentation | Freshly rewrite and reconcile active Markdown documentation outside provenance | **Complete for the 88 active Markdown files**; one authorial dedication intentionally retained unchanged (see documentation rebuild register) |
-| A0 | Source audit | Extract all mathematical claims/formulas from 135 Alpha, 127 math-publication and 240 crypto-publication files | Complete path/line/blob-level occurrence inventory |
+| A0 | Source audit | Frozen-source inventory now records 500 non-GIF path occurrences across the three exact commits and 256 distinct text blobs in `FROZEN_SOURCE_BLOB_INVENTORY_2026-12-08.csv`; formula-line extraction and semantic deduplication are still underway | Complete formula/claim occurrence inventory with exact source branch, path, line range, blob SHA, expression and convention mapping |
 | F0 | Conventions | Core frame/twist/quaternion/Pauli/SU(2) modules have been reconciled; scan remaining docs, examples, benchmarks, tests, metadata and call sites | Complete occurrence-level convention matrix, all exceptions and noncommuting composition checks |
 | F1 | Geometry | Core support minima, point/segment exposed-face classification, tie-segment length and instantaneous no-slip compatibility are re-derived; scan remaining geometry occurrences and quantify tolerance behavior | Complete source/line/blob inventory, degenerate and boundary cases, and numerical tolerance error analysis |
 | F2 | Kinematics | Pose derivative, point/segment no-slip, affine interpolation and rigid-world-frame covariance re-derived | Add direct property-based covariance tests and complete code/call-site mapping |
 | F3 | Switching | First-order C1 point/segment obstruction and second-order local grazing freedom re-derived | Global continuation conditions, multi-switch paths and path-space topology remain open |
-| F4 | Mechanics | Thin-lamina and homogeneous-solid inertia, mass normalization, reduced-inertia derivatives and potential checked; analytical reaction kinematics, virtual-power compatibility, force-split family and convex minimax interval are derived; floating-point solver and full-domain tests remain | Validate reaction compatibility and minimax solver over the full parameter domain, quantify endpoint conditioning, and distinguish theoretical Coulomb demand from specimen measurements |
+| F4 | Mechanics | Thin-lamina and homogeneous-solid inertia, mass normalization, reduced-inertia derivatives and potential checked; analytical reaction kinematics, virtual-power compatibility, force-split family and convex minimax interval derived; a new 42-state grid checks reaction force/moment closure for both mass models and passed CI on Python 3.10–3.13 | Quantify endpoint conditioning and minimax floating-point error; independently verify every reaction branch and distinguish theoretical Coulomb demand from specimen measurements |
 | F5 | Compliant ODE | Continuous force law, dissipation identity, local Lipschitz argument and Grönwall global-existence proof checked against source | Independent solver/property-based tests and adversarial numerical checks; theorem remains only for stated finite-site regularization |
 | F6 | Impact | Contact Jacobian, Delassus matrix, Newton restitution LCP, exact active-set support argument and energy identity re-derived | Floating-point pivot/tolerance conditioning and independent randomized/adversarial oracle tests |
 | F7 | Algebra | Pauli basis/product, SU(2) exponential, conjugation inverse and chronological product re-derived; theorem-branch tests now exercise noncommuting chronological composition and the 2π/4π central sign | Exhaustive source/call-site mapping and coupling of a pathwise lift to the rolling trajectory remain open |
@@ -121,7 +121,7 @@ The earlier pass-1 note that the four-lobe translation remained conditional is h
 - Repository-wide formula occurrence census and exact path/line/blob mapping across all 256 distinct text-eligible source blobs.
 - The 168-byte quaternion defect has been retired from the active theorem-branch endpoint; the 288-byte rational SO(3) matrix form is active. Add explicit schema version/domain separation and complete serialization fuzz/boundary tests.
 - The theorem-branch test suite and worked examples passed on Python 3.10–3.13 at commit `6e90e4fa64467121234bbe8e67b1ba1e3b459f3d`; the new F7 noncommuting/central-sign regression tests are awaiting their own CI result.
-- Validate the F4 reaction implementation over the full parameter domain, quantify endpoint conditioning and separate theoretical friction demand from measured specimen friction.
+- Quantify F4 endpoint conditioning and minimax floating-point error; the new reduced-domain force/moment closure grid passed CI on all four supported Python versions, but is not an endpoint-uniform proof.
 - Stress-test F6 floating-point active-set conditioning against an independent randomized/adversarial oracle.
 - Close the F8 continuous-path sampling certificate, F10 spinor/holonomy convention mapping, F11 tie-stopping regularity review, F4 full-domain numerical solver validation, F6 adversarial conditioning validation, and remaining frame/call-site/edge-case obligations.
 
@@ -171,5 +171,16 @@ for (2\pi) and (4\pi) rotation-vector lifts. This closes the previously
 listed F7 implementation-order test gap, but does not couple a pathwise SU(2)
 lift to the rolling mechanics or close the repository-wide formula census.
 The new test commit is `2f1e7319ede58d290e26d61bcf877ea22e285b04`;
-its GitHub Actions run is `48025647091` and was in progress at the time of
-this register update.
+GitHub Actions run `48025647091` passed on Python 3.10–3.13. The F4 reaction
+closure grid is in commit `a8e046d2320e5d728eb02b06e9492e965d8f3213`;
+GitHub Actions run `48026123987` passed on all four versions.
+
+
+## Frozen source inventory — 2026-12-08
+
+`FROZEN_SOURCE_BLOB_INVENTORY_2026-12-08.csv` records 500 non-GIF source
+path occurrences across the three frozen commits and 256 distinct text blobs.
+The inventory preserves branch, commit, path, blob SHA, extension and size.
+This is the exact source-coverage index; it is not yet the formula-line
+occurrence census. The latter must add line ranges, expressions, notation and
+model/convention distinctions before A0 can close.
