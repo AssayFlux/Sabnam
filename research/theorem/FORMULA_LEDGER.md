@@ -273,3 +273,8 @@ In the frozen Alpha-root source `src/sabnam/rolling_path_words.py`, blob `2b8899
 ## 3.17 Frozen-branch regression evidence (2026-12-08)
 
 See [FROZEN_BRANCH_CI_EVIDENCE_2026-12-08.md](FROZEN_BRANCH_CI_EVIDENCE_2026-12-08.md). Existing Actions runs passed tests and worked examples on Python 3.10–3.13 for the exact frozen Alpha, Math Foundation and Cryptographic-Capabilities commits. Additional benchmark/endpoint experiments ran only on Python 3.12. These are historical source-branch runs; the theorem branch has not been tested as a complete suite. The Alpha CI success did not detect the factor-of-two quaternion orientation error because its test checked only unit norm.
+
+
+### CRY-005 — no pathwise spinor lift in finite endpoint schemas
+
+The 288-byte finite endpoint stores only the final (SO(3)) matrix and therefore cannot distinguish the two (SU(2)) lifts (U) and (-U). The Alpha 168-byte quaternion is not a valid Euler rotation (CRY-004) and is constructed from the final Euler state rather than by pathwise multiplication of lifted increments. The independent rational-quaternion word experiment is not coupled to the rolling endpoint. **Status: no verified pathwise SU(2) lift or central-sign observable is implemented by either finite endpoint schema.**

@@ -132,3 +132,8 @@ The Alpha-root 168-byte endpoint's quaternion is a unit quaternion but represent
 ## Historical CI evidence update
 
 The exact frozen commits have successful GitHub Actions runs: Alpha `26d10410c1a5a51f8ca1a58b8d2a1ba42921ed1f` (run `47795706013`), Math Foundation `f723ed17b3bcf7cd723f46123cf642fbcc4b31e7` (run `47653133962`), and Cryptographic Capabilities `482483f56dfe1ac756e8b1e6987c8b63e32e7830` (run `47812388073`). Tests and worked examples passed on Python 3.10–3.13. Extra benchmarks and endpoint experiments ran only on Python 3.12. The Alpha tests did not detect the quaternion factor-of-two defect. The theorem branch still needs its own full regression run after the source/schema decision.
+
+
+## F12 spinor-lift limitation
+
+Neither endpoint schema encodes a pathwise (SU(2)) lift: the corrected 288-byte endpoint stores only (SO(3)), while the Alpha quaternion is a factor-of-two-invalid final-Euler representation. The separate rational-quaternion word experiment is not coupled to rolling mechanics. Any future spinor-parity claim requires a continuous lift accumulated along the path and a regression that distinguishes (U) from (-U).
