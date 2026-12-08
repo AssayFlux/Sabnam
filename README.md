@@ -405,3 +405,14 @@ The current development branch includes the shared proof/claim register, cryptog
 ## Branch and rights policy
 
 The intended maintained branches are `Alpha` for development and `Publication/Mathmatics-Foundation/v0.1.0` for the publication snapshot. The temporary `Publication/Mathmatics-Foundation/v0.1.1` branch is being retired after its substantive manuscript and metadata changes have been recovered. Copyright © 2026 Md Safarujjaman. All rights reserved. See `LICENSE` and `RIGHTS_AND_REUSE.md`.
+
+---
+
+## Theorem research branch
+
+The dedicated theorem-development programme is maintained on `Publication/Theorem/v0.1.2`. Its research objective is to investigate a rigorous global classification of admissible hybrid no-slip contact paths, including point/segment contact strata and transition regularity. No new theorem or novelty claim is presumed.
+
+- Research plan: [THEOREM_RESEARCH_PLAN.md](THEOREM_RESEARCH_PLAN.md)
+- Source snapshots and commit provenance: [BRANCH_PROVENANCE.md](BRANCH_PROVENANCE.md)
+
+This branch is isolated from the existing Alpha and publication branches. Its work is not merged automatically; no pull request is part of this workflow.

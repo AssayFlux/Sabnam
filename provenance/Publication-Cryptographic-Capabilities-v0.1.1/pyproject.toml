@@ -1,0 +1,86 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sabnam"
+version = "0.1.0"
+description = "Mathematical and computational research software for oloid geometry, rigid-body contact mechanics, SU(2) transport, and exploratory mechanics-derived path research."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "LicenseRef-All-Rights-Reserved"
+license-files = ["LICENSE", "RIGHTS_AND_REUSE.md"]
+authors = [{ name = "Md Safarujjaman" }]
+keywords = [
+  "oloid",
+  "convex geometry",
+  "support functions",
+  "rigid-body kinematics",
+  "contact mechanics",
+  "Lagrangian mechanics",
+  "Newton-Euler mechanics",
+  "compliant contact",
+  "impact complementarity",
+  "complex matrices",
+  "Pauli matrices",
+  "SU(2)",
+  "SO(3)",
+  "numerical methods",
+  "reproducible research",
+]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: Other/Proprietary License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Scientific/Engineering :: Physics",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "build>=1.2", "twine>=5"]
+
+[project.urls]
+Homepage = "https://github.com/AssayFlux/Sabnam"
+Repository = "https://github.com/AssayFlux/Sabnam"
+Documentation = "https://github.com/AssayFlux/Sabnam/tree/Publication/Cryptographic-Capabilities/v0.1.1"
+Changelog = "https://github.com/AssayFlux/Sabnam/blob/Publication/Cryptographic-Capabilities/v0.1.1/CHANGELOG.md"
+Issues = "https://github.com/AssayFlux/Sabnam/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sabnam"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/**",
+  "tests/**",
+  "examples/**",
+  "benchmarks/**",
+  "scripts/**",
+  "research/**",
+  "docs/**",
+  "paper/**",
+  "README.md",
+  "CHANGELOG.md",
+  "LICENSE",
+  "RIGHTS_AND_REUSE.md",
+  "DEDICATION.md",
+  "CITATION.cff",
+  ".zenodo.json",
+]
+exclude = [
+  "Assets/Sabnam.gif",
+  "experiments/**",
+  "**/__pycache__/**",
+  "**/*.pyc",
+]

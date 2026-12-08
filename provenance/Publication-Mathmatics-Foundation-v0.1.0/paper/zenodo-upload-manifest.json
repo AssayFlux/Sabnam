@@ -1,0 +1,49 @@
+{
+  "version": "0.1.0",
+  "frozen_tag": "v0.1.0",
+  "frozen_commit": "f734591ff0de3c76d14bc4722942fd8c4d241d22",
+  "remediation_branch": "Publication/Mathmatics-Foundation/v0.1.0",
+  "status": "v0.1.0_consolidated_publication_snapshot",
+  "software_metadata": ".zenodo.json",
+  "paper_metadata": "paper/zenodo-paper-metadata.json",
+  "manuscript_markdown": "paper/SABNAM_Vancouver_Manuscript.md",
+  "expected_paper_files": [
+    "SABNAM_Vancouver_Manuscript.pdf",
+    "SABNAM_Vancouver_Manuscript.docx",
+    "SABNAM_Vancouver_Manuscript.md",
+    "Vancouver_References.txt",
+    "references.bib"
+  ],
+  "binary_status": {
+    "pdf": "not present; generate and visually inspect before deposit",
+    "docx": "not present; generate before deposit"
+  },
+  "source_archive": "Generate only from the exact final release tag after exact-head CI; do not use a moving branch archive.",
+  "rights": "SABNAM — All Rights Reserved",
+  "access_right": "open",
+  "doi": "Minted by Zenodo after deposit; do not prepopulate.",
+  "author": "Md Safarujjaman",
+  "orcid": "0009-0003-0132-332X",
+  "checks": [
+    "exact-head CI for final candidate SHA",
+    "build sdist and wheel",
+    "twine check",
+    "run configured examples",
+    "run benchmark campaign",
+    "semantic Vancouver citation mapping audit",
+    "manual primary-source and DOI verification",
+    "generate PDF and DOCX from canonical manuscript",
+    "inspect every PDF page",
+    "generate SHA-256 checksums",
+    "verify Zenodo custom rights preview",
+    "confirm archive and manuscript refer to same exact release"
+  ],
+  "candidate_branch": "Publication/Mathmatics-Foundation/v0.1.0",
+  "frozen_baseline": {
+    "tag": "v0.1.0",
+    "commit": "f734591ff0de3c76d14bc4722942fd8c4d241d22"
+  },
+  "exact_head_commit": "5486e995865a86fce71e13e81f2b7803ec0a4247",
+  "exact_head_ci_run": "47629430706",
+  "release_tag_created": false
+}

@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "Cite the archived version-specific Zenodo record for the exact release you used (DOI: 10.5281/zenodo.24889743)."
+title: "SABNAM: Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics"
+type: software
+authors:
+  - family-names: Safarujjaman
+    given-names: Md
+    orcid: "https://orcid.org/0009-0003-0132-332X"
+version: 0.1.0
+doi: "10.5281/zenodo.24889743"
+date-released: "2026-12-06"
+abstract: >-
+  SABNAM is a mathematical and computational research-software framework for
+  a declared oloid convex-hull geometry, support functions and exposed-face
+  classification, SE(3) point/segment no-slip kinematics, distinct reduced
+  mass models, supplied-wrench Newton-Euler evaluation, a finite-site
+  regularized compliant-contact ODE, finite-contact frictionless impact
+  complementarity, Pauli-basis complex matrices, standard SU(2)/SO(3)
+  transport, and restricted contact-axis winding diagnostics. The release
+  includes model-scoped proofs, source code, tests, worked examples,
+  numerical evidence, figures, a Vancouver-style research manuscript and
+  reproducibility records. Physical-object testing and experimental
+  validation are explicitly outside the declared scope. No generally novel
+  theorem, general rigid Coulomb hybrid solver, cryptographic primitive,
+  hardness proof, or post-quantum security result is claimed.
+keywords:
+  - oloid
+  - convex geometry
+  - support function
+  - rigid-body kinematics
+  - contact mechanics
+  - Lagrangian mechanics
+  - SU(2)
+  - Pauli matrices
+  - numerical reproducibility
+  - research software
+license: "LicenseRef-All-Rights-Reserved"
+repository-code: "https://github.com/AssayFlux/Sabnam"

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="310" viewBox="0 0 700 310" role="img" aria-labelledby="title desc">
+<title id="title">Point and segment support-face modes</title><desc id="desc">SABNAM research schematic; not physical measurement data.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#202020} .dash{stroke:#777;stroke-width:1.5;stroke-dasharray:6 5;fill:none} .accent{stroke:#245a86;stroke-width:3;fill:none} .point{fill:#202020}</style>
+<text x="30" y="35" font-size="21" font-weight="bold">Exposed support-face modes</text>
+<text x="155" y="75" font-size="16" text-anchor="middle">Point face</text>
+<circle cx="155" cy="160" r="58" class="dash"/><circle cx="155" cy="160" r="5" class="point"/>
+<path d="M155 88 L155 135" class="accent"/><path d="M148 125 L155 137 L162 125" class="accent"/>
+<text x="155" y="245" font-size="13" text-anchor="middle">strict support minimum</text>
+<text x="470" y="75" font-size="16" text-anchor="middle">Segment face</text>
+<circle cx="405" cy="160" r="58" class="dash"/><circle cx="535" cy="160" r="58" class="dash"/>
+<path d="M405 160 L535 160" class="accent"/>
+<circle cx="405" cy="160" r="5" class="point"/><circle cx="535" cy="160" r="5" class="point"/>
+<path d="M470 88 L470 135" class="accent"/><path d="M463 125 L470 137 L477 125" class="accent"/>
+<text x="470" y="245" font-size="13" text-anchor="middle">tie of the two circle minima</text>
+<text x="30" y="285" font-size="12">Schematic only: exact support values and minimizers are defined analytically in the manuscript.</text>
+</svg>
