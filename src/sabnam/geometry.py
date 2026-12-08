@@ -82,22 +82,28 @@ def _circle_minimum(q: Vec3, which: int, tol: float) -> CircleMinimum:
 def oloid_support_minimum(direction_body: Iterable[float], *, tol: float = 1e-12) -> OloidSupport:
     """Return min(q dot b) over B and its finite generator minimizers.
 
-    If a projected direction vanishes, the corresponding whole circle
-    minimizes; this degeneracy is explicitly reported.
+    ``tol`` is relative to ``||q||`` so positive rescaling of the direction
+    preserves the exposed face. If a projected direction vanishes relative
+    to that scale, the corresponding whole circle minimizes; this degeneracy
+    is explicitly reported.
     """
     q = _v3(direction_body)
     if not isfinite(tol) or tol <= 0:
         raise ValueError("tol must be finite and positive")
-    c1, c2 = _circle_minimum(q, 1, tol), _circle_minimum(q, 2, tol)
+    # Support values and projected radii are homogeneous of degree one in q.
+    # Treat tol as a relative directional tolerance so rescaling q cannot
+    # change which circle or generator is exposed.
+    support_tol = tol * hypot(*q)
+    c1, c2 = _circle_minimum(q, 1, support_tol), _circle_minimum(q, 2, support_tol)
     minimum = min(c1.value, c2.value)
     active, points, degenerate = [], [], False
-    if abs(c1.value-minimum) <= tol:
+    if abs(c1.value-minimum) <= support_tol:
         active.append(1)
         if c1.whole_circle:
             degenerate = True
         elif c1.point is not None:
             points.append(c1.point)
-    if abs(c2.value-minimum) <= tol:
+    if abs(c2.value-minimum) <= support_tol:
         active.append(2)
         if c2.whole_circle:
             degenerate = True

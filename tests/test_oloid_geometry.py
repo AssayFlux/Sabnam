@@ -102,3 +102,26 @@ def test_published_ground_contact_curves_match_their_analytic_relations():
                         center.point_b[1]-center.point_a[1])
         assert observed_delta == pytest.approx(expected_delta,rel=2e-12,abs=2e-12)
         assert center.separation == pytest.approx(math.sqrt(3)*radius,rel=2e-12)
+
+
+@pytest.mark.parametrize("scale", [1e-15, 1.0, 1e15])
+def test_support_face_classification_is_invariant_under_direction_scaling(scale):
+    # q=e_x exposes a point on the first generating circle. An absolute
+    # tolerance incorrectly classified the same direction as a two-circle
+    # tie when its magnitude was below the default 1e-12 threshold.
+    q = (scale, 0.0, 0.0)
+    result = oloid_support_minimum(q)
+    assert result.active_circles == (1,)
+    assert not result.degenerate
+    assert len(result.minimizers) == 1
+    assert result.minimizers[0] == pytest.approx((-1.0, -0.5, 0.0))
+    assert result.minimum == pytest.approx(-scale)
+
+
+def test_support_face_degeneracy_is_scale_invariant_for_zero_projection():
+    for scale in (1e-15, 1.0, 1e15):
+        result = oloid_support_minimum((0.0, 0.0, scale))
+        assert result.active_circles == (2,)
+        assert not result.degenerate
+        assert len(result.minimizers) == 1
+        assert result.minimum == pytest.approx(-scale)
