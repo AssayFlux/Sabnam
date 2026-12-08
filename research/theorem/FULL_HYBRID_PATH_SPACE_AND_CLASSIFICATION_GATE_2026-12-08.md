@@ -231,7 +231,12 @@ depends continuously on \((s,t)\). This proves the translation-lift continuity n
 
 **Proof.** Choose a fixed rotation \(Q\in SO(3)\) with \(Qe_3=n\), and put \(R_*=QS\), where \(S(x,y,z)=(z,-y,x)\). Then \(R_*^Tn=e_1\), a strict support direction with the audited local point-mode rectangle chart. The two independent rectangle holonomy vectors in that chart span \(n^\perp\); signed widths and finite subdivision realize any prescribed vector exactly while keeping every rectangle inside the strict chart.
 
-Choose a smooth orientation connector from \(R_b\) to \(R_*\) whose interior meets the tie hypersurface transversely at finitely many times. Reparameterize it to stop at each tie time and at both endpoints. Its point-mode no-slip lift is an admissible contact path. Follow it by the local rectangle loop realizing \(v\), then follow the exact reverse of the connector. The no-slip translation differential depends on orientation and angular velocity, not on the current value of \(p\); reversing the connector therefore cancels its translation displacement exactly. The rectangle loop returns the orientation to \(R_*\) and contributes exactly \(v\). The concatenated loop is based at \(R_b\), has zero net orientation change, and has net translation \(v\). The endpoint pauses make the concatenation globally \(C^1\), and \(v\in n^\perp\) preserves the contact equation. \(\square\)
+Choose a smooth orientation connector \(\gamma\) from \(R_b\) to \(R_*\) whose interior meets the tie hypersurface transversely at finitely many times. If its tie parameters are \(0\le\tau_1<\cdots<\tau_m\le1\), include the endpoints as \(\tau_0=0\), \(\tau_{m+1}=1\), and choose fixed knots \(t_j=j/(m+1)\). On each interval \([t_j,t_{j+1}]\), reparameterize by
+\[
+\lambda(t)=\tau_j+ (\tau_{j+1}-\tau_j)\sigma\!\left(\frac{t-t_j}{t_{j+1}-t_j}\right),
+\qquad \sigma(u)=3u^2-2u^3.
+\]
+This is strictly increasing and \(C^1\), fixes the endpoints, and has \(\lambda'(t_j)=0\) at every tie preimage (and at the endpoints). Thus \(\gamma\circ\lambda\) has zero twist at each tie and at both ends. Its point-mode no-slip lift is an admissible contact path. Follow it by the local rectangle loop realizing \(v\), then follow the exact reverse of the connector. The no-slip translation differential depends on orientation and angular velocity, not on the current value of \(p\); reversing the connector therefore cancels its translation displacement exactly. The rectangle loop returns the orientation to \(R_*\) and contributes exactly \(v\). The concatenated loop is based at \(R_b\), has zero net orientation change, and has net translation \(v\). The endpoint pauses make the concatenation globally \(C^1\), and \(v\in n^\perp\) preserves the contact equation. \(\square\)
 
 Thus Gate C is closed for the declared model. This lemma does not by itself close Gate D: the orientation genericization and translation lift still have to be assembled into a homotopy for arbitrary admissible paths.
 
@@ -273,7 +278,7 @@ Compare the result in the chosen \(C^0\) topology with \(C^1\), \(W^{1,p}\), and
 | Relative \(SO(3)\) parity invariant | Proved |
 | Conditional translation-lift continuity for jointly continuous velocity families | Proved |
 | Arbitrary-base exact translation correction | Proved by connector-conjugation |
-| Theorem III inclusion in this stricter class | Requires explicit verification |
+| Theorem III inclusion in this stricter class | Verified by corrected family tie-stop and endpoint-flat rectangle concatenation |
 | Removal of arbitrary positive-duration segment intervals with complete endpoints fixed | Proved by normal push-off and exact translation correction |
 | Representation of both relative orientation parities when the space is nonempty | Proved by a zero-translation odd loop |
 | Relative orientation homotopy for arbitrary same-parity boundary paths | Open |
