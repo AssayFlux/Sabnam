@@ -72,7 +72,9 @@ def main() -> int:
                     occurrence_key = "|".join((layer, location_key, digest(norm)))
                     group_key = digest("|".join((location_key, digest(norm))))
                     routing = (
-                        "HEURISTIC_FAMILY_ROUTE"
+                        "MULTI_FAMILY_REVIEW_REQUIRED"
+                        if "MULTI_FAMILY_REVIEW" in family.split(";")
+                        else "HEURISTIC_FAMILY_ROUTE"
                         if family and family not in {"UNCLASSIFIED", "UNROUTED"}
                         else "UNROUTED_REVIEW_REQUIRED"
                     )

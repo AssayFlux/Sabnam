@@ -122,3 +122,12 @@ def test_overview_and_legacy_math_documents_receive_review_routes():
     for path, heading, expression, expected in cases:
         routes = set(route_family_hints(path, heading, expression).split(";"))
         assert expected <= routes
+
+
+def test_router_adds_multifamily_review_hint_for_formula_reference_sections():
+    from scripts.markdown_math_census import route_family_hints
+
+    hints = route_family_hints(
+        "README.md", "3. Mathematical formula reference", "x=y"
+    ).split(";")
+    assert "MULTI_FAMILY_REVIEW" in hints

@@ -74,6 +74,7 @@ FAMILY_RULES = [
     ("CONN-005", re.compile(r"SABNAM_M1_M5_MATHEMATICAL_RESOLUTION\.md", re.I)),
     ("FLOW-001", re.compile(r"WORKED_EXAMPLES_AND_PURPOSE\.md", re.I)),
     ("INV-001", re.compile(r"LITERATURE_AND_NOVELTY_AUDIT\.md", re.I)),
+    ("MULTI_FAMILY_REVIEW", re.compile(r"mathematical formula reference|traceability matrix|worked examples|latest mechanics milestone|selected benchmark findings|purpose and scope|executive result|repository audit|research notebook|mathematical manuscript|preliminary research note|vancouver manuscript|verification contract|contact.reduced geometric|mathematical foundation", re.I)),
 ]
 
 def _mask_inline_code(line: str) -> str:
