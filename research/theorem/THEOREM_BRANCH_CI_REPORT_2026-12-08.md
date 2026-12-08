@@ -39,12 +39,24 @@ Twine reported both built distributions as PASSED.
 ## 4. What this evidence does not establish
 
 - It does not prove every formula in the repository.
-- It does not complete the path/line/blob-level formula occurrence census.
+- It does not complete semantic formula classification, hypothesis reconciliation or source-to-proof/test traceability.
 - It does not establish full-domain correctness of the F4 reaction/minimax implementation or F6 impact solver under adversarial conditioning.
-- It does not close the F8 continuous-path sampling certificate, F10 spinor/holonomy convention mapping, or F11 external review.
+- It does not provide a trajectory-specific angular-speed bound for F8, a production pathwise SU(2) lift for F10, or external specialist review for F11.
 - It does not prove the global hybrid contact-path classification theorem.
 - It does not establish cryptographic security. The finite endpoint remains a research encoding, not a cryptographic primitive.
 
 ## 5. Acceptance status
 
 The quaternion/schema migration and current theorem-branch CI gate are closed for this commit. Step 1 remains INCOMPLETE until the remaining formula-occurrence, analytical, implementation, edge-case and independent-review obligations are resolved and evidenced.
+
+
+## 6. Latest CI and extraction checkpoint
+
+**Latest verified commit:** `3475009d8730e02292a1ca93a4326021181cc041`  
+**Workflow run:** `48039940647` — SUCCESS  
+**Python matrix:** 3.10, 3.11, 3.12 and 3.13 all passed.  
+**Additional Python 3.12 steps:** frozen line-candidate extraction, Python AST expression census, delimited Markdown math census and artifact upload all passed.
+
+The uploaded artifact contains the line-level, Python-AST and Markdown-math candidate indexes and their JSON summaries. The Markdown pass reports 5,348 delimited spans / 1,540 exact expression fingerprints with no unclosed display delimiters. These are candidate/extraction counts, not semantically distinct formulas.
+
+Earlier sections 1–5 document historical CI runs and their exact test counts; they are not the latest branch state. The latest run does not close semantic formula classification, all proof obligations, external review, F10 production integration or cryptographic security.

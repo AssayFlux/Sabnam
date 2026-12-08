@@ -1,6 +1,6 @@
 # Three-branch source audit — 2026-12-08
 
-**Destination:** \`Publication/Novel-Theorem/v0.1.2\`  
+**Destination:** `Publication/Novel-Theorem/v0.1.2`  
 **Audit mode:** exact tree inventory, blob-level provenance verification, README/document review and claim reconciliation  
 **Source refs:** frozen; no source branch was written
 
@@ -8,17 +8,17 @@
 
 | Branch | Frozen HEAD | Tracked files | Markdown/text documents | Python files |
 |---|---|---:|---:|---:|
-| \`Alpha\` | \`26d10410c1a5a51f8ca1a58b8d2a1ba42921ed1f\` | 135 | 69 | 50 |
-| \`Publication/Mathmatics-Foundation/v0.1.0\` | \`f723ed17b3bcf7cd723f46123cf642fbcc4b31e7\` | 127 | 67 | 42 |
-| \`Publication/Cryptographic-Capabilities/v0.1.1\` | \`482483f56dfe1ac756e8b1e6987c8b63e32e7830\` | 240 | 141 | 65 |
+| `Alpha` | `26d10410c1a5a51f8ca1a58b8d2a1ba42921ed1f` | 135 | 69 | 50 |
+| `Publication/Mathmatics-Foundation/v0.1.0` | `f723ed17b3bcf7cd723f46123cf642fbcc4b31e7` | 127 | 67 | 42 |
+| `Publication/Cryptographic-Capabilities/v0.1.1` | `482483f56dfe1ac756e8b1e6987c8b63e32e7830` | 240 | 141 | 65 |
 
-The theorem branch had 516 tracked files at the pre-refresh audit snapshot. The two new documentation-control files added during the rebuild bring the current tree to 518 tracked files, including 82 active Markdown documents outside provenance.
+The initial rebuild audit recorded 516 tracked files, then 518 after the first documentation-control update. The current tree has 538 tracked files: 171 active files outside provenance and 367 frozen provenance files. It contains 96 active Markdown documents outside provenance, 206 provenance Markdown snapshots and 162 Python files across the tree.
 
 ## 2. Snapshot integrity
 
 The publication snapshots are archived under:
-- \`provenance/Publication-Mathmatics-Foundation-v0.1.0/\`
-- \`provenance/Publication-Cryptographic-Capabilities-v0.1.1/\`
+- `provenance/Publication-Mathmatics-Foundation-v0.1.0/`
+- `provenance/Publication-Cryptographic-Capabilities-v0.1.1/`
 
 Every tracked file in each frozen publication branch was compared with the corresponding archived path and blob SHA:
 
@@ -65,8 +65,8 @@ All 135 Alpha source paths remain present in the theorem tree; 134 have identica
 
 ## 5. Audit depth
 
-This is a structural and targeted content audit, not a claim that every formula in all source documents, Python expressions, tests, SVG labels, numeric constants or bibliography entries has been checked. Complete formula extraction and independent proof review remain open. No full test suite or external specialist review is certified by this audit.
+This is a structural and targeted content audit, not a claim that every formula in all source documents, Python expressions, tests, SVG labels, numeric constants or bibliography entries has been semantically checked. Line, Python-AST and delimited-Markdown extraction now cover the frozen inventory in CI, but semantic deduplication and independent proof review remain open. CI run `48039940647` passed the Python 3.10–3.13 matrix and the Python 3.12 extraction steps; no external specialist review is claimed.
 
 ## 6. Preservation and governance
 
-No changes were made to \`Alpha\`, \`Publication/Mathmatics-Foundation/v0.1.0\`, or \`Publication/Cryptographic-Capabilities/v0.1.1\`. All new work remains on \`Publication/Novel-Theorem/v0.1.2\`. No branch, PR, tag, release or DOI was created.
+No changes were made to `Alpha`, `Publication/Mathmatics-Foundation/v0.1.0`, or `Publication/Cryptographic-Capabilities/v0.1.1`. All new work remains on `Publication/Novel-Theorem/v0.1.2`. No branch, PR, tag, release or DOI was created.

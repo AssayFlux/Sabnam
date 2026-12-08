@@ -290,4 +290,9 @@ A full review of the frozen hybrid-contact/coupling source and preliminary manus
 - IMP-002: single frictionless normal restitution energy loss, separate in scope from the simultaneous multi-contact IMP-001 LCP;
 - CONN-004: geometry/contact data alone do not select a unique internal SU(2) connection on a fixed principal bundle.
 
-The independent proofs and limitations are in \`INTERNAL_CONNECTION_AND_CONTACT_POWER_AUDIT_2026-12-08.md\`. The audit explicitly separates the F9 translational rolling connection from any internal SU(2) gauge connection. No physical internal connection has been selected or implemented.
+The independent proofs and limitations are in `INTERNAL_CONNECTION_AND_CONTACT_POWER_AUDIT_2026-12-08.md`. The audit explicitly separates the F9 translational rolling connection from any internal SU(2) gauge connection. No physical internal connection has been selected or implemented.
+
+
+## Markdown mathematical-expression extraction — 2026-12-08
+
+The new CI parser `scripts/markdown_math_census.py` processed all 275 frozen Markdown path occurrences (151 distinct Markdown blobs) and emitted 5,348 delimited math spans / 1,540 exact whitespace-normalized fingerprints. It reported zero unclosed display delimiters and zero control characters inside extracted math spans. The heuristic relation/operator subset contains 3,663 spans / 1,213 exact fingerprints. These are not formula counts; un-delimited mathematical prose and semantic equivalence remain open.

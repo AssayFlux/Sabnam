@@ -1,155 +1,82 @@
-# Frozen-source formula candidate triage — 2026-12-08
+# Repository-wide mathematical and documentation audit — 2026-12-08
 
-**Destination:** `Publication/Novel-Theorem/v0.1.2`  
-**Inputs:** frozen source inventory and CI artifact `sabnam-formula-occurrence-candidates` from run `48030849683` (head `4ffb3b979a56c4ad22376cef1a25e980fd63968c`)  
-**Purpose:** distinguish extraction coverage from mathematical formula verification. This report is a triage checkpoint, not a completed semantic census.
+**Repository:** `AssayFlux/Sabnam`  
+**Controlled destination:** `Publication/Novel-Theorem/v0.1.2`  
+**Audit status:** source tree/provenance check completed; exhaustive formula and document-content audit remains in progress
 
-## 1. Integrity and coverage
+## 1. Frozen source heads
 
-The frozen inventory contains 500 branch/path occurrences across the exact frozen commits:
+| Branch | Commit | Files | Markdown/text | Python |
+|---|---|---:|---:|---:|
+| Alpha | `26d10410c1a5a51f8ca1a58b8d2a1ba42921ed1f` | 135 | 69 | 50 |
+| Mathematics Foundation v0.1.0 | `f723ed17b3bcf7cd723f46123cf642fbcc4b31e7` | 127 | 67 | 42 |
+| Cryptographic Capabilities v0.1.1 | `482483f56dfe1ac756e8b1e6987c8b63e32e7830` | 240 | 141 | 65 |
 
-| Frozen source branch | Candidate line occurrences |
-|---|---:|
-| `Alpha` | 4,328 |
-| `Publication/Mathmatics-Foundation/v0.1.0` | 3,578 |
-| `Publication/Cryptographic-Capabilities/v0.1.1` | 7,847 |
-| **Total** | **15,753** |
+The exact branch names and preservation rules are in [BRANCH_PROVENANCE.md](../../BRANCH_PROVENANCE.md). The blob-level audit is in [docs/BRANCH_AUDIT_2026-12-08.md](../../docs/BRANCH_AUDIT_2026-12-08.md).
 
-The extraction verified all 500 inventoried path occurrences and 256 distinct text-eligible blob SHAs before decoding. It emitted 15,753 candidate lines and 5,493 whitespace-normalized exact-line fingerprints. These counts are not counts of formulas, theorems, or semantically distinct mathematical statements.
+## 2. Provenance integrity
 
-## 2. Deduplication levels actually achieved
+The archived Mathematics Foundation snapshot has 127/127 exact blob matches. The archived Cryptographic Capabilities snapshot has 240/240 exact blob matches. All 135 Alpha paths remain present in the theorem tree; 134 retain identical blobs and the root README has been rewritten for the theorem branch. No source branch was modified.
 
-The artifact can be reduced without losing provenance at three different levels:
+## 3. Audit scope
 
-| Level | Count | What it means |
-|---|---:|---|
-| Frozen path occurrences | 500 | Same blob may appear in multiple branches/paths |
-| Distinct text blobs | 256 | Exact Git blob identity |
-| Candidate line occurrences | 15,753 | High-recall line hits, including non-formula noise |
-| Exact whitespace-normalized fingerprints | 5,493 | Identical line text after whitespace normalization only |
-| Unique candidate lines within distinct blobs | 8,162 | Deduplicated by (blob SHA, line number) |
-| Markdown candidate lines within distinct blobs | 4,729 | Includes display blocks, prose and equation-like lines |
-| Unique exact Markdown line fingerprints | 2,451 | Not semantic equivalence classes |
-| Python candidate lines within distinct blobs | 1,954 | Code arithmetic/function references; requires equation-to-code interpretation |
-| SVG candidate lines within distinct blobs | 1,398 | Includes path coordinates and drawing attributes; not automatically mathematical content |
+The first mathematical pass reviewed the main mathematical reference, proof and claim registers, contact closure, rolling connection, reduced Lagrangian, regularized contact ODE, global path model, pairwise homotopy proof, segment orbit and translation holonomy, switching geometry, selected implementation modules and corresponding tests.
 
-The remaining distinct-blob candidates include bibliography and configuration/data lines. The extractor's family hints are keyword-based, can overlap, and are not authoritative classifications.
+The source inventory is much larger than the subset already re-derived. A high-recall candidate extractor now verifies all 500 inventoried path occurrences and 256 distinct text blobs, producing 15,753 line candidates and 5,493 exact-line fingerprints in CI artifact run `48030849683`. These candidates are not semantically deduplicated or individually reviewed; exact path/line/blob traceability is now machine-generated, while formula classification, canonical IDs and derivation/test links remain open. A document inventory is maintained in [DOCUMENTATION_REBUILD_REGISTER.md](../../docs/DOCUMENTATION_REBUILD_REGISTER.md).
 
-## 3. Why the original 15,753-row output is not a formula ledger
+## 4. Correct baseline theorem boundary
 
-The extractor intentionally over-collects. Examples of false-positive classes include:
-- ordinary assignments and arithmetic in build scripts, tests and plotting code;
-- SVG path coordinates, viewBox values and layout attributes;
-- numeric constants that are not model parameters;
-- bibliographic metadata and prose containing mathematical vocabulary;
-- repeated formulas printed in several manuscripts or copied across frozen branches.
+The frozen v0.1.1 source records a specific homotopy between one winding-1 loop and one winding-3 loop. Its path convention permits continuous pose, piecewise-(C^1) paths, no-slip on open point-mode intervals, isolated transversal point-branch switches, and one-sided translational-velocity corners without pose resets.
 
-Conversely, a formula can be expressed in prose, split over several lines, embedded in a table/figure, or written without any token recognized by the extractor. The candidate count is therefore neither a reliable upper nor lower bound on the number of mathematical objects.
+It does not insert positive-duration segment-flow intervals, require globally (C^1) twist continuity, establish force-driven reachability, or classify every admissible path. It must be independently re-proved before being treated as accepted in the new theorem manuscript.
 
-## 4. Formula-family routing
+## 5. Reconciled mathematical boundaries
 
-The existing canonical family map remains the working taxonomy:
+- The support geometry and segment no-slip equations are model-specific kinematic statements.
+- The segment tie set has a constrained one-dimensional flow; its scalar reparameterization is not an arbitrary control on the tie set.
+- The later exact segment translation audit supersedes the earlier orbit note's open question, but independent derivation remains required.
+- The corrected reduced gravitational potential uses the normalized support-plane normal. Results from the earlier unnormalized potential are withdrawn.
+- Thin-lamina and homogeneous-solid inertia models are distinct.
+- The regularized finite-site contact theorem does not apply to exact set-valued rigid Coulomb contact.
+- The impact implementation is a finite frictionless complementarity model.
+- SU(2)/Pauli algebra and circle-map degree are standard mathematics.
+- The local translational one-form is chart-specific and does not establish hardness.
+- The finite endpoint's historical 168-byte encoding is superseded by the later 12-field/288-byte correction; old attacks require rerunning against the corrected encoding.
 
-| Family | Scope | Primary theorem-branch audit |
-|---|---|---|
-| F0 | Frames, twists, pose, quaternion and Pauli/SU(2) conventions | `CONVENTION_AUDIT_F0_2026-12-08.md` |
-| F1 | Support geometry, exposed faces, tie set and segment geometry | `SUPPORT_FACE_AND_NO_SLIP_AUDIT_F1_2026-12-08.md` |
-| F2 | Pose derivative, no-slip and frame covariance | `KINEMATICS_AND_FRAME_COVARIANCE_AUDIT_F2_2026-12-08.md` |
-| F3 | Switching, tie regularity and junction conditions | `SWITCHING_REGULARITY_AUDIT_F3_2026-12-08.md` |
-| F4 | Inertia, reduced mechanics, reactions and friction feasibility | `F4_HOMOGENEOUS_SOLID_AND_REDUCED_MECHANICS_AUDIT_2026-12-08.md` |
-| F5 | Regularized finite-site contact ODE | `F5_REGULARIZED_CONTACT_ODE_AUDIT.md` |
-| F6 | Frictionless rigid impact and complementarity | `F6_F7_IMPACT_AND_SU2_AUDIT_2026-12-08.md` |
-| F7 | Pauli algebra and SU(2) propagation | `F6_F7_IMPACT_AND_SU2_AUDIT_2026-12-08.md` |
-| F8 | Contact-axis winding and sampling certificate | `F8_CONTACT_AXIS_TOPOLOGY_AND_SAMPLED_WINDING_AUDIT_2026-12-08.md` |
-| F9 | Local point-contact connection and holonomy | `FORMULA_LEDGER.md` and frozen-source connection audit |
-| F10 | Segment tie-orbit, period, spinor lift and translation | `INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2026-12-08.md` |
-| F11 | Restricted pairwise homotopy and hybrid path-space theorem | `BASELINE_HOMOTOPY_INDEPENDENT_PROOF_AUDIT_2026-12-08.md` |
-| F12 | Finite endpoint encoding and attack boundaries | `F12_FINITE_ENDPOINT_AND_CRYPTO_ATTACK_AUDIT_2026-12-08.md` |
+## 6. Work status
 
-Family routing is not formula assignment: each exact occurrence still needs a canonical ID, full assumptions/conventions, derivation, code/test mapping and literature disposition. In particular, the same printed expression under different mass models, frames, signs, domains or normalizations must remain separate until equivalence is proved.
+The current theorem branch contains:
+- a frozen source inventory and provenance archive;
+- a partial occurrence-level formula ledger and a reproducible 15,753-row candidate index covering all 500 frozen-source path occurrences;
+- independent derivations for selected conventions, support geometry, switching identities, thin-lamina mechanics, regularized-contact properties and segment-flow reduction;
+- a precise record of the restricted homotopy baseline and extension question.
 
-## 5. Mathematical objects already identified, but not globally occurrence-closed
+It does not yet contain:
+- complete formula extraction for all source occurrences;
+- full independent proof of every formula;
+- complete homogeneous-solid/reaction/impact/algebra/topology/holonomy audits;
+- an independent re-proof of the restricted homotopy theorem;
+- a complete hybrid path-space classification;
+- external mathematical review or final novelty assessment.
 
-The current ledger has canonical family identifiers for:
-- spatial/body pose and twist conventions;
-- circle support minima, convex-hull support, active minimizers and exposed-face selection;
-- tie identities, segment direction/length and discriminator derivatives;
-- point/segment no-slip constraints and switching compatibility;
-- thin-lamina and homogeneous-solid inertia, reduced coefficients, potential and reaction reconstruction;
-- regularized contact force, dissipation, Lipschitz and continuation claims;
-- frictionless impact Jacobian, Delassus matrix, restitution LCP and energy identity;
-- Pauli/SU(2) product, conjugation and chronological propagation;
-- contact-axis degree, local connection curvature and rectangle holonomy;
-- segment-orbit first integral, elliptic period, spinor sign and translation;
-- restricted homotopy construction and its hypotheses;
-- finite endpoint quantization, schema, bounded reconstruction and security non-claims.
+## 7. Status vocabulary
 
-This is a family-level index, not a claim that every occurrence across all frozen files has been assigned or independently verified.
+Use `unreviewed`, `needs correction`, `conditionally verified`, `verified for stated model`, `standard result`, `numerical only`, `conjecture`, or `rejected`. Do not use a single undifferentiated “verified” label.
 
-## 6. Remaining acceptance work
-
-To close the formula-census gate, the next required artifact must provide an occurrence-level disposition for every candidate line and every additional formula/claim discovered by full document reading:
-1. `FORMULA`: canonical formula ID, normalized expression and preserved source occurrences;
-2. `CLAIM/LEMMA/THEOREM`: canonical claim ID, hypotheses and proof status;
-3. `IMPLEMENTATION`: source-to-mathematics mapping and test oracle;
-4. `PARAMETER/CONSTANT`: units, model role and admissible range;
-5. `FIGURE/ANNOTATION`: mathematical assertion or explicitly non-mathematical drawing coordinate;
-6. `BIBLIOGRAPHY/METADATA`: reference identity and claim supported;
-7. `NONMATHEMATICAL`: explicit exclusion reason.
-
-Exact-line fingerprints may seed grouping, but must never be promoted to semantic equivalence without an equivalence argument. All excluded candidates must retain their path/line/blob provenance. The candidate extractor must also be checked for false negatives by reading every formula-bearing document and comparing its equations/claims against the occurrence index.
-
-**Disposition: OPEN.** Extraction coverage is reproducible; semantic deduplication, complete occurrence disposition and formula-to-proof/test traceability are not yet complete. No Step-2 or Step-3 work is authorized by this checkpoint.
+No result is accepted solely because it appears in a manuscript, passes tests, or matches a numerical simulation.
 
 
-## 7. Second-pass Python AST extraction
+## 8. Automated extraction checkpoint
 
-The theorem-branch CI now runs `scripts/formula_ast_census.py` against every frozen Python path occurrence. Run `48036262914` verified all 157 Python path occurrences and 69 distinct Python blob SHAs, with zero decode/syntax failures. It emitted:
-
-| AST candidate measure | Count |
-|---|---:|
-| Arithmetic expression nodes | 8,398 |
-| Unary expression nodes | 1,616 |
-| Mathematical-call candidates | 1,727 |
-| Mathematical-comparison candidates | 1,091 |
-| **Total AST expression nodes** | **12,832** |
-| Exact whitespace-normalized expression fingerprints | 3,734 |
-
-These include substantial non-mathematical code (e.g. rendering, indexing, color conversion and ordinary control expressions). They are a second high-recall source index, not 12,832 formulas. The family hints are still heuristic. The AST output complements the 15,753 line candidates; the two counts must not be added and called formulas because they overlap and use different extraction units.
-
-A source-code structural scan of the 69 Python blobs identified production modules, tests/oracles, benchmarks, examples, visualization assets and automation. It also exposed a missing ledger family: `FLOW-001`, the standard reversible complex-plane rotation flow in `src/sabnam/complex_flow.py`, with five mapped tests. This is now recorded in the formula ledger as a baseline standard result, not a novel SABNAM identity.
-
-The AST extraction CI run passed on the four supported Python versions. Full semantic classification and source-to-derivation/test review remain open.
+The committed script `scripts/formula_occurrence_census.py` (blob `93c200270ebb4a9e5f5dc6e575181dfab069e32b`) verified the source SHA of every text-eligible blob and generated a line-addressable candidate index in CI run `48030849683`. The resulting counts are 500 path occurrences, 256 distinct text blobs, 15,753 candidate line occurrences and 5,493 exact whitespace-normalized fingerprints. This closes the machine extraction baseline only. It does not close semantic deduplication, proof review or source-to-test traceability.
 
 
-## 8. Non-canonical visualization and benchmark code
+## 2026-12-08 extraction expansion
 
-The AST inventory deliberately includes code that is not part of the theorem's mathematical model. A source-level check of the two \`Assets/\` Python blobs found:
-- \`Assets/oloid.py\` is geometry/projection and SVG/PNG rendering code;
-- \`Assets/oloid_gif_production.py\` contains a visual rolling animation model: circle support-point calculations, a finite-difference Newton-style \`_settle\` projection, and fixed-increment \`simulate(dtheta, steps)\`. This is a visualization procedure, not the exact segment-orbit ODE, not a validated rigid-contact integrator, and not proof evidence.
+The original line-level census remains unchanged: 500 frozen path occurrences, 256 distinct text blobs, 15,753 line candidates and 5,493 exact-line fingerprints (CI artifact run `48030849683`).
 
-The 12,832 AST candidates partition by source-path role as follows:
+Two independent syntax passes were added to CI:
+- Python AST pass: 157 Python path occurrences, 69 distinct blobs, 12,832 arithmetic/unary/math-call/comparison AST nodes, 3,734 exact source-expression fingerprints, zero syntax/decode errors (run `48036262914`).
+- Delimited Markdown math pass: 275 Markdown path occurrences, 151 distinct Markdown blobs, 5,348 `\(...\)` / `\[...\]` / math-environment spans, 1,540 exact whitespace-normalized expression fingerprints, zero unclosed display delimiters and zero control characters inside extracted spans (run `48039940647`).
 
-| Path role | AST nodes | Required treatment |
-|---|---:|---|
-| Production source | 6,472 | Map each mathematical expression to a canonical formula and implementation contract |
-| Tests and independent oracles | 4,252 | Map to the formula under test; distinguish independent oracle from production reuse |
-| Visualization assets | 1,152 | Classify rendering/animation math separately; never use as theorem evidence without independent derivation |
-| Benchmarks and attack experiments | 519 | Treat as computational evidence with explicit limits |
-| Worked examples | 330 | Illustrative only; map any novel mathematical claim back to a proof |
-| Figure generation | 54 | Presentation only |
-| Repository automation | 53 | Exclude non-mathematical metadata/control expressions with provenance retained |
-
-The segment-orbit and spinor-holonomy benchmark scripts are numerical cross-checks, not production integrators. The authoritative analytic derivation remains the theorem-branch segment-stratum derivation; the authoritative production-code boundary remains documented in the F10 audit.
-
-**Disposition:** role classification reduces the risk of treating all AST expressions as scientific formulas, but the individual production expressions and formula-bearing Markdown documents still require canonical assignment and review.
-
-
-## 9. Additional source-theorem dispositions
-
-A full read of the frozen hybrid-contact/coupling note and preliminary manuscript identified three additional canonical records:
-- **CONTACT-001:** conditional non-positive contact power for maximum-dissipation Coulomb traction with persistent contact and zero normal velocity on the support of the normal measure;
-- **IMP-002:** the single frictionless normal-impact restitution energy identity, which is not a multi-contact frictional result;
-- **CONN-004:** geometry/contact data alone do not select a unique internal SU(2) connection on a fixed principal bundle.
-
-The proof audit is \`INTERNAL_CONNECTION_AND_CONTACT_POWER_AUDIT_2026-12-08.md\`. It explicitly distinguishes the F9 translational rolling connection from an internal SU(2) gauge connection. These are standard conditional results and model-identifiability boundaries, not claims of a new physical coupling.
+The Markdown pass finds delimited math in 67 distinct blobs; 3,663 spans contain a relation/operator token, but this is still a heuristic rather than a formula count. The AST pass includes ordinary program arithmetic and visualization code. Neither pass performs semantic equivalence, hypothesis reconciliation, proof checking or source-to-test mapping. Their counts overlap with the line-level census and must not be summed.
