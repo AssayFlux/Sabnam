@@ -210,3 +210,9 @@ The active theorem-branch `src/sabnam/rolling_path_words.py` is now based on the
 The active finite endpoint is the 12-scalar, 288-byte matrix format. It remains a finite local-chart research encoding, not a pathwise SU(2) lift, global rolling endpoint, or cryptographic primitive. The binary format still has no explicit version/domain-separation field and must not be treated as a long-lived protocol identifier.
 
 The active test now checks exact equality with the closed-form Euler rotation matrix, row orthonormality, determinant +1, and 288-byte serialization. The theorem-branch push workflow has been enabled. This correction is accepted only after the branch CI run succeeds.
+
+## 10. Theorem-branch regression evidence — 2026-12-08
+
+The active matrix-schema correction at commit `434920e27caae1c4dde391bf1077993fa3668f9f` passed GitHub Actions run [48024924580](https://github.com/AssayFlux/Sabnam/actions/runs/48024924580). The full 234-test suite and worked examples passed on Python 3.10, 3.11, 3.12 and 3.13. On Python 3.12, the numerical benchmark, rational quaternion experiment, endpoint collision census, figure generation, package build and Twine validation also passed. See `THEOREM_BRANCH_CI_REPORT_2026-12-08.md`.
+
+This closes the implementation migration and CI execution gate for that commit only. It does not convert a passing test suite into proof of every formula, and it does not close the exhaustive formula census, the remaining numerical solver validation, the continuous-path sampling certificate, spinor/holonomy code reconciliation, or external review.

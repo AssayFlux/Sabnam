@@ -293,3 +293,12 @@ The implementation matches the derived support minima, contact minimizers, tie s
 |---|---|---|---|
 | ODE-004 | `src/sabnam/integration.py`, blob `ed8d9df87866ee83228fca4c123b388a66c17774`; `src/sabnam/compliant_contact.py`, blob `052e9939981aacf2f710886eef2529500c890fce`; tests `tests/test_integration.py`, blob `b1093f7d0f9ac6eded5880637cbbdde04408cd44` | Scalar-first quaternion ODE, unit-norm invariant, sign-invariant (SO(3)) error angle, RK4 weights, step-doubling divisor 15 and (h\propto error^{-1/5}) controller checked | **Formula-consistent**; projected internal quaternion stages need a full coupled-contact convergence proof/experiment |
 | ALG-004 | `src/sabnam/complex_flow.py`, blob `364f2a467b966505d5e159923a14cb4ca5163f66`; tests `tests/test_complex_flow.py`, blob `f57483b2b53f51b3e9b8ae297095070dd4ec1ac7` | (z(t)=z_0e^{i\omega t}), inverse, composition and norm preservation re-derived | **Verified standard reversible complex rotation; not a novel SABNAM result** |
+
+
+## 4. Active endpoint schema correction and regression evidence — 2026-12-08
+
+The theorem branch has retired the Alpha-derived 168-byte quaternion endpoint implementation, whose orientation encoded twice the declared Euler angles. The active implementation now stores the exact rational (SO(3)) matrix for (R_z(c)R_y(b)R_x(a)) and uses the 12-scalar/288-byte finite schema preserved in the frozen Cryptographic-Capabilities source snapshot.
+
+The exact orientation is checked against the closed-form Euler matrix, row orthonormality and determinant +1. The theorem-branch CI run 48024924580 passed all 234 tests and worked examples on Python 3.10–3.13; Python 3.12 additionally passed benchmarks, endpoint attack census, figure generation, build and Twine checks. See `THEOREM_BRANCH_CI_REPORT_2026-12-08.md`.
+
+The finite matrix endpoint stores (SO(3)), not a pathwise (SU(2)) lift; the binary format has no explicit version/domain-separation field; cryptographic security remains NO-GO. Formula census and other Step-1 gates remain open.

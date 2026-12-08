@@ -153,3 +153,11 @@ Neither endpoint schema encodes a pathwise (SU(2)) lift: the corrected 288-byte 
 The active theorem-branch finite endpoint implementation now uses the frozen 288-byte rational SO(3) matrix schema. The Alpha-derived 168-byte quaternion schema is retired from active theorem-branch code because its orientation represented twice the declared Euler angles. The frozen Alpha source remains unchanged and is retained as historical provenance. A direct matrix regression and 288-byte serialization tests have been added, and push-triggered CI now includes this branch.
 
 **Still open:** execute and pass theorem-branch CI; run the full worked-example and benchmark campaign; complete the formula-occurrence census and source-to-test mapping; close the remaining F4/F6 numerical solver validation, F8 sampling certificate, F10 spinor convention mapping, F11 review, and all remaining boundary/call-site checks. Step 1 remains incomplete until these gates are evidenced.
+
+## CI evidence update — 2026-12-08
+
+The corrected theorem-branch commit `434920e27caae1c4dde391bf1077993fa3668f9f` passed GitHub Actions run [48024924580](https://github.com/AssayFlux/Sabnam/actions/runs/48024924580): 234 tests and all worked examples passed on Python 3.10, 3.11, 3.12 and 3.13. The Python 3.12 benchmark, rational quaternion experiment, finite endpoint collision census, SVG generation, package build and Twine checks also passed. See `THEOREM_BRANCH_CI_REPORT_2026-12-08.md`.
+
+Closed for this tested commit: active 168-byte quaternion schema retirement, 288-byte matrix schema adoption, direct orientation regression, theorem-branch CI activation, and current full-suite/worked-example execution.
+
+Still open: exhaustive formula occurrence census; remaining full-domain F4 reaction/minimax and F6 impact solver validation; F8 continuous-path sampling certificate; F10 spinor/holonomy convention and code mapping; remaining source call-site/edge-case reconciliation; and independent review. Step 1 remains INCOMPLETE.
