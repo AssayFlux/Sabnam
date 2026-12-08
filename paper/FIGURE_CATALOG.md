@@ -1,30 +1,23 @@
-# SABNAM — Figure Catalog and Provenance Plan
+# Figure catalog — theorem research branch
 
-**Status:** three v0.1.0 figures generated from the exact benchmark artifact and committed as SVG; additional research figures remain planned.
+## Current proof-oriented diagrams
 
-| Figure | Content | Source / provenance | Publication status |
+| Figure | File | Role | Evidence status |
 |---|---|---|---|
-| 1 | Schematic of point-face versus segment-face support modes | `paper/figures/generated/figure_01_support_face_modes.svg`; geometry definitions in `src/sabnam/geometry.py` | Generated explanatory schematic; not a scale drawing |
-| 2 | Segment no-slip spatial twist compatibility | `paper/figures/generated/figure_02_segment_twist.svg`; proposition and `src/sabnam/rolling.py` | Generated explanatory schematic |
-| 3 | Smooth compliant ODE RK4 step-refinement diagnostic | `paper/figures/generated/figure_03_compliant_refinement.svg`; benchmark JSON and `paper/figures/generate_figures.py` | Generated from exact benchmark data |
-| 4 | Pauli-vector/SU(2) conjugation and SO(3) action | `src/sabnam/transport.py` | Planned; label as standard representation action |
-| 5 | Thin-lamina versus homogeneous-solid reduced model outputs | `src/sabnam/dynamics.py` | Planned; keep mass models separate |
-| 6 | Compliant finite-site contact energy and penetration diagnostics | `src/sabnam/compliant_contact.py` | Planned; label as regularized penalty simulation |
-| 7 | Frictionless simultaneous-impact complementarity residual | `src/sabnam/rigid_impact.py` | Planned; label as instantaneous frictionless LCP |
+| 1 | `research/theorem/figures/figure_01_contact_strata.svg` | Point/segment support strata and contact-mode structure | Explanatory schematic |
+| 2 | `research/theorem/figures/figure_02_homotopy_square.svg` | Relative homotopy and endpoint constraints | Explanatory schematic |
+| 3 | `research/theorem/figures/figure_03_proof_dependencies.svg` | Dependency order for proof obligations | Explanatory schematic |
 
-## Figure provenance
+These are proof-navigation diagrams, not physical drawings, numerical evidence or proof substitutes.
 
-- Generator: `paper/figures/generate_figures.py`.
-- Benchmark harness: `benchmarks/run_benchmarks.py`.
-- Benchmark run: GitHub Actions 47605894403, source commit `2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23`.
-- Generated artifact: `sabnam-v0.1.0-research-artifacts`; the SVGs and manifest are also committed under `paper/figures/generated/`.
-- The first two figures are explanatory schematics. The third is generated from the numerical refinement data. None represents physical measurements.
+## Existing manuscript figures
 
-## Publication requirements
+The legacy figures under `paper/figures/generated/` belong to the earlier software/manuscript snapshot. They may be retained for historical context, but must not be described as newly generated for the theorem branch unless regenerated from a recorded exact-commit run.
 
-- Preserve plotting/generation source and raw benchmark JSON.
-- Record source commit, Python version, parameters, tolerances and model assumptions.
-- Keep captions explicit about scope and limitations.
-- Do not imply the Pauli/SU(2) construction is novel.
-- Do not use figures to imply a general rigid Coulomb contact solver or cryptographic security.
-- Final editorial review of captions, typesetting and legibility remains required.
+## Figure acceptance rules
+
+- Every figure must have an editable source or reproducible generation script.
+- Captions must state whether it is a schematic, mathematical plot or numerical diagnostic.
+- Axes, units, sign conventions and domains must agree with the audited equations.
+- No image may imply physical validation or theorem completeness.
+- A figure cannot replace an analytic derivation.

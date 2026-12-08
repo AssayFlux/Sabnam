@@ -1,47 +1,35 @@
-# Step 1 Analytical Benchmark Cases
+# Analytical benchmark cases — historical regression references
 
-These are exact or directly hand-derived reference cases for regression testing. They are not measurements and are not independent-solver comparisons.
+These examples are hand-derived or exact reference cases used by the earlier software tests. They are not experimental observations and are not independent proof of the general solver.
 
-## B1. Ballistic free fall
+## B1 — Ballistic free fall
 
-A unit-mass body starts at \(z_0=10\), \(v_{z,0}=0\), with constant gravity \(g_z=-9.81\), and remains separated from the support plane. At \(t=0.1\),
-\[
-z(t)=z_0+v_{z,0}t+\tfrac12g_zt^2=9.95095,
-\qquad
-v_z(t)=v_{z,0}+g_zt=-0.981.
-\]
-The compliant solver test checks these values and zero normal contact force.
+For constant acceleration (g_z), the free-flight reference is
+[
+z(t)=z_0+v_{z,0}t+	frac12g_zt^2,qquad v_z(t)=v_{z,0}+g_zt.
+]
+The test checks the free-flight branch with no active contact force.
 
-## B2. Central frictionless impact with restitution
+## B2 — Central frictionless impact
 
-Take \(m=2\), \(v_n^-=-2\), \(e=0.5\), and a central contact with unit normal. The effective inverse mass is \(W=1/m=0.5\). The complementarity equality gives
-\[
-\lambda=-\frac{(1+e)v_n^-}{W}=6,
-\qquad v_n^+=v_n^-+W\lambda=1.
-\]
-The kinetic energies are
-\[
-K^-=\tfrac12(2)(2^2)=4,
-\qquad K^+=\tfrac12(2)(1^2)=1.
-\]
-The test checks the impulse, post-impact speed and energy.
+For a point mass (m), incoming normal velocity (v_n^-<0), restitution (e), and inverse effective mass (W=1/m), the scalar impulse is
+[
+lambda=-rac{(1+e)v_n^-}{W},qquad v_n^+=v_n^-+Wlambda.
+]
+This is the one-contact frictionless Newton restitution case.
 
-## B3. Two orthogonal central inelastic impacts
+## B3 — Orthogonal central inelastic impacts
 
-For a unit mass with initial velocity \((-1,-2,0)\), identity inertia, two orthogonal central contact normals \(e_x,e_y\), and \(e=0\), the Delassus matrix is the 2 × 2 identity. The impulses are \((1,2)\), the post-impact velocity is zero, and the kinetic energy falls from \(\tfrac12(1^2+2^2)=2.5\) to zero.
+For independent orthogonal contact normals and identity Delassus matrix, the normal impulses cancel the corresponding incoming velocity components when (e=0). This is a special diagonal case, not a general multi-contact uniqueness theorem.
 
-## B4. Off-centre inelastic impact
+## B4 — Off-centre impact
 
-For \(m=1\), identity inertia, contact arm \(r=e_x\), normal \(n=e_y\), initial centre velocity \(-e_y\), zero angular velocity and \(e=0\), the contact Jacobian is \((e_y^T,e_z^T)\), giving scalar Delassus value 2. Thus
-\[
-\lambda=\tfrac12,\quad v_y^+=-\tfrac12,\quad \omega_z^+=\tfrac12.
-\]
-The contact-point normal speed is zero and final kinetic energy is 0.25, compared with initial 0.5. The regression test checks both translation and rotation.
+An off-centre contact couples linear and angular velocity through the contact Jacobian and effective mass. The specific numerical test belongs to the historical test suite; it does not establish a general frictional impact model.
 
-## B5. Smooth free rigid rotation
+## B5 — Smooth free rigid rotation
 
-A spherical body with identity inertia, no applied torque, and constant body angular velocity \(\omega=(0,0,1)\) has an exact one-parameter quaternion rotation. The N/2N/4N refinement test uses this smooth nontrivial solution to estimate the numerical order of the RK4 implementation. The observed order is a diagnostic and depends on the chosen step sizes; it is not a universal convergence theorem.
+Torque-free rigid-body motion is checked against the declared inertia and integration convention. The test is a numerical regression, not a global error bound.
 
 ## Interpretation
 
-Passing these tests verifies the implementation against selected analytic cases. It does not establish accuracy for all stiff contact regimes, frictional rigid impacts or arbitrary simultaneous contacts. Those require independent numerical solvers, conditioning analysis and time-step refinement. Physical specimen validation is out of scope.
+Retain each benchmark's exact parameters and expected values in the corresponding test. Record the source commit when reporting execution. Do not describe these cases as physical validation or as an independent oracle unless the oracle implementation is separately derived.
