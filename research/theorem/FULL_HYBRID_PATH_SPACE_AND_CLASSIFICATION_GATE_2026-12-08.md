@@ -172,9 +172,29 @@ Theorem III does not establish:
 
 The candidate classification can be accepted only after the following lemmas are proved for the exact path space above.
 
-### Gate A — boundary-path genericization and theorem-III inclusion
+### Gate A — removal of positive-duration segment intervals (proved)
 
-Given an admissible path containing one or more positive-duration segment intervals, construct a fixed-endpoint homotopy whose interior slices have only finitely many isolated tie instants, while preserving admissibility and continuity in the \(C^0\) path topology. The homotopy must be relative to the original boundary paths, including segment intervals at either boundary. Also verify that the existing Theorem III construction belongs to this path space.
+**Lemma.** Every path in the declared finite-schedule path space is fixed-complete-endpoint homotopic to a path with no positive-duration segment interval.
+
+**Proof.** Let \(F(R)=\Delta(R^Tn)\). The tie set \(\Sigma=F^{-1}(0)\) is a compact regular hypersurface: on the tie set, \(\nabla_{S^2}\Delta=-d\) and \(\|d\|=\sqrt3\), so \(dF\ne0\). Choose a smooth vector field \(V\) on a neighborhood of \(\Sigma\) with \(dF(V)>0\) on \(\Sigma\), and let \(\Phi_\epsilon\) be its local flow.
+
+For each positive-duration segment interval \([a_j,b_j]\), choose a \(C^1\) bump \(\rho_j\ge0\) that is positive on \((a_j,b_j)\), and satisfies \(\rho_j=\rho_j'=0\) at both endpoints. Set \(\rho=\sum_j\rho_j\) and
+\[
+R_s(t)=\Phi_{s\rho(t)}(R(t))
+\]
+for sufficiently small \(s\ge0\). Outside the segment intervals the path is unchanged. On the interior of each former segment interval, \(F(R(t))=0\) and \(dF(V)>0\), so \(F(R_s(t))>0\) for every sufficiently small \(s>0\). At interval endpoints, \(R_s=R\) and \(\dot R_s=\dot R\), because \(\rho=\rho'=0\). The original segment compatibility therefore remains valid at every remaining tie instant. Each perturbed path is globally \(C^1\) and has only finitely many isolated tie instants; all positive-duration segment intervals have been replaced by strict point intervals.
+
+Let \(\omega_s\) be the spatial angular velocity of \(R_s\). The family \((R_s,\omega_s)\) is jointly continuous, and every tie-time velocity satisfies the segment constraint. By the Gate B continuity lemma, the active-point no-slip velocity \(\nu_s\) extends continuously through \(s=0\) and all tie instants. Define
+\[
+p_s(t)=p_0+\int_0^t\nu_s(u)\,du.
+\]
+Then \(p_s\) is \(C^1\), depends continuously on \((s,t)\), and preserves exact contact: the contact gap has zero derivative on each point or segment interval and is continuous at the finite junction set. The orientation endpoints are fixed, so the terminal translation discrepancy \(D(s)=p_s(1)-p_1\) is continuous and lies in \(n^\perp\), with \(D(0)=0\).
+
+Use the proved Gate C construction to insert at the initial pose a based point-mode loop with translation \(-D(s)\) and zero net orientation change. A finite subdivision keeps every local rectangle in its strict chart. At \(s=0\), the zero-width rectangle and connector-out-and-back form a retraced null loop; contract this boundary retrace using the same strict-chart and connector-shortening collars used in the Theorem III endpoint-correction audit. The resulting homotopy has the original path as its exact initial boundary and fixes both complete \(SE(3)\) endpoints for every parameter. Thus all positive-duration segment intervals are removable in the declared path space. \(\square\)
+
+**Separate check still required:** verify line by line that the existing Theorem III construction belongs to this stricter globally-\(C^1\), finite-schedule path space.
+
+This lemma does not yet provide a generic orientation homotopy between arbitrary pairs of paths.
 
 ### Gate B — continuous translation lift through segment intervals
 
@@ -213,6 +233,20 @@ Choose a smooth orientation connector from \(R_b\) to \(R_*\) whose interior mee
 
 Thus Gate C is closed for the declared model. This lemma does not by itself close Gate D: the orientation genericization and translation lift still have to be assembled into a homotopy for arbitrary admissible paths.
 
+### Gate E — representation of both orientation parities (proved)
+
+**Proposition.** If the declared path space is nonempty, both relative orientation parities are represented for the same complete endpoint poses.
+
+**Proof.** Fix the strict orientation \(R_*=QS\) from Gate C. The strict point-mode loop
+\[
+R_{\mathrm{odd}}(t)=Z_n(2\pi t)R_*
+\]
+has nontrivial class in \(\pi_1(SO(3))\cong\mathbb Z_2\) and, by the audited full-turn point-mode calculation, zero net translation. For an arbitrary base orientation \(R_b\), conjugate this loop by the admissible connector from \(R_b\) to \(R_*\) and its reverse. The connector translations cancel exactly, while the middle loop contributes zero translation and the nontrivial orientation parity. Endpoint pauses make the concatenation globally \(C^1\). Inserting this based loop into any admissible path preserves both complete pose endpoints and flips its relative orientation parity. Therefore, whenever one parity is represented, so is the other. \(\square\)
+
+### Remaining orientation-homotopy gate
+
+The unresolved part is to take two arbitrary finite-schedule boundary paths with the same relative orientation parity, remove their segment intervals by Gate A, and construct a relative orientation homotopy whose every slice can be made admissible by tie-stopping, with jointly continuous angular velocity. Relative transversality/Morse genericity is available for smooth homotopies, but the boundary-path regularization and the exact \(C^0\)-continuous lift through that construction still need a complete proof. This is the remaining content of Gate D.
+
 ### Gate D — injectivity
 
 Combine Gates A–C with a based orientation homotopy to prove that any two admissible paths with the same relative orientation parity are connected by an admissible fixed-endpoint homotopy.
@@ -238,12 +272,14 @@ Compare the result in the chosen \(C^0\) topology with \(C^1\), \(W^{1,p}\), and
 | Conditional translation-lift continuity for jointly continuous velocity families | Proved |
 | Arbitrary-base exact translation correction | Proved by connector-conjugation |
 | Theorem III inclusion in this stricter class | Requires explicit verification |
-| Genericization of arbitrary positive-duration segment intervals | Open |
+| Removal of arbitrary positive-duration segment intervals with complete endpoints fixed | Proved by normal push-off and exact translation correction |
+| Representation of both relative orientation parities when the space is nonempty | Proved by a zero-translation odd loop |
+| Relative orientation homotopy for arbitrary same-parity boundary paths | Open |
 | Continuity for arbitrary \(C^0\)-continuous homotopies | Not claimed; velocity control is absent |
-| Completeness of parity | Open |
-| Exact number of path components | Open |
+| Equal-parity injectivity | Open |
+| Exact number of path components | At least two when nonempty; upper bound open |
 
-**Conclusion.** The main ambiguity that previously blocked Theorem IV—the meaning of “full admissible hybrid path space”—has been replaced by a precise finite-schedule \(C^1\) definition and a specified topology. A necessary \(\mathbb Z_2\) orientation invariant is proved. The proposed two-component classification remains a conjecture. Gate C is now proved by conjugating the known strict-chart translation loops with an admissible connector; the conditional continuity lemma in Gate B is also proved. Gates A, D, and E remain essential, and the construction must still be reconciled with the chosen path-space topology. This is a substantive narrowing of the problem, not a claim that the global theorem is finished.
+**Conclusion.** The main ambiguity that previously blocked Theorem IV—the meaning of “full admissible hybrid path space”—has been replaced by a precise finite-schedule \(C^1\) definition and a specified topology. A necessary \(\mathbb Z_2\) orientation invariant is proved. The proposed two-component classification remains a conjecture. Gate A (removal of positive-duration segment intervals with fixed complete endpoints), Gate C (arbitrary-base translation correction), Gate E (representation of both parities), and the conditional Gate B continuity lemma are now proved for the declared model. The remaining central task is Gate D: construct a relative orientation homotopy for arbitrary same-parity boundary paths and prove that its slices admit the required tie-stopped translation lift. This is a substantive narrowing of the problem, not a claim that the global theorem is finished.
 
 ## 10. Literature boundary
 
