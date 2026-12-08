@@ -87,3 +87,8 @@ The following is a first-pass status map, not the final formula ledger.
 The repository contains a substantial body of explicit, model-scoped mathematics and a later restricted hybrid homotopy theorem. The main theorem opportunity is not to repackage standard (SE(3)), (SU(2)), oloid geometry, or the known contact-segment length. It is to determine whether the admissible hybrid path space—including positive-duration segment-flow arcs and carefully specified transitions—admits a stronger complete classification or whether a counterexample forces a narrower result.
 
 No formula is certified by this first-pass report merely because an earlier document calls it proved. Every formula must pass the formula-level workflow in `FORMULA_VERIFICATION_MASTER_PLAN.md` and receive a row in `FORMULA_LEDGER.md`.
+
+
+## 7. Branch rename addendum (2026-12-08)
+
+The destination branch was renamed from `Publication/Theorem/v0.1.2` to `Publication/Novel-Theorem/v0.1.2`. The current branch head at the time of this addendum is `093e37513c3734c76b6d438743ee4d7f83c8f5f1`. This is a ref-name change only; the commit history and archived source snapshots are unchanged. The original destination name in the frozen snapshot table above records the name used when that audit was first assembled. The active destination is now `Publication/Novel-Theorem/v0.1.2`.

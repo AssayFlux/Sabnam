@@ -1,6 +1,6 @@
 # Formula-by-Formula Verification and Theorem Establishment Plan
 
-**Destination:** `Publication/Theorem/v0.1.2`  
+**Destination:** `Publication/Novel-Theorem/v0.1.2`  
 **Source branches:** Alpha, Publication/Mathmatics-Foundation/v0.1.0, Publication/Cryptographic-Capabilities/v0.1.1  
 **Rule:** source branches are immutable during this programme. All new audit records, corrections, proofs, diagrams, and manuscript work are made only in this theorem branch. No PR is to be created.
 

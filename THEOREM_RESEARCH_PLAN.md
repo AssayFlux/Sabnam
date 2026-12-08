@@ -1,6 +1,6 @@
 # SABNAM Theorem Research Plan — v0.1.2
 
-**Branch:** `Publication/Theorem/v0.1.2`  
+**Branch:** `Publication/Novel-Theorem/v0.1.2`  
 **Research programme:** Global Hybrid Contact Geometry and Topology  
 **Status:** Research programme opened; no new theorem is claimed or established by this plan.  
 **Parent:** Alpha at `26d10410c1a5a51f8ca1a58b8d2a1ba42921ed1f`
@@ -157,3 +157,8 @@ The proof-oriented diagrams are:
 - [Proof dependency map](research/theorem/figures/figure_03_proof_dependencies.svg)
 
 These diagrams explain the mathematical structure; they are not proof evidence. The first-pass audit does not certify every formula. Exhaustive formula-level verification remains the next gated task.
+
+
+## 10. Branch-control clarification (2026-12-08)
+
+The active branch has been renamed to `Publication/Novel-Theorem/v0.1.2`. This is the sole destination for this programme. No additional branches or pull requests are to be created; the three frozen source branches and their archived snapshots remain unchanged. All subsequent theorem research, formula audits, proofs, corrections and manuscript work stay on this branch.
