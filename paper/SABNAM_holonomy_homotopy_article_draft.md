@@ -264,7 +264,7 @@ The specified loops \(k=1\) and \(k=3\) are homotopic through admissible no-slip
 
 2. **Generic isolated ties.** Perturb the interior of \(H\), fixing a strict boundary collar, to be transverse to the tie hypersurface; make the projection of its tie preimage to \(s\) Morse. Every slice has finitely many simple or fold tie zeros and no positive-duration tie interval.
 
-3. **Correct zero-twist tie stopping.** The direct cumulative reparameterization previously suggested for this purpose is invalid and is withdrawn. For
+3. **Zero-twist tie stopping.** For
    \[
    f(s,u)=\Delta(H(s,u)^Tn),
    \]
