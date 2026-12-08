@@ -3,7 +3,7 @@ import json
 import subprocess
 import sys
 
-from scripts.markdown_math_semantic_review_register import classify
+from scripts.markdown_math_semantic_review_register import classify, normalize_expression
 
 
 def test_syntactic_classes_are_only_triage_labels():
@@ -23,7 +23,7 @@ def test_review_register_deduplicates_exact_normalized_expressions_only(tmp_path
     with source.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
-        for branch, expr in [("Alpha", r"x=y"), ("Crypto", " x=y "), ("Alpha", r"\chi")]:
+        for branch, expr in [("Alpha", r"x=y"), ("Crypto", " x = y "), ("Alpha", r"\chi")]:
             writer.writerow({
                 "source_branch": branch, "frozen_commit": "a" * 40,
                 "source_path": "doc.md", "source_blob_sha": "b" * 40,
@@ -46,3 +46,8 @@ def test_review_register_deduplicates_exact_normalized_expressions_only(tmp_path
         (tmp_path / "MARKDOWN_MATH_SEMANTIC_REVIEW_SUMMARY.json").read_text()
     )
     assert summary["canonical_formula_ids_assigned"] == 0
+
+
+def test_whitespace_normalization_does_not_merge_adjacent_identifiers():
+    assert normalize_expression("x = y") == normalize_expression("x=y")
+    assert normalize_expression("a b") != normalize_expression("ab")

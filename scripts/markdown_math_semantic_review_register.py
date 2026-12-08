@@ -15,8 +15,14 @@ from collections import defaultdict
 from pathlib import Path
 
 
-def classify(expression: str) -> str:
+def normalize_expression(expression: str) -> str:
+    """Normalize whitespace without merging adjacent mathematical tokens."""
     text = re.sub(r"\s+", " ", expression.strip())
+    return re.sub(r"\s*([=<>+\-*/^])\s*", r"\1", text)
+
+
+def classify(expression: str) -> str:
+    text = normalize_expression(expression)
     if re.search(r"\bO\s*\\?\(", text) or r"\mathcal O" in text:
         return "ASYMPTOTIC_OR_COMPLEXITY"
     if re.fullmatch(r"(?:\\[A-Za-z]+|[A-Za-z][A-Za-z0-9_{}^]*(?:\([^)]*\))?|[0-9]+)", text):
@@ -44,7 +50,7 @@ def main() -> int:
     grouped: dict[str, list[dict[str, str]]] = defaultdict(list)
     with source.open("r", encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
-            expr = re.sub(r"\s+", " ", row["expression"].strip())
+            expr = normalize_expression(row["expression"])
             fingerprint = hashlib.sha256(expr.encode("utf-8")).hexdigest()
             grouped[fingerprint].append({**row, "normalized_for_register": expr})
 
