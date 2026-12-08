@@ -458,20 +458,21 @@ R_k(t)=Z_n(2\pi kt)R_0,\quad 0\le t\le1.
 \]
 For k=1,3 these are strict point-mode loops with identical complete pose endpoints and zero net translation.
 
-**Claim.** Under the stated continuous-pose, piecewise-C¹, prescribed-control model allowing isolated transversal point-mode switches with one-sided velocity corners and no pose reset, the loops are homotopic through admissible contact paths with the complete SE(3) endpoint fixed.
+**Claim.** Under the stated continuous-pose, piecewise-C¹, prescribed-control model with isolated tie instants handled by the tie-stopping reparameterization, the loops are homotopic through admissible contact paths with the complete SE(3) endpoint fixed. The construction does not use a nonzero transversal velocity at a tie instant, and it inserts no positive-duration segment interval or pose reset.
 
 **Proof structure.**
 1. Construct a based orientation homotopy using the explicit S³ contraction in the source proof.
 2. Make the interior homotopy transverse to the tie hypersurface while fixing boundary collars. Each fixed-parameter path then has finitely many isolated tie times; no positive-duration segment interval is inserted.
-3. On each open point-mode interval, integrate the active-point no-slip velocity. Dominated convergence gives continuity of the translation family.
-4. The intermediate translation error D(s) lies in the support plane and is continuous.
-5. Cancel D(s) with two independent exact strict point-mode rectangle holonomies. Let v1=(-sin ε, cos ε-1) and v2=(-sin(2ε), cos(2ε)-1) be the per-unit-width holonomy coefficient vectors in H(α,δ)=α(-sin δ, cos δ-1); they are not width-one correction loops in the local chart. Actual correction rectangles have widths α(s)/N and β(s)/N, with N chosen so every width is below 0.1.
+3. Apply the tie-stopping reparameterization so the full twist is zero at every isolated tie instant. This enforces the instantaneous segment no-slip condition there.
+4. On each open point-mode interval, integrate the active-point no-slip velocity. Dominated convergence gives continuity of the translation family.
+5. The intermediate translation error D(s) lies in the support plane and is continuous.
+6. Cancel D(s) with two independent exact strict point-mode rectangle holonomies. Let v1=(-sin ε, cos ε-1) and v2=(-sin(2ε), cos(2ε)-1) be the per-unit-width holonomy coefficient vectors in H(α,δ)=α(-sin δ, cos δ-1); they are not width-one correction loops in the local chart. Actual correction rectangles have widths α(s)/N and β(s)/N, with N chosen so every width is below 0.1.
 \[
 \det[v_1\ v_2]=2\sin\epsilon(1-\cos\epsilon)>0.
 \]
-6. Append continuously varying sufficiently small rectangles with signed widths from -[v1 v2]⁻¹D(s). This closes the full translation endpoint for every homotopy parameter without changing orientation endpoints.
+7. Append continuously varying sufficiently small rectangles with signed widths from -[v1 v2]⁻¹D(s). This closes the full translation endpoint for every homotopy parameter without changing orientation endpoints. Zero-width boundary retraces are contracted inside the strict support chart.
 
-**Status.** A specific pairwise theorem is recorded as proved under the exact piecewise-C¹ transversal-switch convention. It does not classify all admissible paths; it is not a globally C¹ theorem; it has no positive-duration segment-flow interval; it does not establish universal Z₂ classification.
+**Status.** The specific pairwise homotopy is recorded as proved under the piecewise-C¹ convention with tie-stopping at isolated tie instants. It does not classify all admissible paths and has no positive-duration segment-flow interval. The complete construction has not yet been formally verified against the stricter globally-C¹ finite-schedule path space defined for Theorem IV; it is therefore not promoted to a globally-C¹ theorem. It does not establish universal two-component classification.
 
 **Source:** Cryptographic-Capabilities/v0.1.1 / research/FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md; Theorem branch independent proof audits.
 
