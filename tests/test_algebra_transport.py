@@ -43,3 +43,28 @@ def test_constant_velocity_forward_backward():
     y = constant_angular_velocity_transport(x, (0.2,-0.4,0.8), 1.7)
     z = constant_angular_velocity_transport(y, (0.2,-0.4,0.8), -1.7)
     assert close_matrix(z, x)
+
+def test_noncommuting_lift_composition_uses_chronological_left_product():
+    from sabnam.transport import compose_lifts
+
+    x = from_pauli(0.0, (1.0, 0.0, 0.0))
+    first = su2_from_rotation_vector((0.73, 0.0, 0.0))
+    second = su2_from_rotation_vector((0.0, -1.11, 0.0))
+
+    sequential = transport_matrix(transport_matrix(x, first), second)
+    chronological = transport_matrix(x, compose_lifts(first, second))
+    reversed_order = transport_matrix(x, compose_lifts(second, first))
+
+    assert close_matrix(chronological, sequential)
+    assert not close_matrix(chronological, reversed_order, tol=1e-7)
+
+
+def test_spinor_lift_retains_the_two_to_one_central_sign():
+    from sabnam.algebra import I2
+
+    one_turn = su2_from_rotation_vector((2.0 * 3.141592653589793, 0.0, 0.0))
+    two_turns = su2_from_rotation_vector((4.0 * 3.141592653589793, 0.0, 0.0))
+    minus_identity = tuple(tuple(-I2[i][j] for j in range(2)) for i in range(2))
+
+    assert close_matrix(one_turn, minus_identity)
+    assert close_matrix(two_turns, I2)
