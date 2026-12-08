@@ -25,7 +25,7 @@ The family index below is provisional. A family entry does not imply that every 
 | CONV-003 | Quaternion ordering, angular-velocity trivialization and frame conversion | Standard rigid-body kinematics / implementation convention | Exhaustive occurrence scan and cross-module tests |
 | ALG-004 | Pauli basis, SU(2) exponential sign and chronological lift composition | Standard representation theory / implementation convention | Noncommuting composition test and full call-site scan |
 | CONN-001–003 | Point-contact translational one-form, curvature and rectangular holonomy | Chart-specific derivation | External review and global continuation across support-mode changes |
-| DYN-001–004 | Thin-lamina/solid inertia, reduced equations, reactions and friction demand | Model-specific mechanics | Reaction reconstruction, endpoint regularization and friction-feasibility proof |
+| DYN-001–004 | Thin-lamina/solid inertia, reduced equations, reactions and friction demand | Model-specific mechanics | Dense/adversarial reaction-solver validation, compatibility tolerance policy and specimen-specific friction feasibility |
 | ODE-001–003 | Regularized finite-site contact law, dissipation and well-posedness | Model-specific ODE theorem | Independent solver and adversarial code checks |
 | IMP-001 | Finite frictionless impact complementarity | Finite algorithm/model | Floating-point active-set conditioning and independent numerical oracle |
 | ALG-001–003 | Pauli algebra, SU(2) propagation and conjugation inverse | Standard mathematics | Convention/code correspondence |
@@ -204,7 +204,7 @@ Independent source, scaling, axis-mapping and derivative checks are recorded in 
 |---|---|---|---|
 | MECH-006 | Frozen `src/sabnam/dynamics.py`, blob `e82fcbfe1606303b7f924581acc741cadec6dc05`; Huisman, arXiv:2603.15145v1, Eqs. 22–24 | Elliptic moments, volume normalization, fixed-mass scaling and source-to-code axis permutation reconciled; AGM values cross-checked | **Verified against primary published formula and independent numerical evaluation** |
 | MECH-007 | Same dynamics blob | Homogeneous-solid reduced-inertia derivative symbolically differentiated; thin-lamina principal moments substituted into general expression reproduce thin-lamina coefficient exactly | **Verified as algebraic identities** |
-| MECH-008 | Same dynamics blob; tests blob `a3c825d9c50cacef1dd87398cac48de579a01ea4` | Two-contact reaction kinematics, wrench compatibility and self-stress minimax inspected | **Partial; exact compatibility and minimax numerical error remain open** |
+| MECH-008 | Same dynamics blob; tests blob `a3c825d9c50cacef1dd87398cac48de579a01ea4` | Two-contact reaction kinematics, wrench compatibility and self-stress minimax inspected | **Analytical derivation verified; floating-point minimax error and full-domain solver validation remain open** |
 
 The existing thin-lamina formulas MECH-001–005 remain restricted to the two-disk mass model. The homogeneous-solid tensor is not interchangeable with them.
 

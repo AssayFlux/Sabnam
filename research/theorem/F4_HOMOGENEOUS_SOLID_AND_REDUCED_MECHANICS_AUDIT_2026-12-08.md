@@ -123,9 +123,9 @@ Frozen tests: `tests/test_oloid_reduced_dynamics.py`, blob `a3c825d9c50cacef1dd8
 
 The tests are regression evidence, not derivations and were not executed in this audit pass.
 
-## 5. Reaction reconstruction — not yet closed
+## 5. Reaction reconstruction — analytical derivation closed; implementation validation remains
 
-The source computes a required body-frame force and torque from the reduced trajectory, then solves the two-contact wrench equations with a one-dimensional self-stress parameter. The compatibility scalar is
+The source computes a required body-frame force and torque from the reduced trajectory, then solves the two-contact wrench equations with a one-dimensional self-stress parameter. The virtual-power derivation in §7.2 proves the exact compatibility scalar vanishes for an exact solution of the reduced Euler–Lagrange equation. The compatibility scalar is
 \[
 \chi=d\cdot(r_b\times F-\tau).
 \]
@@ -133,7 +133,7 @@ An exact two-contact force split exists only when \(\chi=0\). The code reports t
 
 For a compatible split, the remaining self-stress changes the two tangential forces by opposite components parallel to the segment. The code minimizes the maximum of the two Coulomb ratios over the interval between zero and the second contact's segment-parallel tangential component. The objective is the maximum of two convex norm functions; outside that interval both relevant magnitudes are no smaller than at the nearest interval endpoint. Ternary search is therefore a plausible numerical minimizer for the convex one-dimensional objective, but the fixed 96-iteration floating-point result is not an exact optimizer certificate.
 
-**Open:** independently derive every contact-kinematic derivative in the reaction function, prove exact wrench compatibility for the reduced trajectory, establish the minimax interval and uniqueness/flat-case behavior, and quantify numerical optimization error. Do not treat the returned force split as an exact reaction solution when the compatibility residual is nonzero.
+**Remaining:** dense/adversarially test every contact-kinematic derivative, compatibility residual and endpoint regime; quantify floating-point minimax error and specify a rejection tolerance. Do not treat the returned force split as an exact reaction solution when the compatibility residual is nonzero.
 
 ## 6. Audit disposition
 
@@ -147,7 +147,7 @@ For a compatible split, the remaining self-stress changes the two tangential for
 | Thin-lamina formula as a special case of general inertia expression | Exact algebraic identity |
 | Shared normalized gravitational potential derivative | Re-derived |
 | Reaction kinematics, wrench compatibility and minimax self-stress | Partial; not closed |
-| Endpoint regularization and full pose dynamics | Regression inspected; independent derivation remains open |
+| Endpoint metric limit | Re-derived; full pose integration and extended-frame continuation remain open |
 | Experimental validity and material friction feasibility | Not established |
 
 No formula in this audit establishes that a manufactured oloid has either assumed mass distribution. No friction feasibility claim follows without a measured material coefficient. The thin-lamina and homogeneous-solid models remain separate throughout.
