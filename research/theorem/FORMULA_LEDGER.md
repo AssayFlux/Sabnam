@@ -13,7 +13,7 @@ The family index below is provisional. A family entry does not imply that every 
 
 | ID | Family | Current evidence class | Main open obligation |
 |---|---|---|---|
-| FLOW-001 | Constant-angular-velocity complex-plane flow | Standard linear ODE flow | Source/test occurrence mapping and elementary invariant checks |
+| FLOW-001 | Constant-angular-velocity complex-plane flow | Standard linear ODE flow | Frozen-source/test occurrence mapping completed; standard result, no novelty claim |
 | CONV-001 | Pose and spatial twist convention | Definition | Reconcile all occurrences and notation |
 | CONV-002 | Body/spatial twist adjoint conversion, including the translational term | Standard SE(3) kinematics | Exhaustive call-site scan and frame covariance tests |
 | GEO-001–007 | Projected radii, support minima, support function, discriminator, exposed face, tie identities and segment length | Model-specific geometry | Full occurrence extraction and all degenerate/sign cases |
@@ -21,7 +21,7 @@ The family index below is provisional. A family entry does not imply that every 
 | GEO-008 | Circle support minima, convex-hull minimum and exposed-face classification | Exact convex geometry | Degenerate directions and numerical tolerance-band audit |
 | GEO-009 | Tie-segment length (r\sqrt3) | Reproduced oloid geometry | Literature comparison and full occurrence scan |
 | KIN-005 | Point/segment no-slip compatibility and spatial twist translation | Standard rigid-body kinematics / model-specific contact face | Code tolerance and call-site scan |
-| KIN-006 | (SE(3)) adjoint conversion and rigid-world-frame covariance | Standard Lie-group kinematics | Direct covariance regression tests and call-site scan |
+| KIN-006 | (SE(3)) adjoint conversion and rigid-world-frame covariance | Standard Lie-group kinematics | Transformed support-plane offsets and exhaustive call-site mapping; 30-case covariance regression passes |
 | HYB-001–004 | Tie gradient, discriminator derivative, segment tangency and junction obstruction | Model-specific kinematic results | Higher-order continuation and path-space topology |
 | CONV-003 | Quaternion ordering, angular-velocity trivialization and frame conversion | Standard rigid-body kinematics / implementation convention | Exhaustive occurrence scan and cross-module tests |
 | ALG-004 | Noncommuting chronological SU(2) composition and 2π/4π central-sign convention | Standard representation/implementation convention | Pathwise spinor coupling to rolling mechanics remains open |
@@ -33,9 +33,9 @@ The family index below is provisional. A family entry does not imply that every 
 | DYN-001–005 | Thin-lamina/solid inertia, reduced equations, reactions and friction demand | Model-specific mechanics | Dense/adversarial reaction-solver validation, compatibility tolerance policy and specimen-specific friction feasibility |
 | ODE-001–003 | Regularized finite-site contact law, dissipation and well-posedness | Model-specific ODE theorem | Independent solver and adversarial code checks |
 | CONTACT-001 | Maximum-dissipation Coulomb traction has non-positive power under persistent contact | Conditional measure-valued contact result | Contact-measure existence/uniqueness and persistence are not proved |
-| IMP-001 | Finite frictionless multi-contact impact complementarity | Finite algorithm/model | Floating-point active-set conditioning and independent numerical oracle |
+| IMP-001 | Finite frictionless multi-contact impact complementarity | Finite algorithm/model | Formal floating-point active-set conditioning/backward error and broader tolerance sweeps; independent randomized oracles now pass |
 | IMP-002 | Single frictionless normal-impact restitution energy loss | Standard impact mechanics | Restricted to one normal contact and Newton restitution |
-| ALG-001–003 | Pauli algebra, SU(2) exponential and conjugation inverse | Standard mathematics | Convention/code correspondence |
+| ALG-001–003 | Pauli algebra, SU(2) exponential and conjugation inverse | Standard mathematics | Exhaustive source/call-site mapping beyond the tested convention identities |
 | TOP-001–002 | Contact-axis degree/winding | Standard topology under hypotheses | Sampling certificate for an underlying continuous path; broader hybrid path family |
 | LIFT-001 | Unique continuous SU(2) lift of an SO(3) path after fixing initial lift | Standard covering-space path lifting | General path-ordered numerical lift not implemented |
 | LIFT-002 | Unrestricted fixed-plane contact-pose manifold is SO(3)×R² with fundamental group Z₂ | Standard topology | Does not classify the constrained no-slip hybrid path space |
@@ -43,7 +43,7 @@ The family index below is provisional. A family entry does not imply that every 
 | INV-002 | General co-moving trace/norm derivative identities and sufficient preservation/dissipation conditions | Standard matrix calculus | No nonlinear physical term selected or implemented |
 | SEG-001–012 | Tie-orbit parameterization, flow, period, spinor lift and translation holonomy | Model-specific derivations / standard holonomy | Complete occurrence mapping, code correspondence and remaining spinor/connection conventions |
 | HOM-001–005 | Quaternion contraction, transversality, translation continuity, endpoint correction and restricted pairwise homotopy | Internally re-derived restricted theorem | External specialist review and global constrained path-space classification |
-| CRY-001–002 | Finite endpoint encoding and bounded attack experiments | Algorithmic/computational evidence | Corrected serialization reruns; cryptographic NO-GO retained |
+| CRY-001–002 | Finite endpoint encoding and bounded attack experiments | Algorithmic/computational evidence | Coverage-guided serialization fuzzing and further attack-family reruns; cryptographic NO-GO retained |
 
 ## 3. Current occurrence-level records
 
