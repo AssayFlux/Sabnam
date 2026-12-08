@@ -5,7 +5,7 @@
 **Series designation:** SABNAM Hybrid Path Classification Theorem III  
 **Audit date:** 2026-12-08  
 **Frozen constructive source:** Cryptographic Capabilities v0.1.1, blob 1b247154741c39e7772c08d6b02a410f44e6cde4  
-**Status:** pairwise endpoint-preserving homotopy independently re-derived with an explicit tie-stopping reparameterization; not a classification of all hybrid paths
+**Status:** pairwise endpoint-preserving homotopy independently re-derived using the corrected inverse-singular-density tie-stopping reparameterization under the stated relative-transversality/Morse hypotheses; not a classification of all hybrid paths
 
 ## 1. Exact theorem scope
 
@@ -101,38 +101,56 @@ is a compact one-dimensional submanifold in the interior. A further arbitrarily 
 
 This is a standard relative transversality/Morse genericity step. It must be stated with the boundary collar fixed; it is not an assumption that arbitrary tie points support segment-flow continuations.
 
-## 4. Tie-stopping reparameterization: explicit regularity repair
+## 4. Correct tie-stopping reparameterization
 
-The frozen constructive proof defines the translation lift on open point-mode intervals and treats isolated tie times as measure-zero exceptions. To remove any ambiguity about instantaneous segment no-slip at a grazing or transversal tie time, the following reparameterization can be inserted without changing any path image or endpoint.
+**Correction notice.** An earlier version of this audit used the direct cumulative formula
+\[
+\eta_s(t)=C(s)^{-1}\int_0^t\varphi(H(s,u))\,du,\qquad \varphi|_\Sigma=0.
+\]
+That formula does not imply zero speed at the tie preimages of the composed path \(H(s,\eta_s(t))\). The zero set is pulled back by \(\eta_s\), so the original tie parameter and its preimage need not coincide. The formula has been withdrawn.
 
-Because \(\Sigma\) is a compact cooriented embedded hypersurface, choose a smooth function
+For the present winding-1/winding-3 homotopy, use the following corrected construction. Put
 \[
-\varphi:SO(3)\to[0,\infty)
+f(s,u)=\Delta(H(s,u)^Tn),\qquad \Gamma=f^{-1}(0).
 \]
-whose zero set is exactly \(\Sigma\), and which equals \(1\) on the boundary collar of \(H\). Such a function is obtained in a tubular neighborhood of \(\Sigma\) by taking the square of its signed normal coordinate near \(\Sigma\), smoothly interpolating to \(1\), and setting it equal to \(1\) outside that neighborhood.
+The relative transversality construction makes \(\Gamma\) a compact smooth curve, and the Morse projection \((s,u)\mapsto s\) has only nondegenerate critical points. Consequently, each fixed-\(s\) zero of \(f(s,\cdot)\) is simple or a nondegenerate double zero. The boundary collars of \(H\) are strict point-mode, so \(\Gamma\) projects away from \(s=0,1\).
 
-Set
+For \(0\le s\le1\), define the integrable singular weight
 \[
-C(s)=\int_0^1\varphi(H(s,\tau))\,d\tau,\qquad
-\eta_s(t)=\frac1{C(s)}\int_0^t\varphi(H(s,\tau))\,d\tau.
+w_s(u)=|f(s,u)|^{-1/4},\qquad
+C(s)=\int_0^1w_s(u)\,du,
 \]
-For every \(s\), the tie times are finite, so \(\varphi(H(s,\cdot))\) is positive except at finitely many points. Thus \(C(s)>0\). Continuity and compactness give a positive lower bound for \(C\). The map \(\eta_s\) is a smooth, strictly increasing endpoint-fixing reparameterization; \(\partial_t\eta_s=0\) exactly at tie times. On the boundary paths \(\varphi=1\), so \(C=1\) and \(\eta_s(t)=t\); the exact loops \(R_1,R_3\) are unchanged.
+and
+\[
+T_s(u)=C(s)^{-1}\int_0^u w_s(v)\,dv,\qquad
+\eta_s=T_s^{-1}.
+\]
+At a simple zero, \(w_s\) has local order \(|u-u_0|^{-1/4}\); at a fold it has worst order \(|u-u_0|^{-1/2}\). Both are integrable. The family \(w_s\) is continuous in \(L^1\): near a simple zero this is translation continuity of \(|u|^{-1/4}\); near a fold use the parameterized Morse form \(a(s,u)(u^2-\lambda(s))\), split a small neighborhood from its complement, and use the uniform bound
+\[
+\int_{|u|\le\delta}|u^2-\lambda|^{-1/4}\,du\le C_0\sqrt{\delta}
+\]
+for small \(\lambda\). Thus \(C(s)\), \(T_s\), and the strictly increasing inverses \(\eta_s\) vary continuously. Inverse differentiation gives
+\[
+\eta_s'(t)=C(s)\,|f(s,\eta_s(t))|^{1/4},
+\]
+with the right side extended by zero at tie preimages. Hence \(\eta_s\) is \(C^1\), strictly increasing, fixes the endpoints, and its derivative vanishes exactly when \(H(s,\eta_s(t))\in\Sigma\).
 
-Replace \(H(s,t)\) by
+To keep the exact boundary loops unchanged, choose a cutoff \(\chi(s)\) that is zero near \(s=0,1\), equals one wherever \(\Gamma\) projects, and changes only in the tie-free boundary collars. Set
 \[
-\widetilde R_s(t)=H(s,\eta_s(t)).
+\eta_s^*(t)=(1-\chi(s))t+\chi(s)\eta_s(t).
 \]
-At any tie time, \(\partial_t\eta_s=0\), so the reparameterized spatial angular velocity is exactly zero. If \(p_s\) is the original integrated point-mode translation, replace it by
-\[
-\widetilde p_s(t)=p_s(\eta_s(t)).
-\]
-The original \(p_s\) is Lipschitz because its velocity is uniformly bounded. Hence \(\widetilde p_s\) is differentiable at every tie time with derivative zero; its one-sided derivatives also tend to zero there. Thus at every isolated tie instant,
-\[
-\omega_s=0,\qquad \dot p_s=0,
-\]
-and the no-slip residual vanishes at every point of the active segment. On each open point interval, the no-slip equations are preserved by scalar time reparameterization. No positive-duration segment interval is created. The reparameterization preserves endpoints and the total translation displacement.
+It is endpoint-fixing and strictly increasing. At every tie preimage, \(\chi=1\), so \((\eta_s^*)'=0\); near the boundary loops it is the identity.
 
-This repairs the only regularity ambiguity in applying the point-mode lift through isolated folds: even if a fold path is differentiable at its tie instant, the instantaneous segment constraint is satisfied.
+Now set
+\[
+\widetilde R_s(t)=H(s,\eta_s^*(t)),\qquad
+\widetilde p_s(t)=p_s(\eta_s^*(t)).
+\]
+The angular velocity is multiplied by \((\eta_s^*)'\) and is therefore zero at every tie. The original point-mode translation lift is Lipschitz with bounded one-sided velocities. At a tie preimage, \((\eta_s^*)'=0\), so the difference quotient for \(\widetilde p_s\) tends to zero and its one-sided derivatives also tend to zero. Thus \(\widetilde p_s\) is globally \(C^1\), and the instantaneous segment no-slip residual vanishes at every isolated tie. On strict point intervals the no-slip law is preserved by scalar reparameterization. The map is strictly increasing, so no positive-duration segment interval is created; both complete endpoint poses are preserved.
+
+The detailed scalar counterexample to the withdrawn formula, fold-continuity argument, and inverse construction are recorded in [TIE_STOPPING_REPARAMETERIZATION_CORRECTION_2026-12-08.md](TIE_STOPPING_REPARAMETERIZATION_CORRECTION_2026-12-08.md).
+
+**Disposition.** The tie-stopping repair is valid for this specific smooth relative-transverse/Morse homotopy with strict boundary collars. This does not yet provide a parameterized tie-stopping construction for arbitrary Theorem IV boundary paths.
 
 ## 5. Point-mode translation lift and contact preservation
 
