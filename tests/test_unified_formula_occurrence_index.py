@@ -1,0 +1,42 @@
+import csv
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+
+def test_unified_index_preserves_all_extractor_rows(tmp_path):
+    fixtures = {
+        "FORMULA_OCCURRENCE_CANDIDATES.csv": (
+            "source_branch,frozen_commit,source_path,source_blob_sha,start_line,end_line,candidate_kind,family_hints,exact_expression\n"
+            "Alpha,abc,src/a.py,blob,1,1,python_arithmetic,F2,x = a+b\n"
+        ),
+        "PYTHON_AST_EXPRESSION_CANDIDATES.csv": (
+            "source_branch,frozen_commit,source_path,source_blob_sha,start_line,end_line,enclosing_function,ast_kind,family_hints,source_expression\n"
+            "Alpha,abc,src/a.py,blob,1,1,f,AST_ARITHMETIC_EXPRESSION,F2,a+b\n"
+        ),
+        "MARKDOWN_MATH_OCCURRENCES.csv": (
+            "source_branch,frozen_commit,source_path,source_blob_sha,start_line,end_line,heading_context,family_hints,canonical_formula_id,delimiter,expression\n"
+            "Alpha,abc,doc.md,blob2,2,2,Heading,UNROUTED,,inline,x=y\n"
+        ),
+    }
+    for name, content in fixtures.items():
+        (tmp_path / name).write_text(content, encoding="utf-8")
+    subprocess.run(
+        [sys.executable, "scripts/unified_formula_occurrence_index.py",
+         "--input-dir", str(tmp_path)],
+        check=True,
+    )
+    with (tmp_path / "UNIFIED_FORMULA_OCCURRENCE_INDEX.csv").open(
+        encoding="utf-8", newline=""
+    ) as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 3
+    assert {r["extractor_layer"] for r in rows} == {"line", "python_ast", "markdown_math"}
+    assert all(r["review_status"] == "UNREVIEWED" for r in rows)
+    assert all(r["disposition"] == "PENDING_SEMANTIC_REVIEW" for r in rows)
+    summary = json.loads(
+        (tmp_path / "UNIFIED_FORMULA_OCCURRENCE_SUMMARY.json").read_text()
+    )
+    assert summary["unified_candidate_rows"] == 3
+    assert summary["status"].endswith("GATE A NOT CLOSED")

@@ -69,6 +69,9 @@ jobs:
       - name: Extract delimited Markdown mathematical expressions
         if: matrix.python-version == '3.12'
         run: python scripts/markdown_math_census.py --output-dir benchmark-results/formula-census
+      - name: Build unified formula occurrence index
+        if: matrix.python-version == '3.12'
+        run: python scripts/unified_formula_occurrence_index.py --input-dir benchmark-results/formula-census
       - name: Upload frozen formula occurrence candidate index
         if: matrix.python-version == '3.12'
         uses: actions/upload-artifact@v4
