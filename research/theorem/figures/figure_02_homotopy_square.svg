@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="t d">
+<title id="t">Hybrid homotopy parameter square</title><desc id="d">Parameter square for a homotopy of paths. Boundary collars remain away from the tie set. The preimage of the tie hypersurface is a one-dimensional set with isolated crossings and folds under genericity assumptions.</desc>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#344054"/></marker></defs>
+<rect width="1200" height="620" fill="#fff"/>
+<text x="60" y="58" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="700" fill="#17202a">Homotopy parameter square</text>
+<text x="60" y="90" font-family="Inter,Arial,sans-serif" font-size="16" fill="#667085">Conceptual proof diagram for relative transversality; curves are illustrative, not computed data.</text>
+<rect x="180" y="145" width="820" height="360" fill="#fbfcfe" stroke="#344054" stroke-width="2.5"/>
+<rect x="180" y="145" width="820" height="42" fill="#eaf2ff" opacity=".9"/>
+<rect x="180" y="463" width="820" height="42" fill="#eaf2ff" opacity=".9"/>
+<text x="590" y="173" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" fill="#234b7a">fixed tie-free boundary collar</text>
+<text x="590" y="491" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" fill="#234b7a">fixed tie-free boundary collar</text>
+<path d="M300 210 C390 245 420 320 510 340 S660 360 700 410" fill="none" stroke="#b7791f" stroke-width="4"/>
+<path d="M770 205 C700 255 740 300 810 330 S900 390 930 440" fill="none" stroke="#b7791f" stroke-width="4"/>
+<path d="M430 205 C500 255 430 300 470 355 S550 405 600 440" fill="none" stroke="#b7791f" stroke-width="4"/>
+<path d="M180 325 H1000" stroke="#98a2b3" stroke-width="1.5" stroke-dasharray="5 7"/>
+<text x="1018" y="330" font-family="Inter,Arial,sans-serif" font-size="15" fill="#667085">fixed s</text>
+<circle cx="410" cy="325" r="6" fill="#b7791f"/><circle cx="480" cy="325" r="6" fill="#b7791f"/><circle cx="750" cy="325" r="6" fill="#b7791f"/><circle cx="805" cy="325" r="6" fill="#b7791f"/>
+<path d="M180 525 H1000" stroke="#344054" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M150 505 V145" stroke="#344054" stroke-width="2" marker-end="url(#arr)"/>
+<text x="1010" y="531" font-family="Inter,Arial,sans-serif" font-size="18" fill="#17202a">t</text>
+<text x="135" y="138" font-family="Inter,Arial,sans-serif" font-size="18" fill="#17202a">s</text>
+<text x="590" y="574" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" fill="#475467">For generic fixed s: finitely many isolated tie times; fold parameters are exceptional.</text>
+<text x="590" y="598" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" fill="#667085">The proof must justify compactness, transversality, Morse genericity and boundary-relative perturbation.</text>
+</svg>
