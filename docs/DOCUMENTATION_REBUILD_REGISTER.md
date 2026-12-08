@@ -1,7 +1,6 @@
 # Documentation rebuild register
 
 **Controlled branch:** \`Publication/Novel-Theorem/v0.1.2\`  
-**Audit head for this register:** \`1f1abeb00a587d4d12b78c27b2dedcaf798dc48d\`  
 **Status:** active Markdown documentation pass complete; provenance snapshots deliberately excluded
 
 ## 1. Inventory and disposition
@@ -60,3 +59,8 @@ The three source branches remain read-only. The archived Mathematics Foundation 
 ## 5. Completion boundary
 
 The active Markdown-document rewrite pass is complete. This does **not** mean the mathematical formula audit, code audit, literature review, proof re-derivation or external review is complete. Those remain listed in \`research/theorem/PENDING_WORK_REGISTER.md\`.
+
+
+## 6. Subsequent mathematical audit log
+
+On 2026-12-08, a first independent segment-stratum derivation was added at research/theorem/INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2026-12-08.md. It re-derives the tie-set parameterization, segment vector field, scalar first integral, normalized elliptic period and angular-rate identity, and evaluates one paired positive-lobe translation integral. The full four-lobe translation assembly remains conditional. See the occurrence-level status updates in research/theorem/FORMULA_LEDGER.md.

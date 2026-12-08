@@ -16,7 +16,7 @@
 
 | Priority | Workstream | Remaining work | Exit condition |
 |---|---|---|---|
-| D0 | Documentation | Review and freshly reconcile all remaining active Markdown/text files outside provenance | All 80 active documents accounted for; links/status statements checked |
+| D0 | Documentation | Freshly rewrite and reconcile active Markdown documentation outside provenance | **Complete for the 82 active Markdown files**; one authorial dedication intentionally retained unchanged (see documentation rebuild register) |
 | A0 | Source audit | Extract all mathematical claims/formulas from 135 Alpha, 127 math-publication and 240 crypto-publication files | Complete path/line/blob-level occurrence inventory |
 | F0 | Conventions | Scan all source/code occurrences for frames, twist signs, quaternion ordering, Pauli basis, units and scaling | Convention matrix and every exception documented |
 | F1 | Geometry | Re-derive support minima, exposed faces, tie set, all four arcs, segment endpoints and degeneracies | Complete proof and source/code mapping |
@@ -28,7 +28,7 @@
 | F7 | Algebra | Verify Pauli products, SU(2) lift, propagator, inverse and endpoint factorization | Exact convention/code reconciliation |
 | F8 | Topology | Define degree domain and prove homotopy invariance; audit sampling limitations | Continuous-map proof separated from numerical estimator |
 | F9 | Rolling connection | Independently derive the local translational one-form, curvature and rectangular holonomy | Independent calculation agrees or correction recorded |
-| F10 | Segment orbit | Re-derive all tie arcs, first integral, period, spinor lift and exact translation vector | Exact derivation and independent high-precision cross-check |
+| F10 | Segment orbit | Complete four-lobe translation symmetry/phase proof; audit spinor convention and implementation; map all occurrences and edge cases | Exact full-cycle derivation, independent implementation agreement and complete source mapping |
 | H1 | Baseline theorem | Re-prove the winding-1/winding-3 homotopy under its exact admissibility convention | Complete proof or counterexample |
 | H2 | Path-space definition | Define admissible paths, homotopies, junction regularity and endpoint maps | Precise mathematical object |
 | H3 | Classification | Prove invariance and completeness or find counterexamples | Global/narrower theorem or rigorous obstruction |
@@ -43,3 +43,23 @@ The global hybrid contact-path classification is **open**. The winding-1/winding
 ## Working rule
 
 A document, test, numerical match or source-branch assertion does not close a mathematical proof obligation. Preserve corrections and failed approaches in the record.
+
+
+## Pass-1 segment derivation update — 2026-12-08
+
+The first independent segment-stratum derivation is now recorded in INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2026-12-08.md.
+
+Closed in this pass for the stated ideal kinematic model:
+- tie-set parameterization and four-arc closure;
+- segment vector orthogonality and constant length;
+- scalar-flow reduction and quartic first integral;
+- normalized elliptic period with parameter convention;
+- horizontal-lift angular-rate identity.
+
+Partially advanced, not closed:
+- the standard equal-area spherical holonomy argument gives the \(SO(3)\) identity and \(SU(2)\) lift \(-I\), subject to convention/code reconciliation;
+- the projected translation one-form and one paired positive-lobe integral are independently derived;
+- the full four-lobe phase/symmetry assembly and exact full-cycle vector remain conditional;
+- radius scaling and repeated-circuit claims still need complete endpoint/frame and concatenation checks.
+
+No global hybrid theorem is proved by this pass. The formula census remains incomplete, and all other formula families remain open unless explicitly marked otherwise in the ledger.

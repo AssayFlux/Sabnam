@@ -88,3 +88,21 @@ The family index below is provisional. A family entry does not imply that every 
 The ledger is not exhaustive. Extract every occurrence from Markdown/text, Python, tests, examples, benchmarks, configuration/data, SVG and bibliography in all three frozen snapshots. Add source line ranges and blob SHAs for every occurrence, and split formulas that differ by convention, branch, model, domain or approximation.
 
 No family is closed until all occurrences are indexed and all applicable proof gates pass.
+
+
+## 3.5 Pass-1 independent segment derivation (2026-12-08)
+
+The detailed derivation is recorded in [INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2026-12-08.md](INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2026-12-08.md). This section records the resulting status changes without promoting numerical checks to proof.
+
+| ID | Exact source occurrence | Independent audit result | Current status |
+|---|---|---|---|
+| SEG-008 | Archived orbit audit, blob \`15f0c0fb2a9cd0202c0e3e8ee5f50414d9bfe615\`, lines 22–83 | Re-derived \(A,B\) parameterization, four-arc closure, \(d\cdot q=0\), \(\|d\|=\sqrt3\), scalar-flow reduction and quartic first integral | **Verified for stated ideal kinematic model**; excludes force-driven timing |
+| SEG-009 | Archived orbit audit, same blob, lines 80–96; translation audit blob \`f9c6dc1c91c9ae980f13b9e0307c6f55efda906e\`, lines 31–51 | Re-derived four-arc period and \(P=2\sqrt2K(-1/8)\), with parameter \(m\) convention | **Verified for stated normalized flow** |
+| SEG-010 | Archived orbit audit, same blob, lines 128–151; translation audit, lines 54–80 | Equal-area argument and standard spherical holonomy imply identity in \(SO(3)\), continuous lift \(-I\in SU(2)\) | **Standard result under stated simple-loop/connection hypotheses**; convention and implementation audit still open |
+| SEG-011 | Archived orbit audit, same blob, lines 174–228; translation audit, lines 83–185 | Re-derived projected translation one-form, angular-rate identity and one paired positive-lobe integral. Did not independently prove equal phase/contribution for all four lobes | **Conditionally verified**; full-cycle vector and norm remain open |
+| SEG-012 | Archived translation audit, blob \`f9c6dc1c91c9ae980f13b9e0307c6f55efda906e\`, lines 83–124 and 187–205 | Dimensional radius scaling follows from \(d(r)=rd(1)\), \(b_i(r)=rb_i(1)\), \(ds/dt=\kappa r\); reversal follows from line-integral orientation | **Conditionally verified**; repeated-cycle composition requires the full-cycle orientation/translation result and phase convention |
+| HYB-003 | Archived switching audit blob \`4bbbde0ee1381c2295ce7dda8b7d2cbcd92c19eb\` and Stage 2 model blob \`9da33cec152889c2219c0d036ae7c07c64f21108\` | Not re-audited in this pass | **Unreviewed in pass 1** |
+
+### Evidence boundary
+
+The archived regression tests use finite differences and numerical tolerances; they are useful implementation checks but do not independently prove the identities. The full-cycle translation vector is not upgraded to verified until the four-lobe symmetry/phase assembly is proved. This pass does not close the formula census, code correspondence, literature, external-review, junction, or global-classification gates.

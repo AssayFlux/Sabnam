@@ -1,0 +1,231 @@
+# Independent segment-stratum derivation — audit pass 1
+
+**Controlled branch:** Publication/Novel-Theorem/v0.1.2  
+**Audit date:** 2026-12-08  
+**Source snapshot:** Cryptographic Capabilities v0.1.1, commit 482483f56dfe1ac756e8b1e6987c8b63e32e7830  
+**Scope:** support tie geometry, segment vector field, scalar first integral, normalized period, horizontal-lift angular rate, and one positive-lobe translation integral  
+**Status:** exact identities re-derived for the stated ideal kinematic model; complete four-lobe translation assembly and global hybrid classification remain open
+
+## 1. Conventions and scope
+
+Let \(q=(x,y,z)=R^Tn\in S^2\), with fixed world support normal \(n\). Define
+\[
+A=\sqrt{x^2+y^2},\qquad B=\sqrt{y^2+z^2}.
+\]
+The support minima are
+\[
+m_1=-\frac y2-A,\qquad m_2=\frac y2-B.
+\]
+The tie set is \(m_1=m_2\), equivalently \(B-A=y\). The geometric radius is \(r>0\). The scalar \(\kappa(t)\) is a prescribed kinematic control; no force law or friction-selection rule is assumed.
+
+The spatial pose and segment no-slip conventions are
+\[
+\dot R=\widehat{\omega_s}R,\qquad
+\dot p=-\omega_s\times Rb_1,\qquad
+\omega_s=\kappa R(rd),
+\]
+where \(b_1\) is the first active body-frame support point and \(d=b_2-b_1\) is the unit-radius segment vector.
+
+## 2. Exact tie-set parameterization
+
+On the unit sphere,
+\[
+A^2+B^2=x^2+z^2+2y^2=1+y^2,\qquad B-A=y.
+\]
+Consequently,
+\[
+A+B=\sqrt{2+y^2}=:S,\qquad AB=\frac{S^2-y^2}{4}=\frac12,
+\]
+and
+\[
+A=\frac{S-y}{2},\qquad B=\frac{S+y}{2}.
+\]
+The remaining coordinates are
+\[
+x=\varepsilon_x\sqrt{A^2-y^2},\qquad
+z=\varepsilon_z\sqrt{B^2-y^2}.
+\]
+The two radicands are nonnegative exactly when \(-1/2\le y\le1/2\). For example, when \(y\ge0\), the restrictive inequality is \(A\ge y\), equivalent to \(S\ge3y\), hence \(2+y^2\ge9y^2\), or \(y\le1/2\); the case \(y\le0\) is symmetric.
+
+For each fixed sign pair \((\varepsilon_x,\varepsilon_z)\), this gives one arc. At \(y=1/2\), \(A=1/2\) and \(x=0\), so adjacent arcs join by changing \(\varepsilon_x\). At \(y=-1/2\), \(B=1/2\) and \(z=0\), so adjacent arcs join by changing \(\varepsilon_z\). Their interiors are disjoint because the signs of the nonzero \(x,z\) coordinates distinguish them. Thus the four arcs form one simple closed tie curve.
+
+## 3. Segment vector and nonvanishing tangent field
+
+The active support points are
+\[
+b_1=\left(-\frac{x}{A},-\frac12-\frac yA,0\right),\qquad
+b_2=\left(0,\frac12-\frac yB,-\frac zB\right).
+\]
+Their difference is
+\[
+d=\left(\frac{x}{A},1+\frac yA-\frac yB,-\frac zB\right)
+ =\left(\frac{x}{A},1+2y^2,-\frac zB\right),
+\]
+using \(AB=1/2\). Direct substitution gives
+\[
+d\cdot q=0,\qquad \|d\|^2=3.
+\]
+For the norm identity, use \(x^2=A^2-y^2\), \(z^2=B^2-y^2\), and
+\[
+\frac1{A^2}+\frac1{B^2}
+=\frac{A^2+B^2}{A^2B^2}=4(1+y^2);
+\]
+the terms in \(y^2\) and \(y^4\) cancel, leaving \(3\).
+
+Since \(\omega_s=\kappa r Rd\) and \(q=R^Tn\),
+\[
+\dot q=-R^T(\omega_s\times n)
+      =-\kappa r(d\times q).
+\]
+Thus, with normalized orbit time
+\[
+\tau(t)=r\int_{t_0}^{t}\kappa(s)\,ds,
+\]
+the support direction obeys
+\[
+\frac{dq}{d\tau}=X(q):=-d(q)\times q.
+\]
+Because \(d\perp q\), \(\|d\|=\sqrt3\), and \(\|q\|=1\), one has \(\|X(q)\|=\sqrt3\). The vector field has no zero on the tie curve. The segment-mode support path is therefore a scalar reparameterization of this one fixed orbit; changing the sign of \(\kappa\) reverses traversal and \(\kappa=0\) pauses it.
+
+## 4. First integral and period
+
+The second component of the vector field is
+\[
+\frac{dy}{d\tau}
+=xz\left(\frac1A+\frac1B\right)
+=2Sxz.
+\]
+Therefore
+\[
+\left(\frac{dy}{d\tau}\right)^2
+=4(2+y^2)(A^2-y^2)(B^2-y^2)
+=2-7y^2-4y^4
+=(1-4y^2)(2+y^2).
+\]
+The last equality follows by inserting \(A=(S-y)/2\), \(B=(S+y)/2\) and simplifying. The right-hand side is positive for \(|y|<1/2\), and has simple zeros at the two turning points. These zeros are coordinate turning points: the full vector field \(X\) remains nonzero there and passes continuously onto the adjacent sign arc.
+
+Each of the four sign arcs traverses the full \(y\)-range once. Hence the normalized period is
+\[
+P=4\int_{-1/2}^{1/2}\frac{dy}{\sqrt{2-7y^2-4y^4}}.
+\]
+Set \(y=\frac12\sin\theta\). Then
+\[
+2-7y^2-4y^4=\frac14\cos^2\theta(8+\sin^2\theta),
+\qquad
+\frac{dy}{\sqrt{2-7y^2-4y^4}}
+=\frac{d\theta}{\sqrt{8+\sin^2\theta}}.
+\]
+It follows that
+\[
+P=8\int_0^{\pi/2}\frac{d\theta}{\sqrt{8+\sin^2\theta}}
+=2\sqrt2\,K(-1/8),
+\]
+where \(K(m)=\int_0^{\pi/2}(1-m\sin^2\theta)^{-1/2}d\theta\) uses the parameter \(m\). This derivation fixes the parameter convention and the factor of four from the four arcs. The previously recorded numerical value is a quadrature cross-check, not part of the proof.
+
+## 5. Horizontal-lift angular rate
+
+Let \(e=Rd\). Then \(e\perp n\), \(\|e\|^2=3\), and
+\[
+\dot e=R\dot d,
+\]
+because the term \(R(d\times d)\) vanishes. If \(\alpha\) is the oriented planar angle of \(e\) in the fixed support plane, then
+\[
+\frac{d\alpha}{d\tau}
+=\frac{n\cdot(e\times de/d\tau)}{\|e\|^2}
+=\frac{q\cdot(d\times d')}{3},
+\]
+where \(d'=dd/d\tau\). Differentiating the explicit \(A,B,x,z,d\) expressions on the interior of each sign arc gives
+\[
+q\cdot(d\times d')=12y,
+\qquad\text{hence}\qquad
+\frac{d\alpha}{d\tau}=4y.
+\]
+For this differentiation one may use
+\[
+A'=\frac12\left(\frac yS-1\right),\quad
+B'=\frac12\left(\frac yS+1\right),\quad
+x'=\frac{AA'-y}{x},\quad
+z'=\frac{BB'-y}{z},
+\]
+together with \(y'=2Sxz\). The identity extends to the arc endpoints by continuity of the geometric vector field and segment direction. This verifies the local angular-rate identity used by the translation calculation.
+
+## 6. One positive-lobe translation integral
+
+The common support value on the tie set is
+\[
+h=q\cdot b_1=m_1=m_2=-A-\frac y2=-\frac12\sqrt{2+y^2}.
+\]
+Write \(b_1=hq+t\) with \(t\perp q\). Since \(d,t\in q^\perp\), the vector \(d\times t\) is parallel to \(q\), so
+\[
+\Pi_{q^\perp}(d\times b_1)=h(d\times q).
+\]
+Using \(\dot q=-\kappa r(d\times q)\), \(Rq=n\), and the pose translation equation gives the exact projected identity
+\[
+\Pi_{n^\perp}\dot p=hR\dot q.
+\]
+Thus the horizontal displacement is the line integral \(\oint hR\,dq\).
+
+On a positive \(y\)-lobe, let \(\beta(y)=\arcsin((8y^2+7)/9)\) and \(\beta_0=\arcsin(7/9)\). The angular-rate identity and the first integral give \(d\alpha/dy=4y/\sqrt{Q(y)}=\beta'(y)\) on the rising half, where \(Q(y)=(1-4y^2)(2+y^2)\). On the falling half the sign reverses. Pairing the two halves yields
+\[
+e^{i(\alpha_\uparrow-\alpha_0)}
++e^{i(\alpha_\downarrow-\alpha_0)}
+=2i e^{-i\beta_0}\sin\beta(y).
+\]
+The contribution of this paired positive lobe is consequently
+\[
+\Delta p_{\mathrm{lobe}}
+=-2\sqrt3\,e^{i(\alpha_0-\beta_0)}
+\int_0^{1/2}\frac{h(y)\sin\beta(y)}{\sqrt{Q(y)}}\,dy.
+\]
+Since
+\[
+h(y)\sin\beta(y)
+=-\frac{(8y^2+7)\sqrt{2+y^2}}{18},
+\]
+the integral reduces to
+\[
+-\frac1{18}\int_0^{1/2}\frac{8y^2+7}{\sqrt{1-4y^2}}\,dy
+=-\frac{\pi}{9}.
+\]
+Therefore
+\[
+\Delta p_{\mathrm{lobe}}
+=\frac{2\pi\sqrt3}{9}e^{i(\alpha_0-\beta_0)}.
+\]
+
+**Boundary of this audit:** the derivation above establishes one paired positive-lobe contribution. It does not yet supply a standalone symmetry proof that the other three lobe contributions are identical with the same world-frame phase. The archived full-cycle vector
+\[
+\left(\frac{40\pi}{27},-\frac{8\pi\sqrt2}{27},0\right)
+\]
+and its norm \(8\pi\sqrt3/9\) therefore remain **conditionally verified** pending that four-lobe assembly proof and independent endpoint/frame check. Existing RK4 and regression results are numerical corroboration only.
+
+## 7. Geometric orientation holonomy
+
+The tie curve is a simple closed curve. The proper rotation
+\[
+S(x,y,z)=(z,-y,x)
+\]
+has determinant \(+1\) and exchanges the two support branches, so it maps the discriminator to its negative and exchanges the two complementary regions bounded by the tie curve. Since it preserves spherical area and the two regions partition the unit sphere, each region has area \(2\pi\).
+
+The segment lift satisfies \(d\cdot q=0\), so it is the standard horizontal/parallel-transport lift of the support-direction curve on the unit sphere. The standard spherical holonomy theorem gives a rotation by the enclosed solid angle modulo \(2\pi\). The one-cycle \(SO(3)\) holonomy is therefore the identity, with continuous \(SU(2)\) lift \(-I\). This is a standard geometric consequence under the stated simple-loop and connection hypotheses, not a new algebraic identity. The adjoint action erases the central sign:
+\[
+(-U)X(-U)^\dagger=UXU^\dagger.
+\]
+
+## 8. Audit disposition
+
+| Claim | Pass-1 disposition |
+|---|---|
+| Tie-set parameterization and four-arc closure | Re-derived for the stated unit-sphere support model |
+| \(d\cdot q=0\), \(\|d\|=\sqrt3\) | Re-derived algebraically |
+| Segment scalar-flow reduction | Re-derived for prescribed-control segment no-slip |
+| Quartic first integral | Re-derived algebraically |
+| Elliptic period and parameter convention | Re-derived, including four-arc factor |
+| Angular-rate identity \(d\alpha/d\tau=4y\) | Re-derived on arc interiors; endpoint extension by continuity |
+| \(SO(3)\) identity and \(SU(2)\) lift \(-I\) | Follows from standard spherical holonomy theorem after equal-area argument |
+| One paired positive-lobe translation | Re-derived |
+| Full four-lobe translation vector | Conditional; symmetry/phase assembly still open |
+| Point/segment junction theorem | Not addressed by this derivation |
+| Global hybrid path classification | Open |
+
+No force-driven reachability, friction law, global hybrid homotopy classification, cryptographic hardness, or novelty claim follows from this audit.
