@@ -25,8 +25,11 @@ The family index below is provisional. A family entry does not imply that every 
 | HYB-001–004 | Tie gradient, discriminator derivative, segment tangency and junction obstruction | Model-specific kinematic results | Higher-order continuation and path-space topology |
 | CONV-003 | Quaternion ordering, angular-velocity trivialization and frame conversion | Standard rigid-body kinematics / implementation convention | Exhaustive occurrence scan and cross-module tests |
 | ALG-004 | Noncommuting chronological SU(2) composition and 2π/4π central-sign convention | Standard representation/implementation convention | Pathwise spinor coupling to rolling mechanics remains open |
+| ALG-005 | Endpoint-factorized adjoint transport cannot retain closed-path history | Standard group/representation consequence | Only applies to the declared endpoint-conjugation observable |
 | CONN-001–003 | Point-contact translational rolling one-form, curvature and rectangular translation holonomy | Chart-specific derivation | External review and global continuation across support-mode changes |
 | CONN-004 | Geometry-only data do not select a unique internal SU(2) connection | Standard affine-space geometry applied to the model | Additional constitutive/variational/gauge-covariant selection principle required |
+| CONN-005 | Conditional connection-transport ODE: existence, uniqueness, unitarity and continuous dependence | Standard linear ODE / Lie-group result | Requires a specified connection and prescribed regular path; no physical A selected |
+| CONN-006 | Curvature criterion and small-loop holonomy expansion for a specified connection | Standard differential geometry | Example is nonphysical; physical connection selection remains open |
 | DYN-001–005 | Thin-lamina/solid inertia, reduced equations, reactions and friction demand | Model-specific mechanics | Dense/adversarial reaction-solver validation, compatibility tolerance policy and specimen-specific friction feasibility |
 | ODE-001–003 | Regularized finite-site contact law, dissipation and well-posedness | Model-specific ODE theorem | Independent solver and adversarial code checks |
 | CONTACT-001 | Maximum-dissipation Coulomb traction has non-positive power under persistent contact | Conditional measure-valued contact result | Contact-measure existence/uniqueness and persistence are not proved |
@@ -36,6 +39,8 @@ The family index below is provisional. A family entry does not imply that every 
 | TOP-001–002 | Contact-axis degree/winding | Standard topology under hypotheses | Sampling certificate for an underlying continuous path; broader hybrid path family |
 | LIFT-001 | Unique continuous SU(2) lift of an SO(3) path after fixing initial lift | Standard covering-space path lifting | General path-ordered numerical lift not implemented |
 | LIFT-002 | Unrestricted fixed-plane contact-pose manifold is SO(3)×R² with fundamental group Z₂ | Standard topology | Does not classify the constrained no-slip hybrid path space |
+| INV-001 | Unitary conjugation preserves trace, determinant, spectrum, singular values and Frobenius norm | Standard linear algebra | No new invariant claimed |
+| INV-002 | General co-moving trace/norm derivative identities and sufficient preservation/dissipation conditions | Standard matrix calculus | No nonlinear physical term selected or implemented |
 | SEG-001–012 | Tie-orbit parameterization, flow, period, spinor lift and translation holonomy | Model-specific derivations / standard holonomy | Complete occurrence mapping, code correspondence and remaining spinor/connection conventions |
 | HOM-001–005 | Quaternion contraction, transversality, translation continuity, endpoint correction and restricted pairwise homotopy | Internally re-derived restricted theorem | External specialist review and global constrained path-space classification |
 | CRY-001–002 | Finite endpoint encoding and bounded attack experiments | Algorithmic/computational evidence | Corrected serialization reruns; cryptographic NO-GO retained |
@@ -405,3 +410,14 @@ The proofs and scope boundary are recorded in
 - LIFT-001 is the standard path-lifting theorem for the double cover \(SU(2)\to SO(3)\). A continuous pose orientation path has a unique continuous lift once its initial lift is fixed; a continuous point/segment switch does not create a sign reset.
 - LIFT-002 follows from \(\mathcal C_n\cong SO(3)\times\mathbb R^2\), hence \(\pi_1(\mathcal C_n)\cong\mathbb Z_2\). The endpoint spinor sheet distinguishes the two unrestricted continuous path-homotopy classes.
 - Neither result classifies the finer no-slip constrained hybrid path space. The current H1 proof is only the specified winding-1/winding-3 pairwise theorem; the global constrained classification remains open.
+
+
+### A.6 ALG-005, CONN-005 and CONN-006 — endpoint no-go and conditional connection theory
+
+The proof and source mapping are in
+\`INTERNAL_CONNECTION_AND_CONTACT_POWER_AUDIT_2026-12-08.md\`, §§6–8.
+
+- ALG-005: the current adjoint-only endpoint-conjugation state cannot retain closed-path history when the lift endpoint is central/trivial; this is a no-go for that observable, not for an enlarged state.
+- CONN-005: for a specified continuous \(\mathfrak{su}(2)\)-valued connection along a prescribed piecewise-\(C^1\) path, the linear transport ODE has a unique global solution in \(SU(2)\), with the stated generator continuous-dependence bound.
+- CONN-006: the curvature \(F_A=dA+A\wedge A\) controls leading small-loop holonomy; the explicit \(A=\kappa xT_3\,dy\) example is mathematical only and is not a physical oloid law.
+- INV-001/002: standard unitary-similarity invariants and general co-moving derivative identities; neither supplies a new physical invariant or nonlinear coupling.

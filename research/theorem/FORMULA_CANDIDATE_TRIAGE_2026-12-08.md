@@ -89,3 +89,14 @@ The frozen spinor audits contribute two standard topological records:
 - **LIFT-002:** unrestricted fixed-plane contact-pose manifold \(\mathcal C_n\cong SO(3)\times\mathbb R^2\), hence \(\pi_1(\mathcal C_n)\cong\mathbb Z_2\).
 
 These results do not classify the constrained no-slip hybrid path space. The current H1 theorem proves only the designated winding-1/winding-3 pairwise homotopy. Historical wording suggesting a complete global \(\mathbb Z_2\) classification is explicitly superseded by the active proof audit.
+
+
+## 12. Conditional connection and endpoint-observable theorem families
+
+The frozen M1–M5 resolution is now mapped to active audit IDs:
+- **ALG-005:** endpoint-factorized adjoint transport cannot encode closed-path history absent from its endpoint propagator;
+- **CONN-005:** existence, uniqueness, unitarity and generator stability for a specified \(\mathfrak{su}(2)\) connection along a prescribed regular path;
+- **CONN-006:** curvature controls small-loop holonomy for that specified connection; the explicit abelian example is mathematical only;
+- **INV-001/002:** standard unitary-similarity invariants and general co-moving derivative identities.
+
+The source document itself states that no unique physical connection follows from current oloid data. The conditional framework is not a physical SABNAM law and is not implemented.

@@ -301,3 +301,14 @@ The new CI parser `scripts/markdown_math_census.py` processed all 275 frozen Mar
 ## LIFT-001 / LIFT-002 source-formula reconciliation — 2026-12-08
 
 The continuous SU(2) path-lifting theorem and the unrestricted fixed-plane contact-pose topology are now recorded as standard results. \(\mathcal C_n\cong SO(3)\times\mathbb R^2\) gives \(\pi_1(\mathcal C_n)=\mathbb Z_2\), but this is not a classification of the no-slip constrained hybrid path space. The old frozen wording that the full constrained class is exactly \(\mathbb Z_2\) is superseded; only the specified winding-1/winding-3 pairwise homotopy is proved in the active theorem branch.
+
+
+## ALG-005 / CONN-005 / CONN-006 / INV-001 / INV-002 reconciliation — 2026-12-08
+
+The M1–M5 frozen resolution has been fully routed into the active internal-connection audit. It contributes:
+- ALG-005: endpoint-factorized adjoint transport cannot retain closed-path history for the declared observable;
+- CONN-005: conditional global well-posedness, unitarity and continuous dependence for a specified SU(2) connection along a prescribed regular path;
+- CONN-006: curvature/small-loop holonomy criterion and a nonphysical existence example;
+- INV-001/002: standard unitary-conjugation invariants and general co-moving trace/norm derivative identities.
+
+These are standard conditional mathematical results. The physical connection-selection question remains open; no candidate connection is added to production code.
