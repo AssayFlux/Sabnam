@@ -132,3 +132,29 @@ Run `48044089353` verified the unified 33,933-row index and source-module fallba
 - Markdown math: 4,710 routed / 638 unrouted.
 
 The fallback routes rows by source path and hierarchical heading when the original extractor emitted `UNCLASSIFIED` / `UNROUTED`. It is only a candidate-family hint. No canonical formula ID or proof status is assigned by this router. All 33,933 rows remain pending semantic review.
+
+
+## 14. Expanded Gate A occurrence reconciliation — CI run 48046043184
+
+The frozen-source extraction pipeline now produces four linked review products:
+1. \`UNIFIED_FORMULA_OCCURRENCE_INDEX.csv\`: all extractor rows with provenance and routing.
+2. \`FROZEN_SOURCE_OCCURRENCE_RECONCILIATION.csv\`: overlapping source-line intervals joined by source blob/path, with branch copies collapsed only when the underlying blob and line intervals coincide.
+3. \`FROZEN_SOURCE_PATH_COVERAGE.csv\`: every row in the frozen path inventory, including files with no heuristic candidate.
+4. \`MARKDOWN_MATH_SEMANTIC_REVIEW_REGISTER.csv\`: one row per whitespace-normalized unique delimited Markdown expression, with syntactic triage class and all source locations.
+
+Verified output from CI run \`48046043184\` (all Python 3.10–3.13 jobs succeeded):
+- Frozen path inventory: **500 branch/path occurrences** across the three frozen source heads.
+- Paths with at least one extractor candidate: **372**.
+- Paths with no extractor candidates: **128**. This means no heuristic match was emitted; it is not proof that the file contains no mathematical content.
+- Unified extractor rows preserved: **33,933** (15,753 line-level; 12,832 Python AST; 5,348 delimited Markdown).
+- Overlapping frozen-source location groups after blob/path/interval reconciliation: **7,226**. All remain unreviewed.
+- Location groups with no family hint: **2,029**.
+- Delimited Markdown occurrences: **5,348**, across 275 branch/path occurrences and 151 distinct Markdown blobs.
+- Whitespace-normalized Markdown expression fingerprints: **1,540**.
+- Markdown family-routing misses: **0** after adding explicit review routes. This only closes routing coverage, not semantic review.
+- Markdown syntactic triage: 961 equation/mapping candidates; 243 other mathematical expressions; 138 single symbols/tokens; 94 set/structured-object candidates; 89 domain/inequality candidates; 11 numeric literals/expressions; 4 asymptotic/complexity candidates.
+- Canonical formula IDs assigned by the syntactic review register: **0**; all 1,540 unique expressions remain unreviewed. Exact whitespace fingerprints are not semantic equivalence.
+
+The line and Python-AST layers still have 3,354 and 2,165 rows, respectively, with no family route. The 128 no-candidate source-path occurrences and all 7,226 location groups require source-level disposition. Multi-family routing is deliberately flagged for human review; broad path routes must not be treated as proof that every expression in a document belongs to every hinted family.
+
+**Gate A remains OPEN.** The pipeline now has substantially better coverage and source traceability, but the actual mathematical classification, canonical-ID assignment, semantic deduplication, and full source-file spot-check are unfinished. No Gate B work is authorized by these extraction results.

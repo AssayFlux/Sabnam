@@ -322,3 +322,8 @@ The unified 33,933-row extractor index is generated and CI-verified (run `480434
 ## Gate A — updated unified route checkpoint (2026-12-08)
 
 The latest CI run `48044089353` passed on the Python 3.10–3.13 matrix and generated the unified 33,933-row occurrence index. Heuristic family routing now covers 11,472/15,753 line rows, 10,667/12,832 Python AST rows and 4,710/5,348 Markdown-math spans. The remaining unrouted counts are 4,281, 2,165 and 638 respectively. All rows remain `UNREVIEWED`; the router does not assign canonical IDs or semantic equivalence. Gate A remains **OPEN**.
+
+
+## Gate A — expanded source coverage and review queue (2026-12-08)
+
+CI run \`48046043184\` succeeded on Python 3.10–3.13. The pipeline now accounts for all 500 frozen branch/path inventory rows and preserves 33,933 candidate extractor rows. It groups overlapping candidates into 7,226 source-location groups, and has a 1,540-expression unique Markdown review register. Markdown family routing has zero unhinted spans, but all 1,540 unique expressions and all 7,226 source-location groups remain unreviewed; 128 source-path occurrences have no extractor candidates and 2,029 source-location groups have no family hint. Line-level and Python-AST unhinted candidate rows remain 3,354 and 2,165. These are review queues, not formula classifications. Gate A is **OPEN**.
