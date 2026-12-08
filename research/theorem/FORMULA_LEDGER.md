@@ -13,6 +13,7 @@ The family index below is provisional. A family entry does not imply that every 
 
 | ID | Family | Current evidence class | Main open obligation |
 |---|---|---|---|
+| FLOW-001 | Constant-angular-velocity complex-plane flow | Standard linear ODE flow | Source/test occurrence mapping and elementary invariant checks |
 | CONV-001 | Pose and spatial twist convention | Definition | Reconcile all occurrences and notation |
 | CONV-002 | Body/spatial twist adjoint conversion, including the translational term | Standard SE(3) kinematics | Exhaustive call-site scan and frame covariance tests |
 | GEO-001–007 | Projected radii, support minima, support function, discriminator, exposed face, tie identities and segment length | Model-specific geometry | Full occurrence extraction and all degenerate/sign cases |
@@ -348,3 +349,29 @@ The candidate rows carry source branch, frozen commit, path, blob SHA, exact sta
 
 - TOP-004: the generic sampled winding routine computes the degree of its shortest-geodesic polygon. The active theorem branch now additionally exposes certified_contact_axis_winding_number, which returns that degree as the continuous-path degree only under a supplied genuine angular-speed bound and actual sample times satisfying L*dt < pi/2. The caller's bound remains an external mathematical premise; the function cannot validate it.
 - SEG-011/012: the segment tie-orbit, first integral, elliptic period, horizontal lift and full-cycle translation are independently derived in INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2026-12-08.md. Active rolling.py and geometry.py implement instantaneous support/no-slip kinematics, not the segment-orbit ODE. Active transport.py implements generic SU(2) increments and chronological composition, not a pathwise lift of the segment trajectory. Accordingly the one-cycle spinor sign is analytic, not an implemented endpoint observable.
+
+
+## 3.9 FLOW-001 — constant-angular-velocity complex-plane reference flow
+
+For \(z_0\in\mathbb C\), constant \(\omega\in\mathbb R\) and \(t\in\mathbb R\), the standard solution of
+\[
+\dot z=i\omega z,\qquad z(0)=z_0
+\]
+is
+\[
+\boxed{\Phi_t(z_0)=z_0e^{i\omega t}.}
+\]
+It satisfies the group law \(\Phi_{t+s}=\Phi_t\circ\Phi_s\), inverse
+\(\Phi_{-t}(\Phi_t(z_0))=z_0\), and modulus invariant
+\(|\Phi_t(z_0)|=|z_0|\). The dimensionless phase is \(\omega t\), with
+\([\omega]=\mathrm{time}^{-1}\). This is a standard linear ODE flow included
+as a baseline reversible model; it is not a SABNAM novelty claim.
+
+| Occurrence | Frozen source | Code/test mapping | Disposition |
+|---|---|---|---|
+| Differential equation and closed-form solution | \`src/sabnam/complex_flow.py\`, lines 18 and 36, blob \`364f2a467b966505d5e159923a14cb4ca5163f66\` | \`complex_rotation\` | Standard result; direct exponential solution |
+| Inverse flow | same file, lines 39–45 | \`inverse_complex_rotation\` | Standard group inverse |
+| Closed form, modulus, inverse, negative time and finite-parameter tests | \`tests/test_complex_flow.py\`, lines 9–41, blob \`f57483b2b53f51b3e9b8ae297095070dd4ec1ac7\` | Five regression tests | Implementation corroboration, not proof by testing |
+
+The same source and test blobs occur in the three frozen branch snapshots; each
+branch/path occurrence remains represented in the frozen-source inventory.

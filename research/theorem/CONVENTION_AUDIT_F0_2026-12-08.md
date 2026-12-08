@@ -138,12 +138,12 @@ These positions coincide with TeX command prefixes such as begin, boxed, frac an
 | Spatial twist linear component vs COM world velocity | Distinct; explicit conversion identified |
 | Scalar-first Hamilton quaternion | Consistent with active body-to-world rotation |
 | Pauli basis and \(-i/2\) SU(2) exponential | Consistent with active spatial rotation |
-| Left chronological SU(2) composition | Consistent with \(\dot U=\Omega U\); noncommuting test coverage absent |
+| Left chronological SU(2) composition | Consistent with \(\dot U=\Omega U\); noncommuting and central-sign regressions passed CI |
 | Arbitrary-matrix transport preconditions | Not enforced by helper functions; caller must supply SU(2) |
 | Frozen consolidated-reference TeX text | Corrupted at listed control-character positions |
-| All formula occurrences across all files | Not yet scanned |
+| All formula occurrences across all files | High-recall line and Python-AST extraction now covers the frozen inventory; semantic disposition and complete source-to-claim mapping remain open |
 
-No source branch was changed. No test suite was executed in this pass; test files were inspected as regression evidence only.
+No frozen source branch was changed. The theorem-branch CI matrix has executed the convention, noncommuting-composition, central-sign and frame-covariance regressions successfully (runs 48025647091 and 48036262914). These are regression evidence, not proof; the AST/line candidate indexes still require semantic review.
 
 
 ## 8. Correction to the formula ledger's body-twist linear component

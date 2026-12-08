@@ -72,6 +72,10 @@ Deduplicate mathematically identical formulas but preserve every occurrence. Exp
 - **F11:** baseline homotopy, admissible hybrid path space, junction regularity, endpoint map, invariance and completeness.
 - **F12:** finite endpoint encoding, quantization, attack results and cryptographic non-claims.
 
+
+
+- **FLOW-001 (baseline flow):** constant-angular-velocity complex-plane ODE \(\dot z=i\omega z\), exponential solution, group law, inverse and modulus invariant. This is standard reference mathematics, not a novelty claim.
+
 ## 6. Theorem target
 
 The frozen source contains a specific winding-1/winding-3 pairwise homotopy under a piecewise-\(C^1\), prescribed-control convention permitting isolated transversal point-branch switches and velocity corners. It does not contain positive-duration segment-flow intervals and is not a classification.

@@ -249,3 +249,13 @@ A separate candidate-triage report records the distinction between source covera
 ## F5 edge-case and continuation-bound refinement — 2026-12-08
 
 The continuous ODE audit now states an explicit finite-time growth estimate: finite contact arms and fixed planes give force/torque growth bounded by \(C(1+\|p\|+\|v\|+\|\omega\|)\); the gyroscopic term cancels in rotational kinetic-energy growth; and \(Y=1+\|p\|^2+\|v\|^2+\|\omega\|^2\) obeys \(\dot Y\le C_1Y\). New deterministic regressions cover exact touching with approaching normal speed, zero tangential speed, zero damping/friction, duplicate sample-plane pairs and large finite penetration/spin. These do not establish uniform solver accuracy or extend the theorem beyond the finite-site regularized ODE.
+
+
+## AST extraction and baseline-flow inventory update — 2026-12-08
+
+- Added an AST-based second pass over all 157 frozen Python path occurrences (69 distinct blobs). CI run `48036262914` passed with zero Python parse/decode errors and emitted 12,832 expression nodes / 3,734 exact source-expression fingerprints. These are high-recall code candidates, not formula counts.
+- Added `FLOW-001` to the ledger for the standard complex-plane flow \(\dot z=i\omega z\), \(z(t)=z_0e^{i\omega t}\), inverse and modulus invariant, mapped to its source and five tests.
+- The AST pass does not close semantic deduplication or mathematical proof review; candidate lines and AST expressions overlap and must be reconciled, not summed.
+
+
+- Corrected stale contradictory F0 audit wording: the noncommuting/central-sign and world-frame covariance regressions have passed CI; the audit now distinguishes those test results from proof and keeps exhaustive semantic occurrence mapping open.

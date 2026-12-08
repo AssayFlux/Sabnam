@@ -100,3 +100,46 @@ To close the formula-census gate, the next required artifact must provide an occ
 Exact-line fingerprints may seed grouping, but must never be promoted to semantic equivalence without an equivalence argument. All excluded candidates must retain their path/line/blob provenance. The candidate extractor must also be checked for false negatives by reading every formula-bearing document and comparing its equations/claims against the occurrence index.
 
 **Disposition: OPEN.** Extraction coverage is reproducible; semantic deduplication, complete occurrence disposition and formula-to-proof/test traceability are not yet complete. No Step-2 or Step-3 work is authorized by this checkpoint.
+
+
+## 7. Second-pass Python AST extraction
+
+The theorem-branch CI now runs `scripts/formula_ast_census.py` against every frozen Python path occurrence. Run `48036262914` verified all 157 Python path occurrences and 69 distinct Python blob SHAs, with zero decode/syntax failures. It emitted:
+
+| AST candidate measure | Count |
+|---|---:|
+| Arithmetic expression nodes | 8,398 |
+| Unary expression nodes | 1,616 |
+| Mathematical-call candidates | 1,727 |
+| Mathematical-comparison candidates | 1,091 |
+| **Total AST expression nodes** | **12,832** |
+| Exact whitespace-normalized expression fingerprints | 3,734 |
+
+These include substantial non-mathematical code (e.g. rendering, indexing, color conversion and ordinary control expressions). They are a second high-recall source index, not 12,832 formulas. The family hints are still heuristic. The AST output complements the 15,753 line candidates; the two counts must not be added and called formulas because they overlap and use different extraction units.
+
+A source-code structural scan of the 69 Python blobs identified production modules, tests/oracles, benchmarks, examples, visualization assets and automation. It also exposed a missing ledger family: `FLOW-001`, the standard reversible complex-plane rotation flow in `src/sabnam/complex_flow.py`, with five mapped tests. This is now recorded in the formula ledger as a baseline standard result, not a novel SABNAM identity.
+
+The AST extraction CI run passed on the four supported Python versions. Full semantic classification and source-to-derivation/test review remain open.
+
+
+## 8. Non-canonical visualization and benchmark code
+
+The AST inventory deliberately includes code that is not part of the theorem's mathematical model. A source-level check of the two \`Assets/\` Python blobs found:
+- \`Assets/oloid.py\` is geometry/projection and SVG/PNG rendering code;
+- \`Assets/oloid_gif_production.py\` contains a visual rolling animation model: circle support-point calculations, a finite-difference Newton-style \`_settle\` projection, and fixed-increment \`simulate(dtheta, steps)\`. This is a visualization procedure, not the exact segment-orbit ODE, not a validated rigid-contact integrator, and not proof evidence.
+
+The 12,832 AST candidates partition by source-path role as follows:
+
+| Path role | AST nodes | Required treatment |
+|---|---:|---|
+| Production source | 6,472 | Map each mathematical expression to a canonical formula and implementation contract |
+| Tests and independent oracles | 4,252 | Map to the formula under test; distinguish independent oracle from production reuse |
+| Visualization assets | 1,152 | Classify rendering/animation math separately; never use as theorem evidence without independent derivation |
+| Benchmarks and attack experiments | 519 | Treat as computational evidence with explicit limits |
+| Worked examples | 330 | Illustrative only; map any novel mathematical claim back to a proof |
+| Figure generation | 54 | Presentation only |
+| Repository automation | 53 | Exclude non-mathematical metadata/control expressions with provenance retained |
+
+The segment-orbit and spinor-holonomy benchmark scripts are numerical cross-checks, not production integrators. The authoritative analytic derivation remains the theorem-branch segment-stratum derivation; the authoritative production-code boundary remains documented in the F10 audit.
+
+**Disposition:** role classification reduces the risk of treating all AST expressions as scientific formulas, but the individual production expressions and formula-bearing Markdown documents still require canonical assignment and review.
