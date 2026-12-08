@@ -68,12 +68,16 @@ def main() -> int:
                     family = source.get("family_hints", "")
                     if family in {"", "UNCLASSIFIED", "UNROUTED"}:
                         family = route_family_hints(source_path, source.get("heading_context", ""), expression)
+                    family_parts = [part for part in family.split(";") if part]
+                    if len(family_parts) > 1 and "MULTI_FAMILY_REVIEW" not in family_parts:
+                        family_parts.append("MULTI_FAMILY_REVIEW")
+                    family = ";".join(family_parts)
                     location_key = "|".join((branch, commit, blob, source_path, start, end))
                     occurrence_key = "|".join((layer, location_key, digest(norm)))
                     group_key = digest("|".join((location_key, digest(norm))))
                     routing = (
                         "MULTI_FAMILY_REVIEW_REQUIRED"
-                        if "MULTI_FAMILY_REVIEW" in family.split(";")
+                        if len(family_parts) > 1
                         else "HEURISTIC_FAMILY_ROUTE"
                         if family and family not in {"UNCLASSIFIED", "UNROUTED"}
                         else "UNROUTED_REVIEW_REQUIRED"
