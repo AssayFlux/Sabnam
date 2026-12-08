@@ -40,7 +40,7 @@
 | H1 | Baseline theorem | Pairwise winding-1/winding-3 homotopy independently re-derived, including exact translation correction, tie-stopping regularity repair and boundary-retrace contraction | **Complete for the specified pair and stated path model**; external review and end-to-end regression remain open |
 | H2 | Path-space definition | Define admissible paths, homotopies, junction regularity and endpoint maps | Precise mathematical object |
 | H3 | Classification | Prove invariance and completeness or find counterexamples | Global/narrower theorem or rigorous obstruction |
-| C0 | Cryptographic boundary | The invalid Alpha-root 168-byte quaternion finite encoding is retired from the active theorem-branch implementation; the active finite endpoint uses the 12-scalar/288-byte rational SO(3) matrix form and has orientation regression coverage | Add explicit schema version/domain separation; complete serialization boundary/fuzz tests and rerun all bounded attacks against the active schema; preserve the exact-formal JSON map as a separate object; retain cryptographic NO-GO |
+| C0 | Cryptographic boundary | Frozen Alpha 168-byte quaternion encoding remains historical and invalid as a physical orientation; active theorem branch uses a 298-byte schema-v1 envelope (10-byte `SABNAMFE`/version header + 288-byte rational SO(3) payload). Finite and exact-symbolic JSON objects have separate domain/version tags. CI run `48031514850` passed 248 tests, worked examples, the Python 3.12 collision census, build and Twine checks. | Broad serialization fuzzing and exhaustive malformed-input tests; additional attack-family reruns and pathwise SU(2) coupling remain open; retain cryptographic NO-GO |
 | N0 | Novelty/review | Compare exact theorem with primary literature and obtain independent review | Calibrated novelty statement and reviewer record |
 | P0 | Publication | Prepare manuscript and reproducibility package only after proof gates | Publication package matches accepted theorem and exact commit |
 
@@ -117,14 +117,14 @@ The following scoped results are now recorded in the formula ledger and dedicate
 - F8: published one-parameter contact-axis path has exact zero winding because its normalized second component is at least (7/9); this does not constrain arbitrary hybrid paths.
 - F9: local strict point-contact connection, gauge, curvature and rectangle holonomy checked; no global mode-spanning connection is claimed.
 - F10: exact four-lobe phase assembly now proves the full translation vector for the normalized segment orbit; it remains a model-specific orbit result.
-- F12: the bounded finite endpoint map, 128-bit fixed-point approximation error, 288-byte encoding and restricted reconstruction attacks are audited; no cryptographic security is established.
+- F12: the bounded finite endpoint map, 128-bit fixed-point approximation error, historical 288-byte payload, active 298-byte schema-v1 envelope, domain/version checks and restricted reconstruction attacks are audited; no cryptographic security is established.
 
 The earlier pass-1 note that the four-lobe translation remained conditional is historical and is superseded by the exact §10 proof in `INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2026-12-08.md`.
 
 **Step 1 remains INCOMPLETE.** The outstanding acceptance gates are:
 
 - Repository-wide formula occurrence census and exact path/line/blob mapping across all 256 distinct text-eligible source blobs.
-- The 168-byte quaternion defect has been retired from the active theorem-branch endpoint; the 288-byte rational SO(3) matrix form is active. Add explicit schema version/domain separation and complete serialization fuzz/boundary tests.
+- The 168-byte quaternion defect has been retired from active theorem-branch code. The active matrix payload is now domain/version separated in a 298-byte schema-v1 envelope, and exact-symbolic JSON is separately tagged. Broad serialization fuzzing and exhaustive malformed-input tests remain open.
 - The theorem-branch test suite and worked examples passed on Python 3.10–3.13 at commit `6e90e4fa64467121234bbe8e67b1ba1e3b459f3d`; the new F7 noncommuting/central-sign regression tests are awaiting their own CI result.
 - Quantify F4 endpoint conditioning and minimax floating-point error; the new reduced-domain force/moment closure grid passed CI on all four supported Python versions, but is not an endpoint-uniform proof.
 - Stress-test F6 floating-point active-set conditioning against an independent randomized/adversarial oracle.
@@ -135,12 +135,12 @@ Do not advance the theorem programme to Step 2 on the basis of these partial fam
 
 ## F12 source-version discrepancy — 2026-12-08
 
-A direct comparison found the Alpha-root `src/sabnam/rolling_path_words.py` still implements a 168-byte quaternion endpoint, while the frozen Cryptographic-Capabilities v0.1.1 snapshot implements a 288-byte rotation-matrix endpoint. The root file also has a variable-length JSON encoding for its exact formal endpoint. These formats must be audited and tested separately; the historical statement that 168 bytes was superseded is not itself a source change. The canonical schema is not yet reconciled.
+A direct comparison of the frozen commits found that Alpha contains a 168-byte quaternion endpoint, while Cryptographic-Capabilities contains a 288-byte rational rotation-matrix payload. The theorem branch has resolved the active schema policy: its root implementation uses a 298-byte schema-v1 envelope around the matrix payload. The historical source formats remain frozen and separately identified.
 
 
 ## F12 critical orientation finding — 2026-12-08
 
-The Alpha-root 168-byte endpoint's quaternion is a unit quaternion but represents twice the documented Euler angle. Its test checks unit norm only. The 288-byte Crypto snapshot's exact rotation matrix is the correct representation and has orthogonality/determinant/Euler-matrix tests. The Alpha root must not be treated as physically correct until its quaternion field is corrected or the 168-byte schema is retired. This is a source-level mathematical issue, not merely a version mismatch.
+The Alpha-root 168-byte endpoint's quaternion is a unit quaternion but represents twice the documented Euler angle. Its test checks unit norm only. The frozen 288-byte Crypto payload's exact rotation matrix is the correct representation and has orthogonality/determinant/Euler-matrix tests. The active theorem-branch wrapper adds a domain/version header; the frozen Alpha quaternion remains unmodified historical provenance and is not treated as a physical orientation.
 
 
 ## Historical CI evidence update
@@ -150,22 +150,22 @@ The exact frozen commits have successful GitHub Actions runs: Alpha `26d10410c1a
 
 ## F12 spinor-lift limitation
 
-Neither endpoint schema encodes a pathwise (SU(2)) lift: the corrected 288-byte endpoint stores only (SO(3)), while the Alpha quaternion is a factor-of-two-invalid final-Euler representation. The separate rational-quaternion word experiment is not coupled to rolling mechanics. Any future spinor-parity claim requires a continuous lift accumulated along the path and a regression that distinguishes (U) from (-U).
+Neither endpoint schema encodes a pathwise (SU(2)) lift: the active 298-byte schema-v1 endpoint stores only (SO(3)), while the Alpha quaternion is a factor-of-two-invalid final-Euler representation. The separate rational-quaternion word experiment is not coupled to rolling mechanics. Any future spinor-parity claim requires a continuous lift accumulated along the path and a regression that distinguishes (U) from (-U).
 
 
 ## Step-1 implementation correction — 2026-12-08
 
-The active theorem-branch finite endpoint implementation now uses the frozen 288-byte rational SO(3) matrix schema. The Alpha-derived 168-byte quaternion schema is retired from active theorem-branch code because its orientation represented twice the declared Euler angles. The frozen Alpha source remains unchanged and is retained as historical provenance. A direct matrix regression and 288-byte serialization tests have been added, and push-triggered CI now includes this branch.
+The active theorem-branch finite endpoint implementation now uses the rational SO(3) matrix payload inside a 298-byte schema-v1 envelope (8-byte `SABNAMFE` magic, 2-byte version, 288-byte payload). The Alpha-derived 168-byte quaternion schema is retired from active code because its orientation represented twice the declared Euler angles. Frozen Alpha provenance remains unchanged. The finite JSON and exact-symbolic JSON use separate domain/version tags.
 
-**Still open:** execute and pass theorem-branch CI; run the full worked-example and benchmark campaign; complete the formula-occurrence census and source-to-test mapping; close the remaining F4/F6 numerical solver validation, F8 sampling certificate, F10 spinor convention mapping, F11 review, and all remaining boundary/call-site checks. Step 1 remains incomplete until these gates are evidenced.
+**Still open:** semantic deduplication and review of the 15,753 candidate formula lines; remaining F4/F6 numerical solver validation; F8 continuous-path sampling certificate; F10 spinor convention/code mapping; F11 junction and homotopy review; remaining source call-site/edge-case reconciliation; broad serialization fuzzing; and independent review. Step 1 remains incomplete until these gates are evidenced.
 
 ## CI evidence update — 2026-12-08
 
 The corrected theorem-branch commit `434920e27caae1c4dde391bf1077993fa3668f9f` passed GitHub Actions run [48024924580](https://github.com/AssayFlux/Sabnam/actions/runs/48024924580): 234 tests and all worked examples passed on Python 3.10, 3.11, 3.12 and 3.13. The Python 3.12 benchmark, rational quaternion experiment, finite endpoint collision census, SVG generation, package build and Twine checks also passed. See `THEOREM_BRANCH_CI_REPORT_2026-12-08.md`.
 
-Closed for this tested commit: active 168-byte quaternion schema retirement, 288-byte matrix schema adoption, direct orientation regression, theorem-branch CI activation, and current full-suite/worked-example execution.
+Closed for the current active schema: retirement of the invalid 168-byte Alpha quaternion from active code; adoption of the rational SO(3) matrix payload in a 298-byte schema-v1 envelope; finite/exact-symbolic JSON domain separation; direct orientation and serialization-boundary regressions; full-suite/worked-example CI; and Python 3.12 collision census/build/Twine checks.
 
-Still open: exhaustive formula occurrence census; remaining full-domain F4 reaction/minimax and F6 impact solver validation; F8 continuous-path sampling certificate; F10 spinor/holonomy convention and code mapping; remaining source call-site/edge-case reconciliation; and independent review. Step 1 remains INCOMPLETE.
+Still open: semantic formula deduplication and occurrence-by-occurrence review; remaining full-domain F4 reaction/minimax and F6 impact solver validation; F8 continuous-path sampling certificate; F10 spinor/holonomy convention and code mapping; remaining source call-site/edge-case reconciliation; broad serialization fuzzing; and independent review. Step 1 remains INCOMPLETE.
 
 
 ## F7 regression closure update — 2026-12-08
@@ -205,3 +205,10 @@ The successful matrix is Python 3.10–3.13. These runs do not constitute a comp
 The frozen source candidate scan is now reproducible from the committed inventory. CI run `48030849683` produced artifact `sabnam-formula-occurrence-candidates` with 500/500 inventoried paths, 256 distinct text blobs, 15,753 line candidates and 5,493 exact whitespace-normalized line fingerprints. The scan verifies each blob SHA before decoding.
 
 A0 remains **open**: candidate detection is deliberately high-recall and includes false positives; exact-line fingerprints are not semantic formula deduplication. The next pass must review the candidate index by canonical family, merge mathematically identical occurrences without collapsing frame/sign/domain variants, and add source-to-derivation/test mappings.
+
+
+## C0 versioned-schema regression update — 2026-12-08
+
+The active finite endpoint now uses the 298-byte schema-v1 envelope and the exact-symbolic JSON endpoint has a distinct schema domain. CI run `48031514850` passed all 248 tests and worked examples on Python 3.10–3.13; Python 3.12 additionally passed the numerical benchmark, endpoint collision census, package build and Twine validation. The earlier schema-tag attempt's failure (run `48031308001`) was caused by missing constant definitions and was corrected in commit `9123350e443376d8ee10abb1ae820b38273dd9ca`.
+
+C0 version/domain separation and current regression execution are closed for schema v1. Broad fuzzing and cryptographic security remain open/NO-GO.

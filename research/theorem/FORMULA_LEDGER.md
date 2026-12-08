@@ -168,7 +168,7 @@ The result is pairwise only. It does not prove a complete classification of all 
 4. The segment translation is part of the full \(SE(3)\) endpoint, not an extra coordinate when the full pose is retained.
 5. The old unnormalized gravitational potential is withdrawn.
 6. Thin-lamina and homogeneous-solid mass models must never be conflated.
-7. The historical 168-byte endpoint encoding is superseded by the corrected 12-field/288-byte form. Attack results require rerunning against the corrected encoding.
+7. The frozen Alpha 168-byte quaternion encoding remains historical and invalid as a physical orientation. The active theorem branch uses a 12-scalar/288-byte rational SO(3) payload inside a 298-byte schema-v1 envelope; the frozen Cryptographic-Capabilities 288-byte payload remains unversioned provenance. The exact-symbolic JSON object has a separate domain/version tag.
 
 ## 5. Expansion still required
 
@@ -252,7 +252,7 @@ Detailed derivation: [F12_FINITE_ENDPOINT_AND_CRYPTO_ATTACK_AUDIT_2026-12-08.md]
 
 | ID | Exact source occurrence | Independent audit result | Current status |
 |---|---|---|---|
-| CRY-001 | Frozen `src/sabnam/rolling_path_words.py`, blob `d93375efb76d8d688c81ec7a44b372ec653fe9e0`; `src/sabnam/rolling_path_reconstruction.py`, blob `e868c5d23048bd3333016797f55da0f88c0fb28a` | Rational half-angle matrix, gauge-reduced endpoint, formal symbolic representation, 12-term Taylor remainder, 128-bit rounding bound and 288-byte signed-integer serialization re-derived | **Verified as a deterministic finite map on the declared bounded domain**; not an exact-real equality oracle |
+| CRY-001 | Frozen `src/sabnam/rolling_path_words.py`, blob `d93375efb76d8d688c81ec7a44b372ec653fe9e0`; active theorem-branch `src/sabnam/rolling_path_words.py`, blob `276dc49c9e8b0c72d85671f3e46800c0e10c626c` | Rational half-angle matrix, gauge-reduced endpoint, formal symbolic representation, 12-term Taylor remainder, 128-bit rounding bound and 288-byte payload; active schema-v1 envelope adds 10-byte domain/version header (298 bytes total) | **Verified as a deterministic finite map on the declared bounded domain**; not an exact-real equality oracle |
 | CRY-002 | Frozen `src/sabnam/rolling_path_attacks.py`, blob `93439e1a9b2ba11d39ec805eaa96e4a55833ac2a`; `src/sabnam/crypto_research.py`, blob `201fec22838aaa5832c836132d1b5a834a94a102`; `src/sabnam/crypto_attacks.py`, blob `6df3ff21a5a8f983f9ce2fd571e02922c142e441` | Rational quaternion group law, chronological composition, meet-in-the-middle equation, bounded two-translation attack and three-c-level reconstruction equations checked | **Verified only for the finite restricted attack models**; generic semantic equivalence and cryptographic hardness remain unproved / NO-GO |
 
 The F12 audit corrects an earlier conservative-bound wording: each of at most 64 a-edges contributes at most two arctangent terms, so the sum of absolute coefficients is bounded by 128. The resulting Taylor remainder remains strictly below half a (2^{-128}) output unit on the declared (|t|<10^{-2}) domain.
@@ -260,11 +260,15 @@ The F12 audit corrects an earlier conservative-bound wording: each of at most 64
 No cryptographic capability is established. The present bounded attack code and restricted endpoint model are research baselines only.
 
 
-### CRY-003 — endpoint schema/version divergence
+### CRY-003 — frozen-source divergence and active schema-v1 policy
 
-The Alpha-root `src/sabnam/rolling_path_words.py` blob `2b889921b6ac4fea868264af4001112c55c2dc57` implements a 168-byte finite endpoint (4 quantized quaternion + 2 translation + 1 height integers). The frozen Cryptographic-Capabilities v0.1.1 file blob `d93375efb76d8d688c81ec7a44b372ec653fe9e0` implements a 288-byte finite endpoint (9 quantized rotation-matrix + 2 translation + 1 height integers). The Alpha root also retains a variable-length JSON encoding for its exact formal endpoint. These are three distinct serializations. The historical Alpha report's statement that 168 bytes was superseded does not remove the 168-byte implementation from the theorem branch. **Canonical schema reconciliation and per-version attack regression remain open.**
+The frozen Alpha commit `26d10410c1a5a51f8ca1a58b8d2a1ba42921ed1f` contains a 168-byte finite quaternion endpoint; it is rejected as a physical orientation encoding under CRY-004. The frozen Cryptographic-Capabilities commit `482483f56dfe1ac756e8b1e6987c8b63e32e7830` contains the corrected 288-byte rational SO(3) matrix payload. The theorem branch no longer has an unresolved choice between these formats: its active schema-v1 envelope is 298 bytes, consisting of an 8-byte `SABNAMFE` domain magic, a 2-byte big-endian version, and the 288-byte matrix payload.
 
+The finite JSON data uses domain `org.assayflux.sabnam.finite-endpoint`, version 1. The exact-symbolic JSON endpoint uses the separate domain `org.assayflux.sabnam.exact-symbolic-endpoint`, version 1. Active tests reject wrong domain magic, unsupported versions, incorrect lengths, malformed scalar counts/types and signed-192-bit overflow. The active collision benchmark reports the schema domain/version and 298-byte size.
 
+Active implementation blob: `276dc49c9e8b0c72d85671f3e46800c0e10c626c`; active test blob: `46af940dff3a7c8755b374449982c8c5f7e4d7d9`; active benchmark blob: `305296e173d4691989437929526af1dc3b9b2e74`. CI run `48031514850` passed 248 tests and worked examples on Python 3.10–3.13, plus the Python 3.12 benchmark, endpoint collision census, package build and Twine checks.
+
+The active serialization version/domain gate is closed for schema v1. Broad fuzzing and exhaustive protocol-hardening remain open; no cryptographic security claim follows.
 ### CRY-004 — Alpha quaternion orientation factor-of-two error
 
 In the frozen Alpha-root source `src/sabnam/rolling_path_words.py`, blob `2b889921b6ac4fea868264af4001112c55c2dc57`, `_sin_cos_half_parameter(t)` returns ((\sin\theta,\cos\theta)) for \(\theta=2\arctan t\), but `_axis_quaternion` uses these as quaternion ((\cos\theta,\sin\theta\,\hat e_i)). Under the standard double cover this represents a rotation by (2\theta). The documented (R_z(c)R_y(b)R_x(a)) orientation is therefore wrong by a factor of two on each Euler factor. The Alpha test blob `363c013289cdfa281eba2bff8fa5c6d56e40cde7` checks unit norm only, not the represented rotation. **Status: needs correction; not accepted as a valid physical orientation endpoint.** The later Cryptographic-Capabilities matrix implementation blob `d93375efb76d8d688c81ec7a44b372ec653fe9e0` is the correct rational representation and is tested against the explicit Euler matrix.
@@ -277,7 +281,7 @@ See [FROZEN_BRANCH_CI_EVIDENCE_2026-12-08.md](FROZEN_BRANCH_CI_EVIDENCE_2026-12-
 
 ### CRY-005 — no pathwise spinor lift in finite endpoint schemas
 
-The 288-byte finite endpoint stores only the final (SO(3)) matrix and therefore cannot distinguish the two (SU(2)) lifts (U) and (-U). The Alpha 168-byte quaternion is not a valid Euler rotation (CRY-004) and is constructed from the final Euler state rather than by pathwise multiplication of lifted increments. The independent rational-quaternion word experiment is not coupled to the rolling endpoint. **Status: no verified pathwise SU(2) lift or central-sign observable is implemented by either finite endpoint schema.**
+The active 298-byte schema-v1 finite endpoint stores only the final (SO(3)) matrix and therefore cannot distinguish the two (SU(2)) lifts (U) and (-U). The Alpha 168-byte quaternion is not a valid Euler rotation (CRY-004) and is constructed from the final Euler state rather than by pathwise multiplication of lifted increments. The independent rational-quaternion word experiment is not coupled to the rolling endpoint. **Status: no verified pathwise SU(2) lift or central-sign observable is implemented by either finite endpoint schema.**
 
 
 ## 3.18 F1–F3 root implementation correspondence (2026-12-08)
@@ -297,7 +301,7 @@ The implementation matches the derived support minima, contact minimizers, tie s
 
 ## 4. Active endpoint schema correction and regression evidence — 2026-12-08
 
-The theorem branch has retired the Alpha-derived 168-byte quaternion endpoint implementation, whose orientation encoded twice the declared Euler angles. The active implementation now stores the exact rational (SO(3)) matrix for (R_z(c)R_y(b)R_x(a)) and uses the 12-scalar/288-byte finite schema preserved in the frozen Cryptographic-Capabilities source snapshot.
+The theorem branch has retired the Alpha-derived 168-byte quaternion endpoint from active code, because its orientation encoded twice the declared Euler angles. The active implementation stores the exact rational (SO(3)) matrix for (R_z(c)R_y(b)R_x(a)) in a 12-scalar/288-byte payload with a 10-byte domain/version header (298 bytes total). The exact-symbolic and finite JSON objects have separate domain/version tags.
 
 The exact orientation is checked against the closed-form Euler matrix, row orthonormality and determinant +1. The theorem-branch CI run 48024924580 passed all 234 tests and worked examples on Python 3.10–3.13; Python 3.12 additionally passed benchmarks, endpoint attack census, figure generation, build and Twine checks. See `THEOREM_BRANCH_CI_REPORT_2026-12-08.md`.
 
