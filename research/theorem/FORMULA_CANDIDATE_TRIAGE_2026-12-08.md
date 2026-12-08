@@ -100,3 +100,25 @@ The frozen M1–M5 resolution is now mapped to active audit IDs:
 - **INV-001/002:** standard unitary-similarity invariants and general co-moving derivative identities.
 
 The source document itself states that no unique physical connection follows from current oloid data. The conditional framework is not a physical SABNAM law and is not implemented.
+
+
+## 13. Unified occurrence index and hierarchical Markdown routing — 2026-12-08
+
+The three independent extraction layers are now preserved in one generated index:
+\`UNIFIED_FORMULA_OCCURRENCE_INDEX.csv\` (CI artifact \`sabnam-formula-occurrence-candidates\`, run \`48043428052\`).
+
+Verified artifact counts:
+- Line-level candidate occurrences: **15,753**.
+- Python AST expression candidates: **12,832**.
+- Delimited Markdown mathematical spans: **5,348**.
+- Unified rows, preserving extractor-layer provenance: **33,933**.
+- Markdown math spans routed by hierarchical document/heading hints: **4,678**.
+- Markdown math spans still unrouted: **670**.
+- Markdown distinct whitespace-normalized expression fingerprints: **1,540**.
+- Markdown display-delimiter anomalies: **0**.
+
+The family router now carries nested heading context and recognizes additional established families, including ALG-005, CONN-005/006, FLOW-001, INV-001/002 and LIFT-001/002. These are **heuristic routing hints**, not canonical formula assignments.
+
+The unified index explicitly marks every row \`UNREVIEWED\` / \`PENDING_SEMANTIC_REVIEW\`. Line-level and Python AST passes still have 6,201 and 5,966 unrouted candidates respectively. The index also contains ordinary code arithmetic, comparisons, constants, prose fragments and overlapping extraction-layer hits. Its 33,933 rows must not be interpreted as 33,933 formulas.
+
+**Gate A remains OPEN.** It cannot close until each candidate has a defensible formula/non-formula disposition, all genuine results have canonical IDs, semantic equivalence and non-equivalence are resolved with assumptions/conventions preserved, and every frozen-source occurrence is accounted for. The 1,540 exact Markdown fingerprints and exact-expression hashes are not semantic deduplication.

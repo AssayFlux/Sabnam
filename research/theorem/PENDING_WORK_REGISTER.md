@@ -312,3 +312,8 @@ The M1–M5 frozen resolution has been fully routed into the active internal-con
 - INV-001/002: standard unitary-conjugation invariants and general co-moving trace/norm derivative identities.
 
 These are standard conditional mathematical results. The physical connection-selection question remains open; no candidate connection is added to production code.
+
+
+## Gate A — occurrence-level reconciliation status (2026-12-08)
+
+The unified 33,933-row extractor index is generated and CI-verified (run \`48043428052\`), but it is a review queue, not a completed formula inventory. Hierarchical Markdown routing reduced unrouted delimited-math spans to 670 / 5,348. The line and Python AST passes still contain 6,201 and 5,966 unrouted rows. All rows remain explicitly unreviewed pending formula/non-formula disposition and semantic deduplication. Gate A is therefore **OPEN**; do not advance to Gate B as if inventory closure had been achieved.
