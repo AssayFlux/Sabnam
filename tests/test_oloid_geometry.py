@@ -125,3 +125,71 @@ def test_support_face_degeneracy_is_scale_invariant_for_zero_projection():
         assert not result.degenerate
         assert len(result.minimizers) == 1
         assert result.minimum == pytest.approx(-scale)
+
+
+def test_rolling_kinematics_is_covariant_under_rigid_world_frame_changes():
+    import math
+    import random
+    from sabnam.geometry import cross, mat_vec, oloid_rolling_kinematics
+
+    def axis_rotation(axis, angle):
+        length = math.sqrt(sum(x*x for x in axis))
+        x, y, z = (value/length for value in axis)
+        c, s, one_c = math.cos(angle), math.sin(angle), 1.0-math.cos(angle)
+        return (
+            (c+x*x*one_c, x*y*one_c-z*s, x*z*one_c+y*s),
+            (y*x*one_c+z*s, c+y*y*one_c, y*z*one_c-x*s),
+            (z*x*one_c-y*s, z*y*one_c+x*s, c+z*z*one_c),
+        )
+
+    def transpose(matrix):
+        return tuple(tuple(matrix[j][i] for j in range(3)) for i in range(3))
+
+    def matmul(left, right):
+        right_t = transpose(right)
+        return tuple(
+            tuple(sum(left[i][k]*right_t[j][k] for k in range(3))
+                  for j in range(3))
+            for i in range(3)
+        )
+
+    rng = random.Random(20261208)
+    p = (0.0, 0.0, 1.0)
+    for _ in range(30):
+        q = axis_rotation(
+            (rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)),
+            rng.uniform(-math.pi, math.pi),
+        )
+        normal = mat_vec(q, (0.0, 0.0, 1.0))
+        raw_shift = (rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))
+        normal_component = sum(raw_shift[i]*normal[i] for i in range(3))
+        shift = tuple(raw_shift[i]-normal_component*normal[i] for i in range(3))
+        omega = (rng.uniform(-2, 2), rng.uniform(-2, 2), rng.uniform(-2, 2))
+        base = oloid_rolling_kinematics(omega, IDENTITY, p)
+        omega_world = mat_vec(q, omega)
+        shifted_position = tuple(mat_vec(q, p)[i]+shift[i] for i in range(3))
+        transformed = oloid_rolling_kinematics(
+            omega_world, q, shifted_position, normal
+        )
+
+        expected_spatial_v = tuple(
+            mat_vec(q, base.spatial_linear_velocity)[i]
+            - cross(omega_world, shift)[i] for i in range(3)
+        )
+        expected_translation_rate = mat_vec(q, base.translation_derivative)
+        expected_rotation_rate = matmul(q, base.rotation_derivative)
+        assert transformed.spatial_linear_velocity == pytest.approx(
+            expected_spatial_v, abs=2e-9
+        )
+        assert transformed.translation_derivative == pytest.approx(
+            expected_translation_rate, abs=2e-9
+        )
+        for actual_row, expected_row in zip(
+            transformed.rotation_derivative, expected_rotation_rate
+        ):
+            assert actual_row == pytest.approx(expected_row, abs=2e-9)
+        for actual, original in zip(
+            transformed.world_contact_generators, base.world_contact_generators
+        ):
+            expected = tuple(mat_vec(q, original)[i]+shift[i] for i in range(3))
+            assert actual == pytest.approx(expected, abs=2e-9)
