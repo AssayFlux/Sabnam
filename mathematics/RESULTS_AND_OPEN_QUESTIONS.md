@@ -32,15 +32,15 @@ The winding-1/winding-3 pairwise result is the only endpoint-preserving hybrid h
 
 The finite-schedule, globally \(C^1\) path space with positive-duration segment intervals, complete \(SE(3)\) endpoints, and uniform \(C^0\) topology is now defined in research/theorem/FULL_HYBRID_PATH_SPACE_AND_CLASSIFICATION_GATE_2026-12-08.md. Relative orientation parity in \(\pi_1(SO(3))\cong\mathbb Z_2\) is proved invariant under fixed-endpoint homotopy in this space.
 
-The conjecture that this invariant is complete (exactly two components when both parities are represented) remains open. In particular, removal of arbitrary segment intervals, continuity of the translation lift through those intervals, and arbitrary-base translation correction remain proof obligations.
+The conjecture that this invariant is complete (exactly two components when both parities are represented) remains open. A conditional translation-lift continuity lemma is proved for jointly continuous velocity families satisfying the tie constraint, and arbitrary-base translation correction is proved by connector-conjugation. The unresolved core is genericizing arbitrary segment intervals, constructing the needed regular homotopy family, and proving equal-parity injectivity and representation of both parities.
 
 ## Open questions
 
 1. Prove or disprove that every admissible finite-schedule path with positive-duration segment intervals can be homotoped to one with only isolated tie instants.
-2. Prove continuous dependence of the point-mode translation lift as perturbed paths approach a segment interval.
-3. Extend the exact local translation-correction loops to arbitrary base poses and complete endpoint pairs.
-4. Determine whether equal relative orientation parity is sufficient for hybrid homotopy in the defined path space.
-5. Determine whether both parity classes are represented for every nonempty endpoint path space, or identify endpoint-dependent exceptions.
+2. Construct a jointly velocity-continuous homotopy family for arbitrary finite-schedule boundary paths, including positive-duration segment intervals; the conditional lift lemma is already proved.
+3. Determine whether equal relative orientation parity is sufficient for hybrid homotopy in the defined path space.
+4. Determine whether both parity classes are represented for every nonempty endpoint path space, or identify endpoint-dependent exceptions.
+5. Verify that Theorem III's complete construction belongs to the stricter globally-C1 path space.
 6. Compare the result with \(C^1\), \(W^{1,p}\), and hybrid Skorohod topologies.
 7. Determine the classification for paths with velocity corners, infinitely many switches, or Zeno accumulation.
 8. Determine whether the classification generalizes beyond the oloid.

@@ -37,7 +37,7 @@ The series title is fixed as **SABNAM Hybrid Path Classification Theorem**. Its 
 
 **Candidate, not theorem.** The path space may have exactly two components when nonempty and when both parities are represented. This is a conjecture only; no completeness result is claimed.
 
-**Status:** Open. The remaining gates are: (A) genericize arbitrary positive-duration segment intervals relative to boundary paths and verify Theorem III inclusion; (B) prove continuity of the translation lift through segment intervals; (C) extend exact translation correction to arbitrary base poses; (D) prove injectivity for equal parity; (E) prove both parities are represented or give the endpoint-dependent alternative; and (F) compare path-space topologies. No universal \(\mathbb Z_2\) answer is assumed.
+**Status:** Open. The arbitrary-base exact translation-correction lemma (Gate C) is now proved by conjugating the audited strict-chart loops with a tie-stopped connector. A conditional continuity lemma for the translation lift (Gate B) is also proved for jointly continuous, tie-compatible velocity families. Remaining work: (A) genericize arbitrary positive-duration segment intervals relative to boundary paths and verify Theorem III inclusion; (B) construct the required jointly velocity-continuous family for arbitrary boundary paths; (D) prove injectivity for equal parity; (E) prove both parities are represented or give the endpoint-dependent alternative; and (F) compare path-space topologies. No universal \(\mathbb Z_2\) answer is assumed.
 
 ## Later theorems
 
