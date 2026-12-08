@@ -28,14 +28,14 @@
 | F4 | Mechanics | Thin-lamina and homogeneous-solid inertia, mass normalization, reduced-inertia derivatives and potential checked; analytical reaction kinematics, virtual-power compatibility, force-split family and convex minimax interval are derived; floating-point solver and full-domain tests remain | Validate reaction compatibility and minimax solver over the full parameter domain, quantify endpoint conditioning, and distinguish theoretical Coulomb demand from specimen measurements |
 | F5 | Compliant ODE | Continuous force law, dissipation identity, local Lipschitz argument and Grönwall global-existence proof checked against source | Independent solver/property-based tests and adversarial numerical checks; theorem remains only for stated finite-site regularization |
 | F6 | Impact | Contact Jacobian, Delassus matrix, Newton restitution LCP, exact active-set support argument and energy identity re-derived | Floating-point pivot/tolerance conditioning and independent randomized/adversarial oracle tests |
-| F7 | Algebra | Pauli basis/product, SU(2) exponential, conjugation inverse and chronological product re-derived | Full noncommuting call-site/property test and exhaustive source mapping |
+| F7 | Algebra | Pauli basis/product, SU(2) exponential, conjugation inverse and chronological product re-derived; theorem-branch tests now exercise noncommuting chronological composition and the 2π/4π central sign | Exhaustive source/call-site mapping and coupling of a pathwise lift to the rolling trajectory remain open |
 | F8 | Topology | Published Kuleshov contact-axis path proved to satisfy a_y >= 7/9 and have zero winding; sampled routine interpreted as polygonal degree | Sampling/homotopy certificate for any underlying continuous curve and broader hybrid path family |
 | F9 | Rolling connection | Local strict point-contact chart one-form, gauge potential, curvature and rectangle holonomy independently derived and matched to direct no-slip oracle | Global continuation across support-mode changes remains outside this local audit |
 | F10 | Segment orbit | Tie-orbit parameterization, first integral, elliptic period and exact four-lobe translation phase/vector independently derived for one normalized prescribed-control orbit | Finish spinor convention/code mapping, all occurrences and edge cases; no global hybrid implication |
 | H1 | Baseline theorem | Pairwise winding-1/winding-3 homotopy independently re-derived, including exact translation correction, tie-stopping regularity repair and boundary-retrace contraction | **Complete for the specified pair and stated path model**; external review and end-to-end regression remain open |
 | H2 | Path-space definition | Define admissible paths, homotopies, junction regularity and endpoint maps | Precise mathematical object |
 | H3 | Classification | Prove invariance and completeness or find counterexamples | Global/narrower theorem or rigorous obstruction |
-| C0 | Cryptographic boundary | Finite endpoint arithmetic, Taylor error bound, binary layout, rational quaternion composition and bounded attacks audited | Correct or retire the Alpha-root 168-byte quaternion encoding (factor-of-two orientation error); reconcile its schema with the Crypto-snapshot 288-byte matrix and exact-formal JSON encodings; run separate per-version serialization/attack regressions; retain cryptographic NO-GO |
+| C0 | Cryptographic boundary | The invalid Alpha-root 168-byte quaternion finite encoding is retired from the active theorem-branch implementation; the active finite endpoint uses the 12-scalar/288-byte rational SO(3) matrix form and has orientation regression coverage | Add explicit schema version/domain separation; complete serialization boundary/fuzz tests and rerun all bounded attacks against the active schema; preserve the exact-formal JSON map as a separate object; retain cryptographic NO-GO |
 | N0 | Novelty/review | Compare exact theorem with primary literature and obtain independent review | Calibrated novelty statement and reviewer record |
 | P0 | Publication | Prepare manuscript and reproducibility package only after proof gates | Publication package matches accepted theorem and exact commit |
 
@@ -119,11 +119,11 @@ The earlier pass-1 note that the four-lobe translation remained conditional is h
 **Step 1 remains INCOMPLETE.** The outstanding acceptance gates are:
 
 - Repository-wide formula occurrence census and exact path/line/blob mapping across all 256 distinct text-eligible source blobs.
-- Resolve or retire the Alpha-root 168-byte quaternion endpoint, whose orientation is wrong by a factor of two; decide the canonical endpoint schema.
-- Run the complete test suite and worked examples on the theorem branch after the source/schema decision. Historical frozen-branch CI passed on Python 3.10–3.13, but it does not cover theorem-branch additions.
+- The 168-byte quaternion defect has been retired from the active theorem-branch endpoint; the 288-byte rational SO(3) matrix form is active. Add explicit schema version/domain separation and complete serialization fuzz/boundary tests.
+- The theorem-branch test suite and worked examples passed on Python 3.10–3.13 at commit `6e90e4fa64467121234bbe8e67b1ba1e3b459f3d`; the new F7 noncommuting/central-sign regression tests are awaiting their own CI result.
 - Validate the F4 reaction implementation over the full parameter domain, quantify endpoint conditioning and separate theoretical friction demand from measured specimen friction.
 - Stress-test F6 floating-point active-set conditioning against an independent randomized/adversarial oracle.
-- Close the F8 sampling certificate, F10 spinor/holonomy convention mapping, F11 tie-stopping regularity review and remaining frame/call-site/edge-case obligations.
+- Close the F8 continuous-path sampling certificate, F10 spinor/holonomy convention mapping, F11 tie-stopping regularity review, F4 full-domain numerical solver validation, F6 adversarial conditioning validation, and remaining frame/call-site/edge-case obligations.
 
 Do not advance the theorem programme to Step 2 on the basis of these partial family audits.
 
@@ -161,3 +161,15 @@ The corrected theorem-branch commit `434920e27caae1c4dde391bf1077993fa3668f9f` p
 Closed for this tested commit: active 168-byte quaternion schema retirement, 288-byte matrix schema adoption, direct orientation regression, theorem-branch CI activation, and current full-suite/worked-example execution.
 
 Still open: exhaustive formula occurrence census; remaining full-domain F4 reaction/minimax and F6 impact solver validation; F8 continuous-path sampling certificate; F10 spinor/holonomy convention and code mapping; remaining source call-site/edge-case reconciliation; and independent review. Step 1 remains INCOMPLETE.
+
+
+## F7 regression closure update — 2026-12-08
+
+The theorem branch now has explicit tests for the noncommuting chronological
+product (U_2U_1), rejection of the reversed product, and the central signs
+for (2\pi) and (4\pi) rotation-vector lifts. This closes the previously
+listed F7 implementation-order test gap, but does not couple a pathwise SU(2)
+lift to the rolling mechanics or close the repository-wide formula census.
+The new test commit is `2f1e7319ede58d290e26d61bcf877ea22e285b04`;
+its GitHub Actions run is `48025647091` and was in progress at the time of
+this register update.
