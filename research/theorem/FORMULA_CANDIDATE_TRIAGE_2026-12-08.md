@@ -158,3 +158,19 @@ Verified output from CI run \`48046043184\` (all Python 3.10–3.13 jobs succeed
 The line and Python-AST layers still have 3,354 and 2,165 rows, respectively, with no family route. The 128 no-candidate source-path occurrences and all 7,226 location groups require source-level disposition. Multi-family routing is deliberately flagged for human review; broad path routes must not be treated as proof that every expression in a document belongs to every hinted family.
 
 **Gate A remains OPEN.** The pipeline now has substantially better coverage and source traceability, but the actual mathematical classification, canonical-ID assignment, semantic deduplication, and full source-file spot-check are unfinished. No Gate B work is authorized by these extraction results.
+
+
+## 15. TeX command-boundary correction and refreshed frozen-source census — CI run 48047441091
+
+An additional audit of no-candidate files exposed a false negative in the line-level TeX token detector: the previous backslash-times word-boundary did not recognize commands immediately followed by digits, as in \(\times10^{-13}\). The detector now uses a letter-boundary lookahead and includes common Greek, operator, set and function commands. Regression tests cover \(\times10^{-13}\), \(\sin0.5\), \(\omega_s\), and prose equations with \(\theta\in\).
+
+The refreshed exact frozen-source run passed on Python 3.10–3.13:
+- Line-level candidates increased from 15,753 to **15,901**.
+- Unified candidate rows increased from 33,933 to **34,081**.
+- Reconciled overlapping source-location groups increased from 7,226 to **7,317**.
+- Frozen path inventory remains 500; paths with candidates are now **373**, and paths with no heuristic candidates are **127**.
+- Markdown math remains 5,348 occurrences / 1,540 whitespace-normalized expression fingerprints, with zero unrouted Markdown occurrences.
+
+This correction demonstrates why the no-candidate file set cannot be assumed non-mathematical. The 127 remaining no-candidate path occurrences are still subject to manual source review; the new detector is not a completeness proof. All 7,317 source-location groups remain unreviewed, and semantic deduplication and canonical formula-ID assignment remain open.
+
+**Gate A remains OPEN.**
