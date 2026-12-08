@@ -249,6 +249,8 @@ N\frac{\alpha(s)}N v_1+N\frac{\beta(s)}N v_2=-D(s).
 \]
 At \(s=0,1\), both widths vanish. The corrected family has the same initial and final complete \(SE(3)\) pose for every \(s\).
 
+**Global \(C^1\) concatenation detail:** reparameterize every edge of each correction rectangle by a smooth increasing edge parameter such as \(\sigma(u)=3u^2-2u^3\), whose derivative vanishes at both endpoints. Every rectangle vertex then has zero twist, without changing its line integral or holonomy. For homotopy parameters where a nonzero correction is appended, also pause the lifted base path at its terminal endpoint. Use an \(s\)-dependent endpoint-flat reparameterization that is the identity on the strict boundary collars \(s\approx0,1\) and has zero terminal derivative wherever correction rectangles are appended. Since the tie-stopped base path already has zero twist at each tie value, this additional scalar reparameterization preserves the tie condition. The correction loop and base path therefore join with matching zero twist.
+
 **Boundary-path detail:** a zero-width rectangle is not literally a constant path: it reduces to a \(c\)-edge followed by the same edge in reverse. This retraced path has zero displacement because the \(a=0\) subchart is exact, with potential \(\Phi(0,c)=\tfrac12(\sin c,-\cos c)\). Contract it by replacing its height \(\delta\) with \(\lambda\delta\), \(0\le\lambda\le1\). This is a contact no-slip homotopy entirely inside the strict point-mode chart. Append these contractions as collars at \(s=0\) and \(s=1\); the resulting homotopy has the exact original loops as its boundary paths, not merely paths with the same endpoints.
 
 ## 7. Proof disposition and remaining boundaries
