@@ -28,6 +28,9 @@
 
 | HOM-10 | Translation-lift map extends continuously across the tie set for jointly continuous, tie-compatible velocity families | Proved conditionally | Does not establish continuity for arbitrary (C^0)-continuous homotopies, whose derivatives need not be controlled |
 
+| HOM-11 | Every positive-duration segment interval can be removed by fixed-complete-endpoint homotopy in PATH-01 | Proved by normal push-off and exact translation correction | Uses regularity of the tie hypersurface and the Gate B/C lemmas |
+| HOM-12 | Both relative orientation parities are represented whenever PATH-01 is nonempty | Proved by inserting a zero-translation odd loop | Does not prove equal-parity injectivity or exactly two components |
+
 ## Proof standards
 
 Every theorem statement must include:

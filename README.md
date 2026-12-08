@@ -57,7 +57,7 @@ Software, test suites, numerical attack code, cryptographic constructions, physi
 
 The repository records Theorems I–III with their stated scopes. Theorem III is a restricted pairwise homotopy between two specific strict point-mode loops with fibre winding numbers 1 and 3, under prescribed-control, continuous-pose and piecewise-\(C^1\) hypotheses, with isolated tie instants handled by tie-stopping reparameterization and exact translation correction.
 
-Theorem IV now has a precise finite-schedule, globally \(C^1\) path-space definition and uniform \(C^0\) topology. Relative orientation parity is proved invariant. A conditional translation-lift continuity lemma and an arbitrary-base exact translation-correction lemma are also proved. The completeness of parity, generic removal of arbitrary positive-duration segment intervals, and exact classification of all components remain open.
+Theorem IV now has a precise finite-schedule, globally \(C^1\) path-space definition and uniform \(C^0\) topology. Relative orientation parity is invariant; positive-duration segment intervals can be removed by fixed-endpoint homotopy; and both parity classes are represented whenever the path space is nonempty. Conditional translation-lift continuity and arbitrary-base exact translation correction are also proved. The unresolved task is proving that equal-parity paths are always homotopic, so the exact number of components remains open.
 
 ## Research integrity
 

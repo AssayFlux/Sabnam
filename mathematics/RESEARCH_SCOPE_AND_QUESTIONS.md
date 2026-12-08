@@ -84,7 +84,7 @@ For any fixed reference orientation path between \(R_0\) and \(R_1\), concatenat
 \]
 is invariant under every fixed-endpoint hybrid homotopy in the chosen path space. The proof is recorded in the path-space audit.
 
-This is only a necessary invariant. A conditional translation-lift continuity lemma is proved for jointly continuous tie-compatible velocity families, and arbitrary-base exact translation correction is proved by connector-conjugation. The candidate that parity is complete, giving exactly two components when both are represented, remains a conjecture. Generic removal of positive-duration segment intervals and equal-parity injectivity remain unresolved.
+This is only a necessary invariant. Positive-duration segment intervals are now removable by a fixed-endpoint normal push-off homotopy; arbitrary-base translation correction and representation of both parities when the space is nonempty are proved. A conditional translation-lift continuity lemma is also proved for jointly continuous tie-compatible velocity families. The candidate that parity is complete, giving exactly two components, remains a conjecture. Equal-parity injectivity remains unresolved.
 
 ## 6. Final research questions
 
