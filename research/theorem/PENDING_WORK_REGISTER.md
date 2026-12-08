@@ -20,7 +20,7 @@
 | A0 | Source audit | Extract all mathematical claims/formulas from 135 Alpha, 127 math-publication and 240 crypto-publication files | Complete path/line/blob-level occurrence inventory |
 | F0 | Conventions | Core frame/twist/quaternion/Pauli/SU(2) modules have been reconciled; scan remaining docs, examples, benchmarks, tests, metadata and call sites | Complete occurrence-level convention matrix, all exceptions and noncommuting composition checks |
 | F1 | Geometry | Core support minima, point/segment exposed-face classification, tie-segment length and instantaneous no-slip compatibility are re-derived; scan remaining geometry occurrences and quantify tolerance behavior | Complete source/line/blob inventory, degenerate and boundary cases, and numerical tolerance error analysis |
-| F2 | Kinematics | Re-derive pose derivative, point/segment no-slip, interpolation and frame covariance | Exact proof and adversarial checks |
+| F2 | Kinematics | Pose derivative, point/segment no-slip, affine interpolation and rigid-world-frame covariance re-derived | Add direct property-based covariance tests and complete code/call-site mapping |
 | F3 | Switching | Analyze transversal, grazing, piecewise-(C^1) and globally (C^1) junctions | Complete transition statements with continuation conditions |
 | F4 | Mechanics | Independently derive both mass models, reduced Lagrangians, endpoint asymptotics, reactions and friction minimax | Separate complete audits for each physical idealization |
 | F5 | Compliant ODE | Verify force law, dissipation, local Lipschitz, growth and code correspondence | Proof for exact finite-site regularized vector field only |
@@ -75,3 +75,8 @@ A frozen consolidated reference Markdown file contains control characters that c
 ## F1 support-face and no-slip audit update — 2026-12-08
 
 The exact support minima, exposed-face classification for every nonzero direction, \(r\sqrt3\) tie-segment length, signed support gap, and point/segment instantaneous no-slip conditions have been re-derived. The numerical classifier's tolerance band is distinguished from the exact mathematical tie stratum. Full occurrence extraction and a uniform tolerance-error analysis remain open.
+
+
+## F2 pose kinematics and covariance update — 2026-12-08
+
+The spatial/body twist conversion, point and segment pose derivatives, affine interpolation proof, and covariance under a fixed rigid change of world frame are re-derived. The code uses the correct spatial twist convention in the inspected rolling modules. Direct tests of the full \(SE(3)\) adjoint transformation and arbitrary-frame covariance remain a recommended implementation gate.

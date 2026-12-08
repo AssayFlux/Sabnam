@@ -19,6 +19,7 @@ The family index below is provisional. A family entry does not imply that every 
 | GEO-008 | Circle support minima, convex-hull minimum and exposed-face classification | Exact convex geometry | Degenerate directions and numerical tolerance-band audit |
 | GEO-009 | Tie-segment length (r\sqrt3) | Reproduced oloid geometry | Literature comparison and full occurrence scan |
 | KIN-005 | Point/segment no-slip compatibility and spatial twist translation | Standard rigid-body kinematics / model-specific contact face | Code tolerance and call-site scan |
+| KIN-006 | (SE(3)) adjoint conversion and rigid-world-frame covariance | Standard Lie-group kinematics | Direct covariance regression tests and call-site scan |
 | HYB-001–004 | Tie gradient, discriminator derivative, segment tangency and junction obstruction | Model-specific kinematic results | Higher-order continuation and path-space topology |
 | CONV-003 | Spatial/body twists, quaternion ordering and frame conversion | Standard rigid-body kinematics / implementation convention | Exhaustive occurrence scan and cross-module tests |
 | ALG-004 | Pauli basis, SU(2) exponential sign and chronological lift composition | Standard representation theory / implementation convention | Noncommuting composition test and full call-site scan |
@@ -120,6 +121,16 @@ Detailed derivations and implementation caveats are recorded in [SUPPORT_FACE_AN
 | KIN-005 | Contact-closure blob above, lines 70–108; geometry blob \`b5fd757827f494c521c1ce2e2d096a85363df6ae\`, lines 138–169 and 185–242 | Point contact fixes spatial \(v_s\) for any supplied \(\omega_s\); segment no-slip is equivalent to \(\omega_s\times d=0\) | **Verified for instantaneous ideal no-slip kinematics** |
 
 **Implementation qualification:** support-face activation and contact-gap detection use numerical tolerances. Exact theorem statements concern exact minima equality and exact contact. The finite-precision tolerance band is not itself a mathematical segment-contact stratum.
+
+
+## 3.8 F2 pose kinematics and frame covariance (2026-12-08)
+
+Detailed derivations are recorded in [KINEMATICS_AND_FRAME_COVARIANCE_AUDIT_F2_2026-12-08.md](KINEMATICS_AND_FRAME_COVARIANCE_AUDIT_F2_2026-12-08.md).
+
+| ID | Source occurrences | Result | Status |
+|---|---|---|---|
+| KIN-006 | Contact-closure blob \`ab505b10ac6317eb052921d1bf64ee3462dd0b70\`, lines 70–108; geometry blob \`b5fd757827f494c521c1ce2e2d096a85363df6ae\`, lines 138–169 and 208–242; rolling blob \`9e40b11b9bf893c06634a98e5a24abbc1f21c2bc\`, lines 71–94 | Spatial/body twist adjoint conversion, point/segment pose derivatives, affine segment interpolation and rigid world-frame covariance re-derived | **Verified as mathematical identities**; direct code-level covariance regression remains open |
+
 
 ## 4. Important chronology and correction rules
 
