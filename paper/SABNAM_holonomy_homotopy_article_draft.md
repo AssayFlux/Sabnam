@@ -235,9 +235,11 @@ The exact four-lobe phase assembly in the independent segment-stratum audit give
 
 Let \(S(x,y,z)=(z,-y,x)\), \(n=e_3\), \(p_0=n\), and
 \[
-R_k(t)=Z(2\pi kt)S,\qquad 0\le t\le1.
+R_k(t)=Z(2\pi kt)S,\qquad
+p_k(t)=n+\frac12\bigl(\sin(2\pi kt),1-\cos(2\pi kt),0\bigr),
+\quad 0\le t\le1.
 \]
-These are strict point-contact loops with complete pose endpoints \((S,n)\). Their fibre winding numbers are \(k\).
+The translation is the integral of the point no-slip law, whose velocity is \(\dot p_k=(\pi k\cos(2\pi kt),\pi k\sin(2\pi kt),0)\). Thus \(g_k(t)=(R_k(t),p_k(t))\) are strict point-contact loops with complete pose endpoints \((S,n)\). Their fibre winding numbers are \(k\).
 
 ### Theorem 8 — Winding-1 and winding-3 endpoint-preserving homotopy
 
@@ -294,7 +296,7 @@ For fixed endpoints \(R_0,R_1\), choose a reference path \(\bar R\). The class o
 \[
 \pi_1(SO(3))\cong\mathbb Z_2
 \]
-is invariant under every fixed-endpoint homotopy in the declared path space. This is a necessary invariant, not yet a complete classification invariant.
+is invariant under every fixed-endpoint homotopy in the declared path space. Indeed, a homotopy \(R_s(t)\) with fixed endpoints gives a based homotopy of the loops \(R_s*\bar R^{-1}\). This is a necessary invariant, not yet a complete classification invariant.
 
 ## 6. Open classification problem
 
