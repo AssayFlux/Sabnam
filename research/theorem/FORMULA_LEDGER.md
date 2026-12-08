@@ -142,7 +142,7 @@ Detailed derivation is recorded in [SWITCHING_REGULARITY_AUDIT_F3_2026-12-08.md]
 | HYB-001 | Switching audit blob \`4bbbde0ee1381c2295ce7dda8b7d2cbcd92c19eb\`, lines 12–24 | \(\nabla_{S^2}\Delta=-d\) on the tie set | **Verified for the stated support model** |
 | HYB-002 | Same blob, lines 26–33 | \(\dot\Delta=w\cdot(q\times d)\) | **Verified for the stated kinematic convention** |
 | HYB-003 / HYB-004 | Same blob, lines 35–45 | A common C1 twist at a point/segment junction must be segment-compatible; a transversal point-side limit is obstructed | **Verified as a necessary local condition**, not a global continuation theorem |
-| HYB-005 | Same blob, lines 47–65; test blob \`19b7312113604c2e0fe8f7dd86bfc22eb45d2ec1\`, lines 173–202 | Transverse derivative of angular control enters \(\ddot\Delta\) with coefficient \(\|q\times d\|^2=3\), permitting either sign of local quadratic departure | **Verified as a local prescribed-control calculation**; global continuation open |
+| HYB-005 | Same blob, lines 47–65; test blob \`19b7312113604c2e0fe8f7dd86bfc22eb45d2ec1\`, lines 182–210 | Transverse derivative of angular control enters \(\ddot\Delta\) with coefficient \(\|q\times d\|^2=3\), permitting either sign of local quadratic departure | **Verified as a local prescribed-control calculation**; global continuation open |
 
 The pairwise winding-1/winding-3 homotopy uses its own piecewise-C1 path convention with isolated point-to-point switches and one-sided velocity corners. It must not be conflated with the C1 point/segment junction condition or with positive-duration segment-flow arcs.
 
@@ -154,7 +154,7 @@ Detailed independent derivation is recorded in [BASELINE_HOMOTOPY_INDEPENDENT_PR
 | ID | Source occurrences | Result | Status |
 |---|---|---|---|
 | HOM-001 | Constructive proof blob \`1b247154741c39e7772c08d6b02a410f44e6cde4\`, lines 7–49 | Based \(S^3\) contraction and exact \(SO(3)\) boundary loops; tie preimage is a compact 1-manifold after relative transversality | **Verified for the specified loop pair**, with boundary-fixed genericity |
-| HOM-002 | Same blob, lines 92–189; rolling-connection verification blob \`4a9222b9fab36bed36003673a4bd4478be690092\`, lines 108–181 and 183–202 | Point-mode translation lift is continuous in homotopy parameter; two exact rectangle holonomies span the contact plane and cancel the complete translation endpoint | **Verified for the specified loop pair** |
+| HOM-002 | Same blob, lines 92–189; rolling-connection verification blob \`4a9222b9fab36bed36003673a4bd4478be690092\`, lines 108–181 and 183–202 | Point-mode translation lift is continuous in homotopy parameter; two exact rectangle holonomies span the contact plane and cancel the complete translation endpoint; zero-width boundary retraces are contracted in the exact flat subchart | **Verified for the specified loop pair** |
 | HOM-003 | Theorem-branch proof audit, section 4 | Smooth nonnegative defining function for the tie hypersurface yields an endpoint-fixing reparameterization with zero speed at every isolated tie time | **Explicit regularity strengthening**; avoids ambiguity at grazing ties |
 
 The result is pairwise only. It does not prove a complete classification of all admissible hybrid paths or paths with positive-duration segment-flow intervals. External review and end-to-end regression remain open.

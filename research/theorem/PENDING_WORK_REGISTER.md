@@ -16,7 +16,7 @@
 
 | Priority | Workstream | Remaining work | Exit condition |
 |---|---|---|---|
-| D0 | Documentation | Freshly rewrite and reconcile active Markdown documentation outside provenance | **Complete for the 87 active Markdown files**; one authorial dedication intentionally retained unchanged (see documentation rebuild register) |
+| D0 | Documentation | Freshly rewrite and reconcile active Markdown documentation outside provenance | **Complete for the 88 active Markdown files**; one authorial dedication intentionally retained unchanged (see documentation rebuild register) |
 | A0 | Source audit | Extract all mathematical claims/formulas from 135 Alpha, 127 math-publication and 240 crypto-publication files | Complete path/line/blob-level occurrence inventory |
 | F0 | Conventions | Core frame/twist/quaternion/Pauli/SU(2) modules have been reconciled; scan remaining docs, examples, benchmarks, tests, metadata and call sites | Complete occurrence-level convention matrix, all exceptions and noncommuting composition checks |
 | F1 | Geometry | Core support minima, point/segment exposed-face classification, tie-segment length and instantaneous no-slip compatibility are re-derived; scan remaining geometry occurrences and quantify tolerance behavior | Complete source/line/blob inventory, degenerate and boundary cases, and numerical tolerance error analysis |
@@ -29,7 +29,7 @@
 | F8 | Topology | Define degree domain and prove homotopy invariance; audit sampling limitations | Continuous-map proof separated from numerical estimator |
 | F9 | Rolling connection | Independently derive the local translational one-form, curvature and rectangular holonomy | Independent calculation agrees or correction recorded |
 | F10 | Segment orbit | Complete four-lobe translation symmetry/phase proof; audit spinor convention and implementation; map all occurrences and edge cases | Exact full-cycle derivation, independent implementation agreement and complete source mapping |
-| H1 | Baseline theorem | Pairwise winding-1/winding-3 homotopy independently re-derived, including exact translation correction and tie-stopping regularity repair | **Complete for the specified pair and stated path model**; external review and end-to-end regression remain open |
+| H1 | Baseline theorem | Pairwise winding-1/winding-3 homotopy independently re-derived, including exact translation correction, tie-stopping regularity repair and boundary-retrace contraction | **Complete for the specified pair and stated path model**; external review and end-to-end regression remain open |
 | H2 | Path-space definition | Define admissible paths, homotopies, junction regularity and endpoint maps | Precise mathematical object |
 | H3 | Classification | Prove invariance and completeness or find counterexamples | Global/narrower theorem or rigorous obstruction |
 | C0 | Cryptographic boundary | Reconcile corrected finite encodings and all attack records | No unsupported security claim; historical results properly scoped |
@@ -92,3 +92,6 @@ The tie-gradient identity, discriminator derivative, necessary C1 junction condi
 The specified winding-1 and winding-3 loops have an independently re-derived homotopy with fixed complete pose endpoints. The proof uses a based orientation contraction, relative transversality/Morse tie crossings, a smooth reparameterization that sets the full twist to zero at every isolated tie time, point-mode translation integration, and two exact point-mode rectangle holonomies to cancel the full translation error.
 
 H1 is closed only for this pairwise theorem. H2 path-space formalization and H3 classification including positive-duration segment-flow intervals remain open. No universal Z2 classification is claimed.
+
+
+The endpoint-correction family has a boundary-path detail: at zero rectangle width, the remaining c-edge is retraced rather than pointwise constant. It has zero holonomy on the exact a=0 subchart and is contracted there, preserving contact and strict point mode. This contraction is included in the independent proof audit.

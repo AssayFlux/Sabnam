@@ -226,7 +226,9 @@ for all \(s\). Append \(N\) rectangles of signed width \(\alpha(s)/N\) and heigh
 \[
 N\frac{\alpha(s)}N v_1+N\frac{\beta(s)}N v_2=-D(s).
 \]
-At \(s=0,1\), both widths vanish. The corrected family therefore has the exact same initial and final complete \(SE(3)\) pose for every \(s\).
+At \(s=0,1\), both widths vanish. The corrected family has the same initial and final complete \(SE(3)\) pose for every \(s\).
+
+**Boundary-path detail:** a zero-width rectangle is not literally a constant path: it reduces to a \(c\)-edge followed by the same edge in reverse. This retraced path has zero displacement because the \(a=0\) subchart is exact, with potential \(\Phi(0,c)=\tfrac12(\sin c,-\cos c)\). Contract it by replacing its height \(\delta\) with \(\lambda\delta\), \(0\le\lambda\le1\). This is a contact no-slip homotopy entirely inside the strict point-mode chart. Append these contractions as collars at \(s=0\) and \(s=1\); the resulting homotopy has the exact original loops as its boundary paths, not merely paths with the same endpoints.
 
 ## 7. Proof disposition and remaining boundaries
 
@@ -235,7 +237,7 @@ The pairwise winding-1/winding-3 theorem is independently supported by:
 - relative transversality and Morse projection giving finitely many isolated tie times;
 - a tie-stopping reparameterization that enforces zero twist at every tie instant;
 - point-mode no-slip translation integration with contact preservation and continuous dependence;
-- two exact strict point-mode rectangle holonomies spanning the translation plane;
+- two exact strict point-mode rectangle holonomies spanning the translation plane, with zero-width boundary retraces explicitly contracted;
 - a bounded finite repetition scheme that cancels the endpoint translation exactly.
 
 The original frozen proof contains the orientation homotopy, generic tie-crossing, translation-lift and endpoint-correction arguments. The tie-stopping reparameterization is an explicit strengthening added in this theorem-branch audit to remove ambiguity at isolated grazing ties. Frozen source files remain unchanged.
