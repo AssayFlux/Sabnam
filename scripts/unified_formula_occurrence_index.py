@@ -13,6 +13,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from markdown_math_census import route_family_hints
+
 INPUTS = {
     "line": ("FORMULA_OCCURRENCE_CANDIDATES.csv", "exact_expression"),
     "python_ast": ("PYTHON_AST_EXPRESSION_CANDIDATES.csv", "source_expression"),
@@ -64,6 +66,8 @@ def main() -> int:
                     start = source.get("start_line", "")
                     end = source.get("end_line", "")
                     family = source.get("family_hints", "")
+                    if family in {"", "UNCLASSIFIED", "UNROUTED"}:
+                        family = route_family_hints(source_path, source.get("heading_context", ""), expression)
                     location_key = "|".join((branch, commit, blob, source_path, start, end))
                     occurrence_key = "|".join((layer, location_key, digest(norm)))
                     group_key = digest("|".join((location_key, digest(norm))))
