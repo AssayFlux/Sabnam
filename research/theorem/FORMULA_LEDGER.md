@@ -302,3 +302,15 @@ The theorem branch has retired the Alpha-derived 168-byte quaternion endpoint im
 The exact orientation is checked against the closed-form Euler matrix, row orthonormality and determinant +1. The theorem-branch CI run 48024924580 passed all 234 tests and worked examples on Python 3.10–3.13; Python 3.12 additionally passed benchmarks, endpoint attack census, figure generation, build and Twine checks. See `THEOREM_BRANCH_CI_REPORT_2026-12-08.md`.
 
 The finite matrix endpoint stores (SO(3)), not a pathwise (SU(2)) lift; the binary format has no explicit version/domain-separation field; cryptographic security remains NO-GO. Formula census and other Step-1 gates remain open.
+
+
+## 3.7a F1 tolerance defect and correction (2026-12-08)
+
+The theorem-branch audit found and corrected an absolute-tolerance scale defect in `oloid_support_minimum`. The classifier now compares projected radii and circle-minimum differences against (\texttt{tol}\,\|q\|), preserving positive-scale invariance for nonzero support directions. Exact regression cases cover scales (10^{-15},1,10^{15}) for point exposure and zero-projection circle degeneracy.
+
+- Corrected implementation blob: `775dab5a53797e62294d4a898a5cfbd31614dee9`.
+- Regression test blob: `75c22cbe236f5fa5e61fb09b7c6b9d5441ffcc80`.
+- Commit: `8fee567440881afa10756e9b145c770595925e7c`.
+- CI run `48029803341` was queued/in progress when this note was authored; its result must be recorded only after completion.
+
+The correction establishes scale invariance of the tolerance rule, not a uniform error bound for the numerical near-tie band. GEO-008 remains verified for the exact model; the classifier's finite-precision error analysis remains open.

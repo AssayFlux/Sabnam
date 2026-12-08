@@ -3,7 +3,7 @@
 **Controlled branch:** Publication/Novel-Theorem/v0.1.2  
 **Audit date:** 2026-12-08  
 **Frozen source:** Alpha / Mathematics Foundation / Cryptographic Capabilities share the same core geometry and rolling implementation blobs  
-**Status:** exact support-face and instantaneous no-slip results re-derived for the stated convex-hull model; tolerance behavior and exhaustive occurrence scan remain implementation-audit items
+**Status:** exact support-face and instantaneous no-slip results re-derived for the stated convex-hull model; a scale-dependent absolute-tolerance defect was found and corrected on the theorem branch; a uniform error bound and exhaustive occurrence scan remain open
 
 ## 1. Geometric model
 
@@ -160,3 +160,23 @@ No source branch or provenance file is modified. Tests were inspected but not ex
 | All source occurrences and call sites | Not yet scanned |
 
 No force-driven dynamics, friction law, impact law, hybrid path classification, novelty or cryptographic claim follows from this audit.
+
+
+## 9. Scale-invariant tolerance correction (theorem-branch implementation)
+
+A targeted audit of the public `oloid_support_minimum(direction_body, tol)` entry point found that the frozen implementation compared projected radii and support-value differences against an **absolute** `tol`. This violated the positive homogeneity of the support problem at the level of the classifier: for example, `q=(1,0,0)` exposes one point on the first circle, but scaling the same direction to `1e-15*q` made the old default absolute threshold treat the two circle minima as tied and the first projected circle as degenerate. The exact support values scale linearly, so the exposed face must not depend on the magnitude used to represent a nonzero direction.
+
+The theorem-branch correction defines
+[
+\varepsilon_q=\texttt{tol}\,\|q\|
+]
+and uses this scale for both projected-radius degeneracy checks and cross-circle minimum comparison. The zero vector remains the explicitly degenerate all-body case; for every nonzero vector, positive rescaling leaves the classification invariant up to floating-point representability. The contact-pose path already normalizes the plane normal, so this change primarily fixes the public support-function API and makes its tolerance semantics explicit.
+
+Regression coverage added:
+- `q=(1,0,0)` at scales (10^{-15},1,10^{15}): same unique first-circle minimizer, no degeneracy, and linearly scaled support value;
+- `q=(0,0,1)` at the same scales: same unique second-circle minimizer;
+- the pre-existing zero-vector degeneracy case remains covered.
+
+Implementation: `src/sabnam/geometry.py`, blob `775dab5a53797e62294d4a898a5cfbd31614dee9`. Tests: `tests/test_oloid_geometry.py`, blob `75c22cbe236f5fa5e61fb09b7c6b9d5441ffcc80`. Commit: `8fee567440881afa10756e9b145c770595925e7c`.
+
+This correction removes a scale-invariance defect; it does **not** yet provide a uniform forward-error bound for near-tie classification in binary64. The exact tie stratum remains a mathematical equality, while the implementation still returns a tolerance-band approximation.
