@@ -229,3 +229,27 @@ The segment lift satisfies \(d\cdot q=0\), so it is the standard horizontal/para
 | Global hybrid path classification | Open |
 
 No force-driven reachability, friction law, global hybrid homotopy classification, cryptographic hardness, or novelty claim follows from this audit.
+
+
+## 9. Independent algebraic and quadrature cross-checks
+
+A separate symbolic-algebra pass on the interior of a fixed sign arc used the explicit positive-root chart \(A=(\sqrt{2+y^2}-y)/2\), \(B=(\sqrt{2+y^2}+y)/2\), \(x=\sqrt{A^2-y^2}\), \(z=\sqrt{B^2-y^2}\). After substituting \(q_\tau=-d\times q\) and differentiating \(d\) along that vector field, the following exact residuals simplify identically to zero:
+\[
+q\cdot d=0,\qquad d\cdot d-3=0,
+\]
+\[
+\left(\frac{dy}{d\tau}\right)^2-(2-7y^2-4y^4)=0,
+\qquad
+q\cdot(d\times d')-12y=0.
+\]
+This is an independent algebraic consistency check on the hand derivation; the proof obligations remain the displayed substitutions and endpoint-continuity argument, not the output of a computer algebra system.
+
+A separate high-precision quadrature comparison gives
+\[
+2\sqrt2K(-1/8)=4.3130312949992864708773499976006441\ldots
+\]
+and evaluates the quartic period integral to the same displayed precision (the residual at the working quadrature precision is approximately \(2.6\times10^{-22}\)). The paired-lobe scalar integral evaluates to
+\[
+-0.3490658503988659153847\ldots=-\frac{\pi}{9}.
+\]
+These numerical values are cross-checks only; the exact substitutions above establish the closed forms.

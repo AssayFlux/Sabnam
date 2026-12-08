@@ -73,23 +73,6 @@ The family index below is provisional. A family entry does not imply that every 
 | CONT-004 | Linear-growth bound and Grönwall continuation | Same source | Conditional finite-site proof; external review open |
 | CONT-005 | Unique global solution under declared finite-site regularization assumptions | Same source | Model-specific theorem, conditional status |
 
-## 4. Important chronology and correction rules
-
-1. Early segment-orbit records stated that full-pose closure and translation remained open. Later v0.1.1 follow-up audits supplied a one-cycle orientation and translation calculation. Preserve this chronology; independently rederive the later result.
-2. The exact translation vector has magnitude \(8\pi\sqrt3/9\), approximately \(4.8367983\). The x-component is approximately \(4.6542\); these are different quantities.
-3. The spinor sign \(-I\) is invisible to adjoint conjugation \(X\mapsto UXU^\dagger\).
-4. The segment translation is part of the full \(SE(3)\) endpoint, not an extra coordinate when the full pose is retained.
-5. The old unnormalized gravitational potential is withdrawn.
-6. Thin-lamina and homogeneous-solid mass models must never be conflated.
-7. The historical 168-byte endpoint encoding is superseded by the corrected 12-field/288-byte form. Attack results require rerunning against the corrected encoding.
-
-## 5. Expansion still required
-
-The ledger is not exhaustive. Extract every occurrence from Markdown/text, Python, tests, examples, benchmarks, configuration/data, SVG and bibliography in all three frozen snapshots. Add source line ranges and blob SHAs for every occurrence, and split formulas that differ by convention, branch, model, domain or approximation.
-
-No family is closed until all occurrences are indexed and all applicable proof gates pass.
-
-
 ## 3.5 Pass-1 independent segment derivation (2026-12-08)
 
 The detailed derivation is recorded in [INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2026-12-08.md](INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2026-12-08.md). This section records the resulting status changes without promoting numerical checks to proof.
@@ -106,3 +89,21 @@ The detailed derivation is recorded in [INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2
 ### Evidence boundary
 
 The archived regression tests use finite differences and numerical tolerances; they are useful implementation checks but do not independently prove the identities. The full-cycle translation vector is not upgraded to verified until the four-lobe symmetry/phase assembly is proved. This pass does not close the formula census, code correspondence, literature, external-review, junction, or global-classification gates.
+
+
+## 4. Important chronology and correction rules
+
+1. Early segment-orbit records stated that full-pose closure and translation remained open. Later v0.1.1 follow-up audits supplied a one-cycle orientation and translation calculation. Preserve this chronology; independently rederive the later result.
+2. The exact translation vector has magnitude \(8\pi\sqrt3/9\), approximately \(4.8367983\). The x-component is approximately \(4.6542\); these are different quantities.
+3. The spinor sign \(-I\) is invisible to adjoint conjugation \(X\mapsto UXU^\dagger\).
+4. The segment translation is part of the full \(SE(3)\) endpoint, not an extra coordinate when the full pose is retained.
+5. The old unnormalized gravitational potential is withdrawn.
+6. Thin-lamina and homogeneous-solid mass models must never be conflated.
+7. The historical 168-byte endpoint encoding is superseded by the corrected 12-field/288-byte form. Attack results require rerunning against the corrected encoding.
+
+## 5. Expansion still required
+
+The ledger is not exhaustive. Extract every occurrence from Markdown/text, Python, tests, examples, benchmarks, configuration/data, SVG and bibliography in all three frozen snapshots. Add source line ranges and blob SHAs for every occurrence, and split formulas that differ by convention, branch, model, domain or approximation.
+
+No family is closed until all occurrences are indexed and all applicable proof gates pass.
+

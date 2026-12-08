@@ -7,7 +7,7 @@
 
 The current theorem branch contains **82 active Markdown documents outside \`provenance/\`**. Of these:
 - **79 pre-existing active documents** have been freshly rewritten for the theorem-branch research programme;
-- **2 new audit/control documents** were added;
+- **3 new audit/control and research documents** were added;
 - **1 authorial dedication** was reviewed and intentionally retained unchanged.
 
 The active inventory is grouped as follows:
@@ -20,7 +20,7 @@ The active inventory is grouped as follows:
 | \`research/\` including \`research/theorem/\` | 57 | All rewritten |
 | \`benchmarks/\` | 1 | Rewritten |
 | \`experiments/\` | 1 | Rewritten |
-| **Total** | **82** | **81 rewritten/created; 1 retained** |
+| **Total** | **83** | **82 rewritten/created; 1 retained** |
 
 ## 2. Freshly rebuilt documentation areas
 
@@ -58,7 +58,7 @@ The three source branches remain read-only. The archived Mathematics Foundation 
 
 ## 5. Completion boundary
 
-The active Markdown-document rewrite pass is complete. This does **not** mean the mathematical formula audit, code audit, literature review, proof re-derivation or external review is complete. Those remain listed in \`research/theorem/PENDING_WORK_REGISTER.md\`.
+The active Markdown-document rewrite pass is complete; the new independent derivation brings the active total to 83 Markdown files. This does **not** mean the mathematical formula audit, code audit, literature review, proof re-derivation or external review is complete. Those remain listed in \`research/theorem/PENDING_WORK_REGISTER.md\`.
 
 
 ## 6. Subsequent mathematical audit log
