@@ -472,6 +472,11 @@ FINITE_ENDPOINT_SCALE = 1 << FINITE_ENDPOINT_FRACTION_BITS
 FINITE_ENDPOINT_MAX_WORD_LENGTH = 64
 FINITE_ENDPOINT_MAX_PARAMETER_BITS = 16
 FINITE_ENDPOINT_ATAN_TERMS = 12
+FINITE_ENDPOINT_SCHEMA_DOMAIN = "org.assayflux.sabnam.finite-endpoint"
+FINITE_ENDPOINT_MAGIC = b"SABNAMFE"
+FINITE_ENDPOINT_SCHEMA_VERSION = 1
+FINITE_ENDPOINT_HEADER = FINITE_ENDPOINT_MAGIC + FINITE_ENDPOINT_SCHEMA_VERSION.to_bytes(2, "big")
+FINITE_ENDPOINT_BINARY_SIZE = len(FINITE_ENDPOINT_HEADER) + 12 * 24
 
 
 def _round_fraction_ties_to_even(value: Fraction) -> int:
@@ -542,6 +547,8 @@ class FiniteRollingPathEndpoint:
 
     def canonical_data(self) -> dict[str, object]:
         return {
+            "domain": FINITE_ENDPOINT_SCHEMA_DOMAIN,
+            "schema_version": FINITE_ENDPOINT_SCHEMA_VERSION,
             "fraction_bits": FINITE_ENDPOINT_FRACTION_BITS,
             "orientation_matrix_q": list(self.orientation_matrix_q),
             "horizontal_translation_q": list(self.horizontal_translation_q),
@@ -549,27 +556,36 @@ class FiniteRollingPathEndpoint:
         }
 
     def canonical_bytes(self) -> bytes:
-        """Return twelve signed 192-bit big-endian integers (exactly 288 bytes)."""
+        """Return a domain/version header and twelve signed 192-bit integers."""
         values = (
             *self.orientation_matrix_q,
             *self.horizontal_translation_q,
             self.contact_height_q,
         )
         try:
-            return b"".join(value.to_bytes(24, "big", signed=True) for value in values)
+            payload = b"".join(value.to_bytes(24, "big", signed=True) for value in values)
+            return FINITE_ENDPOINT_HEADER + payload
         except OverflowError as exc:
             raise ValueError("finite endpoint integer exceeds signed 192-bit range") from exc
 
     @classmethod
     def from_canonical_bytes(cls, data: bytes) -> "FiniteRollingPathEndpoint":
-        """Decode the canonical 288-byte endpoint representation."""
+        """Decode the domain-separated, versioned finite endpoint representation."""
         if not isinstance(data, bytes):
             raise TypeError("canonical endpoint encoding must be bytes")
-        if len(data) != 288:
-            raise ValueError("canonical endpoint encoding must be exactly 288 bytes")
+        if len(data) != FINITE_ENDPOINT_BINARY_SIZE:
+            raise ValueError(
+                f"canonical endpoint encoding must be exactly {FINITE_ENDPOINT_BINARY_SIZE} bytes"
+            )
+        if data[:len(FINITE_ENDPOINT_MAGIC)] != FINITE_ENDPOINT_MAGIC:
+            raise ValueError("canonical endpoint encoding has the wrong domain magic")
+        version = int.from_bytes(data[len(FINITE_ENDPOINT_MAGIC):len(FINITE_ENDPOINT_HEADER)], "big")
+        if version != FINITE_ENDPOINT_SCHEMA_VERSION:
+            raise ValueError(f"unsupported finite endpoint schema version: {version}")
+        payload = data[len(FINITE_ENDPOINT_HEADER):]
         values = tuple(
-            int.from_bytes(data[offset:offset + 24], "big", signed=True)
-            for offset in range(0, 288, 24)
+            int.from_bytes(payload[offset:offset + 24], "big", signed=True)
+            for offset in range(0, len(payload), 24)
         )
         return cls(values[:9], values[9:11], values[11])
 

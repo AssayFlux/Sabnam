@@ -14,6 +14,9 @@ from sabnam.rolling_path_words import (
     enumerate_coordinate_path_endpoints,
     enumerate_finite_coordinate_path_endpoints,
     reduce_consecutive_same_axis_controls,
+    FINITE_ENDPOINT_BINARY_SIZE,
+    FINITE_ENDPOINT_SCHEMA_DOMAIN,
+    FINITE_ENDPOINT_SCHEMA_VERSION,
 )
 
 
@@ -60,7 +63,9 @@ def main() -> None:
     print(json.dumps({
         "experiment": "finite_rolling_path_endpoint_collision_census",
         "fraction_bits": 128,
-        "canonical_endpoint_bytes": 168,
+        "canonical_endpoint_bytes": FINITE_ENDPOINT_BINARY_SIZE,
+        "endpoint_domain": FINITE_ENDPOINT_SCHEMA_DOMAIN,
+        "endpoint_schema_version": FINITE_ENDPOINT_SCHEMA_VERSION,
         "alphabet": [
             [axis, [parameter.numerator, parameter.denominator]]
             for axis, parameter in alphabet

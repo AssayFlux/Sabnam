@@ -7,6 +7,10 @@ from sabnam.rolling_path_words import (
     ExactScalar,
     FINITE_ENDPOINT_FRACTION_BITS,
     FINITE_ENDPOINT_SCALE,
+    FINITE_ENDPOINT_BINARY_SIZE,
+    FINITE_ENDPOINT_MAGIC,
+    FINITE_ENDPOINT_SCHEMA_DOMAIN,
+    FINITE_ENDPOINT_SCHEMA_VERSION,
     FiniteRollingPathEndpoint,
     finite_path_endpoint,
     finite_coordinate_path_preimages,
@@ -130,7 +134,7 @@ def test_fixed_point_endpoint_is_canonical_finite_integer_record():
     assert all(isinstance(value, int) for value in endpoint.horizontal_translation_q)
     assert isinstance(endpoint.contact_height_q, int)
     assert endpoint.canonical_data()["fraction_bits"] == FINITE_ENDPOINT_FRACTION_BITS
-    assert len(endpoint.canonical_bytes()) == 12 * 24
+    assert len(endpoint.canonical_bytes()) == FINITE_ENDPOINT_BINARY_SIZE == 298
     assert endpoint.canonical_bytes() == finite_path_endpoint(
         (zero, zero, zero), word
     ).canonical_bytes()
@@ -208,7 +212,7 @@ def test_finite_endpoint_binary_encoding_round_trips_and_rejects_bad_lengths():
     encoded = endpoint.canonical_bytes()
     decoded = FiniteRollingPathEndpoint.from_canonical_bytes(encoded)
     assert decoded == endpoint
-    with pytest.raises(ValueError, match="exactly 288 bytes"):
+    with pytest.raises(ValueError, match="exactly 298 bytes"):
         FiniteRollingPathEndpoint.from_canonical_bytes(encoded[:-1])
     with pytest.raises(TypeError, match="must be bytes"):
         FiniteRollingPathEndpoint.from_canonical_bytes(bytearray(encoded))
@@ -241,3 +245,23 @@ def test_consecutive_same_axis_reduction_preserves_exact_symbolic_endpoint():
         for left, right in zip(reduced, reduced[1:])
     )
 
+
+
+def test_finite_endpoint_binary_schema_is_domain_separated_and_versioned():
+    zero = Fraction(0)
+    endpoint = finite_path_endpoint(
+        (zero, zero, zero), ((0, Fraction(1, 3000)),)
+    )
+    encoded = endpoint.canonical_bytes()
+    assert encoded[:8] == FINITE_ENDPOINT_MAGIC
+    assert int.from_bytes(encoded[8:10], "big") == FINITE_ENDPOINT_SCHEMA_VERSION
+    assert endpoint.canonical_data()["domain"] == FINITE_ENDPOINT_SCHEMA_DOMAIN
+    assert endpoint.canonical_data()["schema_version"] == FINITE_ENDPOINT_SCHEMA_VERSION
+
+    foreign_domain = b"OTHERDOM" + encoded[8:]
+    with pytest.raises(ValueError, match="domain magic"):
+        FiniteRollingPathEndpoint.from_canonical_bytes(foreign_domain)
+
+    unsupported_version = FINITE_ENDPOINT_MAGIC + (FINITE_ENDPOINT_SCHEMA_VERSION + 1).to_bytes(2, "big") + encoded[10:]
+    with pytest.raises(ValueError, match="unsupported.*schema version"):
+        FiniteRollingPathEndpoint.from_canonical_bytes(unsupported_version)
