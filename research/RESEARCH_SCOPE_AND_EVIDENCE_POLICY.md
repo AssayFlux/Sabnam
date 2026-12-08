@@ -1,42 +1,22 @@
-# SABNAM Research Scope and Evidence Policy
+# Research scope and evidence policy
 
-**Applies to:** SABNAM mathematical/computational research and active development  
-**Author:** Md Safarujjaman
+**Destination:** `Publication/Novel-Theorem/v0.1.2`  
+**Source snapshot:** Alpha at `26d10410c1a5a51f8ca1a58b8d2a1ba42921ed1f` — [historical source](https://github.com/AssayFlux/Sabnam/blob/Alpha/research/RESEARCH_SCOPE_AND_EVIDENCE_POLICY.md)  
+**Status:** freshly reconciled control note; historical source unchanged
 
-## Research type
+## Purpose
 
-SABNAM is a mathematical and computational research project. Its evidence base is precise definitions and assumptions, derivations and proofs, analytical checks, software tests, numerical simulations, conditioning/error analysis, deterministic benchmarks, reproducibility records and comparison with relevant literature.
+Every claim must be labelled by its actual evidence class: definition, assumption, standard result, derived proposition, theorem, implementation, numerical observation, conjecture, not established or rejected.
 
-## Explicitly out of scope
+## Current interpretation
 
-The following are not required milestones for the present project or paper:
+A simulation is not a measurement; a passing test is not a proof; local holonomy is not hardness; and no-match literature search is not proof of novelty.
 
-- manufacturing a physical oloid or prototype;
-- physical-object or specimen testing;
-- laboratory experiments or measurement campaigns;
-- material-property measurement;
-- friction or traction calibration on a physical specimen;
-- experimental validation against a manufactured object.
+## Controlling records
 
-Their absence must not be described as an incomplete requirement, failed milestone or barrier to publication. The manuscript must not claim that such tests were performed.
+- [Theorem research plan](../THEOREM_RESEARCH_PLAN.md)
+- [Formula ledger](theorem/FORMULA_LEDGER.md)
+- [Pending work register](theorem/PENDING_WORK_REGISTER.md)
+- [Three-branch audit](../docs/BRANCH_AUDIT_2026-12-08.md)
 
-## What must still be validated
-
-- proofs must follow from stated assumptions;
-- algorithms must be tested against analytical or independently constructed oracles where feasible;
-- numerical errors, tolerances, conditioning and failure cases must be reported;
-- simulations must be labelled as simulations;
-- figures must identify schematics versus numerical plots;
-- CI results must be tied to the exact commit tested;
-- citations and bibliography entries must be checked;
-- novelty and security claims must remain proportionate to evidence.
-
-These are mathematical and computational checks, not physical experimentation.
-
-## Claim boundaries
-
-The current project does not claim a general rigid multi-contact Coulomb hybrid solver, a uniquely derived physical SU(2) connection, independently established novelty, a cryptographic primitive, a one-way function, a hardness reduction or post-quantum security. The implemented SU(2) conjugation map is efficiently invertible when its propagator is known.
-
-## Preferred publication wording
-
-> This study is mathematical and computational. Physical-object testing, specimen characterization and laboratory validation are outside the declared scope. Results are supported by analytical derivations, software tests, numerical simulations and reproducibility records.
+The frozen Alpha source remains available at the link above.
