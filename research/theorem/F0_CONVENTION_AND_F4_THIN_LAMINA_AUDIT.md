@@ -26,14 +26,23 @@ For a body-fixed point \(b\), \(x=Rb+p\) and
 \]
 Spatial no-slip at that point is \(v_s+\omega_s\times x=0\).
 
-The body twist is \(T^{-1}\dot T\), so
+The body twist is \(T^{-1}\dot T\). Direct block multiplication gives
 \[
-\omega_b=R^T\omega_s,\qquad v_b=R^Tv_s,
+T^{-1}\dot T=
+\begin{pmatrix}
+R^T\dot R & R^T\dot p\\
+0&0
+\end{pmatrix},
+\]
+so
+\[
+\omega_b=R^T\omega_s,\qquad v_b=R^T\dot p
+=R^T(v_s+\omega_s\times p),
 \]
 \[
 \dot R=R\widehat{\omega_b},\qquad \dot p=Rv_b.
 \]
-These components cannot be interchanged without the rotation.
+In particular, \(v_b=R^Tv_s\) is **not** the body-twist conversion in general: it omits the spatial-adjoint translation term. The spatial twist linear component \(v_s\), the body twist linear component \(v_b\), and the physical origin velocity \(\dot p\) are distinct quantities.
 
 For a scalar-first unit quaternion mapping body vectors to world vectors,
 \[
