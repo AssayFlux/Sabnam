@@ -26,13 +26,13 @@
 |---|---|---|---|
 | D0 | Documentation | Freshly rewrite and reconcile active Markdown documentation outside provenance | **Complete for the 88 active Markdown files**; one authorial dedication intentionally retained unchanged (see documentation rebuild register) |
 | A0 | Source audit | Frozen-source inventory covers 500 path occurrences; automated high-recall extraction verified all 500 paths and 256 distinct text blobs and emitted 15,753 line-level candidates with 5,493 exact-line fingerprints (CI artifact run `48030849683`) | Semantic deduplication; distinguish formula/claim from false positives; assign canonical IDs; map every reviewed occurrence to assumptions, derivation, tests and convention |
-| F0 | Conventions | Core frame/twist/quaternion/Pauli/SU(2) modules reconciled; F7 noncommuting chronological and 2π/4π central-sign regressions pass; F2 frame covariance regression passes | Complete occurrence-level convention matrix, all remaining docs/examples/benchmarks/metadata/call-site checks |
+| F0 | Conventions | Core frame/twist/quaternion/Pauli/SU(2) modules reconciled; noncommuting chronological and 2π/4π central-sign regressions pass; 30-case F2 world-frame covariance regression passes; 69 frozen Python blobs structurally scanned; FLOW-001 baseline flow added | Complete semantic occurrence-level convention matrix across Markdown, examples, benchmarks, metadata and all call sites |
 | F1 | Geometry | Core support minima, point/segment exposed-face classification, tie-segment length and instantaneous no-slip compatibility are re-derived. A scale-dependent absolute-tolerance defect in the public support classifier was corrected; regression cases cover direction scales 1e-15, 1 and 1e15. | Complete source/line/blob inventory, degenerate and boundary cases, and a uniform binary64 near-tie error bound remain open |
-| F2 | Kinematics | Pose derivative, point/segment no-slip, affine interpolation and rigid-world-frame covariance re-derived; a seeded 30-case rigid-world-frame covariance regression passes CI | Extend API coverage to transformed plane offsets and complete code/call-site mapping |
+| F2 | Kinematics | Pose derivative, point/segment no-slip, affine interpolation and rigid-world-frame covariance re-derived; seeded 30-case rigid-world-frame covariance regression passes CI | Extend API coverage to transformed plane offsets and complete source/call-site mapping |
 | F3 | Switching | First-order C1 point/segment obstruction and second-order local grazing freedom re-derived | Global continuation conditions, multi-switch paths and path-space topology remain open |
-| F4 | Mechanics | Thin-lamina and homogeneous-solid inertia, mass normalization, reduced-inertia derivatives and potential checked; analytical reaction kinematics, virtual-power compatibility, force-split family and convex minimax interval derived; 42-state domain grid and near-endpoint compatibility stress test for both mass models pass CI on Python 3.10–3.13 | Full-domain/error-bound analysis for the minimax floating-point optimizer, endpoint-uniform conditioning, compatibility gate policy, and distinction between theoretical Coulomb demand and specimen measurements |
-| F5 | Compliant ODE | Continuous force law, dissipation identity, local Lipschitz argument and Grönwall global-existence proof checked; active tests cover analytic free fall, fourth-order refinement, unit-quaternion preservation, minimum-step failure and a stiff linear-spring closed-form reference | Broader randomized/adversarial stiffness, friction regularization and coupled multi-contact convergence studies; theorem remains only for stated finite-site regularization |
-| F6 | Impact | Contact Jacobian, Delassus matrix, Newton restitution LCP, exact active-set support argument and energy identity re-derived; active suite has independent randomized one-, two- and three-contact LCP oracles plus near-redundancy, tiny-scale and rank-deficiency regressions | Formal backward-error/condition-number bounds and systematic tolerance sweeps |
+| F4 | Mechanics | Thin-lamina and homogeneous-solid inertia, mass normalization, reduced-inertia derivatives and potential checked; reaction kinematics, compatibility and minimax interval derived; 42-state grid and near-endpoint tests pass; ideal-real minimax gap bound after 96 ternary steps derived | Binary64 forward/backward-error certificate, endpoint-uniform conditioning, compatibility gate policy, and specimen-specific friction validation |
+| F5 | Compliant ODE | Continuous force law, dissipation, local Lipschitz and explicit Grönwall growth estimate checked; tests cover analytic free fall, refinement, quaternion preservation, stiff reference, touching/grazing, zero friction/damping, duplicate pairs and large finite penetration/spin | Broader randomized/adversarial stiffness, friction regularization and coupled multi-contact convergence studies; theorem remains only for stated finite-site regularization |
+| F6 | Impact | Contact Jacobian, Delassus matrix, Newton restitution LCP, active-set support argument and energy identity re-derived; independent randomized one-, two- and three-contact oracles, near-redundancy, rank-deficiency and finite mass/speed/tolerance sweeps pass CI | Formal backward-error/condition-number bounds and broader systematic tolerance/conditioning sweeps |
 | F7 | Algebra | Pauli basis/product, SU(2) exponential, conjugation inverse and chronological product re-derived; theorem-branch tests now exercise noncommuting chronological composition and the 2π/4π central sign | Exhaustive source/call-site mapping and coupling of a pathwise lift to the rolling trajectory remain open |
 | F8 | Topology | Published Kuleshov contact-axis path proved to satisfy a_y >= 7/9 and have zero winding; new certified API equates polygonal and continuous winding conditionally on a genuine angular-speed bound and L*dt < pi/2 | Derive a valid speed bound for the specific physical/hybrid trajectory families before asserting their continuous winding |
 | F9 | Rolling connection | Local strict point-contact chart one-form, gauge potential, curvature and rectangle holonomy independently derived and matched to direct no-slip oracle | Global continuation across support-mode changes remains outside this local audit |
@@ -40,7 +40,7 @@
 | H1 | Baseline theorem | Pairwise winding-1/winding-3 homotopy independently re-derived, including exact translation correction, tie-stopping regularity repair and boundary-retrace contraction | **Complete for the specified pair and stated path model**; external review and end-to-end regression remain open |
 | H2 | Path-space definition | Define admissible paths, homotopies, junction regularity and endpoint maps | Precise mathematical object |
 | H3 | Classification | Prove invariance and completeness or find counterexamples | Global/narrower theorem or rigorous obstruction |
-| C0 | Cryptographic boundary | Frozen Alpha 168-byte quaternion encoding remains historical and invalid as a physical orientation; active theorem branch uses a 298-byte schema-v1 envelope (10-byte `SABNAMFE`/version header + 288-byte rational SO(3) payload). Finite and exact-symbolic JSON objects have separate domain/version tags. CI run `48031514850` passed 248 tests, worked examples, the Python 3.12 collision census, build and Twine checks. | Broad serialization fuzzing and exhaustive malformed-input tests; additional attack-family reruns and pathwise SU(2) coupling remain open; retain cryptographic NO-GO |
+| C0 | Cryptographic boundary | Frozen Alpha 168-byte quaternion encoding remains historical and invalid as a physical orientation; active theorem branch uses a 298-byte schema-v1 envelope. Domain/version separation is active; exhaustive truncation, trailing-byte, header/version mutation, signed-192-bit boundaries, type rejection and 100 seeded round trips pass CI | Coverage-guided fuzzing, additional attack-family reruns and pathwise SU(2) coupling remain open; retain cryptographic NO-GO |
 | N0 | Novelty/review | Compare exact theorem with primary literature and obtain independent review | Calibrated novelty statement and reviewer record |
 | P0 | Publication | Prepare manuscript and reproducibility package only after proof gates | Publication package matches accepted theorem and exact commit |
 
@@ -75,7 +75,7 @@ No global hybrid theorem is proved by this pass. The formula census remains inco
 
 ## F0 core convention audit update — 2026-12-08
 
-Core source modules were compared across all three frozen branches; seven implementation files have identical blob SHAs in Alpha, Mathematics Foundation and Cryptographic Capabilities. The spatial/body twist, scalar-first body-to-world quaternion, Pauli basis and SU(2) exponential conventions are consistent in the inspected core code. Remaining work includes exhaustive occurrence scanning, a noncommuting chronological-composition test, and call-site verification.
+Core source modules were compared across all three frozen branches; seven implementation files have identical blob SHAs in Alpha, Mathematics Foundation and Cryptographic Capabilities. The spatial/body twist, scalar-first body-to-world quaternion, Pauli basis and SU(2) exponential conventions are consistent in the inspected core code. Remaining work includes exhaustive semantic occurrence scanning and call-site verification; the noncommuting chronological-composition and central-sign regressions were subsequently added and passed CI run `48025647091`.
 
 A frozen consolidated reference Markdown file contains control characters that corrupt several TeX commands. The source snapshot is intentionally unchanged; the exact affected lines are recorded in the F0 audit note.
 
@@ -87,7 +87,7 @@ The exact support minima, exposed-face classification for every nonzero directio
 
 ## F2 pose kinematics and covariance update — 2026-12-08
 
-The spatial/body twist conversion, point and segment pose derivatives, affine interpolation proof, and covariance under a fixed rigid change of world frame are re-derived. The code uses the correct spatial twist convention in the inspected rolling modules. Direct tests of the full \(SE(3)\) adjoint transformation and arbitrary-frame covariance remain a recommended implementation gate.
+The spatial/body twist conversion, point and segment pose derivatives, affine interpolation proof, and covariance under a fixed rigid change of world frame are re-derived. The code uses the correct spatial twist convention in the inspected rolling modules. The seeded 30-case rigid-world-frame covariance regression subsequently passed CI run `48030071801`; transformed support-plane offsets and complete call-site mapping remain open.
 
 
 ## F3 switching regularity update — 2026-12-08
@@ -222,7 +222,7 @@ C0 version/domain separation and current regression execution are closed for sch
 
 ## Latest implementation checkpoint — 2026-12-08
 
-- F8 conditional continuous-path certificate helper added to rolling.py and exported from sabnam; tests exercise a certified unit circle, insufficient sampling and invalid sample times. CI for the follow-up commit is pending at the time of this update.
+- F8 conditional continuous-path certificate helper added to rolling.py and exported from sabnam; tests exercise a certified unit circle, insufficient sampling and invalid sample times. Follow-up CI run `48032471916` passed on Python 3.10–3.13.
 - F6 test coverage corrected to reflect the active theorem-branch randomized independent oracles and degeneracy regressions; remaining work is numerical backward-error and tolerance-bound analysis, not absence of randomized tests.
 - F10 source mapping clarified: active rolling.py classifies point/segment support and evaluates instantaneous no-slip kinematics; transport.py provides generic SU(2) rotation-vector increments and chronological composition. Neither module integrates the derived segment tie-orbit vector field or accumulates its continuous spinor lift. The analytical one-cycle SU(2) sign must not be presented as an implemented code observable.
 
@@ -259,3 +259,16 @@ The continuous ODE audit now states an explicit finite-time growth estimate: fin
 
 
 - Corrected stale contradictory F0 audit wording: the noncommuting/central-sign and world-frame covariance regressions have passed CI; the audit now distinguishes those test results from proof and keeps exhaustive semantic occurrence mapping open.
+
+
+## Current gate reconciliation — authoritative status after the latest audit
+
+This section and the dependency table above supersede stale "pending" wording in earlier dated checkpoint notes. Those notes are retained as an audit trail, not as the current state.
+
+- **Gate A is still open.** The frozen inventory is 500 path occurrences / 256 text blobs. Line extraction produced 15,753 candidates / 5,493 exact-line fingerprints. The second-pass AST census covered 157 Python path occurrences / 69 blobs and produced 12,832 AST nodes / 3,734 exact expression fingerprints. Neither index is semantic formula deduplication. The 99 distinct Markdown source-path/blob pairs with candidate lines have not all been individually reconciled to canonical IDs.
+- **Gate B is partially closed by family.** F0–F12 audits contain independent derivations for scoped results, but unresolved numerical conditioning, trajectory-specific winding bounds, pathwise SU(2) coupling, global mode continuation and full path-space classification remain explicit. Standard baseline FLOW-001 is now recorded and correctly marked non-novel.
+- **Gate C is partially closed.** Current CI has passed the new F5 edge-case, F6 tolerance/near-parallel, F12 serialization-boundary and AST-census tests. The active implementation does not contain the analytic F10 segment-orbit integrator or pathwise spinor accumulator.
+- **Gate D is closed only for the restricted H1 pairwise theorem.** H2/H3 and global hybrid classification remain open. Internal proof review is not external specialist review.
+- **Gate E is not closed.** The ledger, audit notes, candidate indexes and test evidence still need occurrence-level reconciliation and a final contradiction/staleness sweep.
+
+Therefore Step 1 remains **INCOMPLETE**. Step 2 and Step 3 have not started.
