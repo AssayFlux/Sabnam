@@ -333,3 +333,53 @@ def test_contact_self_stress_friction_minimum_beats_independent_grid(mass_model)
         norm_b=math.sqrt(dot(fb,fb))/result.normal_b
         grid.append(max(norm_a,norm_b))
     assert result.minimum_friction_coefficient <= min(grid)+2e-8
+
+
+@pytest.mark.parametrize("mass_model", ["solid", "thin_lamina"])
+def test_two_contact_reaction_wrench_closure_over_reduced_domain(mass_model):
+    from sabnam.dynamics import oloid_two_contact_reactions
+    from sabnam.geometry import cross
+
+    mass, radius = 1.3, 0.27
+    for theta in (-2.08, -1.7, -0.9, 0.0, 0.9, 1.7, 2.08):
+        for rate in (-0.8, 0.0, 0.8):
+            result = oloid_two_contact_reactions(
+                theta, rate, mass, radius, mass_model=mass_model
+            )
+            c, s = math.cos(theta), math.sin(theta)
+            q = math.sqrt(1.0 + 2.0*c)
+            ra = (radius*s, -radius*(0.5+c), 0.0)
+            rb = (
+                0.0,
+                radius*(0.5-c/(1.0+c)),
+                -radius*q/(1.0+c),
+            )
+            force = tuple(
+                result.force_a_body[i] + result.force_b_body[i]
+                for i in range(3)
+            )
+            torque_a = cross(ra, result.force_a_body)
+            torque_b = cross(rb, result.force_b_body)
+            torque = tuple(torque_a[i] + torque_b[i] for i in range(3))
+
+            force_scale = max(1.0, math.sqrt(sum(x*x for x in result.required_force_body)))
+            torque_scale = max(1.0, math.sqrt(sum(x*x for x in result.required_torque_body)))
+            assert force == pytest.approx(
+                result.required_force_body, abs=2e-10*force_scale
+            )
+            assert torque == pytest.approx(
+                result.required_torque_body, abs=2e-8*torque_scale
+            )
+
+            separation = tuple(rb[i]-ra[i] for i in range(3))
+            moment_rhs = tuple(
+                cross(rb, result.required_force_body)[i]
+                - result.required_torque_body[i] for i in range(3)
+            )
+            separation_norm = math.sqrt(sum(x*x for x in separation))
+            rhs_norm = math.sqrt(sum(x*x for x in moment_rhs))
+            if rhs_norm > 1e-14:
+                relative_compatibility = abs(sum(
+                    separation[i]*moment_rhs[i] for i in range(3)
+                ))/(separation_norm*rhs_norm)
+                assert relative_compatibility < 2e-8
