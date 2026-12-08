@@ -416,3 +416,16 @@ The dedicated theorem-development programme is maintained on `Publication/Theore
 - Source snapshots and commit provenance: [BRANCH_PROVENANCE.md](BRANCH_PROVENANCE.md)
 
 This branch is isolated from the existing Alpha and publication branches. Its work is not merged automatically; no pull request is part of this workflow.
+
+---
+
+## Repository-wide formula verification and theorem research
+
+The theorem branch now maintains the frozen-source audit, formula-by-formula verification protocol, initial formula ledger, and exact boundary of the existing hybrid homotopy theorem:
+
+- [Repository mathematical audit](research/theorem/REPOSITORY_AUDIT_2026-12-08.md)
+- [Formula verification master plan](research/theorem/FORMULA_VERIFICATION_MASTER_PLAN.md)
+- [Formula ledger](research/theorem/FORMULA_LEDGER.md)
+- [Existing theorem baseline and extension boundary](research/theorem/BASELINE_THEOREM_AND_EXTENSION_TARGET.md)
+
+These documents distinguish the v0.1.0 publication snapshot from later v0.1.1 mathematical results. The audit is a first pass; exhaustive equation-level verification remains a gated research task.
