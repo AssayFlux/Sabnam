@@ -5,7 +5,7 @@
 
 ## 1. Inventory and disposition
 
-The current theorem branch contains **86 active Markdown documents outside provenance/**. Of these:
+The current theorem branch contains **87 active Markdown documents outside provenance/**. Of these:
 - **79 pre-existing active documents** have been freshly rewritten for the theorem-branch research programme;
 - **6 new audit/control and research documents** were added;
 - **1 authorial dedication** was reviewed and intentionally retained unchanged.
@@ -17,10 +17,10 @@ The active inventory is grouped as follows:
 | Repository root | 9 | 8 rewritten; \`DEDICATION.md\` retained unchanged |
 | \`docs/\` | 5 | All rewritten or newly created |
 | \`paper/\` | 9 | All rewritten |
-| research/ including research/theorem/ | 61 | All rewritten or newly created |
+| research/ including research/theorem/ | 62 | All rewritten or newly created |
 | \`benchmarks/\` | 1 | Rewritten |
 | \`experiments/\` | 1 | Rewritten |
-| **Total** | **86** | **85 rewritten/created; 1 retained** |
+| **Total** | **87** | **86 rewritten/created; 1 retained** |
 
 ## 2. Freshly rebuilt documentation areas
 
@@ -58,7 +58,7 @@ The three source branches remain read-only. The archived Mathematics Foundation 
 
 ## 5. Completion boundary
 
-The active Markdown-document rewrite pass is complete; the independent segment derivation and F0 convention audit bring the active total to 86 Markdown files. This does **not** mean the mathematical formula audit, code audit, literature review, proof re-derivation or external review is complete. Those remain listed in \`research/theorem/PENDING_WORK_REGISTER.md\`.
+The active Markdown-document rewrite pass is complete; the independent segment derivation and F0 convention audit bring the active total to 87 Markdown files. This does **not** mean the mathematical formula audit, code audit, literature review, proof re-derivation or external review is complete. Those remain listed in \`research/theorem/PENDING_WORK_REGISTER.md\`.
 
 
 ## 6. Subsequent mathematical audit log
@@ -73,3 +73,6 @@ The F1 support-face and no-slip derivation is recorded in research/theorem/SUPPO
 
 
 The F2 pose-kinematics and frame-covariance derivation is recorded in research/theorem/KINEMATICS_AND_FRAME_COVARIANCE_AUDIT_F2_2026-12-08.md. Direct property-based covariance regression remains an open implementation check.
+
+
+The F3 switching-regularity derivation is recorded in research/theorem/SWITCHING_REGULARITY_AUDIT_F3_2026-12-08.md. It separates the necessary C1 junction obstruction, local grazing feasibility, and the still-open global continuation problem.

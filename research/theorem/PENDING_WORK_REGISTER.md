@@ -21,7 +21,7 @@
 | F0 | Conventions | Core frame/twist/quaternion/Pauli/SU(2) modules have been reconciled; scan remaining docs, examples, benchmarks, tests, metadata and call sites | Complete occurrence-level convention matrix, all exceptions and noncommuting composition checks |
 | F1 | Geometry | Core support minima, point/segment exposed-face classification, tie-segment length and instantaneous no-slip compatibility are re-derived; scan remaining geometry occurrences and quantify tolerance behavior | Complete source/line/blob inventory, degenerate and boundary cases, and numerical tolerance error analysis |
 | F2 | Kinematics | Pose derivative, point/segment no-slip, affine interpolation and rigid-world-frame covariance re-derived | Add direct property-based covariance tests and complete code/call-site mapping |
-| F3 | Switching | Analyze transversal, grazing, piecewise-(C^1) and globally (C^1) junctions | Complete transition statements with continuation conditions |
+| F3 | Switching | First-order C1 point/segment obstruction and second-order local grazing freedom re-derived | Global continuation conditions, multi-switch paths and path-space topology remain open |
 | F4 | Mechanics | Independently derive both mass models, reduced Lagrangians, endpoint asymptotics, reactions and friction minimax | Separate complete audits for each physical idealization |
 | F5 | Compliant ODE | Verify force law, dissipation, local Lipschitz, growth and code correspondence | Proof for exact finite-site regularized vector field only |
 | F6 | Impact | Derive contact Jacobian, effective mass, restitution LCP and degeneracy rules | Correct finite frictionless solver scope |
@@ -80,3 +80,8 @@ The exact support minima, exposed-face classification for every nonzero directio
 ## F2 pose kinematics and covariance update — 2026-12-08
 
 The spatial/body twist conversion, point and segment pose derivatives, affine interpolation proof, and covariance under a fixed rigid change of world frame are re-derived. The code uses the correct spatial twist convention in the inspected rolling modules. Direct tests of the full \(SE(3)\) adjoint transformation and arbitrary-frame covariance remain a recommended implementation gate.
+
+
+## F3 switching regularity update — 2026-12-08
+
+The tie-gradient identity, discriminator derivative, necessary C1 junction condition and second-order local grazing departure have been independently re-derived. A transversal point-side limit cannot join a positive-duration segment interval with a common continuous twist. Local grazing can depart to either point side under a suitable transverse angular-control derivative. This does not prove global continuation or arbitrary multi-switch reachability.

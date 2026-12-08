@@ -132,6 +132,20 @@ Detailed derivations are recorded in [KINEMATICS_AND_FRAME_COVARIANCE_AUDIT_F2_2
 | KIN-006 | Contact-closure blob \`ab505b10ac6317eb052921d1bf64ee3462dd0b70\`, lines 70–108; geometry blob \`b5fd757827f494c521c1ce2e2d096a85363df6ae\`, lines 138–169 and 208–242; rolling blob \`9e40b11b9bf893c06634a98e5a24abbc1f21c2bc\`, lines 71–94 | Spatial/body twist adjoint conversion, point/segment pose derivatives, affine segment interpolation and rigid world-frame covariance re-derived | **Verified as mathematical identities**; direct code-level covariance regression remains open |
 
 
+
+## 3.9 F3 switching regularity audit (2026-12-08)
+
+Detailed derivation is recorded in [SWITCHING_REGULARITY_AUDIT_F3_2026-12-08.md](SWITCHING_REGULARITY_AUDIT_F3_2026-12-08.md).
+
+| ID | Source occurrences | Result | Status |
+|---|---|---|---|
+| HYB-001 | Switching audit blob \`4bbbde0ee1381c2295ce7dda8b7d2cbcd92c19eb\`, lines 12–24 | \(\nabla_{S^2}\Delta=-d\) on the tie set | **Verified for the stated support model** |
+| HYB-002 | Same blob, lines 26–33 | \(\dot\Delta=w\cdot(q\times d)\) | **Verified for the stated kinematic convention** |
+| HYB-003 / HYB-004 | Same blob, lines 35–45 | A common C1 twist at a point/segment junction must be segment-compatible; a transversal point-side limit is obstructed | **Verified as a necessary local condition**, not a global continuation theorem |
+| HYB-005 | Same blob, lines 47–65; test blob \`19b7312113604c2e0fe8f7dd86bfc22eb45d2ec1\`, lines 173–202 | Transverse derivative of angular control enters \(\ddot\Delta\) with coefficient \(\|q\times d\|^2=3\), permitting either sign of local quadratic departure | **Verified as a local prescribed-control calculation**; global continuation open |
+
+The pairwise winding-1/winding-3 homotopy uses its own piecewise-C1 path convention with isolated point-to-point switches and one-sided velocity corners. It must not be conflated with the C1 point/segment junction condition or with positive-duration segment-flow arcs.
+
 ## 4. Important chronology and correction rules
 
 1. Early segment-orbit records stated that full-pose closure and translation remained open. Later v0.1.1 follow-up audits supplied a one-cycle orientation and translation calculation. Preserve this chronology; independently rederive the later result.
