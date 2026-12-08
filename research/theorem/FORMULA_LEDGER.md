@@ -25,12 +25,12 @@ The family index below is provisional. A family entry does not imply that every 
 | CONV-003 | Quaternion ordering, angular-velocity trivialization and frame conversion | Standard rigid-body kinematics / implementation convention | Exhaustive occurrence scan and cross-module tests |
 | ALG-004 | Pauli basis, SU(2) exponential sign and chronological lift composition | Standard representation theory / implementation convention | Noncommuting composition test and full call-site scan |
 | CONN-001–003 | Point-contact translational one-form, curvature and rectangular holonomy | Chart-specific derivation | External review and global continuation across support-mode changes |
-| DYN-001–004 | Thin-lamina/solid inertia, reduced equations, reactions and friction demand | Model-specific mechanics | Separate mass-model and force-feasibility proofs |
+| DYN-001–004 | Thin-lamina/solid inertia, reduced equations, reactions and friction demand | Model-specific mechanics | Reaction reconstruction, endpoint regularization and friction-feasibility proof |
 | ODE-001–003 | Regularized finite-site contact law, dissipation and well-posedness | Model-specific ODE theorem | Independent solver and adversarial code checks |
-| IMP-001 | Finite frictionless impact complementarity | Finite algorithm/model | Degenerate and active-set analysis |
+| IMP-001 | Finite frictionless impact complementarity | Finite algorithm/model | Floating-point active-set conditioning and independent numerical oracle |
 | ALG-001–003 | Pauli algebra, SU(2) propagation and conjugation inverse | Standard mathematics | Convention/code correspondence |
 | TOP-001 | Contact-axis degree/winding | Standard topology under hypotheses | Sampling certificate for an underlying continuous path; broader hybrid path family |
-| SEG-001–012 | Tie-orbit parameterization, flow, period, spinor lift and translation holonomy | Model-specific derivations / standard holonomy | Independent derivation of all arcs and exact integral |
+| SEG-001–012 | Tie-orbit parameterization, flow, period, spinor lift and translation holonomy | Model-specific derivations / standard holonomy | Complete occurrence mapping, code correspondence and remaining spinor/connection conventions |
 | HOM-001–005 | Quaternion contraction, transversality, translation continuity, endpoint correction and restricted homotopy | Restricted theorem construction | Independent line-by-line re-proof |
 | CRY-001–002 | Finite endpoint encoding and bounded attack experiments | Algorithmic/computational evidence | Corrected serialization reruns; cryptographic NO-GO retained |
 
@@ -41,9 +41,9 @@ The family index below is provisional. A family entry does not imply that every 
 | ID | Expression/result | Frozen source occurrence | Scope/status |
 |---|---|---|---|
 | SEG-008 | \(d\cdot q=0,\ \|d\|=\sqrt3,\ \omega_s=\kappa Rd,\ \dot q=-\kappa(d\times q)\) | Archived v0.1.1 \`research/HYBRID_SEGMENT_STRATUM_ORBIT_AUDIT.md\`, blob \`15f0c0fb2a9cd0202c0e3e8ee5f50414d9bfe615\` | Unit-radius tie set; rederive all sign arcs |
-| SEG-009 | \((dy/d\tau)^2=2-7y^2-4y^4\), \(P=2\sqrt2K(-1/8)\) | Orbit audit blob above; translation audit blob \`f9c6dc1c91c9ae980f13b9e0307c6f55efda906e\` | Elliptic parameter convention and endpoint multiplicity require independent check |
-| SEG-010 | One-cycle \(SO(3)\) orientation return; spinor lift \(-I\) | Orbit audit blob above | Verify curve simplicity, area and orientation convention |
-| SEG-011 | \(\Delta p_\parallel=(40\pi/27,-8\pi\sqrt2/27,0)\), norm \(8\pi\sqrt3/9\) | Translation audit blob above | Re-derive angular-rate identity, quarter-cycle integral and four-lobe sum |
+| SEG-009 | \((dy/d\tau)^2=2-7y^2-4y^4\), \(P=2\sqrt2K(-1/8)\) | Orbit audit blob above; translation audit blob \`f9c6dc1c91c9ae980f13b9e0307c6f55efda906e\` | Verified for normalized orbit; complete source mapping remains |
+| SEG-010 | One-cycle \(SO(3)\) orientation return; spinor lift \(-I\) | Orbit audit blob above | Standard equal-area holonomy under simple-loop hypotheses; implementation convention audit remains |
+| SEG-011 | \(\Delta p_\parallel=(40\pi/27,-8\pi\sqrt2/27,0)\), norm \(8\pi\sqrt3/9\) | Translation audit blob above | Exact four-lobe phase assembly and full-cycle vector independently proved in segment derivation §10 |
 | SEG-012 | Radius scaling, reversal and repeated-circuit translation law | Translation audit blob above and independent segment derivation §10 | Verified for the one-dimensional segment-orbit family; not a global hybrid invariant |
 | HYB-003 | A globally \(C^1\) point/segment junction requires \(\dot\delta=0\) | Archived v0.1.1 Stage 2 global model, blob \`9da33cec152889c2219c0d036ae7c07c64f21108\` | Necessary first-order condition only |
 

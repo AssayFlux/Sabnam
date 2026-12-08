@@ -11,6 +11,9 @@
 - Confirmed all 135 Alpha source paths remain present; the only changed Alpha-path blob is the theorem-branch root README.
 - Rewrote core theorem-branch governance and navigation documents.
 - Reconciled the restricted pairwise homotopy, segment-flow chronology, reduced-potential correction, mass-model distinction, finite-endpoint correction and cryptographic NO-GO boundary.
+- Corrected the stale body-twist conversion in the active F0 thin-lamina audit; retained the old expression only as an explicit historical warning.
+- Added independent F4 homogeneous-solid inertia/reduced-coefficient, F6 impact, F7 Pauli/SU(2), F8 contact-axis, F9 local-connection and F12 finite-endpoint/attack audits.
+- Completed the exact four-lobe phase assembly for the one-dimensional segment orbit and updated SEG-011/012 status.
 
 ## Pending work, ordered by dependency
 
@@ -22,17 +25,17 @@
 | F1 | Geometry | Core support minima, point/segment exposed-face classification, tie-segment length and instantaneous no-slip compatibility are re-derived; scan remaining geometry occurrences and quantify tolerance behavior | Complete source/line/blob inventory, degenerate and boundary cases, and numerical tolerance error analysis |
 | F2 | Kinematics | Pose derivative, point/segment no-slip, affine interpolation and rigid-world-frame covariance re-derived | Add direct property-based covariance tests and complete code/call-site mapping |
 | F3 | Switching | First-order C1 point/segment obstruction and second-order local grazing freedom re-derived | Global continuation conditions, multi-switch paths and path-space topology remain open |
-| F4 | Mechanics | Independently derive both mass models, reduced Lagrangians, endpoint asymptotics, reactions and friction minimax | Separate complete audits for each physical idealization |
-| F5 | Compliant ODE | Verify force law, dissipation, local Lipschitz, growth and code correspondence | Proof for exact finite-site regularized vector field only |
-| F6 | Impact | Derive contact Jacobian, effective mass, restitution LCP and degeneracy rules | Correct finite frictionless solver scope |
-| F7 | Algebra | Verify Pauli products, SU(2) lift, propagator, inverse and endpoint factorization | Exact convention/code reconciliation |
-| F8 | Topology | Define degree domain and prove homotopy invariance; audit sampling limitations | Continuous-map proof separated from numerical estimator |
-| F9 | Rolling connection | Independently derive the local translational one-form, curvature and rectangular holonomy | Independent calculation agrees or correction recorded |
-| F10 | Segment orbit | Complete four-lobe translation symmetry/phase proof; audit spinor convention and implementation; map all occurrences and edge cases | Exact full-cycle derivation, independent implementation agreement and complete source mapping |
+| F4 | Mechanics | Thin-lamina and homogeneous-solid inertia, mass normalization, reduced-inertia derivatives and potential checked; reaction kinematics/wrench compatibility/self-stress minimax remain partial | Close reaction reconstruction, endpoint asymptotics and friction-feasibility proof for each physical idealization |
+| F5 | Compliant ODE | Continuous force law, dissipation identity, local Lipschitz argument and Grönwall global-existence proof checked against source | Independent solver/property-based tests and adversarial numerical checks; theorem remains only for stated finite-site regularization |
+| F6 | Impact | Contact Jacobian, Delassus matrix, Newton restitution LCP, exact active-set support argument and energy identity re-derived | Floating-point pivot/tolerance conditioning and independent randomized/adversarial oracle tests |
+| F7 | Algebra | Pauli basis/product, SU(2) exponential, conjugation inverse and chronological product re-derived | Full noncommuting call-site/property test and exhaustive source mapping |
+| F8 | Topology | Published Kuleshov contact-axis path proved to satisfy a_y >= 7/9 and have zero winding; sampled routine interpreted as polygonal degree | Sampling/homotopy certificate for any underlying continuous curve and broader hybrid path family |
+| F9 | Rolling connection | Local strict point-contact chart one-form, gauge potential, curvature and rectangle holonomy independently derived and matched to direct no-slip oracle | Global continuation across support-mode changes remains outside this local audit |
+| F10 | Segment orbit | Tie-orbit parameterization, first integral, elliptic period and exact four-lobe translation phase/vector independently derived for one normalized prescribed-control orbit | Finish spinor convention/code mapping, all occurrences and edge cases; no global hybrid implication |
 | H1 | Baseline theorem | Pairwise winding-1/winding-3 homotopy independently re-derived, including exact translation correction, tie-stopping regularity repair and boundary-retrace contraction | **Complete for the specified pair and stated path model**; external review and end-to-end regression remain open |
 | H2 | Path-space definition | Define admissible paths, homotopies, junction regularity and endpoint maps | Precise mathematical object |
 | H3 | Classification | Prove invariance and completeness or find counterexamples | Global/narrower theorem or rigorous obstruction |
-| C0 | Cryptographic boundary | Reconcile corrected finite encodings and all attack records | No unsupported security claim; historical results properly scoped |
+| C0 | Cryptographic boundary | Finite endpoint arithmetic, Taylor error bound, binary layout, rational quaternion composition and bounded attacks audited | Run corrected serialization/attack regressions; retain cryptographic NO-GO and no security claim |
 | N0 | Novelty/review | Compare exact theorem with primary literature and obtain independent review | Calibrated novelty statement and reviewer record |
 | P0 | Publication | Prepare manuscript and reproducibility package only after proof gates | Publication package matches accepted theorem and exact commit |
 
@@ -98,3 +101,19 @@ The endpoint-correction family has a boundary-path detail: at zero rectangle wid
 
 
 F0 correction log: the formula ledger previously wrote the body-twist linear component as R^T v_s. This is incorrect under the declared spatial-twist convention. It is corrected to v_b=R^T dot(p)=R^T(v_s+omega_s cross p), derived directly from T^{-1} dot(T). The correction and reason are recorded in CONVENTION_AUDIT_F0_2026-12-08.md.
+
+
+## F4–F12 audit progress update — 2026-12-08
+
+The following scoped results are now recorded in the formula ledger and dedicated audit notes:
+- F4: homogeneous-solid elliptic inertia, fixed-mass normalization, axis permutation, reduced-inertia derivative and thin-lamina substitution checked; reaction reconstruction remains partial.
+- F6: exact frictionless finite-contact LCP and kinetic-energy identity re-derived; floating-point active-set conditioning remains open.
+- F7: standard Pauli/SU(2) identities and implementation conventions checked; exhaustive noncommuting call-site coverage remains open.
+- F8: published one-parameter contact-axis path has exact zero winding because its normalized second component is at least (7/9); this does not constrain arbitrary hybrid paths.
+- F9: local strict point-contact connection, gauge, curvature and rectangle holonomy checked; no global mode-spanning connection is claimed.
+- F10: exact four-lobe phase assembly now proves the full translation vector for the normalized segment orbit; it remains a model-specific orbit result.
+- F12: the bounded finite endpoint map, 128-bit fixed-point approximation error, 288-byte encoding and restricted reconstruction attacks are audited; no cryptographic security is established.
+
+The earlier pass-1 note that the four-lobe translation remained conditional is historical and is superseded by the exact §10 proof in `INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2026-12-08.md`.
+
+**Step 1 remains INCOMPLETE.** The repository-wide occurrence census is not complete, tests have not been executed as a full suite in this pass, F4 reaction/friction formulas remain partial, F6 numerical solver robustness remains open, and several call-site/frame/edge-case obligations remain. Do not advance the theorem programme to Step 2 on the basis of these partial family audits.
