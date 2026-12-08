@@ -7,7 +7,7 @@
 
 The current theorem branch contains **86 active Markdown documents outside provenance/**. Of these:
 - **79 pre-existing active documents** have been freshly rewritten for the theorem-branch research programme;
-- **5 new audit/control and research documents** were added;
+- **6 new audit/control and research documents** were added;
 - **1 authorial dedication** was reviewed and intentionally retained unchanged.
 
 The active inventory is grouped as follows:
