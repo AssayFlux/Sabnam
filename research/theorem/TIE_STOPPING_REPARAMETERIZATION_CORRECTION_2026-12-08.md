@@ -113,6 +113,6 @@ there: the difference quotient is bounded by the Lipschitz constant times
 
 - The direct cumulative formula in §1 is invalid for the claimed composed-path conclusion.
 - The inverse-singular-density formula in §§2–5 repairs the tie-stopping step for a smooth relative-transverse homotopy with Morse tie projection, simple/fold zeros, and tie-free boundary collars.
-- The repair is suitable for the specific strict-boundary winding-1/winding-3 construction, subject to checking that its transversality/Morse perturbation satisfies the hypotheses exactly.
+- The repair is applied in the winding-1/winding-3 proof audit, which records the relative-transversality/Morse hypotheses, strict boundary collars, translation lift, and endpoint correction. Final independent specialist review remains advisable.
 - It does not yet solve the more general Theorem IV problem with arbitrary boundary paths that may themselves contain isolated tie times or positive-duration segment intervals.
 - This document is a correction and proof obligation record, not a novelty claim.
