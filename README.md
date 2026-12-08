@@ -36,6 +36,9 @@ The \(SU(2)\) lift endpoint is a candidate invariant. Relative orientation parit
 7. [Source-branch mathematics register](research/SOURCE_BRANCH_MATHEMATICS_REGISTER.md)
 8. [Manuscript plan](paper/MANUSCRIPT_PLAN.md)
 9. [Mathematical manuscript draft](paper/SABNAM_mathematical_manuscript_draft.md)
+10. [Full hybrid path-space definition and Theorem IV proof gates](research/theorem/FULL_HYBRID_PATH_SPACE_AND_CLASSIFICATION_GATE_2026-12-08.md)
+11. [Theorem III independent proof audit](research/theorem/BASELINE_HOMOTOPY_INDEPENDENT_PROOF_AUDIT_2026-12-08.md)
+12. [Corrected tie-stopping reparameterization audit](research/theorem/TIE_STOPPING_REPARAMETERIZATION_CORRECTION_2026-12-08.md)
 
 Detailed derivations and audits remain in research/theorem/. The equation ledger indexes 30 principal formulas and identifies their historical source documents.
 
