@@ -24,8 +24,15 @@ TEXT_EXTENSIONS = {
     "bib", "txt", "rst", "tex", "xml", "ini", "cfg", "gitignore", "[none]",
 }
 MATH_TOKEN = re.compile(
-    r"(?:\\(?:frac|sqrt|sum|prod|int|oint|cdot|times|leq|geq|neq|"
-    r"approx|partial|nabla|widehat|operatorname|begin|end|boxed)\b"
+    r"(?:\\(?:frac|dfrac|tfrac|sqrt|sum|prod|int|iint|oint|cdot|times|"
+    r"leq|geq|neq|approx|sim|propto|partial|nabla|widehat|widetilde|"
+    r"overline|underline|operatorname|mathrm|mathbb|mathcal|mathfrak|"
+    r"mathbf|mathsf|begin|end|boxed|alpha|beta|gamma|delta|epsilon|theta|"
+    r"lambda|mu|nu|xi|pi|rho|sigma|tau|phi|psi|omega|Omega|Gamma|Delta|"
+    r"Theta|Lambda|Pi|Sigma|Phi|Psi|in|notin|subset|subseteq|supset|"
+    r"supseteq|cap|cup|emptyset|forall|exists|Rightarrow|Leftrightarrow|"
+    r"implies|mapsto|to|gets|perp|parallel|mid|sin|cos|tan|arctan|"
+    r"det|tr|exp|log|diag|argmin|argmax)(?![A-Za-z])"
     r"|[∑∏∫√×·≤≥≈≠∂∇⊗×]"
     r"|\b(?:sin|cos|tan|asin|atan|atan2|sqrt|exp|log|dot|cross|norm|"
     r"det|trace|diag|argmin|argmax)\s*\()"
