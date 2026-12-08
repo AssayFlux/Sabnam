@@ -3,7 +3,7 @@
 **Controlled branch:** Publication/Novel-Theorem/v0.1.2  
 **Audit date:** 2026-12-08  
 **Frozen source commits:** Alpha 26d10410c1a5a51f8ca1a58b8d2a1ba42921ed1f; Mathematics Foundation v0.1.0 f723ed17b3bcf7cd723f46123cf642fbcc4b31e7; Cryptographic Capabilities v0.1.1 482483f56dfe1ac756e8b1e6987c8b63e32e7830  
-**Status:** core implementation convention audit completed; exhaustive occurrence scan, test execution and independent reviewer checks remain open
+**Status:** inspected core implementation conventions reconciled; the F7 noncommuting/central-sign regressions and F2 world-frame covariance regressions have executed successfully; exhaustive occurrence scan and independent reviewer checks remain open
 
 ## 1. Source identity and scope
 
@@ -101,7 +101,7 @@ The sign convention in transport.py's exponential and the left evolution are con
 
 The transport map \(X\mapsto UXU^\dagger\) is insensitive to \(U\mapsto-U\). Thus the fundamental spinor sign is not observable in the adjoint matrix action.
 
-The compose_lifts function left-multiplies each new increment, so increments supplied in chronological application order \(U_1,\ldots,U_n\) produce \(U_n\cdots U_1\), consistent with \(\dot U=\Omega U\). The implementation does not validate that arbitrary matrices passed to transport_matrix or compose_lifts are in \(SU(2)\); that is a caller precondition. Existing tests verify unitarity/determinant of generated exponentials and inverse transport, but do not directly test noncommuting chronological composition.
+The compose_lifts function left-multiplies each new increment, so increments supplied in chronological application order \(U_1,\ldots,U_n\) produce \(U_n\cdots U_1\), consistent with \(\dot U=\Omega U\). The implementation does not validate that arbitrary matrices passed to transport_matrix or compose_lifts are in \(SU(2)\); that is a caller precondition. Added theorem-branch tests now directly verify noncommuting chronological composition and the 2π/4π central sign. CI run `48025647091` passed the configured Python 3.10–3.13 matrix.
 
 ## 5. Source occurrence map
 

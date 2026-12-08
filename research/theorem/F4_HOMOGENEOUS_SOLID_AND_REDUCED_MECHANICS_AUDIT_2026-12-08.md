@@ -323,3 +323,12 @@ is the standard energy-coordinate form with \(v=ds/dt\). It regularizes the redu
 | 96-step floating ternary minimizer | Numerically plausible; no rigorous floating-point error certificate |
 | Endpoint-regularized metric and finite limit | Re-derived |
 | Reaction solver across full parameter domain and near endpoints | Still requires independent dense/adversarial tests |
+
+
+## 9. Endpoint-focused reaction regression update (2026-12-08)
+
+The theorem branch added a deterministic near-endpoint stress test for both mass models. It samples both signs of (	heta), four geometrically spaced distances (10^{-2},3\times10^{-3},10^{-3},3\times10^{-4}) from the excluded endpoints (pm2\pi/3), and three rates scaled as (\dot\theta=\alpha\sqrt{1+2\cos\theta}) with (alpha\in\{-0.2,0,0.2}). This scaling keeps the contact angular-rate magnitude bounded while the reduced (	heta)-chart degenerates.
+
+The test checks finite reaction vectors, force closure, and the scale-normalized virtual-power compatibility residual. It passed the configured Python 3.10–3.13 CI matrix in run `48029622515` at commit `d182868501b1f16ad75b5f9323bc13ea2cca95e6`.
+
+This closes one endpoint-focused numerical regression gap; it does not certify the full binary64 minimax optimizer error, every admissible rate scaling, or the reaction solver at the exact excluded endpoints. The exact endpoint remains outside the (	heta)-chart and must be treated in the signed (chi)-chart.

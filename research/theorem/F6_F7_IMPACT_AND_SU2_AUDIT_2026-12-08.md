@@ -154,7 +154,7 @@ The code implements the stated Pauli matrices, decomposition, exponential, conju
 ## 3. Audit limits and next obligations
 
 - The source/test files above were inspected; this audit does not claim the complete frozen repository formula census.
-- The tests were inspected, not executed in this audit pass.
+- The tests were subsequently executed in theorem-branch CI; the noncommuting chronological-product and 2π/4π central-sign regressions passed on Python 3.10–3.13 (run `48025647091`).
 - The numerical active-set solver needs independent randomized and adversarial conditioning tests.
 - F0 still requires exhaustive occurrence scanning after the body-twist correction; F4 homogeneous-solid and reaction/friction branches remain open.
 - F8 sampled winding needs a continuous-path sampling certificate; F9 is verified only on its strict local point-contact chart; F10 full-cycle translation phase assembly is now verified for the one-dimensional segment orbit.

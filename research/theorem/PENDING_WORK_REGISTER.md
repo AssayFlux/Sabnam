@@ -12,6 +12,10 @@
 - Rewrote core theorem-branch governance and navigation documents.
 - Reconciled the restricted pairwise homotopy, segment-flow chronology, reduced-potential correction, mass-model distinction, finite-endpoint correction and cryptographic NO-GO boundary.
 - Corrected the stale body-twist conversion in the active F0 thin-lamina audit; retained the old expression only as an explicit historical warning.
+- Corrected a scale-dependent absolute-tolerance defect in the theorem-branch support-face classifier; scale-invariance regression passed CI.
+- Added and passed a seeded rigid-world-frame covariance regression for the rolling pose derivative.
+- Added and passed near-endpoint reaction compatibility/force-closure stress tests for both mass models.
+- Added and passed noncommuting chronological SU(2) composition and 2π/4π central-sign regression tests.
 - Added independent F4 homogeneous-solid inertia/reduced-coefficient, F6 impact, F7 Pauli/SU(2), F8 contact-axis, F9 local-connection and F12 finite-endpoint/attack audits.
 - Completed the exact four-lobe phase assembly for the one-dimensional segment orbit and updated SEG-011/012 status.
 
@@ -23,9 +27,9 @@
 | A0 | Source audit | Frozen-source inventory now records 500 non-GIF path occurrences across the three exact commits and 256 distinct text blobs in `FROZEN_SOURCE_BLOB_INVENTORY_2026-12-08.csv`; formula-line extraction and semantic deduplication are still underway | Complete formula/claim occurrence inventory with exact source branch, path, line range, blob SHA, expression and convention mapping |
 | F0 | Conventions | Core frame/twist/quaternion/Pauli/SU(2) modules have been reconciled; scan remaining docs, examples, benchmarks, tests, metadata and call sites | Complete occurrence-level convention matrix, all exceptions and noncommuting composition checks |
 | F1 | Geometry | Core support minima, point/segment exposed-face classification, tie-segment length and instantaneous no-slip compatibility are re-derived. A scale-dependent absolute-tolerance defect in the public support classifier was corrected; regression cases cover direction scales 1e-15, 1 and 1e15. | Complete source/line/blob inventory, degenerate and boundary cases, and a uniform binary64 near-tie error bound remain open |
-| F2 | Kinematics | Pose derivative, point/segment no-slip, affine interpolation and rigid-world-frame covariance re-derived | Add direct property-based covariance tests and complete code/call-site mapping |
+| F2 | Kinematics | Pose derivative, point/segment no-slip, affine interpolation and rigid-world-frame covariance re-derived; a seeded 30-case rigid-world-frame covariance regression passes CI | Extend API coverage to transformed plane offsets and complete code/call-site mapping |
 | F3 | Switching | First-order C1 point/segment obstruction and second-order local grazing freedom re-derived | Global continuation conditions, multi-switch paths and path-space topology remain open |
-| F4 | Mechanics | Thin-lamina and homogeneous-solid inertia, mass normalization, reduced-inertia derivatives and potential checked; analytical reaction kinematics, virtual-power compatibility, force-split family and convex minimax interval derived; a new 42-state grid checks reaction force/moment closure for both mass models and passed CI on Python 3.10–3.13 | Quantify endpoint conditioning and minimax floating-point error; independently verify every reaction branch and distinguish theoretical Coulomb demand from specimen measurements |
+| F4 | Mechanics | Thin-lamina and homogeneous-solid inertia, mass normalization, reduced-inertia derivatives and potential checked; analytical reaction kinematics, virtual-power compatibility, force-split family and convex minimax interval derived; 42-state domain grid and near-endpoint compatibility stress test for both mass models pass CI on Python 3.10–3.13 | Quantify endpoint conditioning and minimax floating-point error; independently verify every reaction branch and distinguish theoretical Coulomb demand from specimen measurements |
 | F5 | Compliant ODE | Continuous force law, dissipation identity, local Lipschitz argument and Grönwall global-existence proof checked against source | Independent solver/property-based tests and adversarial numerical checks; theorem remains only for stated finite-site regularization |
 | F6 | Impact | Contact Jacobian, Delassus matrix, Newton restitution LCP, exact active-set support argument and energy identity re-derived | Floating-point pivot/tolerance conditioning and independent randomized/adversarial oracle tests |
 | F7 | Algebra | Pauli basis/product, SU(2) exponential, conjugation inverse and chronological product re-derived; theorem-branch tests now exercise noncommuting chronological composition and the 2π/4π central sign | Exhaustive source/call-site mapping and coupling of a pathwise lift to the rolling trajectory remain open |
@@ -184,3 +188,12 @@ The inventory preserves branch, commit, path, blob SHA, extension and size.
 This is the exact source-coverage index; it is not yet the formula-line
 occurrence census. The latter must add line ranges, expressions, notation and
 model/convention distinctions before A0 can close.
+
+
+## Additional regression evidence — 2026-12-08
+
+- F1 support classifier scale-invariance correction: commit `8fee567440881afa10756e9b145c770595925e7c`, CI `48029803341`, success.
+- F2 fixed-world-frame pose/twist covariance: commit `0de5848216de43397f7b06296880f90f24e23641`, CI `48030071801`, success.
+- F4 near-endpoint two-contact reaction compatibility: commit `d182868501b1f16ad75b5f9323bc13ea2cca95e6`, CI `48029622515`, success.
+
+The successful matrix is Python 3.10–3.13. These runs do not constitute a complete formula census, analytic floating-point certificate, or proof of the global hybrid theorem.

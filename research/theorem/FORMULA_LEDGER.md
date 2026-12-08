@@ -314,3 +314,13 @@ The theorem-branch audit found and corrected an absolute-tolerance scale defect 
 - CI run `48029803341` was queued/in progress when this note was authored; its result must be recorded only after completion.
 
 The correction establishes scale invariance of the tolerance rule, not a uniform error bound for the numerical near-tie band. GEO-008 remains verified for the exact model; the classifier's finite-precision error analysis remains open.
+
+
+### F0/F2/F4 implementation-regression updates (2026-12-08)
+
+- **F0 / ALG-004:** `tests/test_algebra_transport.py` blob `a45321d8959ad25649ff79f82143aab8ff328e3d` now contains direct noncommuting chronological-product and 2π/4π central-sign tests. CI run `48025647091` passed Python 3.10–3.13.
+- **F1 / GEO-008:** scale-invariant support-tolerance correction is recorded in §3.7a above; regression commit `8fee567440881afa10756e9b145c770595925e7c`, CI run `48029803341` passed Python 3.10–3.13.
+- **F2 / KIN-006:** the 30-case rigid-world-frame covariance test blob is `e092965f2b2c95031eff88e5d2ee40658bab8655`; commit `0de5848216de43397f7b06296880f90f24e23641`, CI run `48030071801` passed Python 3.10–3.13.
+- **F4 / DYN reaction reconstruction:** near-endpoint stress tests cover both mass models, both endpoint signs, four chart distances and three bounded-angular-rate scalings; commit `d182868501b1f16ad75b5f9323bc13ea2cca95e6`, CI run `48029622515` passed Python 3.10–3.13.
+
+These regression results are implementation evidence only. They do not close the remaining analytic error-bound, source-census, or reviewer gates.

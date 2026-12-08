@@ -3,7 +3,7 @@
 **Controlled branch:** Publication/Novel-Theorem/v0.1.2  
 **Audit date:** 2026-12-08  
 **Frozen source:** Alpha, Mathematics Foundation v0.1.0 and Cryptographic Capabilities v0.1.1  
-**Status:** instantaneous pose/no-slip and rigid-frame covariance identities re-derived; exhaustive occurrence mapping and direct covariance regression tests remain open
+**Status:** instantaneous pose/no-slip and rigid-frame covariance identities re-derived; a seeded 30-frame direct covariance regression now passes; exhaustive occurrence mapping and general plane-offset covariance coverage remain open
 
 ## 1. Pose and twist definitions
 
@@ -175,3 +175,23 @@ The inspected tests cover point and segment no-slip, compatible and incompatible
 | All formula occurrences/call sites | Not yet scanned |
 
 These results concern instantaneous ideal kinematics. They do not establish a force-driven angular-velocity law, friction feasibility, nonsmooth transition regularity, or global hybrid path classification.
+
+
+## 7. Direct world-frame covariance regression (2026-12-08)
+
+The theorem branch adds a deterministic seeded 30-case regression in `tests/test_oloid_geometry.py`. Each case applies a general axis-angle world rotation (Q) and a translation tangent to the transformed support plane (so the API's plane-through-origin representation remains unchanged). It checks:
+[
+\omega_s'=Q\omega_s,\qquad
+v_s'=Qv_s-(Q\omega_s)\times a,
+\]
+[
+\dot p'=Q\dot p,\qquad
+\dot R'=Q\dot R,
+]
+and the transformed contact generators (x_i'=Qx_i+a). These are direct tests of the spatial (SE(3)) adjoint term and pose-derivative covariance, not just a test that zero residual remains zero.
+
+- Test file blob: `e092965f2b2c95031eff88e5d2ee40658bab8655`.
+- Commit: `0de5848216de43397f7b06296880f90f24e23641`.
+- CI run: `48030071801`, success on the configured Python matrix.
+
+Scope limitation: the geometry API represents planes through the origin. The regression therefore uses translations tangent to the transformed plane; it does not exercise arbitrary normal translations together with the corresponding transformed plane offset (c'=c+n'cdot a). The mathematical covariance identity is general, but this particular API-level test does not cover that offset parameter because the API does not expose it.
