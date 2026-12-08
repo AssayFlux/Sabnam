@@ -5,7 +5,7 @@
 **Primary source:** A. S. Kuleshov, M. Hubbard, D. L. Peterson, G. Gede, “Motion of the oloid on the horizontal plane,” *Russian Journal of Nonlinear Dynamics* 7(4) (2011), 825–835, DOI: https://doi.org/10.20537/nd1104006  
 **Frozen implementation:** Cryptographic Capabilities v0.1.1, commit 482483f56dfe1ac756e8b1e6987c8b63e32e7830  
 **Review class:** independent algebraic reduction and source comparison; not external review  
-**Status:** published contact-trajectory reproduction and zero-winding claim verified for its stated one-parameter path; generic sampled winding is only the polygonal-sample degree
+**Status:** published Kuleshov path and the separate signed extended-chart cycle have zero winding under their stated hypotheses; generic sampled winding is only the polygonal-sample degree
 
 ## 1. Published contact trajectory and contact-axis vector
 
@@ -102,3 +102,41 @@ A new helper, certified_contact_axis_winding_number, has been added to the activ
 Tests cover a unit circle with its exact speed bound, rejection of an insufficient sampling rate, and rejection of a non-increasing time grid. The helper verifies the numerical inequality only. It cannot prove that a caller's supplied derivative bound is true or that the samples correspond to the asserted physical path. A global physical-path winding claim therefore still requires an independently derived bound for the trajectory family under study.
 
 **Disposition:** the generic sampled-winding limitation is now addressed conditionally by an explicit certificate API; the published Kuleshov path remains independently zero-winding by the exact 7/9 semicircle bound. No arbitrary hybrid-path winding claim is made.
+
+
+## 7. TOP-002 — zero net turning of the full signed contact-axis cycle
+
+This is a second, distinct zero-turning result, for the signed two-contact continuation chart; it is not the Kuleshov one-parameter trajectory proved in §§1–2.
+
+Let \(\widehat d_b(\chi)\) be the unit body contact-segment axis, \(n_b(\chi)\) the unit body support normal, and \(R(\chi)\) any no-slip pose lift on the signed chart. The body angular velocity per unit \(\chi\) is parallel to the contact axis:
+\[
+R_\chi=R\widehat{K(\chi)\widehat d_b(\chi)}.
+\]
+For the world contact axis \(\widehat d_w=R\widehat d_b\),
+\[
+\widehat d_w'
+=R\big(K\widehat d_b\times\widehat d_b+\widehat d_b'\big)
+=R\widehat d_b'.
+\]
+Since \(R^T e_z=n_b\), its ground-plane angular turning density is
+\[
+\rho(\chi)
+=e_z\cdot(\widehat d_w\times\widehat d_w')
+=n_b\cdot(\widehat d_b\times\widehat d_b')
+=\boxed{\frac{2(3\sin^2\chi-2)}{3\sin^2\chi-4}}
+=2-\frac{4}{4-3\sin^2\chi}.
+\]
+The last expression has an elementary full-cycle integral:
+\[
+\int_0^{2\pi}\frac{d\chi}{4-3\sin^2\chi}
+=\frac{2\pi}{\sqrt{4(4-3)}}=\pi,
+\]
+and therefore
+\[
+\boxed{\int_0^{2\pi}\rho(\chi)\,d\chi=4\pi-4\pi=0.}
+\]
+The world axis is a unit vector in the fixed horizontal plane, so \(\rho\) is the derivative of its azimuth. Its total azimuthal change over the \(2\pi\)-periodic signed chart is zero; the resulting closed contact-axis path has degree zero. This conclusion is independent of mass, gravity and time reparameterization, but depends on the specified signed two-contact kinematic lift.
+
+The density formula was independently simplified from the explicit \(\widehat d_b(\chi)\) and \(n_b(\chi)\) expressions; symbolic reduction gives the displayed rational trigonometric expression identically. Implementation: \`src/sabnam/dynamics.py\`, \`oloid_extended_contact_axis_turning_density\`, lines 1278–1292, blob \`e82fcbfe1606303b7f924581acc741cadec6dc05\`. The active test numerically integrates the density over one full cycle: \`tests/test_oloid_extended_contact_branch.py\`, lines 249–262, blob \`4135ddc04b8f25f08cdbb582936f2c3cb9bf689b\`. The analytic integral above, not the trapezoidal test, proves the zero-turning result.
+
+**Scope:** this does not prove zero winding for arbitrary prescribed-control hybrid contact paths, nor does it establish a global classification.

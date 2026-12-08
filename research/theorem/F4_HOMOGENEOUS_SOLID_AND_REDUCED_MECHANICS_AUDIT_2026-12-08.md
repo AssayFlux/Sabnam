@@ -373,3 +373,32 @@ floating-point certificate would require interval arithmetic or a separate
 backward-error analysis and an explicit positive lower bound on both normal
 forces.
 
+
+
+## 8. DYN-005 — affine endpoint normal loads and unilateral speed interval
+
+For fixed extended-chart coordinate \(\chi\), radius, mass model and positive metric \(g_m(\chi)\), let \(u=ds/dt\) be signed arc speed and \(G\ge0\) the gravitational acceleration. The reduced equations are
+\[
+\dot\chi=\frac{u}{g_m(\chi)},\qquad
+\dot u=-\frac{V_\theta(\theta(\chi))\theta_\chi}{g_m(\chi)}.
+\]
+The potential is linear in \(G\), so \(\dot u\) is linear in \(G\), while
+\[
+\ddot\chi=\frac{\dot u}{g_m}
+-\frac{u^2g_m'(\chi)}{g_m^3}
+\]
+is a sum of a term linear in \(G\) and a term linear in \(u^2\). The body angular velocity is linear in \(u\), and angular/translational accelerations and the required Newton–Euler wrench are consequently affine in \(G\) and \(u^2\). The normal component of the two-contact self-stress is zero because the segment direction is tangent to the support plane. Hence each endpoint normal load has the form
+\[
+\boxed{N_i(\chi,u,G)=G A_i(\chi)+u^2B_i(\chi),\qquad i\in\{A,B\}.}
+\]
+The coefficients are obtained without fitting by evaluating the reaction equations at \((G,u)=(1,0)\) and \((0,1)\), respectively.
+
+Put \(s=u^2\ge0\). Unilateral normal feasibility is the intersection of the two scalar half-lines
+\[
+G A_i+B_i s\ge0.
+\]
+For \(B_i>0\), this gives a lower bound \(s\ge-GA_i/B_i\); for \(B_i<0\), it gives an upper bound \(s\le GA_i/(-B_i)\) and requires a nonnegative right-hand side; for \(B_i=0\), it requires \(GA_i\ge0\). Intersecting these inequalities with \(s\ge0\) gives an interval (possibly empty or unbounded) for \(|u|=\sqrt{s}\). This is an exact algebraic reduction for the stated reduced two-contact branch. The active floating-point helper applies explicit tolerances to near-zero coefficients and negative loads; it is therefore a numerical feasibility diagnostic, not a uniform exact-arithmetic certificate near degenerate coefficients.
+
+Implementation: \`src/sabnam/dynamics.py\`, \`oloid_extended_unilateral_speed_interval\`, lines 1303–1361, blob \`e82fcbfe1606303b7f924581acc741cadec6dc05\`. Tests: \`tests/test_oloid_extended_contact_branch.py\`, lines 264–312, blob \`4135ddc04b8f25f08cdbb582936f2c3cb9bf689b\`; both mass models are checked against direct reaction evaluations and a finite contact-loss threshold.
+
+**Scope:** this is normal-load feasibility only. It does not certify Coulomb friction feasibility, contact persistence under perturbations, impacts, or experimental material behavior.

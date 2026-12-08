@@ -26,11 +26,11 @@ The family index below is provisional. A family entry does not imply that every 
 | CONV-003 | Quaternion ordering, angular-velocity trivialization and frame conversion | Standard rigid-body kinematics / implementation convention | Exhaustive occurrence scan and cross-module tests |
 | ALG-004 | Pauli basis, SU(2) exponential sign and chronological lift composition | Standard representation theory / implementation convention | Noncommuting composition test and full call-site scan |
 | CONN-001–003 | Point-contact translational one-form, curvature and rectangular holonomy | Chart-specific derivation | External review and global continuation across support-mode changes |
-| DYN-001–004 | Thin-lamina/solid inertia, reduced equations, reactions and friction demand | Model-specific mechanics | Dense/adversarial reaction-solver validation, compatibility tolerance policy and specimen-specific friction feasibility |
+| DYN-001–005 | Thin-lamina/solid inertia, reduced equations, reactions and friction demand | Model-specific mechanics | Dense/adversarial reaction-solver validation, compatibility tolerance policy and specimen-specific friction feasibility |
 | ODE-001–003 | Regularized finite-site contact law, dissipation and well-posedness | Model-specific ODE theorem | Independent solver and adversarial code checks |
 | IMP-001 | Finite frictionless impact complementarity | Finite algorithm/model | Floating-point active-set conditioning and independent numerical oracle |
 | ALG-001–003 | Pauli algebra, SU(2) propagation and conjugation inverse | Standard mathematics | Convention/code correspondence |
-| TOP-001 | Contact-axis degree/winding | Standard topology under hypotheses | Sampling certificate for an underlying continuous path; broader hybrid path family |
+| TOP-001–002 | Contact-axis degree/winding | Standard topology under hypotheses | Sampling certificate for an underlying continuous path; broader hybrid path family |
 | SEG-001–012 | Tie-orbit parameterization, flow, period, spinor lift and translation holonomy | Model-specific derivations / standard holonomy | Complete occurrence mapping, code correspondence and remaining spinor/connection conventions |
 | HOM-001–005 | Quaternion contraction, transversality, translation continuity, endpoint correction and restricted homotopy | Restricted theorem construction | Independent line-by-line re-proof |
 | CRY-001–002 | Finite endpoint encoding and bounded attack experiments | Algorithmic/computational evidence | Corrected serialization reruns; cryptographic NO-GO retained |
@@ -375,3 +375,24 @@ as a baseline reversible model; it is not a SABNAM novelty claim.
 
 The same source and test blobs occur in the three frozen branch snapshots; each
 branch/path occurrence remains represented in the frozen-source inventory.
+
+
+## 3.10 DYN-005 — affine normal loads and unilateral speed interval
+
+For the extended reduced two-contact branch, the endpoint normal loads are affine in
+gravitational acceleration \(G\) and squared arc speed \(u^2\):
+\[
+N_i(\chi,u,G)=G A_i(\chi)+u^2B_i(\chi),\quad i\in\{A,B\}.
+\]
+The coefficient functions are evaluated from the unit-gravity/rest and zero-gravity/unit-speed reaction states. Intersecting \(GA_i+B_i s\ge0\) for \(s=u^2\ge0\) gives the exact real-arithmetic unilateral speed interval. See F4 audit §8 for the derivation, inequality cases, implementation map and floating-point tolerance boundary. This is a normal-load condition only, not a Coulomb or persistence theorem.
+
+## 3.11 TOP-002 — signed extended-chart contact-axis degree
+
+For the full \(2\pi\)-periodic signed two-contact chart, the ground-plane angular turning density of the world contact axis is
+\[
+\rho(\chi)=n_b\cdot(\widehat d_b\times\widehat d_b')
+=\frac{2(3\sin^2\chi-2)}{3\sin^2\chi-4}
+=2-\frac4{4-3\sin^2\chi}.
+\]
+Using \(\int_0^{2\pi}(4-3\sin^2\chi)^{-1}d\chi=\pi\) gives
+\(\int_0^{2\pi}\rho\,d\chi=0\). Since the world axis is a unit horizontal vector, this is zero degree for that closed signed-chart path. The result is distinct from TOP-001's \(7/9\) semicircle bound for the published Kuleshov path, and neither result covers arbitrary hybrid paths. See F8 audit §7.
