@@ -157,6 +157,6 @@ The code implements the stated Pauli matrices, decomposition, exponential, conju
 - The tests were inspected, not executed in this audit pass.
 - The numerical active-set solver needs independent randomized and adversarial conditioning tests.
 - F0 still requires exhaustive occurrence scanning after the body-twist correction; F4 homogeneous-solid and reaction/friction branches remain open.
-- F8 sampled winding needs a precise sampling/error theorem; F9 needs full chart-boundary and gauge audit; F10 full-cycle translation phase assembly remains conditional.
+- F8 sampled winding needs a continuous-path sampling certificate; F9 is verified only on its strict local point-contact chart; F10 full-cycle translation phase assembly is now verified for the one-dimensional segment orbit.
 - F11 is limited to the specified pairwise homotopy; global hybrid classification is not part of this formula audit.
 - F12 endpoint encoding and cryptographic experiments require separate corrected-serialization verification. No security claim is made.

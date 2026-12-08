@@ -24,12 +24,12 @@ The family index below is provisional. A family entry does not imply that every 
 | HYB-001–004 | Tie gradient, discriminator derivative, segment tangency and junction obstruction | Model-specific kinematic results | Higher-order continuation and path-space topology |
 | CONV-003 | Quaternion ordering, angular-velocity trivialization and frame conversion | Standard rigid-body kinematics / implementation convention | Exhaustive occurrence scan and cross-module tests |
 | ALG-004 | Pauli basis, SU(2) exponential sign and chronological lift composition | Standard representation theory / implementation convention | Noncommuting composition test and full call-site scan |
-| CONN-001–003 | Point-contact translational one-form, curvature and rectangular holonomy | Chart-specific derivation | Independent full re-derivation and chart boundary audit |
+| CONN-001–003 | Point-contact translational one-form, curvature and rectangular holonomy | Chart-specific derivation | External review and global continuation across support-mode changes |
 | DYN-001–004 | Thin-lamina/solid inertia, reduced equations, reactions and friction demand | Model-specific mechanics | Separate mass-model and force-feasibility proofs |
 | ODE-001–003 | Regularized finite-site contact law, dissipation and well-posedness | Model-specific ODE theorem | Independent solver and adversarial code checks |
 | IMP-001 | Finite frictionless impact complementarity | Finite algorithm/model | Degenerate and active-set analysis |
 | ALG-001–003 | Pauli algebra, SU(2) propagation and conjugation inverse | Standard mathematics | Convention/code correspondence |
-| TOP-001 | Contact-axis degree/winding | Standard topology under hypotheses | Exact domain, closure and nondegeneracy proof |
+| TOP-001 | Contact-axis degree/winding | Standard topology under hypotheses | Sampling certificate for an underlying continuous path; broader hybrid path family |
 | SEG-001–012 | Tie-orbit parameterization, flow, period, spinor lift and translation holonomy | Model-specific derivations / standard holonomy | Independent derivation of all arcs and exact integral |
 | HOM-001–005 | Quaternion contraction, transversality, translation continuity, endpoint correction and restricted homotopy | Restricted theorem construction | Independent line-by-line re-proof |
 | CRY-001–002 | Finite endpoint encoding and bounded attack experiments | Algorithmic/computational evidence | Corrected serialization reruns; cryptographic NO-GO retained |
@@ -221,3 +221,26 @@ for the chosen reference lift, and therefore
 \qquad \|\Delta p_\parallel\|=\frac{8\pi\sqrt3}{9}.
 ]
 SEG-011 is now **verified for the stated one-dimensional prescribed-control segment orbit**. SEG-012 is verified for radius scaling, reversal and repeated circuits in that same orbit family. Neither result classifies arbitrary hybrid paths or adds an invariant beyond the complete (SE(3)) endpoint.
+
+
+## 3.14 F8 contact-axis topology and sampled winding (2026-12-08)
+
+Detailed derivation: [F8_CONTACT_AXIS_TOPOLOGY_AND_SAMPLED_WINDING_AUDIT_2026-12-08.md](F8_CONTACT_AXIS_TOPOLOGY_AND_SAMPLED_WINDING_AUDIT_2026-12-08.md).
+
+| ID | Exact source occurrence | Independent audit result | Current status |
+|---|---|---|---|
+| TOP-001 | Frozen `src/sabnam/rolling.py`, blob `9e40b11b9bf893c06634a98e5a24abbc1f21c2bc`; `tests/test_contact_topology.py`, blob `7fc6c6dbf9700991d2c990143a58089b85de624`; Kuleshov et al. (2011), DOI `10.20537/nd1104006` | Re-derived published contact-axis components, proved normalized second component (a_y\ge7/9), and proved the published one-parameter path is null-homotopic with winding zero | **Verified for the published contact branch**; generic sample polygon degree does not certify an unknown continuous curve without a sampling/homotopy bound |
+
+The generic winding routine computes the degree of the circular polygon determined by its samples. The source docstring's word “distinct” is not enforced by code; repeated samples are allowed and harmless for that polygonal degree. This minor wording mismatch is recorded, not silently treated as a distinctness check.
+
+## 3.15 F9 local point-contact rolling connection (2026-12-08)
+
+The full independent derivation is preserved in frozen provenance at `provenance/Publication-Cryptographic-Capabilities-v0.1.1/research/INDEPENDENT_ROLLING_CONNECTION_VERIFICATION_2026-12-07.md`, blob `4a9222b9fab36bed36003673a4bd4478be690092`. Source: `src/sabnam/rolling_holonomy.py`, blob `5a273bdac9a03e78ecdce3f251932132f156384e`; independent oracle tests: `tests/test_rolling_connection_independent.py`, blob `15601b4c4687c8182761ee35d6cf2a8847d1f4ee`.
+
+| ID | Exact occurrence | Independent audit result | Current status |
+|---|---|---|---|
+| CONN-001 | Local chart (R=R_z(c)R_y(b)R_x(a)), (|a|,|b|<0.1) | Strict support-circle-2 dominance bound and all three translational one-form coefficients re-derived from spatial Euler generators and point no-slip | **Verified on the declared open chart** |
+| CONN-002 | Same chart and source | Explicit gauge potential differentiated; (F_{ab}=F_{bc}=0), (F_{ac}=(-\cos c,-\sin c)) re-derived with stated orientation convention | **Verified on the declared open chart** |
+| CONN-003 | (b=0), positively ordered ((a,c)) rectangle | Exact boundary integral (( -\epsilon\sin\delta,-\epsilon(1-\cos\delta))) and rational half-angle form re-derived | **Verified for (0<\epsilon,\delta<0.1)** |
+
+This closes the local chart/gauge audit. It does not extend the connection across segment-contact strata or establish a global hybrid connection, force-driven law, or cryptographic hardness result.
