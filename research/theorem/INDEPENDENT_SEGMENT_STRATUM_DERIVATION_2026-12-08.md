@@ -193,11 +193,7 @@ Therefore
 =\frac{2\pi\sqrt3}{9}e^{i(\alpha_0-\beta_0)}.
 \]
 
-**Boundary of this audit:** the derivation above establishes one paired positive-lobe contribution. It does not yet supply a standalone symmetry proof that the other three lobe contributions are identical with the same world-frame phase. The archived full-cycle vector
-\[
-\left(\frac{40\pi}{27},-\frac{8\pi\sqrt2}{27},0\right)
-\]
-and its norm \(8\pi\sqrt3/9\) therefore remain **conditionally verified** pending that four-lobe assembly proof and independent endpoint/frame check. Existing RK4 and regression results are numerical corroboration only.
+**Initial boundary of pass 1:** the derivation above first established only one paired positive-lobe contribution. The four-lobe phase assembly is now supplied independently in §10 below; the full-cycle vector is promoted only after that exact assembly, not from the archived numerical benchmark.
 
 ## 7. Geometric orientation holonomy
 
@@ -224,7 +220,7 @@ The segment lift satisfies \(d\cdot q=0\), so it is the standard horizontal/para
 | Angular-rate identity \(d\alpha/d\tau=4y\) | Re-derived on arc interiors; endpoint extension by continuity |
 | \(SO(3)\) identity and \(SU(2)\) lift \(-I\) | Follows from standard spherical holonomy theorem after equal-area argument |
 | One paired positive-lobe translation | Re-derived |
-| Full four-lobe translation vector | Conditional; symmetry/phase assembly still open |
+| Full four-lobe translation vector | Verified by the explicit phase assembly in §10 |
 | Point/segment junction theorem | Not addressed by this derivation |
 | Global hybrid path classification | Open |
 
@@ -253,3 +249,113 @@ and evaluates the quartic period integral to the same displayed precision (the r
 -0.3490658503988659153847\ldots=-\frac{\pi}{9}.
 \]
 These numerical values are cross-checks only; the exact substitutions above establish the closed forms.
+
+
+## 10. Independent four-lobe phase assembly and exact full-cycle translation
+
+The missing step is not merely that the scalar integrand depends on \(y^2\): the world-frame phase of each lobe must also be tracked. Let
+\[
+Q(y)=(1-4y^2)(2+y^2),\qquad
+\beta(u)=\arcsin\!\left(\frac{8u^2+7}{9}\right),\qquad
+\beta_0=\arcsin(7/9),
+\]
+for \(0\le u\le1/2\), and put
+\[
+\delta_0=\frac\pi2-\beta_0.
+\]
+The segment-orbit identities give \(d\alpha/d\tau=4y\) and \(|dy/d\tau|=\sqrt{Q(y)}\). The world horizontal differential is
+\[
+R\,dq=(n\times e)\,d\tau,
+\qquad e=Rd=\sqrt3(\cos\alpha,\sin\alpha,0),
+\]
+so in complex horizontal coordinates it is \(i\sqrt3e^{i\alpha}d\tau\). The support height \(h=-\tfrac12\sqrt{2+y^2}\) is even in \(y\).
+
+For a positive lobe starting at phase \(\alpha_0\), the rising and falling phases at the same value \(u=y\) are
+\[
+\alpha_+(u)=\alpha_0+\beta(u)-\beta_0,
+\qquad
+\alpha_-(u)=\alpha_0+\pi-\beta(u)-\beta_0.
+\]
+Their exponential sum is
+\[
+e^{i\alpha_+(u)}+e^{i\alpha_-(u)}
+=2i e^{i(\alpha_0-\beta_0)}\sin\beta(u).
+\]
+Multiplication by \(i\sqrt3\), followed by \(d\tau=du/\sqrt{Q(u)}\) on each half, gives the positive-lobe displacement already calculated in §6:
+\[
+D_+(\alpha_0)
+=-2\sqrt3e^{i(\alpha_0-\beta_0)}
+\int_0^{1/2}\frac{h(u)\sin\beta(u)}{\sqrt{Q(u)}}du
+=\frac{2\pi\sqrt3}{9}e^{i(\alpha_0-\beta_0)}.
+\]
+
+For the following negative lobe, put \(u=-y\). Its starting phase is
+\[
+\alpha_s=\alpha_0+2\delta_0
+=\alpha_0+\pi-2\beta_0,
+\]
+because the preceding positive lobe increases \(\alpha\) by \(2\delta_0\). On the negative lobe \(d\alpha/d\tau=-4u\). At a fixed \(u\), the two half-lobe phases are
+\[
+\widetilde\alpha_+(u)=\alpha_s-\beta(u)+\beta_0,
+\qquad
+\widetilde\alpha_-(u)=\alpha_s-\pi+\beta(u)+\beta_0.
+\]
+Hence
+\[
+e^{i\widetilde\alpha_+(u)}
++e^{i\widetilde\alpha_-(u)}
+=-2i e^{i(\alpha_s+\beta_0)}\sin\beta(u).
+\]
+The factor from \(R\,dq=i\sqrt3e^{i\alpha}d\tau\) is therefore
+\[
+2\sqrt3e^{i(\alpha_s+\beta_0)}
+\int_0^{1/2}\frac{h(u)\sin\beta(u)}{\sqrt{Q(u)}}du.
+\]
+Since \(\alpha_s+\beta_0=\alpha_0+\pi-\beta_0\), one has
+\[
+e^{i(\alpha_s+\beta_0)}
+=-e^{i(\alpha_0-\beta_0)}.
+\]
+The negative-lobe displacement is consequently exactly
+\[
+D_-(\alpha_s)
+=-2\sqrt3e^{i(\alpha_0-\beta_0)}
+\int_0^{1/2}\frac{h(u)\sin\beta(u)}{\sqrt{Q(u)}}du
+=D_+(\alpha_0).
+\]
+The negative lobe returns \(\alpha\) to \(\alpha_0\). The next positive and negative lobes therefore repeat the same two phases and the same two displacement vectors. All four lobe contributions are equal, with no unproved phase assumption.
+
+Using the exact scalar integral from §6,
+\[
+\int_0^{1/2}\frac{h(u)\sin\beta(u)}{\sqrt{Q(u)}}du=-\frac\pi9,
+\]
+the full-cycle displacement is
+\[
+\boxed{
+\Delta p_\parallel
+=4D_+(\alpha_0)
+=\frac{8\pi\sqrt3}{9}
+\begin{pmatrix}
+\cos(\alpha_0-\beta_0)\\
+\sin(\alpha_0-\beta_0)\\
+0
+\end{pmatrix}.
+}
+\]
+For the reference lift \(q_0=(1/\sqrt2,0,1/\sqrt2)\), \(R_0=R_y(-\pi/4)\), the initial segment direction is \(e_0=(\sqrt2,1,0)\), so \(\alpha_0=\arctan(1/\sqrt2)\). Exact trigonometric simplification gives
+\[
+\cos(\alpha_0-\beta_0)=\frac5{3\sqrt3},
+\qquad
+\sin(\alpha_0-\beta_0)=-\frac{\sqrt2}{3\sqrt3},
+\]
+and hence
+\[
+\boxed{
+\Delta p_\parallel=
+\left(\frac{40\pi}{27},-\frac{8\pi\sqrt2}{27},0\right),
+\qquad
+\|\Delta p_\parallel\|=\frac{8\pi\sqrt3}{9}.
+}
+\]
+
+This closes the exact four-lobe phase assembly for the stated unit-radius prescribed-control segment orbit. Radius scaling, reversal and repetition remain as stated in the archived translation audit; the displacement is part of the full \(SE(3)\) endpoint, not an independent extra invariant. This does not prove the global hybrid path classification.
