@@ -2,12 +2,14 @@
 
 **Author:** Md Safarujjaman  
 **Project:** SABNAM — Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
-**Destination:** `Publication/Novel-Theorem/v0.1.2`  
+**Destination:** `Theorem`  
 **Document status:** mathematical manuscript framework; the restricted theorem below has an independently audited proof, while the full hybrid classification remains open.
 
 ## Working title
 
 **Geometry, Holonomy, and Homotopy of Hybrid Contact Paths in an Oloid Support Model**
+
+**Proposed eponymous theorem name:** Md Safarujjaman–SABNAM Hybrid Path Classification Theorem. This is a working name for the open global classification problem; only the restricted pairwise result is currently proved.
 
 ## Abstract
 

@@ -1,81 +1,43 @@
 # SABNAM — mathematical results and open questions
 
-This document separates proved statements, model-specific derivations, standard dependencies, and unresolved research targets. “Verified” always means under the stated model and hypotheses; it does not mean physically validated or externally reviewed.
+This file separates established dependencies, internally derived model-specific results, the restricted homotopy theorem, and unresolved research targets.
 
-## 1. Established restricted theorem
+## Established model-specific results
 
-**Pairwise endpoint-preserving homotopy.** For the prescribed-control oloid kinematic model, the specifically constructed strict point-mode loop with fibre winding (1) and the specifically constructed strict point-mode loop with fibre winding (3) are homotopic through admissible contact paths while the complete (SE(3)) endpoint is fixed throughout.
+1. The lower support minima are \(m_1=-y/2-\sqrt{x^2+y^2}\) and \(m_2=y/2-\sqrt{y^2+z^2}\).
+2. The tie set \(\Delta=0\) is a simple closed curve with four coordinate arcs.
+3. The segment vector satisfies \(d\cdot q=0\) and \(\|d\|=\sqrt3\) at unit radius.
+4. The segment-mode support-direction flow is \(dq/d\tau=-d(q)\times q\).
+5. Its scalar first integral is \((dy/d\tau)^2=(1-4y^2)(2+y^2)\).
+6. Its normalized period is \(P=2\sqrt2K(-1/8)\), with the elliptic parameter convention stated in FOUNDATIONS_AND_CONVENTIONS.md.
+7. Under the stated frame and phase conventions, one segment cycle returns to the identity in \(SO(3)\), has continuous lift \(-I\) in \(SU(2)\), and produces translation \((40\pi/27,-8\pi\sqrt2/27,0)\) at unit radius.
+8. A specific pair of strict point-mode loops with fibre winding 1 and 3 are endpoint-preserving homotopic under the prescribed-control, continuous-pose, piecewise-\(C^1\) hybrid convention. The construction includes isolated tie-stopping and exact translation correction.
 
-The proof uses:
-- continuous pose and piecewise-(C^1) paths;
-- point no-slip on open strict point-mode intervals;
-- isolated tie contacts;
-- a tie-stopping reparameterization that makes the full twist zero at each isolated tie instant;
-- no pose reset;
-- exact point-mode rectangle holonomies to cancel the full translation endpoint.
+## Standard mathematical dependencies
 
-**This is a theorem for one specified pair of loops.** It is not a classification of all admissible paths, does not prove a universal (\mathbb Z_2) classification, and does not include positive-duration segment-flow intervals.
+- \(\pi_1(SO(3))\cong\mathbb Z_2\).
+- The covering \(SU(2)\to SO(3)\) and path lifting.
+- The ordinary topology of the unrestricted fixed-plane contact-pose manifold \(\mathcal C_n\cong SO(3)\times\mathbb R^2\).
+- Convex support functions and exposed-face properties.
+- Spatial rigid-body kinematics and standard geometric holonomy.
+- Relative transversality and Morse genericity.
 
-Controlling proof record: [Independent proof audit](../research/theorem/BASELINE_HOMOTOPY_INDEPENDENT_PROOF_AUDIT_2026-12-08.md). Concise statement and boundary: [Baseline theorem](../research/theorem/BASELINE_THEOREM_AND_EXTENSION_TARGET.md).
+These are not claimed as new SABNAM discoveries.
 
-## 2. Independently derived segment-stratum mathematics
+## Restricted theorem
 
-For the declared ideal prescribed-control model, the independent derivation records:
-- the tie set as one simple closed curve assembled from four coordinate arcs;
-- (d\cdot q=0) and (\|d\|=\sqrt3);
-- the nonvanishing segment vector field (X(q)=-d(q)\times q);
-- the scalar-flow reduction;
-- the quartic first integral and elliptic period;
-- the horizontal-lift angular-rate identity;
-- the four-lobe translation assembly and one-cycle translation holonomy;
-- the (SO(3)) identity return and (SU(2)) lift (-I).
+The winding-1/winding-3 pairwise result is the only endpoint-preserving hybrid homotopy theorem currently recorded as proved in the active mathematical dossier. Its complete hypotheses and construction are in research/theorem/BASELINE_HOMOTOPY_INDEPENDENT_PROOF_AUDIT_2026-12-08.md.
 
-These are exact model-specific derivations under the conventions in [Foundations and conventions](FOUNDATIONS_AND_CONVENTIONS.md). They do not by themselves prove that arbitrary point-mode paths can enter or leave a segment orbit, or that the resulting enlarged path space has a complete classification.
+## Open questions
 
-Controlling record: [Independent segment-stratum derivation](../research/theorem/INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2026-12-08.md).
+1. Define the topology and complete admissibility rules for the hybrid path space.
+2. Characterize all point/segment junctions under each regularity convention.
+3. Classify positive-duration segment-flow intervals and their endpoint holonomies.
+4. Determine the path components of the fixed-complete-endpoint admissible path space.
+5. Decide whether spinor parity is complete or whether further invariants survive.
+6. Determine whether the classification generalizes beyond the oloid.
+7. Compare the exact path-space hypotheses with existing horizontal-path and hybrid-path theorems.
 
-## 3. Standard topological facts
+## Explicit non-claims
 
-The following are standard:
-- every continuous (SO(3)) path has a unique continuous (SU(2)) lift after its initial lift is fixed;
-- the unrestricted fixed-plane contact-pose manifold is homeomorphic/diffeomorphic to (SO(3)\times\mathbb R^2), hence has fundamental group (\mathbb Z_2);
-- the adjoint conjugation action identifies (U) and (-U).
-
-These facts do **not** classify the smaller constrained no-slip hybrid path space. The constrained path components may be finer than those of the unrestricted contact-pose manifold.
-
-Controlling record: [Spinor path-lift and contact-pose topology audit](../research/theorem/SPINOR_PATH_LIFT_AND_CONTACT_POSE_TOPOLOGY_AUDIT_2026-12-08.md).
-
-## 4. Open theorem problem
-
-Determine the path-homotopy components of the admissible hybrid path space when paths may contain positive-duration segment-contact intervals.
-
-A valid resolution must:
-1. define the path space and its topology precisely;
-2. state separate results for piecewise-(C^1) and globally (C^1) junctions;
-3. characterize all allowed point/segment junctions, including transversal and grazing cases;
-4. prove which segment-flow arcs can be reached from each point-contact state;
-5. compose orientation and translation holonomy while preserving the complete (SE(3)) endpoint;
-6. prove both invariance and completeness of any proposed path invariant, or give a counterexample.
-
-The outcome may be a global theorem, a narrower theorem, or a counterexample. A counterexample is a mathematically valid outcome; hypotheses must never be silently weakened to rescue a desired classification.
-
-## 5. Explicit non-claims
-
-This branch does not claim:
-- a complete global hybrid path-space classification;
-- arbitrary global continuation through every tie state;
-- force-driven or friction-selected reachability;
-- a new (SU(2)) connection selected by geometry alone;
-- a cryptographic primitive, one-wayness, collision resistance, pseudorandomness, or post-quantum security;
-- experimental validation of a physical specimen.
-
-## 6. Acceptance standard
-
-A result enters the main manuscript only when:
-- all symbols, domains, frames, and regularity assumptions are defined;
-- the statement is exact and includes boundary cases;
-- the proof is complete and independently readable;
-- standard dependencies are credited;
-- equivalent formulae are consolidated;
-- limitations and counterexamples are stated;
-- novelty is not claimed without a literature comparison and independent specialist review.
+No global \(\mathbb Z_2\) classification, universal rolling-body theorem, force-driven reachability result, friction/impact theorem, new \(SU(2)\) connection, or cryptographic security claim is established.
