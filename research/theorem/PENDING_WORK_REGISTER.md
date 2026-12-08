@@ -35,7 +35,7 @@
 | H1 | Baseline theorem | Pairwise winding-1/winding-3 homotopy independently re-derived, including exact translation correction, tie-stopping regularity repair and boundary-retrace contraction | **Complete for the specified pair and stated path model**; external review and end-to-end regression remain open |
 | H2 | Path-space definition | Define admissible paths, homotopies, junction regularity and endpoint maps | Precise mathematical object |
 | H3 | Classification | Prove invariance and completeness or find counterexamples | Global/narrower theorem or rigorous obstruction |
-| C0 | Cryptographic boundary | Finite endpoint arithmetic, Taylor error bound, binary layout, rational quaternion composition and bounded attacks audited | Run corrected serialization/attack regressions; retain cryptographic NO-GO and no security claim |
+| C0 | Cryptographic boundary | Finite endpoint arithmetic, Taylor error bound, binary layout, rational quaternion composition and bounded attacks audited | Reconcile Alpha-root 168-byte quaternion, Crypto-snapshot 288-byte matrix and exact-formal JSON encodings; run separate per-version serialization/attack regressions; retain cryptographic NO-GO and no security claim |
 | N0 | Novelty/review | Compare exact theorem with primary literature and obtain independent review | Calibrated novelty statement and reviewer record |
 | P0 | Publication | Prepare manuscript and reproducibility package only after proof gates | Publication package matches accepted theorem and exact commit |
 
@@ -117,3 +117,8 @@ The following scoped results are now recorded in the formula ledger and dedicate
 The earlier pass-1 note that the four-lobe translation remained conditional is historical and is superseded by the exact §10 proof in `INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2026-12-08.md`.
 
 **Step 1 remains INCOMPLETE.** The repository-wide occurrence census is not complete, tests have not been executed as a full suite in this pass, F4 analytical reaction formulas are derived, but numerical implementation validation and specimen-specific friction feasibility remain partial, F6 numerical solver robustness remains open, and several call-site/frame/edge-case obligations remain. Do not advance the theorem programme to Step 2 on the basis of these partial family audits.
+
+
+## F12 source-version discrepancy — 2026-12-08
+
+A direct comparison found the Alpha-root `src/sabnam/rolling_path_words.py` still implements a 168-byte quaternion endpoint, while the frozen Cryptographic-Capabilities v0.1.1 snapshot implements a 288-byte rotation-matrix endpoint. The root file also has a variable-length JSON encoding for its exact formal endpoint. These formats must be audited and tested separately; the historical statement that 168 bytes was superseded is not itself a source change. The canonical schema is not yet reconciled.

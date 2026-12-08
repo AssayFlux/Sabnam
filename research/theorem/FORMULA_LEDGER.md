@@ -258,3 +258,8 @@ Detailed derivation: [F12_FINITE_ENDPOINT_AND_CRYPTO_ATTACK_AUDIT_2026-12-08.md]
 The F12 audit corrects an earlier conservative-bound wording: each of at most 64 a-edges contributes at most two arctangent terms, so the sum of absolute coefficients is bounded by 128. The resulting Taylor remainder remains strictly below half a (2^{-128}) output unit on the declared (|t|<10^{-2}) domain.
 
 No cryptographic capability is established. The present bounded attack code and restricted endpoint model are research baselines only.
+
+
+### CRY-003 — endpoint schema/version divergence
+
+The Alpha-root `src/sabnam/rolling_path_words.py` blob `2b889921b6ac4fea868264af4001112c55c2dc57` implements a 168-byte finite endpoint (4 quantized quaternion + 2 translation + 1 height integers). The frozen Cryptographic-Capabilities v0.1.1 file blob `d93375efb76d8d688c81ec7a44b372ec653fe9e0` implements a 288-byte finite endpoint (9 quantized rotation-matrix + 2 translation + 1 height integers). The Alpha root also retains a variable-length JSON encoding for its exact formal endpoint. These are three distinct serializations. The historical Alpha report's statement that 168 bytes was superseded does not remove the 168-byte implementation from the theorem branch. **Canonical schema reconciliation and per-version attack regression remain open.**

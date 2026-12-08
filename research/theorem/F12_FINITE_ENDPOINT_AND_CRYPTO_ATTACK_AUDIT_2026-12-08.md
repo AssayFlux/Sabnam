@@ -8,11 +8,11 @@
 
 ## 1. Keep the three mathematical objects separate
 
-The repository contains three distinct objects that must not be conflated:
+The repository contains four distinct objects that must not be conflated:
 
 1. A local smooth point-contact rolling connection on one strict support chart.
 2. An exact symbolic path endpoint whose translation contains rational linear combinations of formal \(2\arctan(t)\) terms.
-3. A deterministic finite endpoint map obtained by a fixed Taylor approximation and fixed-point rounding.
+3. The Alpha-root 168-byte finite endpoint map, which stores a quantized quaternion, obtained by a fixed Taylor approximation and fixed-point rounding.\n4. The Cryptographic-Capabilities 288-byte finite endpoint map, which stores a quantized rotation matrix under the same Taylor/fixed-point convention.
 
 The finite map is not the exact real mechanical endpoint. The exact symbolic syntax key is not a complete decision procedure for equality of real arctangent expressions. Neither object is a cryptographic primitive.
 
@@ -79,6 +79,23 @@ Thus the assertion that the translation approximation error is below half a fixe
 The orientation matrix and contact height are rational on the input domain and are rounded directly. The endpoint record contains 9 orientation integers, 2 translation integers and 1 height integer. Each is serialized as a signed 24-byte big-endian integer, so the canonical byte string is exactly \(12\times24=288\) bytes. The decoder's exact-length check and inverse signed-integer decoding are consistent with that layout.
 
 **Serialization caution:** the 288-byte format has no explicit magic value or version field. The fixed-point scale is present in the JSON-style canonical data but is not serialized into the 288-byte binary string. This is acceptable for the current fixed research format, but any future protocol must add version/domain separation before treating the bytes as a long-lived identifier or cryptographic input.
+
+
+## 3.1 Alpha-root 168-byte variant and version discrepancy
+
+The theorem branch also retains the Alpha-root implementation \`src/sabnam/rolling_path_words.py\`, blob \`2b889921b6ac4fea868264af4001112c55c2dc57\`, with tests \`tests/test_rolling_path_words.py\`, blob \`363c013289cdfa281eba2bff8fa5c6d56e40cde7\`. It has two distinct serializations:
+
+- \`RollingPathEndpoint.canonical_bytes()\` emits variable-length canonical JSON for the exact formal endpoint: a rational SU(2) quaternion, two formal symbolic translation scalars and rational contact height.
+- \`FiniteRollingPathEndpoint.canonical_bytes()\` emits exactly **168 bytes**: four quantized quaternion integers, two quantized translation integers and one quantized height integer, each a signed 24-byte big-endian integer.
+
+The fixed-point 168-byte variant uses the same 128-bit scale, 12-term rational arctangent polynomial, parameter/word bounds and Taylor remainder argument. Its 7-field layout is not byte-compatible with the 12-field/288-byte Cryptographic-Capabilities variant. The quaternion and rotation-matrix fields also have different orientation semantics; the quantized quaternion and quantized matrix are not interchangeable encodings.
+
+This creates a source-version discrepancy that must remain explicit:
+- Alpha root \`src/sabnam/rolling_path_words.py\` still implements the 168-byte quaternion form.
+- The frozen Cryptographic-Capabilities snapshot \`provenance/Publication-Cryptographic-Capabilities-v0.1.1/src/sabnam/rolling_path_words.py\`, blob \`d93375efb76d8d688c81ec7a44b372ec653fe9e0\`, implements the 288-byte matrix form.
+- The historical Alpha attack report says the 168-byte form was superseded, but the Alpha-root source file remains present in the theorem branch.
+
+Do not call either format the sole canonical repository format until the source-version policy is resolved. Audit/reproduce attacks separately against each schema. Neither binary form contains an explicit version/domain-separation field; the scale is included in canonical data but not in the fixed-size byte strings. Any future protocol needs a versioned domain-separated envelope.
 
 ## 4. Rational quaternion experiment and exact group composition
 
