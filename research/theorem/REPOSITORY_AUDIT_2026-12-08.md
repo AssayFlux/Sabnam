@@ -22,7 +22,7 @@ The archived Mathematics Foundation snapshot has 127/127 exact blob matches. The
 
 The first mathematical pass reviewed the main mathematical reference, proof and claim registers, contact closure, rolling connection, reduced Lagrangian, regularized contact ODE, global path model, pairwise homotopy proof, segment orbit and translation holonomy, switching geometry, selected implementation modules and corresponding tests.
 
-The source inventory is much larger than the subset already re-derived. Every formula occurrence in Markdown, Python, tests, examples, SVG, metadata and data files still requires extraction and traceability. A document inventory is maintained in [DOCUMENTATION_REBUILD_REGISTER.md](../../docs/DOCUMENTATION_REBUILD_REGISTER.md).
+The source inventory is much larger than the subset already re-derived. A high-recall candidate extractor now verifies all 500 inventoried path occurrences and 256 distinct text blobs, producing 15,753 line candidates and 5,493 exact-line fingerprints in CI artifact run `48030849683`. These candidates are not semantically deduplicated or individually reviewed; exact path/line/blob traceability is now machine-generated, while formula classification, canonical IDs and derivation/test links remain open. A document inventory is maintained in [DOCUMENTATION_REBUILD_REGISTER.md](../../docs/DOCUMENTATION_REBUILD_REGISTER.md).
 
 ## 4. Correct baseline theorem boundary
 
@@ -47,7 +47,7 @@ It does not insert positive-duration segment-flow intervals, require globally (C
 
 The current theorem branch contains:
 - a frozen source inventory and provenance archive;
-- a partial occurrence-level formula ledger;
+- a partial occurrence-level formula ledger and a reproducible 15,753-row candidate index covering all 500 frozen-source path occurrences;
 - independent derivations for selected conventions, support geometry, switching identities, thin-lamina mechanics, regularized-contact properties and segment-flow reduction;
 - a precise record of the restricted homotopy baseline and extension question.
 
@@ -64,3 +64,8 @@ It does not yet contain:
 Use `unreviewed`, `needs correction`, `conditionally verified`, `verified for stated model`, `standard result`, `numerical only`, `conjecture`, or `rejected`. Do not use a single undifferentiated “verified” label.
 
 No result is accepted solely because it appears in a manuscript, passes tests, or matches a numerical simulation.
+
+
+## 8. Automated extraction checkpoint
+
+The committed script `scripts/formula_occurrence_census.py` (blob `93c200270ebb4a9e5f5dc6e575181dfab069e32b`) verified the source SHA of every text-eligible blob and generated a line-addressable candidate index in CI run `48030849683`. The resulting counts are 500 path occurrences, 256 distinct text blobs, 15,753 candidate line occurrences and 5,493 exact whitespace-normalized fingerprints. This closes the machine extraction baseline only. It does not close semantic deduplication, proof review or source-to-test traceability.

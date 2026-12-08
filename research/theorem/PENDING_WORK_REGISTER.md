@@ -17,6 +17,7 @@
 - Added and passed near-endpoint reaction compatibility/force-closure stress tests for both mass models.
 - Added and passed noncommuting chronological SU(2) composition and 2π/4π central-sign regression tests.
 - Added independent F4 homogeneous-solid inertia/reduced-coefficient, F6 impact, F7 Pauli/SU(2), F8 contact-axis, F9 local-connection and F12 finite-endpoint/attack audits.
+- Added a reproducible frozen-source formula-candidate extraction script; the 500-path/256-blob candidate scan passed its Python 3.12 CI step.
 - Completed the exact four-lobe phase assembly for the one-dimensional segment orbit and updated SEG-011/012 status.
 
 ## Pending work, ordered by dependency
@@ -24,7 +25,7 @@
 | Priority | Workstream | Remaining work | Exit condition |
 |---|---|---|---|
 | D0 | Documentation | Freshly rewrite and reconcile active Markdown documentation outside provenance | **Complete for the 88 active Markdown files**; one authorial dedication intentionally retained unchanged (see documentation rebuild register) |
-| A0 | Source audit | Frozen-source inventory now records 500 non-GIF path occurrences across the three exact commits and 256 distinct text blobs in `FROZEN_SOURCE_BLOB_INVENTORY_2026-12-08.csv`; formula-line extraction and semantic deduplication are still underway | Complete formula/claim occurrence inventory with exact source branch, path, line range, blob SHA, expression and convention mapping |
+| A0 | Source audit | Frozen-source inventory covers 500 path occurrences; automated high-recall extraction verified all 500 paths and 256 distinct text blobs and emitted 15,753 line-level candidates with 5,493 exact-line fingerprints (CI artifact run `48030849683`) | Semantic deduplication; distinguish formula/claim from false positives; assign canonical IDs; map every reviewed occurrence to assumptions, derivation, tests and convention |
 | F0 | Conventions | Core frame/twist/quaternion/Pauli/SU(2) modules have been reconciled; scan remaining docs, examples, benchmarks, tests, metadata and call sites | Complete occurrence-level convention matrix, all exceptions and noncommuting composition checks |
 | F1 | Geometry | Core support minima, point/segment exposed-face classification, tie-segment length and instantaneous no-slip compatibility are re-derived. A scale-dependent absolute-tolerance defect in the public support classifier was corrected; regression cases cover direction scales 1e-15, 1 and 1e15. | Complete source/line/blob inventory, degenerate and boundary cases, and a uniform binary64 near-tie error bound remain open |
 | F2 | Kinematics | Pose derivative, point/segment no-slip, affine interpolation and rigid-world-frame covariance re-derived; a seeded 30-case rigid-world-frame covariance regression passes CI | Extend API coverage to transformed plane offsets and complete code/call-site mapping |
@@ -197,3 +198,10 @@ model/convention distinctions before A0 can close.
 - F4 near-endpoint two-contact reaction compatibility: commit `d182868501b1f16ad75b5f9323bc13ea2cca95e6`, CI `48029622515`, success.
 
 The successful matrix is Python 3.10–3.13. These runs do not constitute a complete formula census, analytic floating-point certificate, or proof of the global hybrid theorem.
+
+
+## A0 candidate extraction update — 2026-12-08
+
+The frozen source candidate scan is now reproducible from the committed inventory. CI run `48030849683` produced artifact `sabnam-formula-occurrence-candidates` with 500/500 inventoried paths, 256 distinct text blobs, 15,753 line candidates and 5,493 exact whitespace-normalized line fingerprints. The scan verifies each blob SHA before decoding.
+
+A0 remains **open**: candidate detection is deliberately high-recall and includes false positives; exact-line fingerprints are not semantic formula deduplication. The next pass must review the candidate index by canonical family, merge mathematically identical occurrences without collapsing frame/sign/domain variants, and add source-to-derivation/test mappings.

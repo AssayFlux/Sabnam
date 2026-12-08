@@ -324,3 +324,17 @@ The correction establishes scale invariance of the tolerance rule, not a uniform
 - **F4 / DYN reaction reconstruction:** near-endpoint stress tests cover both mass models, both endpoint signs, four chart distances and three bounded-angular-rate scalings; commit `d182868501b1f16ad75b5f9323bc13ea2cca95e6`, CI run `48029622515` passed Python 3.10–3.13.
 
 These regression results are implementation evidence only. They do not close the remaining analytic error-bound, source-census, or reviewer gates.
+
+
+## 1.1 Automated frozen-source candidate extraction baseline
+
+A reproducible high-recall extraction pass now reads the exact three frozen commits listed above and verifies each source blob against the inventory SHA before scanning. It covers:
+
+- 500 source path occurrences across the three frozen commits;
+- 256 distinct UTF-8 text-eligible source blobs;
+- 15,753 line-level candidate occurrences;
+- 5,493 whitespace-normalized exact-line fingerprints.
+
+The candidate rows carry source branch, frozen commit, path, blob SHA, exact start/end line, candidate kind, provisional family hints, exact source line, fingerprint and `UNREVIEWED` status. The run artifact is `sabnam-formula-occurrence-candidates`, GitHub Actions run `48030849683`; the extraction script is `scripts/formula_occurrence_census.py`, blob `93c200270ebb4a9e5f5dc6e575181dfab069e32b`, added at commit `4ffb3b979a56c4ad22376cef1a25e980fd63968c`.
+
+**Boundary:** these are candidate lines, not 15,753 proven distinct formulas. The 5,493 fingerprints are exact-line/whitespace fingerprints only; semantic equivalence, sign/frame/model differences, formula IDs, assumption extraction, derivations and code/test linkage still require review. SVG drawing coordinates, ordinary arithmetic and prose matches create false positives; formula prose without recognizable syntax can create false negatives. The candidate index is an auditable starting point, not completion of A0.

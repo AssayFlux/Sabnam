@@ -31,6 +31,8 @@ Statuses: unreviewed, needs correction, conditionally verified, verified for sta
 
 ## 3. Extraction coverage
 
+A high-recall candidate extraction is now committed at `scripts/formula_occurrence_census.py`. It fetches/verifies the three frozen commits, checks all 500 inventory path occurrences and 256 distinct text blobs, and emits line-addressable candidate records as a CI artifact. The current baseline contains 15,753 candidate lines and 5,493 exact whitespace-normalized line fingerprints. This is not semantic deduplication or a complete formula ledger; every candidate remains unreviewed until classified.
+
 Inspect all tracked source files:
 - Markdown/text: equations, theorem statements, derivation prose, tables, captions and appendices;
 - Python: expressions in source, tests, examples, scripts and benchmarks;
