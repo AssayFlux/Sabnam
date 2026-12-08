@@ -40,7 +40,8 @@ The \(SU(2)\) lift endpoint is a candidate invariant. Relative orientation parit
 11. [Theorem III independent proof audit](research/theorem/BASELINE_HOMOTOPY_INDEPENDENT_PROOF_AUDIT_2026-12-08.md)
 12. [Corrected tie-stopping reparameterization audit](research/theorem/TIE_STOPPING_REPARAMETERIZATION_CORRECTION_2026-12-08.md)
 13. [Independent cycle-holonomy proof audit](research/theorem/INDEPENDENT_CYCLE_HOLONOMY_PROOF_AUDIT_2026-12-08.md)
-14. [Integrated holonomy and hybrid-homotopy article draft](paper/SABNAM_holonomy_homotopy_article_draft.md)
+14. [Prior-work comparison for Theorem II](research/theorem/PRIOR_WORK_COMPARISON_THEOREM_II_2026-12-08.md)
+15. [Integrated holonomy and hybrid-homotopy article draft](paper/SABNAM_holonomy_homotopy_article_draft.md)
 
 Detailed derivations and audits remain in research/theorem/. The equation ledger indexes 30 principal formulas and identifies their historical source documents.
 
