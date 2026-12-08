@@ -69,9 +69,9 @@ For an exact scalar \(r+\sum_j c_j 2\arctan(t_j)\), the code uses the conservati
 \varepsilon\le
 \sum_j |c_j|\frac{2|t_j|^{25}}{25}.
 \]
-With at most 64 edges and all \(|t_j|<10^{-2}\), even the crude bound \(|c_j|\le64\) gives
+With at most 64 edges, each edge contributes at most two arctangent terms, so the sum of absolute coefficients is at most 128; with all \(|t_j|<10^{-2}\), this gives
 \[
-\varepsilon<\frac{128}{25}10^{-50}
+\varepsilon<\frac{256}{25}10^{-50}
 <\frac{1}{2\cdot2^{128}}.
 \]
 Thus the assertion that the translation approximation error is below half a fixed-point output unit is valid throughout the declared domain. Nearest/ties-to-even rounding adds at most another half unit, so the stored translation integer differs from the exact real translation rounded at the same scale by at most one integer unit. The finite map itself is deterministic and is defined by the specified Taylor polynomial followed by the specified rounding.
