@@ -330,7 +330,7 @@ Diagram standards:
 - no diagram may be cited as evidence of an equation or theorem;
 - generate diagrams from versioned source and keep them reproducible.
 
-## 9. Execution order and deliverables
+## 8.1 Versioned proof diagrams\n\n- [Figure 1 — Contact strata](figures/figure_01_contact_strata.svg)\n- [Figure 2 — Homotopy parameter square](figures/figure_02_homotopy_square.svg)\n- [Figure 3 — Proof dependency map](figures/figure_03_proof_dependencies.svg)\n\nThese are explanatory vector diagrams, not proof evidence.\n\n## 9. Execution order and deliverables
 
 | Phase | Work | Deliverable | Exit condition |
 |---|---|---|---|

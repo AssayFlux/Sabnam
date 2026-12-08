@@ -136,3 +136,24 @@ These are a roadmap, not a claim that the files or results already exist.
 ## 8. Initial success criterion
 
 The first deliverable is not a theorem. It is a verified mathematical problem specification: a closed definition of the hybrid contact path space, a claim ledger, and an explicit list of unresolved proof obligations. Only after that foundation survives adversarial review should a theorem statement be attempted.
+
+
+---
+
+## 9. Reconciled theorem baseline and repository-wide verification
+
+A restricted pairwise hybrid homotopy theorem already exists in the v0.1.1 research snapshot. It connects the specified winding-1 and winding-3 strict point-mode loops with the complete (SE(3)) endpoint fixed, under the prescribed-control, piecewise-(C^1), isolated-transversal-switch convention. It does not include positive-duration segment-flow intervals and is not a global classification theorem.
+
+The theorem branch will first independently re-prove that baseline result, then investigate the extension to genuine positive-duration segment-contact arcs. The exact statement, proof dependencies and exclusions are recorded in [BASELINE_THEOREM_AND_EXTENSION_TARGET.md](research/theorem/BASELINE_THEOREM_AND_EXTENSION_TARGET.md).
+
+The repository-wide equation audit and proof workflow are now defined in:
+- [Repository mathematical audit](research/theorem/REPOSITORY_AUDIT_2026-12-08.md)
+- [Formula verification master plan](research/theorem/FORMULA_VERIFICATION_MASTER_PLAN.md)
+- [Formula ledger](research/theorem/FORMULA_LEDGER.md)
+
+The proof-oriented diagrams are:
+- [Contact strata](research/theorem/figures/figure_01_contact_strata.svg)
+- [Homotopy parameter square](research/theorem/figures/figure_02_homotopy_square.svg)
+- [Proof dependency map](research/theorem/figures/figure_03_proof_dependencies.svg)
+
+These diagrams explain the mathematical structure; they are not proof evidence. The first-pass audit does not certify every formula. Exhaustive formula-level verification remains the next gated task.
