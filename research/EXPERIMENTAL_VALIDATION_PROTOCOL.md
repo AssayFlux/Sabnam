@@ -1,9 +1,22 @@
-# Physical Experiment Protocol — Archived / Out of Scope
+# Physical validation scope note
 
-**Status:** Retired on 2026-12-06 by explicit project decision.
+**Destination:** `Publication/Novel-Theorem/v0.1.2`  
+**Source snapshot:** Alpha at `26d10410c1a5a51f8ca1a58b8d2a1ba42921ed1f` — [historical source](https://github.com/AssayFlux/Sabnam/blob/Alpha/research/EXPERIMENTAL_VALIDATION_PROTOCOL.md)  
+**Status:** freshly reconciled control note; historical source is unchanged
 
-SABNAM is now a mathematical and computational research project. Physical specimen validation, specimen characterization, traction-law calibration, motion-capture measurements and held-out physical experiments are not part of the active programme and are not required for any milestone.
+## Purpose
 
-This file is retained only as historical research documentation. It is not an active protocol, acceptance criterion or request for data. Do not populate experiment templates for the purpose of completing SABNAM's current roadmap.
+This file is retained as a historical protocol outline only. Physical specimen validation is not required for the declared mathematical/computational programme.
 
-The active scope is defined in [COMPUTATIONAL_ONLY_SCOPE.md](COMPUTATIONAL_ONLY_SCOPE.md), and the active plan is [ROADMAP.md](../ROADMAP.md). Simulated data may be used for numerical verification only and must be labelled as simulation output, never as physical evidence.
+## Current interpretation
+
+No specimen, measured friction coefficient, material property or physical trajectory is claimed. A physical study would require a separate scope decision and measurement protocol.
+
+## Controlling records
+
+- [Theorem research plan](../THEOREM_RESEARCH_PLAN.md)
+- [Formula ledger](theorem/FORMULA_LEDGER.md)
+- [Pending work register](theorem/PENDING_WORK_REGISTER.md)
+- [Three-branch audit](../docs/BRANCH_AUDIT_2026-12-08.md)
+
+This note supersedes inherited branch-governance wording on the theorem branch. The frozen Alpha source remains available at the link above.
