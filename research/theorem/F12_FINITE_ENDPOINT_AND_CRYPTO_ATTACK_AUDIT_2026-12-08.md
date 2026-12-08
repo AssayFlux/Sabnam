@@ -133,8 +133,8 @@ Frozen source files:
 - `src/sabnam/rolling_path_words.py`, blob `d93375c8d50f1d2023c9e83a0e94f219cdd2b0d7`;
 - `src/sabnam/rolling_path_reconstruction.py`, blob `e8680ec56cfd7fd96b0b0502c1f6f85b49cb6d49`;
 - `src/sabnam/rolling_path_attacks.py`, blob `9349bbd37b1c03f31ce16a2dd1c81e0869c6a7d1`;
-- `src/sabnam/crypto_research.py`, blob `201fec223c9a7c7cba64e8f4e28f0a8a0a8a0a8a`;
-- `src/sabnam/crypto_attacks.py`, blob `6dfd4b0eaf4f92c3cba2a1c0a4df2e3a2b4b9d1d`.
+- `src/sabnam/crypto_research.py`, blob `201fec22838aaa5832c836132d1b5a834a94a102`;
+- `src/sabnam/crypto_attacks.py`, blob `6df3ff21a5a8f983f9ce2fd571e02922c142e441`. Test files: `tests/test_rolling_path_words.py`, blob `c69cd696fe16c1ce7b73c58f9a87e3032974078d`; `tests/test_crypto_research.py`, blob `081d0a8862ff2225fa2cfab1b12d4d785d232eb4`.
 
 The repository's tests inspect exact rational norms, orientation orthogonality/determinant, path ordering, finite serialization round trips, endpoint equivalence, bounded preimage recovery, DP census and state caps. They were inspected but not executed in this audit pass. The source SHA list is a provenance locator; verify it against the frozen tree before any later replacement.
 
