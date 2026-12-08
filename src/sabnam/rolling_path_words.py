@@ -467,6 +467,11 @@ def rolling_path_gauge_signature(
     return final, translation, level_deltas
 
 
+# Exact symbolic endpoint JSON schema ---------------------------------------
+EXACT_ENDPOINT_SCHEMA_DOMAIN = "org.assayflux.sabnam.exact-symbolic-endpoint"
+EXACT_ENDPOINT_SCHEMA_VERSION = 1
+
+
 # Fixed finite endpoint model -------------------------------------------------
 
 FINITE_ENDPOINT_FRACTION_BITS = 128
