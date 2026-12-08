@@ -88,7 +88,7 @@ The theorem branch also retains the Alpha-root implementation \`src/sabnam/rolli
 - \`RollingPathEndpoint.canonical_bytes()\` emits variable-length canonical JSON for the exact formal endpoint: a rational SU(2) quaternion, two formal symbolic translation scalars and rational contact height.
 - \`FiniteRollingPathEndpoint.canonical_bytes()\` emits exactly **168 bytes**: four quantized quaternion integers, two quantized translation integers and one quantized height integer, each a signed 24-byte big-endian integer.
 
-The fixed-point 168-byte variant uses the same 128-bit scale, 12-term rational arctangent polynomial, parameter/word bounds and Taylor remainder argument. Its 7-field layout is not byte-compatible with the 12-field/288-byte Cryptographic-Capabilities variant. The quaternion and rotation-matrix fields also have different orientation semantics; the quantized quaternion and quantized matrix are not interchangeable encodings.
+The fixed-point 168-byte variant uses the same 128-bit scale, 12-term rational arctangent polynomial, parameter/word bounds and Taylor remainder argument, but its orientation field is invalid for the documented physical pose. Its 7-field layout is not byte-compatible with the 12-field/288-byte Cryptographic-Capabilities variant. The quaternion and rotation-matrix fields also have different orientation semantics; the quantized quaternion and quantized matrix are not interchangeable encodings.
 
 This creates a source-version discrepancy that must remain explicit:
 - Alpha root \`src/sabnam/rolling_path_words.py\` still implements the 168-byte quaternion form.
@@ -96,6 +96,37 @@ This creates a source-version discrepancy that must remain explicit:
 - The historical Alpha attack report says the 168-byte form was superseded, but the Alpha-root source file remains present in the theorem branch.
 
 Do not call either format the sole canonical repository format until the source-version policy is resolved. Audit/reproduce attacks separately against each schema. Neither binary form contains an explicit version/domain-separation field; the scale is included in canonical data but not in the fixed-size byte strings. Any future protocol needs a versioned domain-separated envelope.
+
+
+### 3.2 Critical Alpha quaternion orientation error
+
+The Alpha-root implementation's \`orientation_quaternion\` is **mathematically incorrect for its stated Euler orientation**. For \(t=\tan(\theta/2)\), \`_sin_cos_half_parameter(t)\` returns \((\sin\theta,\cos\theta)\). But \`_axis_quaternion\` assigns
+\[
+q_{\rm code}=(\cos\theta,\sin\theta\,\hat e_i).
+\]
+Under the standard unit-quaternion double cover, a quaternion \((\cos\phi,\sin\phi\,\hat e_i)\) represents a spatial rotation by \(2\phi\). Therefore the Alpha code represents
+\[
+R_z(2c)R_y(2b)R_x(2a),
+\]
+not its documented \(R_z(c)R_y(b)R_x(a)\). The multiplication order \(q_zq_yq_x\) is consistent; the half-angle supplied to each quaternion factor is not.
+
+The correct factor for a physical rotation by \(\theta\) is
+\[
+q_{\rm correct}=
+\left(\cos\frac\theta2,\sin\frac\theta2\,\hat e_i\right).
+\]
+For rational \(t=\tan(\theta/2)\), these components are generally
+\[
+\cos\frac\theta2=\frac1{\sqrt{1+t^2}},\qquad
+\sin\frac\theta2=\frac{t}{\sqrt{1+t^2}},
+\]
+which are not generally rational. Thus the Alpha implementation cannot keep its claimed exact-rational quaternion representation on this token domain without changing the number field or changing the orientation representation.
+
+The Alpha test \`test_orientation_quaternion_is_exact_unit_quaternion\` checks only \(\|q\|=1\); it does not compare the represented rotation with \(R_z(c)R_y(b)R_x(a)\). The other Alpha endpoint tests use closed paths or same-final-state comparisons, which do not expose the factor-of-two error.
+
+The later Cryptographic-Capabilities version corrects this representation by storing the exact rational \(SO(3)\) matrix. Its \`orientation_matrix\` uses the rational \(\sin\theta,\cos\theta\) entries directly, and its tests check exact row orthonormality, determinant \(+1\), and the explicit \(R_z(c)R_y(b)R_x(a)\) matrix. This is a substantive mathematical correction, not just a serialization-width change.
+
+**Disposition:** the Alpha-root exact symbolic quaternion field and 168-byte finite quaternion field are **needs correction / invalid as physical orientation encodings**. Their translation and contact-height formulas may still be correct independently, but the combined endpoint does not faithfully encode the stated pose. The 288-byte matrix representation is the correct representation among the two audited versions. The Alpha source remains unchanged as frozen historical evidence; do not treat its quaternion field as verified.
 
 ## 4. Rational quaternion experiment and exact group composition
 
@@ -136,6 +167,7 @@ The generic state-aware DP merges only equal current Euler states and equal exac
 | Formal symbolic key | Sound syntax equality; incomplete real equality oracle |
 | 12-term Taylor remainder and 128-bit fixed-point error bound | Verified on declared bounded domain |
 | 288-byte signed-integer serialization | Verified; future protocol needs version/domain separation |
+| Alpha 168-byte quaternion endpoint | **Rejected for physical orientation:** uses ((\cos\theta,\sin\theta)) instead of quaternion half-angle components; its represented rotation is doubled |
 | Rational stereographic unit quaternion and Hamilton product | Verified |
 | Chronological composition and meet-in-the-middle equation | Verified |
 | Three-c-level reconstruction | Correct under stated restrictions; exact finite endpoint is rechecked |
