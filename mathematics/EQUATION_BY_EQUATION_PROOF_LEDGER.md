@@ -225,7 +225,9 @@ where w=Rᵀωs.
 \]
 Differentiate q=Rᵀn using R-dot=ω-hat R to get q-dot=-w×q. The chain rule and scalar triple-product identity give Δ-dot=w·(q×d).
 
-**Correction note (2026-12-08).** The earlier ledger revision transposed the y- and z-components. The displayed gradient above is the corrected (x,y,z)-ordered expression; the independent cycle-holonomy audit records the reconciliation.\n\n**Status.** Exact tie-stratum identity.  
+**Correction note (2026-12-08).** The earlier ledger revision transposed the y- and z-components. The displayed gradient above is the corrected (x,y,z)-ordered expression; the independent cycle-holonomy audit records the reconciliation.
+
+**Status.** Exact tie-stratum identity.  
 **Source:** Cryptographic-Capabilities/v0.1.1 / research/HYBRID_POINT_SEGMENT_SWITCHING_AUDIT.md.
 
 ### E16. First-order switch condition and grazing

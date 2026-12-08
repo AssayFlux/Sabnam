@@ -6,7 +6,7 @@
 
 ## Abstract
 
-We study the convex hull of two perpendicular unit circles in contact with a plane. We classify its support faces and derive the constrained motion on the segment-contact stratum. The tie curve is a single closed orbit with an elliptic period. One prescribed segment-contact cycle returns the orientation to its initial value, has continuous lift \(-I\) in \(SU(2)\), and translates the body horizontally by \(8\sqrt3\pi/9\) per unit radius. We also prove that two specified strict point-contact loops with fibre winding numbers \(1\) and \(3\) are homotopic through globally \(C^1\), finite-schedule no-slip contact paths with the complete \(SE(3)\) endpoints fixed. This is a restricted pairwise result; the classification of all admissible hybrid paths remains open.
+We study the convex hull of two perpendicular unit circles in contact with a plane. We classify its support faces and derive the constrained motion on the segment-contact stratum. The tie curve is a single closed orbit with an elliptic period. One prescribed segment-contact cycle returns the orientation to its initial value, has continuous lift \(-I\) in \(SU(2)\), and translates the body horizontally by \(8\sqrt3\pi/9\) per unit radius. We also prove that two specified strict point-contact loops with fibre winding numbers \(1\) and \(3\) are homotopic through globally \(C^1\), finite-schedule no-slip contact paths with the complete \(SE(3)\) endpoints fixed. The segment-cycle lift changes sign, \(U(P)=-U(0)\). This is a restricted pairwise result; the classification of all admissible hybrid paths remains open.
 
 **Prior-work boundary.** The oloid, its developable surface, the constant ruling length \(\sqrt3\) for unit radius, and explicit rolling descriptions are established in earlier work, notably Dirnböck–Stachel and Kuleshov et al. No priority is claimed here for those facts. The exact formulas below are derived for the stated kinematic conventions; their relationship to earlier rolling calculations must be compared equation by equation before a novelty claim is made.
 
@@ -79,7 +79,7 @@ d\cdot q=0,\qquad \|d\|=\sqrt3.
 \[
 2AB=A^2+B^2-(B-A)^2=1,
 \]
-and hence \((A+B)^2=2+y^2\). The inequalities \(A\ge|y|\), \(B\ge|y|\), together with \(AB=1/2\), imply \(|y|\le1/2\). Direct substitution of
+and hence \((A+B)^2=2+y^2\). For \(y\ge0\), one has \(B=A+y\) and \(A\ge y\), so \(1/2=AB=A(A+y)\ge2y^2\). For \(y\le0\), one has \(A=B+|y|\) and \(B\ge|y|\), giving the same bound. Thus \(|y|\le1/2\). Direct substitution of
 \[
 d=\left(\frac xA,1+2y^2,-\frac zB\right)
 \]
