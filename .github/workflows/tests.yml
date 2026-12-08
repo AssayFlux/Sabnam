@@ -66,6 +66,9 @@ jobs:
       - name: Extract Python AST formula-expression candidates
         if: matrix.python-version == '3.12'
         run: python scripts/formula_ast_census.py --output-dir benchmark-results/formula-census
+      - name: Extract delimited Markdown mathematical expressions
+        if: matrix.python-version == '3.12'
+        run: python scripts/markdown_math_census.py --output-dir benchmark-results/formula-census
       - name: Upload frozen formula occurrence candidate index
         if: matrix.python-version == '3.12'
         uses: actions/upload-artifact@v4
