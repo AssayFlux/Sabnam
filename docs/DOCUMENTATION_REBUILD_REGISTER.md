@@ -1,49 +1,62 @@
 # Documentation rebuild register
 
-**Controlled destination:** `Publication/Novel-Theorem/v0.1.2`  
-**Rule:** active documentation is being rewritten to one current scientific position. Archived source copies under `provenance/` remain byte-for-byte historical evidence and are not rewritten.
+**Controlled branch:** \`Publication/Novel-Theorem/v0.1.2\`  
+**Audit head for this register:** \`1f1abeb00a587d4d12b78c27b2dedcaf798dc48d\`  
+**Status:** active Markdown documentation pass complete; provenance snapshots deliberately excluded
 
-## Active documentation inventory
+## 1. Inventory and disposition
 
-The active theorem branch currently has 80 Markdown/text documents outside `provenance/`. The root README, masterplan, north star, roadmap, changelog, provenance guide, theorem plan, rights notice, two architecture documents, paper README and Stage 2 README have been freshly rewritten in the current documentation pass.
+The current theorem branch contains **82 active Markdown documents outside \`provenance/\`**. Of these:
+- **79 pre-existing active documents** have been freshly rewritten for the theorem-branch research programme;
+- **2 new audit/control documents** were added;
+- **1 authorial dedication** was reviewed and intentionally retained unchanged.
 
-The following classes still require fresh reconciliation:
+The active inventory is grouped as follows:
 
-| Area | Active documents | Required treatment |
-|---|---|---|
-| Root governance | `DEDICATION.md` and remaining root guidance | Preserve authorial intent; reconcile branch and scope references |
-| Benchmarks | `benchmarks/STEP_1_ANALYTICAL_BENCHMARKS.md` | Mark historical benchmark results by exact commit and limitations |
-| Architecture and release | `docs/ZENODO_RELEASE_CHECKLIST.md` | Remove stale release instructions from theorem workflow; retain historical archive facts |
-| Paper workspace | Figure catalog, publication checklist, upload guide, reproducibility statement, results/tables and three draft manuscripts | Rebuild as theorem-branch research material; do not imply a submission-ready theorem |
-| Research records | All active `research/*.md` documents | Reconcile duplicated v0.1.0/Alpha records against the frozen snapshots; classify as current, historical, superseded, or rejected |
-| Theorem records | All active `research/theorem/*.md` documents | Maintain current formula IDs, proof statuses, branch provenance and explicit open obligations |
+| Directory | Active Markdown files | Disposition |
+|---|---:|---|
+| Repository root | 9 | 8 rewritten; \`DEDICATION.md\` retained unchanged |
+| \`docs/\` | 5 | All rewritten or newly created |
+| \`paper/\` | 9 | All rewritten |
+| \`research/\` including \`research/theorem/\` | 57 | All rewritten |
+| \`benchmarks/\` | 1 | Rewritten |
+| \`experiments/\` | 1 | Rewritten |
+| **Total** | **82** | **81 rewritten/created; 1 retained** |
 
-## Rewritten in this pass
+## 2. Freshly rebuilt documentation areas
 
-- `README.md`
-- `MASTERPLAN.md`
-- `NORTH_STAR.md`
-- `ROADMAP.md`
-- `CHANGELOG.md`
-- `BRANCH_PROVENANCE.md`
-- `THEOREM_RESEARCH_PLAN.md`
-- `RIGHTS_AND_REUSE.md`
-- `docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md`
-- `docs/SABNAM_RESEARCH_ARCHITECTURE.md`
-- `paper/README.md`
-- `experiments/stage2/README.md`
+### Root governance
+\`README.md\`, \`MASTERPLAN.md\`, \`NORTH_STAR.md\`, \`ROADMAP.md\`, \`CHANGELOG.md\`, \`BRANCH_PROVENANCE.md\`, \`THEOREM_RESEARCH_PLAN.md\`, and \`RIGHTS_AND_REUSE.md\`.
 
-## Rebuild rules for remaining documents
+### Architecture and audit
+\`docs/SABNAM_MATHEMATICAL_ARCHITECTURE.md\`, \`docs/SABNAM_RESEARCH_ARCHITECTURE.md\`, \`docs/BRANCH_AUDIT_2026-12-08.md\`, \`docs/DOCUMENTATION_REBUILD_REGISTER.md\`, and \`docs/ZENODO_RELEASE_CHECKLIST.md\`.
 
-1. Do not copy stale branch names, release states, DOI claims or old workflow instructions into current guidance.
-2. Preserve numerical results only with their exact source commit, run identifier, parameters and interpretation.
-3. Mark superseded formulas and withdrawn calculations explicitly; never erase the correction history.
-4. Distinguish a model assumption, derivation, implementation, test, numerical observation, proof and external review.
-5. Keep the thin-lamina and homogeneous-solid mechanics separate.
-6. Keep point-mode-only results separate from segment-flow results.
-7. Do not promote cryptographic research into a security claim.
-8. Do not change the contents of the provenance archives.
+### Paper and reproducibility workspace
+All nine active files under \`paper/\`, including the provisional theorem manuscript structure, figure catalog, results register, reproducibility statement, readiness checklist and archive policy.
 
-## Completion criterion
+### Research records
+All active records under \`research/\` have been reconciled to the current theorem programme. Historical Alpha research is linked to the frozen Alpha source; current theorem work is held in \`research/theorem/\`.
 
-This register is complete only when every active Markdown/text path outside `provenance/` has been opened, reviewed, rewritten or explicitly retained with a reason, and its internal links and status statements have been checked. The present pass is not yet complete.
+### Execution notes
+The analytical benchmark note and Stage 2 README now state their exact model and evidence boundaries.
+
+## 3. Historical preservation
+
+The three source branches remain read-only. The archived Mathematics Foundation and Cryptographic Capabilities snapshots remain byte-for-byte exact. The original Alpha documents remain available on the frozen Alpha branch and in repository history. The dedication was not rewritten because it is authorial/personal text rather than a technical or governance document.
+
+## 4. Consistency rules applied
+
+- One controlled write destination: \`Publication/Novel-Theorem/v0.1.2\`.
+- No additional branches and no pull requests.
+- No tag, release or DOI operation.
+- No stale Alpha/v0.1.0 instructions presented as current theorem-branch governance.
+- Withdrawn unnormalized-potential calculations are not reused.
+- Thin-lamina and homogeneous-solid models remain separate.
+- Point-mode-only homotopy and positive-duration segment flow remain distinct.
+- Historical finite-endpoint encoding results are not transferred across serialization changes.
+- Tests, derivations, numerical observations, external review and novelty assessment remain separate evidence classes.
+- Provenance snapshots are never rewritten.
+
+## 5. Completion boundary
+
+The active Markdown-document rewrite pass is complete. This does **not** mean the mathematical formula audit, code audit, literature review, proof re-derivation or external review is complete. Those remain listed in \`research/theorem/PENDING_WORK_REGISTER.md\`.
