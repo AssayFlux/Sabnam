@@ -12,9 +12,10 @@ The repository contains four distinct objects that must not be conflated:
 
 1. A local smooth point-contact rolling connection on one strict support chart.
 2. An exact symbolic path endpoint whose translation contains rational linear combinations of formal \(2\arctan(t)\) terms.
-3. The Alpha-root 168-byte finite endpoint map, which stores a quantized quaternion, obtained by a fixed Taylor approximation and fixed-point rounding.\n4. The Cryptographic-Capabilities 288-byte finite endpoint map, which stores a quantized rotation matrix under the same Taylor/fixed-point convention.
+3. The Alpha-root 168-byte finite endpoint map, which stores a quantized quaternion, obtained by a fixed Taylor approximation and fixed-point rounding.
+4. The Cryptographic-Capabilities 288-byte finite endpoint map, which stores a quantized rotation matrix under the same Taylor/fixed-point convention.
 
-The finite map is not the exact real mechanical endpoint. The exact symbolic syntax key is not a complete decision procedure for equality of real arctangent expressions. Neither object is a cryptographic primitive.
+The rational quaternion word group discussed in §4 is a fifth, independent algebraic experiment; it is not the orientation field of either rolling endpoint schema. The finite maps are not the exact real mechanical endpoint. The exact symbolic syntax key is not a complete decision procedure for equality of real arctangent expressions. None of these objects is a cryptographic primitive.
 
 ## 2. Exact local endpoint formulas
 
@@ -178,12 +179,21 @@ The bounded attack experiments are counterexamples to any broad claim that the p
 
 ## 7. Source and test mapping
 
-Frozen source files:
-- `src/sabnam/rolling_path_words.py`, blob `d93375c8d50f1d2023c9e83a0e94f219cdd2b0d7`;
-- `src/sabnam/rolling_path_reconstruction.py`, blob `e8680ec56cfd7fd96b0b0502c1f6f85b49cb6d49`;
-- `src/sabnam/rolling_path_attacks.py`, blob `9349bbd37b1c03f31ce16a2dd1c81e0869c6a7d1`;
-- `src/sabnam/crypto_research.py`, blob `201fec22838aaa5832c836132d1b5a834a94a102`;
-- `src/sabnam/crypto_attacks.py`, blob `6df3ff21a5a8f983f9ce2fd571e02922c142e441`. Test files: `tests/test_rolling_path_words.py`, blob `c69cd696fe16c1ce7b73c58f9a87e3032974078d`; `tests/test_crypto_research.py`, blob `081d0a8862ff2225fa2cfab1b12d4d785d232eb4`.
+Alpha-root source and tests:
+- \`src/sabnam/rolling_path_words.py\`, blob \`2b889921b6ac4fea868264af4001112c55c2dc57\` (168-byte quaternion form);
+- \`tests/test_rolling_path_words.py\`, blob \`363c013289cdfa281eba2bff8fa5c6d56e40cde7\`;
+- \`benchmarks/rolling_path_endpoint_attack.py\`, blob \`3181bb897835253c25d1a72399d16cd107348ec5\`;
+- Alpha source report \`research/FINITE_ENDPOINT_ATTACK_REPORT_ALPHA.md\`, frozen blob \`68f9e8fccaf7833700dc0344a6c0845efc26ad8a\`.
+
+Cryptographic-Capabilities v0.1.1 source and tests:
+- \`src/sabnam/rolling_path_words.py\`, blob \`d93375efb76d8d688c81ec7a44b372ec653fe9e0\` (288-byte matrix form);
+- \`src/sabnam/rolling_path_reconstruction.py\`, blob \`e868c5d23048bd3333016797f55da0f88c0fb28a\`;
+- \`src/sabnam/rolling_path_attacks.py\`, blob \`93439e1a9b2ba11d39ec805eaa96e4a55833ac2a\`;
+- \`src/sabnam/crypto_research.py\`, blob \`201fec22838aaa5832c836132d1b5a834a94a102\`;
+- \`src/sabnam/crypto_attacks.py\`, blob \`6df3ff21a5a8f983f9ce2fd571e02922c142e441\`;
+- \`tests/test_rolling_path_words.py\`, blob \`c69cd696fe16c1ce7b73c58f9a87e3032974078d\`;
+- \`tests/test_crypto_research.py\`, blob \`081d0a8862ff2225fa2cfab1b12d4d785d232eb4\`;
+- \`benchmarks/crypto_word_experiment.py\`, blob \`4c085f484a6fb8727a16dbdfda1c24a81662921f\`.
 
 The repository's tests inspect exact rational norms, orientation orthogonality/determinant, path ordering, finite serialization round trips, endpoint equivalence, bounded preimage recovery, DP census and state caps. They were inspected but not executed in this audit pass. The source SHA list is a provenance locator; verify it against the frozen tree before any later replacement.
 
