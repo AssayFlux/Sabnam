@@ -8,7 +8,7 @@
 
 We study the convex hull of two perpendicular unit circles in contact with a plane. We classify its support faces and derive the constrained motion on the segment-contact stratum. The tie curve is a single closed orbit with an elliptic period. One prescribed segment-contact cycle returns the orientation to its initial value, has a continuous \\(SU(2)\\) lift that changes sign over one cycle. We also prove that two specified strict point-contact loops with fibre winding numbers \(1\) and \(3\) are homotopic through globally \(C^1\), finite-schedule no-slip contact paths with the complete \(SE(3)\) endpoints fixed. This is a restricted pairwise result; the classification of all admissible hybrid paths remains open.
 
-**Prior-work boundary.** The oloid, its developable surface, the constant ruling length \(\sqrt3\) for unit radius, and explicit rolling descriptions are established in earlier work, notably Dirnböck–Stachel and Kuleshov et al. No priority is claimed here for those facts. The exact formulas below are derived for the stated kinematic conventions; their relationship to earlier rolling calculations must be compared equation by equation before a novelty claim is made.
+**Prior-work boundary.** A line-by-line comparison with Dirnböck–Stachel (1997) and Kuleshov et al. (2011) is recorded in \`research/theorem/PRIOR_WORK_COMPARISON_THEOREM_II_2026-12-08.md\`. The support-circle geometry, constant \(\sqrt3\) ruling length, two-point no-slip constraint, and rolling-direction angle are established classical results. The tie-orbit coordinates and angle formulas below are reparameterizations of the earlier explicit rolling description. The closed-orbit \(SO(3)\)/\(SU(2)\) lift and the integrated full-cycle translation are presented as an extraction for the declared conventions, not as a claim of a new rolling law or a priority claim; broader holonomy literature must still be checked before novelty can be asserted.
 
 ## 1. Setting and conventions
 
@@ -221,15 +221,48 @@ Using the formula for \(\alpha\), the odd imaginary term integrates to zero and
 \]
 This gives the displayed translation. The contact height is periodic, so there is no vertical displacement. \(\square\)
 
-For radius \(r\), the translation is multiplied by \(r\). For
+
+
+### Classical rolling-parameter cross-check
+
+Let \(u\) be the unit-circle arc parameter used by Dirnböck–Stachel and Kuleshov et al., and put
+\[
+a=\frac{1}{\sqrt{2(1+\cos u)}}.
+\]
+On the regular branch, their contact-point coordinates are equivalent to
+\[
+q=(-a\sin u,\ a\cos u,\ a\sqrt{1+2\cos u}).
+\]
+Consequently the present global tie parameter \(\theta\) is related by
+\[
+\sin\theta=\frac{\sqrt2\cos u}{\sqrt{1+\cos u}},\qquad
+\cos\theta=-\frac{\sin u\sqrt{1+2\cos u}}{1+\cos u},
+\qquad
+\frac{d\tau}{du}=\frac{1}{2\sqrt{1+2\cos u}}.
+\]
+The interval in \(u\) maps to a \(2\pi\)-long half of the \(4\pi\) tie orbit. With phase chosen so that the ruling angle is \(\pi/2\) at \(u=0\), the present angle formula gives
+\[
+\sin\alpha=\frac{7+7c+4c^2}{9(1+c)},\qquad
+\cos\alpha=-\frac{4(2+c)\sin(u/2)\sqrt{1+2c}}{9(1+c)},
+\quad c=\cos u.
+\]
+These are the signed angle-sum formulas for the developed generator direction \(e_{AB}=\alpha_{\rm dev}+\gamma\) in Kuleshov et al.; on the positive-\(u\) branch the cosine expression is also Dirnböck–Stachel's equation (17). Thus the tie-orbit parametrization and ruling-direction evolution are not new rolling kinematics. The normalized period is the full closed continuation of the same classical branch, expressed in the \(\theta\)-parameter.
+
+The independent comparison audit also differentiates the centre-path formula in Dirnböck–Stachel's Theorem 4 and checks its horizontal velocity against the present no-slip translation integrand on the regular positive-\(u\) branch. Their paper already gives an explicit rigid-motion formula; the closed-orbit translation below is an integrated holonomy extraction from that known motion, not a new local rolling law.
+
+For radius \(r\), the translation is multiplied by \(r\). Here \(\alpha_*\) is the integration constant, not the ruling angle at \(\theta=0\): \(\alpha(0)=\alpha_*-2\arcsin(1/3)\). For
 \[
 q_0=(1,0,1)/\sqrt2,\qquad R_0=R_y(-\pi/4),
 \]
-the initial ruling direction is \(e_0=(\sqrt2,1,0)\), and the formula reduces to
+the initial ruling direction is \(e_0=(\sqrt2,1,0)\), so
+\[
+\alpha_*=\arg(\sqrt2+i)+2\arcsin(1/3).
+\]
+Substitution gives
 \[
 \Delta p=\left(\frac{40\pi}{27},-\frac{8\sqrt2\pi}{27},0\right).
 \]
-The exact four-lobe phase assembly in the independent segment-stratum audit gives the same vector in the equivalent angle convention.
+This phase relation is essential: using \(\arg(e_0)\) directly as \(\alpha_*\) would give the wrong direction. The exact four-lobe phase assembly in the independent segment-stratum audit gives the same vector in the equivalent angle convention.
 
 ## 5. A restricted hybrid path homotopy
 
