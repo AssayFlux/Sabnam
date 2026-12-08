@@ -60,3 +60,13 @@ The quaternion/schema migration and current theorem-branch CI gate are closed fo
 The uploaded artifact contains the line-level, Python-AST and Markdown-math candidate indexes and their JSON summaries. The Markdown pass reports 5,348 delimited spans / 1,540 exact expression fingerprints with no unclosed display delimiters. These are candidate/extraction counts, not semantically distinct formulas.
 
 Earlier sections 1–5 document historical CI runs and their exact test counts; they are not the latest branch state. The latest run does not close semantic formula classification, all proof obligations, external review, F10 production integration or cryptographic security.
+
+
+## 7. Latest unified-index CI checkpoint
+
+**Commit:** `94f1014ef8b112b7b3b58cdd5af46cee86a5f7db`  
+**Workflow run:** `48044089353` — SUCCESS  
+**Python matrix:** 3.10, 3.11, 3.12 and 3.13 all passed.  
+**Python 3.12 research steps:** line census, Python AST census, Markdown math census, hierarchical family routing, unified index generation and artifact upload all passed.
+
+The unified artifact contains 33,933 candidate rows: 15,753 line-level, 12,832 Python AST and 5,348 delimited Markdown math occurrences. It preserves all extractor rows and does not perform semantic deduplication. Family hints are heuristic only. Gate A remains open.

@@ -12,7 +12,7 @@
 | `Publication/Mathmatics-Foundation/v0.1.0` | `f723ed17b3bcf7cd723f46123cf642fbcc4b31e7` | 127 | 67 | 42 |
 | `Publication/Cryptographic-Capabilities/v0.1.1` | `482483f56dfe1ac756e8b1e6987c8b63e32e7830` | 240 | 141 | 65 |
 
-The initial rebuild audit recorded 516 tracked files, then 518 after the first documentation-control update. The current tree has 538 tracked files: 171 active files outside provenance and 367 frozen provenance files. It contains 96 active Markdown documents outside provenance, 206 provenance Markdown snapshots and 162 Python files across the tree.
+The initial rebuild audit recorded 516 tracked files, then 518 after the first documentation-control update. The current tree has 541 tracked files: 174 active files outside provenance and 367 frozen provenance files. It contains 97 active Markdown documents outside provenance, 206 provenance Markdown snapshots and 164 Python files across the tree.
 
 ## 2. Snapshot integrity
 
@@ -65,7 +65,7 @@ All 135 Alpha source paths remain present in the theorem tree; 134 have identica
 
 ## 5. Audit depth
 
-This is a structural and targeted content audit, not a claim that every formula in all source documents, Python expressions, tests, SVG labels, numeric constants or bibliography entries has been semantically checked. Line, Python-AST and delimited-Markdown extraction now cover the frozen inventory in CI, but semantic deduplication and independent proof review remain open. CI run `48039940647` passed the Python 3.10–3.13 matrix and the Python 3.12 extraction steps; no external specialist review is claimed.
+This is a structural and targeted content audit, not a claim that every formula in all source documents, Python expressions, tests, SVG labels, numeric constants or bibliography entries has been semantically checked. Line, Python-AST and delimited-Markdown extraction now cover the frozen inventory in CI, but semantic deduplication and independent proof review remain open. CI run `48044089353` passed the Python 3.10–3.13 matrix and the Python 3.12 extraction/unified-index steps; no external specialist review is claimed.
 
 ## 6. Preservation and governance
 

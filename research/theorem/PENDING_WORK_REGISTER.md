@@ -316,4 +316,9 @@ These are standard conditional mathematical results. The physical connection-sel
 
 ## Gate A — occurrence-level reconciliation status (2026-12-08)
 
-The unified 33,933-row extractor index is generated and CI-verified (run \`48043428052\`), but it is a review queue, not a completed formula inventory. Hierarchical Markdown routing reduced unrouted delimited-math spans to 670 / 5,348. The line and Python AST passes still contain 6,201 and 5,966 unrouted rows. All rows remain explicitly unreviewed pending formula/non-formula disposition and semantic deduplication. Gate A is therefore **OPEN**; do not advance to Gate B as if inventory closure had been achieved.
+The unified 33,933-row extractor index is generated and CI-verified (run `48043428052`), but it is a review queue, not a completed formula inventory. Hierarchical Markdown routing reduced unrouted delimited-math spans to 670 / 5,348. The line and Python AST passes still contain 6,201 and 5,966 unrouted rows. All rows remain explicitly unreviewed pending formula/non-formula disposition and semantic deduplication. Gate A is therefore **OPEN**; do not advance to Gate B as if inventory closure had been achieved.
+
+
+## Gate A — updated unified route checkpoint (2026-12-08)
+
+The latest CI run `48044089353` passed on the Python 3.10–3.13 matrix and generated the unified 33,933-row occurrence index. Heuristic family routing now covers 11,472/15,753 line rows, 10,667/12,832 Python AST rows and 4,710/5,348 Markdown-math spans. The remaining unrouted counts are 4,281, 2,165 and 638 respectively. All rows remain `UNREVIEWED`; the router does not assign canonical IDs or semantic equivalence. Gate A remains **OPEN**.

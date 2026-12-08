@@ -105,7 +105,7 @@ The source document itself states that no unique physical connection follows fro
 ## 13. Unified occurrence index and hierarchical Markdown routing — 2026-12-08
 
 The three independent extraction layers are now preserved in one generated index:
-\`UNIFIED_FORMULA_OCCURRENCE_INDEX.csv\` (CI artifact \`sabnam-formula-occurrence-candidates\`, run \`48043428052\`).
+`UNIFIED_FORMULA_OCCURRENCE_INDEX.csv` (CI artifact `sabnam-formula-occurrence-candidates`, run `48043428052`).
 
 Verified artifact counts:
 - Line-level candidate occurrences: **15,753**.
@@ -119,6 +119,16 @@ Verified artifact counts:
 
 The family router now carries nested heading context and recognizes additional established families, including ALG-005, CONN-005/006, FLOW-001, INV-001/002 and LIFT-001/002. These are **heuristic routing hints**, not canonical formula assignments.
 
-The unified index explicitly marks every row \`UNREVIEWED\` / \`PENDING_SEMANTIC_REVIEW\`. Line-level and Python AST passes still have 6,201 and 5,966 unrouted candidates respectively. The index also contains ordinary code arithmetic, comparisons, constants, prose fragments and overlapping extraction-layer hits. Its 33,933 rows must not be interpreted as 33,933 formulas.
+The unified index explicitly marks every row `UNREVIEWED` / `PENDING_SEMANTIC_REVIEW`. Line-level and Python AST passes still have 6,201 and 5,966 unrouted candidates respectively. The index also contains ordinary code arithmetic, comparisons, constants, prose fragments and overlapping extraction-layer hits. Its 33,933 rows must not be interpreted as 33,933 formulas.
 
 **Gate A remains OPEN.** It cannot close until each candidate has a defensible formula/non-formula disposition, all genuine results have canonical IDs, semantic equivalence and non-equivalence are resolved with assumptions/conventions preserved, and every frozen-source occurrence is accounted for. The 1,540 exact Markdown fingerprints and exact-expression hashes are not semantic deduplication.
+
+
+## 14. Latest unified route fallback — 2026-12-08
+
+Run `48044089353` verified the unified 33,933-row index and source-module fallback:
+- line-level: 11,472 routed / 4,281 unrouted;
+- Python AST: 10,667 routed / 2,165 unrouted;
+- Markdown math: 4,710 routed / 638 unrouted.
+
+The fallback routes rows by source path and hierarchical heading when the original extractor emitted `UNCLASSIFIED` / `UNROUTED`. It is only a candidate-family hint. No canonical formula ID or proof status is assigned by this router. All 33,933 rows remain pending semantic review.

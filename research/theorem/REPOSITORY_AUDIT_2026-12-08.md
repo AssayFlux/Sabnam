@@ -174,3 +174,20 @@ The theorem-branch CI now runs a dedicated parser over all 275 Markdown path occ
 Many spans are single symbols, type names or notation declarations (for example `\chi`, `SU(2)`, `SO(3)`), so neither 5,348 nor 1,540 is a formula count. The 3,663 relation/operator-bearing subset is also only a heuristic. The parser does not cover un-delimited prose mathematics; the original line census remains necessary for those cases. Exact fingerprints are not semantic equivalence classes, and repeated source copies are preserved.
 
 This third pass complements rather than replaces the line-level and Python-AST indexes. Full semantic grouping and occurrence-to-canonical-ID mapping remain open.
+
+
+## 2026-12-08 unified-index and route-fallback checkpoint
+
+CI run `48044089353`, commit `94f1014ef8b112b7b3b58cdd5af46cee86a5f7db`, passed the Python 3.10–3.13 matrix and built the unified index.
+
+The unified candidate index contains 33,933 rows:
+- line-level: 15,753;
+- Python AST: 12,832;
+- delimited Markdown math: 5,348.
+
+Using hierarchical heading and source-module fallback, family routing now yields:
+- line-level: 11,472 heuristically routed / 4,281 unrouted;
+- Python AST: 10,667 heuristically routed / 2,165 unrouted;
+- Markdown math: 4,710 heuristically routed / 638 unrouted.
+
+There are 33,843 exact same-source-location groups and only 33 groups observed in multiple extractor layers. The unified index preserves extractor provenance and leaves all rows `UNREVIEWED` / `PENDING_SEMANTIC_REVIEW`. The family hints are not canonical formula IDs. Gate A remains open.
