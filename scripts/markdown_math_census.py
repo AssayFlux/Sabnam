@@ -59,6 +59,21 @@ FAMILY_RULES = [
     ("F2", re.compile(r"kinematic|no.slip|pose derivative|spatial twist|frame covariance|contact.reduced twist|pose evolution|rolling constraint boundary|exact no.slip compatibility|src/sabnam/rolling\.py|test_oloid_geometry", re.I)),
     ("F1", re.compile(r"support|exposed face|contact.face|tie segment|oloid geometry|reference body|unit oloid|support geometry|unilateral plane contact|geometry and contact state|src/sabnam/geometry\.py|test_oloid_geometry", re.I)),
     ("F0", re.compile(r"convention|frame|quaternion|se\(3\)|spatial pose|state space|mathematical assumptions|modelling assumptions|modeling assumptions", re.I)),
+    # Broad path routes are multi-family review hints, never canonical IDs.
+    ("F0", re.compile(r"NORTH_STAR\.md|REPOSITORY_AUDIT_2026-12-05\.md", re.I)),
+    ("F1", re.compile(r"README\.md|REPOSITORY_AUDIT_2026-12-05\.md|SABNAM_CONTACT_REDUCED_THEORY\.md|MATHEMATICAL_PROOF_AUDIT\.md|STAGE_2_GLOBAL_CONTACT_PATH_MODEL\.md", re.I)),
+    ("F2", re.compile(r"README\.md|REPOSITORY_AUDIT_2026-12-05\.md|RESEARCH_NOTEBOOK\.md|SABNAM_CONTACT_REDUCED_THEORY\.md|ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07\.md|IMPLEMENTATION_TRACEABILITY\.md|STAGE_2_GLOBAL_CONTACT_PATH_MODEL\.md", re.I)),
+    ("F3", re.compile(r"MATHEMATICAL_PROOF_AUDIT\.md|STAGE_2_GLOBAL_CONTACT_PATH_MODEL\.md", re.I)),
+    ("F4", re.compile(r"README\.md|REPOSITORY_AUDIT_2026-12-05\.md|RESEARCH_NOTEBOOK\.md|STEP_1_ANALYTICAL_BENCHMARKS\.md|IMPLEMENTATION_TRACEABILITY\.md", re.I)),
+    ("F6", re.compile(r"README\.md|REPOSITORY_AUDIT_2026-12-05\.md|NUMERICAL_RELIABILITY_REMEDIATION\.md", re.I)),
+    ("F7", re.compile(r"NORTH_STAR\.md|README\.md|REPOSITORY_AUDIT_2026-12-05\.md|RESEARCH_NOTEBOOK\.md|LITERATURE_AND_NOVELTY_AUDIT\.md|MATHEMATICAL_FOUNDATION_IMPLEMENTATION\.md|SABNAM_CONTACT_REDUCED_THEORY\.md|SABNAM_M1_M5_MATHEMATICAL_RESOLUTION\.md|WORKED_EXAMPLES_AND_PURPOSE\.md|IMPLEMENTATION_TRACEABILITY\.md", re.I)),
+    ("F8", re.compile(r"REPOSITORY_AUDIT_2026-12-05\.md|README\.md", re.I)),
+    ("F9", re.compile(r"README\.md|REPOSITORY_AUDIT_2026-12-05\.md|RESEARCH_NOTEBOOK\.md|ROLLING_CONNECTION_EQUATION_AUDIT_2026-12-07\.md|FINITE_ROLLING_PATH_ENCODING_ALPHA\.md", re.I)),
+    ("F10", re.compile(r"RESEARCH_NOTEBOOK\.md|HYBRID_SEGMENT_STRATUM_ORBIT_AUDIT\.md|HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT\.md|STAGE_1_MATHEMATICAL_OPPORTUNITY_AUDIT\.md|IMPLEMENTATION_TRACEABILITY\.md", re.I)),
+    ("F12", re.compile(r"FINITE_ROLLING_PATH_ENCODING_ALPHA\.md|ORIENTATION_ENDPOINT_CORRECTION_AND_REVALIDATION\.md|STAGE_5_ADVERSARIAL_CRYPTANALYSIS\.md|LITERATURE_AND_NOVELTY_AUDIT\.md", re.I)),
+    ("CONN-005", re.compile(r"SABNAM_M1_M5_MATHEMATICAL_RESOLUTION\.md", re.I)),
+    ("FLOW-001", re.compile(r"WORKED_EXAMPLES_AND_PURPOSE\.md", re.I)),
+    ("INV-001", re.compile(r"LITERATURE_AND_NOVELTY_AUDIT\.md", re.I)),
 ]
 
 def _mask_inline_code(line: str) -> str:

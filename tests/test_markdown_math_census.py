@@ -109,3 +109,16 @@ def test_markdown_census_tracks_parent_headings_for_family_routing():
     assert rows[0]["heading_context"] == "Step 3 > Internal algebra > Derivation"
     assert rows[0]["family_hints"] == "F7"
     assert not anomalies
+
+
+def test_overview_and_legacy_math_documents_receive_review_routes():
+    cases = [
+        ("NORTH_STAR.md", "SABNAM North Star > Three-step mathematical construction", r"\dot T=\widehat{\xi}T", {"F0", "F7"}),
+        ("README.md", "SABNAM", r"\dot x=\omega\times x+v", {"F1", "F2", "F4", "F6", "F7", "F9"}),
+        ("FINITE_ROLLING_PATH_ENCODING_ALPHA.md", "Finite rolling path encoding", r"P_{12}(t)=\sum_{k=0}^{11}t^k", {"F9", "F12"}),
+        ("HYBRID_SEGMENT_STRATUM_ORBIT_AUDIT.md", "Segment orbit", r"P=2\sqrt2 K(-1/8)", {"F10"}),
+        ("STAGE_5_ADVERSARIAL_CRYPTANALYSIS.md", "Attack bound", r"O(\sqrt{N/M})", {"F12"}),
+    ]
+    for path, heading, expression, expected in cases:
+        routes = set(route_family_hints(path, heading, expression).split(";"))
+        assert expected <= routes
