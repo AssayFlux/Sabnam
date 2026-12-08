@@ -1,4 +1,4 @@
-from scripts.markdown_math_census import extract_markdown_math
+from scripts.markdown_math_census import extract_markdown_math, route_family_hints
 
 
 def _extract(source):
