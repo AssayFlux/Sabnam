@@ -23,7 +23,7 @@ def test_review_register_deduplicates_exact_normalized_expressions_only(tmp_path
     with source.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
-        for branch, expr in [("Alpha", r"x=y"), ("Crypto", " x = y "), ("Alpha", r"\chi")]:
+        for branch, expr in [("Alpha", r"x=y"), ("Crypto", " x=y "), ("Alpha", r"\chi")]:
             writer.writerow({
                 "source_branch": branch, "frozen_commit": "a" * 40,
                 "source_path": "doc.md", "source_blob_sha": "b" * 40,

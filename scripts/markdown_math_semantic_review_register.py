@@ -17,10 +17,10 @@ from pathlib import Path
 
 def classify(expression: str) -> str:
     text = re.sub(r"\s+", " ", expression.strip())
-    if re.fullmatch(r"(?:\\[A-Za-z]+|[A-Za-z][A-Za-z0-9_{}^]*(?:\([^)]*\))?|[0-9]+)", text):
-        return "SINGLE_SYMBOL_OR_TOKEN"
     if re.search(r"\bO\s*\\?\(", text) or r"\mathcal O" in text:
         return "ASYMPTOTIC_OR_COMPLEXITY"
+    if re.fullmatch(r"(?:\\[A-Za-z]+|[A-Za-z][A-Za-z0-9_{}^]*(?:\([^)]*\))?|[0-9]+)", text):
+        return "SINGLE_SYMBOL_OR_TOKEN"
     if re.search(r"(?:\\leq|\\geq|\\lt|\\gt|<=|>=|(?<!\\)<|(?<!\\)>)", text):
         return "DOMAIN_BOUND_OR_INEQUALITY"
     if re.search(r"(?:=|\\equiv|\\approx|\\sim|\\propto|\\mapsto|\\to)", text):

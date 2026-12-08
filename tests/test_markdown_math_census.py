@@ -131,3 +131,14 @@ def test_router_adds_multifamily_review_hint_for_formula_reference_sections():
         "README.md", "3. Mathematical formula reference", "x=y"
     ).split(";")
     assert "MULTI_FAMILY_REVIEW" in hints
+
+
+def test_remaining_stage_documents_are_routed_to_their_review_families():
+    assert "F6" in route_family_hints(
+        "research/HYBRID_CONTACT_AND_COUPLING_COMPLETION.md",
+        "Consequences for mathematical claims", r"e\in[0,1]"
+    ).split(";")
+    assert "F12" in route_family_hints(
+        "research/STAGE_4_PARAMETERIZED_PROBLEM_FEASIBILITY.md",
+        "Parameterized finite problem", r"\lambda"
+    ).split(";")
