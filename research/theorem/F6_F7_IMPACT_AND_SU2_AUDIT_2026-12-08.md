@@ -170,3 +170,22 @@ The separate baseline module `src/sabnam/complex_flow.py`, blob `364f2a467b96650
 z(t)=z_0e^{i\omega t}.
 \]
 The inverse is \(z_0=z(t)e^{-i\omega t}\), and composition obeys \(\Phi_{t_2}\circ\Phi_{t_1}=\Phi_{t_1+t_2}\) for constant \(\omega\). Magnitude is preserved because \(|e^{i\omega t}|=1\). Tests: `tests/test_complex_flow.py`, blob `f57483b2b53f51b3e9b8ae297095070dd4ec1ac7`, check the closed form, magnitude, inverse, negative time and non-finite parameter rejection. This is explicitly standard reversible complex rotation, not a new SABNAM formula.
+
+## 4.1 F7 chronological noncommuting-lift regression — 2026-12-08
+
+The theorem branch now includes two direct regression tests in
+`tests/test_algebra_transport.py`:
+
+- A noncommuting x-axis then y-axis pair checks that sequential conjugation
+  equals the chronological accumulated lift (U_2U_1), and explicitly
+  differs from the reversed product (U_1U_2).
+- A (2pi) rotation-vector lift is checked to equal (-I), while a
+  (4pi) lift equals (+I), confirming the central sign of the stated
+  double-cover convention.
+
+These tests close the previously identified *implementation-order regression
+gap* for the `compose_lifts` helper and its two-to-one central-sign convention.
+They do not establish a pathwise spinor lift for the rolling mechanics endpoint:
+the finite endpoint remains an (SO(3)) matrix, and the independent word-lift
+experiment is not yet coupled to the continuous rolling path. This is a code
+regression addition, not a new theorem or cryptographic result.
