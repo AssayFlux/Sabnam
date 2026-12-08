@@ -1,4 +1,4 @@
-# Md Safarujjaman–SABNAM Hybrid Path Classification Theorem
+# SABNAM Hybrid Path Classification Theorem
 
 **Research branch:** \`Theorem\`  
 **Research identity:** SABNAM  
@@ -9,13 +9,19 @@
 
 This branch consolidates the mathematically relevant work from the repository's earlier branches into one controlled research record. Its subject is the topology and endpoint-preserving homotopy of admissible no-slip hybrid contact paths for a precisely defined oloid support model.
 
-The proposed eponymous title is **Md Safarujjaman–SABNAM Hybrid Path Classification Theorem**. This is an author-assigned working name, not a claim that a global theorem has already been proved or recognized.
+The theorem series is titled **SABNAM Hybrid Path Classification Theorem**, with installments I, II, III, and so on. Research author: **Md Safarujjaman**. The work is dedicated to **Sabnam Sultana**, under the name SABNAM. The dedication does not confer authorship.
 
 ## Central problem
 
 For fixed complete poses \(g_0,g_1\in SE(3)\), determine the path components of the space of admissible hybrid contact paths joining them. The classification must account for point-contact modes, positive-duration segment-contact modes, switching regularity, no-slip constraints, and both rotational and translational endpoint data.
 
 The \(SU(2)\) lift endpoint is a candidate invariant. Whether it is complete is an open question; a \(\mathbb Z_2\) classification is not assumed.
+
+## Identity, dedication and theorem series
+
+- [Dedication](DEDICATION.md)
+- [Theorem series and installment plan](mathematics/THEOREM_SERIES.md)
+- [Equation-by-equation derivation and proof ledger](mathematics/EQUATION_BY_EQUATION_PROOF_LEDGER.md)
 
 ## Reading order
 
@@ -29,7 +35,7 @@ The \(SU(2)\) lift endpoint is a candidate invariant. Whether it is complete is 
 8. [Manuscript plan](paper/MANUSCRIPT_PLAN.md)
 9. [Mathematical manuscript draft](paper/SABNAM_mathematical_manuscript_draft.md)
 
-Detailed derivations and audits remain in research/theorem/.
+Detailed derivations and audits remain in research/theorem/. The equation ledger indexes 30 principal formulas and identifies their historical source documents.
 
 ## What this branch includes
 

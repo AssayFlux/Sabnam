@@ -34,3 +34,19 @@ Every theorem statement must include:
 - all exceptional/degenerate cases.
 
 A finite numerical test can expose a false identity but cannot establish a universal theorem. A code implementation is not a substitute for proof. Any statement that depends on an earlier branch must cite its exact source file and commit in SOURCE_BRANCH_MATHEMATICS_REGISTER.md.
+
+
+## Additional equation-level controls (2026-12-08)
+
+| ID | Claim | Status | Required boundary |
+|---|---|---|---|
+| SEG-03 | Tie differential \(\nabla\Delta=-d\) and \(\dot\Delta=w\cdot(q\times d)\) | Re-derived exactly | Only on the regular tie stratum |
+| SEG-04 | Segment-compatible twist has \(\dot\Delta=0\) | Proved necessary first-order condition | Does not prove global junction reachability |
+| SEG-05 | Either-sign local quadratic grazing departure | Local analytic result | Depends on the prescribed-control regularity |
+| SEG-06 | Segment flow is a scalar reparameterization of one tie-curve vector field | Proved for the ideal segment mode | Does not make arbitrary tie points mutually reachable |
+| SEG-07 | Exact segment period and translation holonomy | Re-derived under stated phase/frame conventions | Not a global path classification |
+| POINT-01 | Point-mode translation one-form has nonzero local curvature | Exact local chart result | Must remain inside the strict unique-support chart |
+| HOM-04 | Tie-stopping reparameterization repairs isolated tie-time instantaneous no-slip | Included in the restricted pairwise proof audit | No positive-duration segment interval is introduced |
+| HOM-05 | Exact point-mode rectangle corrections span the translation plane | Proved with subdivided local rectangles | Per-unit-width vectors are coefficients, not width-one loops in the local chart |
+
+See [equation-by-equation proof ledger](../mathematics/EQUATION_BY_EQUATION_PROOF_LEDGER.md) and [theorem series](../mathematics/THEOREM_SERIES.md).

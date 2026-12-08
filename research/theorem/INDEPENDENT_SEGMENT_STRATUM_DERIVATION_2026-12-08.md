@@ -1,6 +1,8 @@
 # Independent segment-stratum derivation — audit pass 1
 
-**Controlled branch:** Publication/Novel-Theorem/v0.1.2  
+**Controlled branch:** Theorem
+
+**Series designation:** SABNAM Hybrid Path Classification Theorem II  
 **Audit date:** 2026-12-08  
 **Source snapshot:** Cryptographic Capabilities v0.1.1, commit 482483f56dfe1ac756e8b1e6987c8b63e32e7830  
 **Scope:** support tie geometry, segment vector field, scalar first integral, normalized period, horizontal-lift angular rate, and one positive-lobe translation integral  

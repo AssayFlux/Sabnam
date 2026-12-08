@@ -2,13 +2,13 @@
 
 ## Proposed title
 
-**Md Safarujjaman–SABNAM Hybrid Path Classification Theorem**
+**SABNAM Hybrid Path Classification Theorem I**
 
 ### Descriptive subtitle
 
 Endpoint-preserving homotopy of hybrid contact paths in an oloid support model
 
-The eponym is a working author-assigned title. Do not present it as an established theorem name until the main result is proved and published.
+This is installment I in the planned series. The series title is SABNAM Hybrid Path Classification Theorem; later installments will be II, III, and so on. The series title does not imply that the global classification is already proved.
 
 ## Proposed paper structure
 
@@ -32,6 +32,6 @@ We study a prescribed-control, no-slip hybrid contact model associated with the 
 
 Author: Md Safarujjaman.
 
-Working theorem title: Md Safarujjaman–SABNAM Hybrid Path Classification Theorem.
+Series title: SABNAM Hybrid Path Classification Theorem. Current manuscript installment: I. Research author: Md Safarujjaman. Dedicated to Sabnam Sultana (SABNAM).
 
 The manuscript must distinguish the author's name, research programme name, theorem problem, restricted theorem already proved, and any eventual global theorem.

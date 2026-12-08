@@ -118,3 +118,8 @@ These facts do not by themselves classify the constrained hybrid no-slip path sp
 - Force-driven reachability, frictional dynamics or impact laws.
 - A new \(SU(2)\) connection uniquely selected by the oloid contact geometry.
 - Any cryptographic hardness or security result.
+
+
+## Equation-level proof ledger
+
+The full source-by-source derivation index is in [EQUATION_BY_EQUATION_PROOF_LEDGER.md](EQUATION_BY_EQUATION_PROOF_LEDGER.md). It separates standard results, model-specific derivations, restricted theorems and open questions. The ledger is controlling for formula status; this catalogue remains a short summary.

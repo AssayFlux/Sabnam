@@ -5,11 +5,15 @@
 **Destination:** `Theorem`  
 **Document status:** mathematical manuscript framework; the restricted theorem below has an independently audited proof, while the full hybrid classification remains open.
 
-## Working title
+## Series title
 
-**Geometry, Holonomy, and Homotopy of Hybrid Contact Paths in an Oloid Support Model**
+**SABNAM Hybrid Path Classification Theorem**
 
-**Proposed eponymous theorem name:** Md Safarujjaman–SABNAM Hybrid Path Classification Theorem. This is a working name for the open global classification problem; only the restricted pairwise result is currently proved.
+**Principal proved result:** SABNAM Hybrid Path Classification Theorem III — restricted pairwise endpoint-preserving homotopy. Theorems I and II are the support-face and segment-stratum results catalogued in mathematics/THEOREM_SERIES.md. Theorem IV, the global classification, remains open.
+
+**Descriptive paper title:** Geometry, Holonomy, and Homotopy of Hybrid Contact Paths in an Oloid Support Model.
+
+**Research author:** Md Safarujjaman. **Dedicated to:** Sabnam Sultana (SABNAM). The dedication does not confer authorship; see DEDICATION.md.
 
 ## Abstract
 

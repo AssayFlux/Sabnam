@@ -1,6 +1,8 @@
 # Independent proof audit — winding-1 / winding-3 hybrid homotopy
 
-**Controlled branch:** Publication/Novel-Theorem/v0.1.2  
+**Controlled branch:** Theorem
+
+**Series designation:** SABNAM Hybrid Path Classification Theorem III  
 **Audit date:** 2026-12-08  
 **Frozen constructive source:** Cryptographic Capabilities v0.1.1, blob 1b247154741c39e7772c08d6b02a410f44e6cde4  
 **Status:** pairwise endpoint-preserving homotopy independently re-derived with an explicit tie-stopping reparameterization; not a classification of all hybrid paths

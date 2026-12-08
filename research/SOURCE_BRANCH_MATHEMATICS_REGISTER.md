@@ -68,3 +68,36 @@ Mathematical statements extracted from mixed documents are only included when th
 ## 7. Integrity
 
 The source branches are historical and unchanged. This register is an index and provenance map, not a claim that every historical file was imported. It distinguishes selective mathematical consolidation from wholesale copying.
+
+
+## 8. Additional source retrieval and equation-level provenance (2026-12-08)
+
+The following mathematical source files were retrieved directly from their historical branch refs and used to build the equation-by-equation proof ledger:
+
+### Alpha
+- DEDICATION.md (blob 9a95f04daf595d96b33759ff8f6554265c33d65) — source dedication and authorship separation.
+- research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md (blob 96f8d5874504861e854c48162c36ae4d2847821a) — consolidated notation, support geometry, no-slip, matrix transport, winding and model boundaries.
+- research/MATHEMATICAL_PROOF_AUDIT.md (blob 93d90140db670af52556850445d7c3fdddf21b5f) — proof classification and novelty limits.
+- research/MATHEMATICAL_STEP_1_STATE_SPACE.md (blob adef63417d1f44b5ba62f82a868a0c6733c536aa) — state-space definitions.
+- research/MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md (blob 994e4489bf305c28170694c7b933b0a5f73a5a1d) — standard matrix algebra and SU(2) action.
+- research/MATHEMATICAL_STEP_3_DYNAMICS_REVERSIBILITY_INVARIANTS.md (blob 12e3a9c417d85ee8a87f8876259b542a2cb72963) — standard transport derivation.
+- research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md (blob ab505b10ac6317eb052921d1bf64ee3462dd0b70) — support and contact proof.
+- research/SABNAM_CONTACT_REDUCED_THEORY.md (blob a2746022b51fe913ca68c2fa399d1383a933353c) — segment twist and winding proofs.
+- research/MECHANICS_DERIVED_ROLLING_CONNECTION_ALPHA.md (blob e1551f488c005e690ad8504520fe18bf72f3841b) — point-mode translational one-form and local curvature.
+- research/SABNAM_M1_M5_MATHEMATICAL_RESOLUTION.md — conditional connection, existence/uniqueness and invariant audits; not a new theorem claim.
+
+### Publication/Cryptographic-Capabilities/v0.1.1
+- research/FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md (blob 1b247154741c39e7772c08d6b02a410f44e6cde4) — frozen pairwise constructive homotopy proof.
+- research/FULL_HYBRID_CONSTRAINED_HOMOTOPY_ENDPOINT_CLOSURE_AUDIT.md (blob 309349e0f31d8f4647f12aaad6e3a9344be2ca22) — endpoint-closure obligations and superseding result pointer.
+- research/HYBRID_POINT_SEGMENT_SWITCHING_AUDIT.md (blob 4bbbde0ee1381c2295ce7dda8b7d2cbcd92c19eb) — tie gradient, first-order switch obstruction and grazing calculation.
+- research/HYBRID_SEGMENT_TRANSLATION_HOLONOMY_AUDIT.md (blob f9c6dc1c91c9ae980f13b9e0307c6f55efda906e) — exact period, phase, radius, translation and four-lobe holonomy.
+- research/HYBRID_SEGMENT_STRATUM_ORBIT_AUDIT.md — segment vector field and orbit.
+- research/HYBRID_CONTINUOUS_SPINOR_LIFT_AUDIT.md and research/HYBRID_SPINOR_PATH_CLASS_AUDIT.md — spinor lift and path-class boundaries.
+
+### Proof reconciliation warning
+
+The frozen Cryptographic-Capabilities proof describes isolated transversal point-to-point switches in a piecewise-C¹ convention, with possible one-sided velocity corners. The later Theorem-branch independent proof audit adds a tie-stopping reparameterization: the full twist is made zero at each isolated tie time, so the instantaneous segment no-slip condition is satisfied there as well. The current controlled proof must cite the later tie-stopping construction, not silently conflate the two regularity arguments.
+
+The current proof's translation correction also distinguishes the *per-unit-width holonomy vectors* from an actual width-one rectangle. Actual correction rectangles are subdivided to remain inside the local strict-support chart. This distinction is mandatory.
+
+The branch trees were enumerated at the recorded snapshot commits. The equation ledger is a selective mathematical extraction of the principal theorem-relevant formulas; it is not a claim that every historical implementation, experiment, or mechanics model has been imported.

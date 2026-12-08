@@ -41,3 +41,12 @@ The winding-1/winding-3 pairwise result is the only endpoint-preserving hybrid h
 ## Explicit non-claims
 
 No global \(\mathbb Z_2\) classification, universal rolling-body theorem, force-driven reachability result, friction/impact theorem, new \(SU(2)\) connection, or cryptographic security claim is established.
+
+
+## Theorem-series designation
+
+The series title is **SABNAM Hybrid Path Classification Theorem**, authored by Md Safarujjaman and dedicated to Sabnam Sultana under the name SABNAM. The proposed installments are I (support geometry and admissible paths), II (segment-stratum flow and exact holonomy), and III (full endpoint-preserving hybrid path classification). These are research divisions, not pre-certified theorem claims. See mathematics/THEOREM_SERIES.md.
+
+## Equation control
+
+The principal formulas have been indexed individually, with derivations, source provenance, assumptions and proof status, in mathematics/EQUATION_BY_EQUATION_PROOF_LEDGER.md. The current pairwise homotopy proof has two important refinements: tie-stopping at isolated tie times, and subdivision of the exact translation-correction rectangles so they remain inside the local support chart.
