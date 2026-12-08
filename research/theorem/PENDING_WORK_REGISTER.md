@@ -18,7 +18,7 @@
 |---|---|---|---|
 | D0 | Documentation | Freshly rewrite and reconcile active Markdown documentation outside provenance | **Complete for the 83 active Markdown files**; one authorial dedication intentionally retained unchanged (see documentation rebuild register) |
 | A0 | Source audit | Extract all mathematical claims/formulas from 135 Alpha, 127 math-publication and 240 crypto-publication files | Complete path/line/blob-level occurrence inventory |
-| F0 | Conventions | Scan all source/code occurrences for frames, twist signs, quaternion ordering, Pauli basis, units and scaling | Convention matrix and every exception documented |
+| F0 | Conventions | Core frame/twist/quaternion/Pauli/SU(2) modules have been reconciled; scan remaining docs, examples, benchmarks, tests, metadata and call sites | Complete occurrence-level convention matrix, all exceptions and noncommuting composition checks |
 | F1 | Geometry | Re-derive support minima, exposed faces, tie set, all four arcs, segment endpoints and degeneracies | Complete proof and source/code mapping |
 | F2 | Kinematics | Re-derive pose derivative, point/segment no-slip, interpolation and frame covariance | Exact proof and adversarial checks |
 | F3 | Switching | Analyze transversal, grazing, piecewise-(C^1) and globally (C^1) junctions | Complete transition statements with continuation conditions |
@@ -63,3 +63,10 @@ Partially advanced, not closed:
 - radius scaling and repeated-circuit claims still need complete endpoint/frame and concatenation checks.
 
 No global hybrid theorem is proved by this pass. The formula census remains incomplete, and all other formula families remain open unless explicitly marked otherwise in the ledger.
+
+
+## F0 core convention audit update — 2026-12-08
+
+Core source modules were compared across all three frozen branches; seven implementation files have identical blob SHAs in Alpha, Mathematics Foundation and Cryptographic Capabilities. The spatial/body twist, scalar-first body-to-world quaternion, Pauli basis and SU(2) exponential conventions are consistent in the inspected core code. Remaining work includes exhaustive occurrence scanning, a noncommuting chronological-composition test, and call-site verification.
+
+A frozen consolidated reference Markdown file contains control characters that corrupt several TeX commands. The source snapshot is intentionally unchanged; the exact affected lines are recorded in the F0 audit note.

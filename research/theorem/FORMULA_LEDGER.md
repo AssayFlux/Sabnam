@@ -17,6 +17,8 @@ The family index below is provisional. A family entry does not imply that every 
 | GEO-001–007 | Projected radii, support minima, support function, discriminator, exposed face, tie identities and segment length | Model-specific geometry | Full occurrence extraction and all degenerate/sign cases |
 | KIN-001–004 | Spatial/body twist, point no-slip, segment compatibility, gap derivative and frame covariance | Standard kinematics/model-specific identities | Repository-wide convention and code mapping |
 | HYB-001–004 | Tie gradient, discriminator derivative, segment tangency and junction obstruction | Model-specific kinematic results | Higher-order continuation and path-space topology |
+| CONV-003 | Spatial/body twists, quaternion ordering and frame conversion | Standard rigid-body kinematics / implementation convention | Exhaustive occurrence scan and cross-module tests |
+| ALG-004 | Pauli basis, SU(2) exponential sign and chronological lift composition | Standard representation theory / implementation convention | Noncommuting composition test and full call-site scan |
 | CONN-001–003 | Point-contact translational one-form, curvature and rectangular holonomy | Chart-specific derivation | Independent full re-derivation and chart boundary audit |
 | DYN-001–004 | Thin-lamina/solid inertia, reduced equations, reactions and friction demand | Model-specific mechanics | Separate mass-model and force-feasibility proofs |
 | ODE-001–003 | Regularized finite-site contact law, dissipation and well-posedness | Model-specific ODE theorem | Independent solver and adversarial code checks |
@@ -90,6 +92,18 @@ The detailed derivation is recorded in [INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2
 
 The archived regression tests use finite differences and numerical tolerances; they are useful implementation checks but do not independently prove the identities. The full-cycle translation vector is not upgraded to verified until the four-lobe symmetry/phase assembly is proved. This pass does not close the formula census, code correspondence, literature, external-review, junction, or global-classification gates.
 
+
+
+## 3.6 F0 core convention audit (2026-12-08)
+
+Detailed source-to-code reconciliation is recorded in [CONVENTION_AUDIT_F0_2026-12-08.md](CONVENTION_AUDIT_F0_2026-12-08.md).
+
+| ID | Source occurrences | Result | Status |
+|---|---|---|---|
+| CONV-003 | Consolidated reference blob \`96f8d5874504861e854c48162c36ae4d2847821a\`, lines 20–38 and 92–115; geometry blob \`b5fd757827f494c521c1ce2e2d096a85363df6ae\`, lines 108–169 and 208–242; rolling blob \`9e40b11b9bf893c06634a98e5a24abbc1f21c2bc\`, lines 44–94; compliant-contact blob \`052e9939981aacf2f710886eef2529500c890fce\`, lines 1–5 and 147–198 | Spatial/body angular velocity, spatial twist linear component, world COM velocity, quaternion ordering and rotation derivatives reconciled; no core sign/frame contradiction found | **Conditionally verified for inspected core modules**; exhaustive occurrence scan remains open |
+| ALG-004 | Consolidated reference blob above, lines 117–165; algebra blob \`eabc9362d06403db071b5050b800e9cd87db3e88\`, lines 23–26 and 54–74; transport blob \`76130c3e18db85c4e61ace2ce5f8efd6c775ec28\`, lines 13–30 and 32–48; test blob \`dd0414957f269e53eafd2be6b54c2b3ba35154f8\`, lines 14–46 | Pauli basis, \(-i/2\) exponential sign, adjoint action and left chronological multiplication are mutually consistent | **Conditionally verified**; noncommuting composition test and full call-site scan remain open |
+
+**Source-quality warning:** the frozen consolidated reference blob contains control characters at lines 33, 58–59, 63, 67, 139, 147, 171, 175–176, 203 and 207. TeX command prefixes are corrupted there. The provenance snapshot remains unchanged; see the F0 audit note for exact character codes and affected commands.
 
 ## 4. Important chronology and correction rules
 
