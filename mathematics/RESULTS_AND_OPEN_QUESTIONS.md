@@ -28,24 +28,30 @@ These are not claimed as new SABNAM discoveries.
 
 The winding-1/winding-3 pairwise result is the only endpoint-preserving hybrid homotopy theorem currently recorded as proved in the active mathematical dossier. Its complete hypotheses and construction are in research/theorem/BASELINE_HOMOTOPY_INDEPENDENT_PROOF_AUDIT_2026-12-08.md.
 
+## Theorem IV path-space result
+
+The finite-schedule, globally \(C^1\) path space with positive-duration segment intervals, complete \(SE(3)\) endpoints, and uniform \(C^0\) topology is now defined in research/theorem/FULL_HYBRID_PATH_SPACE_AND_CLASSIFICATION_GATE_2026-12-08.md. Relative orientation parity in \(\pi_1(SO(3))\cong\mathbb Z_2\) is proved invariant under fixed-endpoint homotopy in this space.
+
+The conjecture that this invariant is complete (exactly two components when both parities are represented) remains open. In particular, removal of arbitrary segment intervals, continuity of the translation lift through those intervals, and arbitrary-base translation correction remain proof obligations.
+
 ## Open questions
 
-1. Define the topology and complete admissibility rules for the hybrid path space.
-2. Characterize all point/segment junctions under each regularity convention.
-3. Classify positive-duration segment-flow intervals and their endpoint holonomies.
-4. Determine the path components of the fixed-complete-endpoint admissible path space.
-5. Decide whether spinor parity is complete or whether further invariants survive.
-6. Determine whether the classification generalizes beyond the oloid.
-7. Compare the exact path-space hypotheses with existing horizontal-path and hybrid-path theorems.
+1. Prove or disprove that every admissible finite-schedule path with positive-duration segment intervals can be homotoped to one with only isolated tie instants.
+2. Prove continuous dependence of the point-mode translation lift as perturbed paths approach a segment interval.
+3. Extend the exact local translation-correction loops to arbitrary base poses and complete endpoint pairs.
+4. Determine whether equal relative orientation parity is sufficient for hybrid homotopy in the defined path space.
+5. Determine whether both parity classes are represented for every nonempty endpoint path space, or identify endpoint-dependent exceptions.
+6. Compare the result with \(C^1\), \(W^{1,p}\), and hybrid Skorohod topologies.
+7. Determine the classification for paths with velocity corners, infinitely many switches, or Zeno accumulation.
+8. Determine whether the classification generalizes beyond the oloid.
 
 ## Explicit non-claims
 
-No global \(\mathbb Z_2\) classification, universal rolling-body theorem, force-driven reachability result, friction/impact theorem, new \(SU(2)\) connection, or cryptographic security claim is established.
-
+No global two-component classification, universal rolling-body theorem, force-driven reachability result, friction/impact theorem, new \(SU(2)\) connection, or cryptographic security claim is established.
 
 ## Theorem-series designation
 
-The series title is **SABNAM Hybrid Path Classification Theorem**, authored by Md Safarujjaman and dedicated to Sabnam Sultana under the name SABNAM. The proposed installments are I (support geometry and admissible paths), II (segment-stratum flow and exact holonomy), and III (full endpoint-preserving hybrid path classification). These are research divisions, not pre-certified theorem claims. See mathematics/THEOREM_SERIES.md.
+The series title is **SABNAM Hybrid Path Classification Theorem**, authored by Md Safarujjaman and dedicated to Sabnam Sultana under the name SABNAM. SABNAM is expanded as **Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics**. Theorem I records support geometry; Theorem II records segment-stratum flow and exact holonomy; Theorem III records the restricted pairwise homotopy; Theorem IV targets the full fixed-endpoint hybrid path classification. Theorem IV remains open. See mathematics/THEOREM_SERIES.md.
 
 ## Equation control
 

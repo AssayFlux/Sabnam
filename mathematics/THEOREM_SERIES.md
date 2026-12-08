@@ -1,7 +1,8 @@
 # SABNAM Hybrid Path Classification Theorem
 
 **Series author:** Md Safarujjaman  
-**Dedication:** Sabnam Sultana (SABNAM)
+**Dedication:** Sabnam Sultana (SABNAM)  
+**Programme expansion:** **Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics**
 
 The series title is fixed as **SABNAM Hybrid Path Classification Theorem**. Its individual theorem statements are numbered with Roman numerals. A numeral identifies a distinct mathematical result; it does not imply that an open conjecture has been proved.
 
@@ -25,12 +26,18 @@ The series title is fixed as **SABNAM Hybrid Path Classification Theorem**. Its 
 
 ## Theorem IV — Full fixed-endpoint hybrid path classification
 
-**Target statement.** Determine the connected components of the full admissible hybrid path space with complete rigid-pose endpoints fixed:
+**Defined path space.** The current target is the finite-schedule, globally C¹, prescribed-control no-slip path space \(\mathcal P^{\mathrm{fin},C^1}_{\mathrm{hyb}}(g_0,g_1)\), with point and positive-duration segment intervals, the instantaneous segment constraint at every tie time, complete endpoints fixed in SE(3), and the uniform C⁰ topology. Its full definition is in [FULL_HYBRID_PATH_SPACE_AND_CLASSIFICATION_GATE_2026-12-08.md](../research/theorem/FULL_HYBRID_PATH_SPACE_AND_CLASSIFICATION_GATE_2026-12-08.md).
+
+**Target.** Determine
 \[
-\pi_0\!\left(\mathcal P_{\mathrm{hyb}}(g_0,g_1)\right).
+\pi_0\!\left(\mathcal P^{\mathrm{fin},C^1}_{\mathrm{hyb}}(g_0,g_1)\right).
 \]
 
-**Status:** Open. The topology on the path space, all admissible point/segment schedules, positive-duration segment arcs, junction regularity, and endpoint closure must be fixed before a classification can be stated. No universal \(\mathbb Z_2\) answer is assumed.
+**Proved necessary invariant.** Relative orientation parity in \(\pi_1(SO(3))\cong\mathbb Z_2\) is invariant under every fixed-endpoint homotopy in this path space.
+
+**Candidate, not theorem.** The path space may have exactly two components when nonempty and when both parities are represented. This is a conjecture only; no completeness result is claimed.
+
+**Status:** Open. The remaining gates are: (A) genericize arbitrary positive-duration segment intervals relative to boundary paths and verify Theorem III inclusion; (B) prove continuity of the translation lift through segment intervals; (C) extend exact translation correction to arbitrary base poses; (D) prove injectivity for equal parity; (E) prove both parities are represented or give the endpoint-dependent alternative; and (F) compare path-space topologies. No universal \(\mathbb Z_2\) answer is assumed.
 
 ## Later theorems
 
@@ -39,8 +46,8 @@ Theorem V and later may address generalization to other convex bodies, support-s
 ## Publication and naming safeguards
 
 1. The series title is a research identity and dedication, not evidence of novelty.
-2. A theorem number must correspond to a complete statement with explicit hypotheses and proof.
-3. Do not promote a conjecture or research target to theorem status.
-4. Theorem III must always retain its pairwise and piecewise-C¹ scope.
+2. The SABNAM expansion is the programme's broad identity; it does not assert that every subject in the expansion has already been solved.
+3. A theorem number must correspond to a complete statement with explicit hypotheses and proof.
+4. Theorem III must always retain its pairwise scope.
 5. Theorem IV remains open until both invariance and completeness are proved for the entire declared path space.
 6. Every installment must distinguish standard results, known oloid properties, model-specific derivations, and genuinely new claims.

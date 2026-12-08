@@ -20,6 +20,11 @@
 | HOM-03 | Full hybrid path space has exactly two components | Open; not established | Do not write as theorem |
 | JUNC-01 | Necessary/sufficient point/segment junction classification | Open | Derive separately for each regularity class |
 | GEN-01 | Classification generalizes to broader convex support bodies | Open | Identify minimal geometric hypotheses |
+| PATH-01 | Finite-schedule globally \(C^1\) hybrid path space with positive-duration segment intervals and uniform \(C^0\) topology | Formally defined in FULL_HYBRID_PATH_SPACE_AND_CLASSIFICATION_GATE_2026-12-08.md | This is one declared class, not every possible nonsmooth or infinite-switch trajectory |
+| HOM-06 | Relative orientation parity in \(\pi_1(SO(3))\cong\mathbb Z_2\) is invariant for PATH-01 | Proved | Necessary invariant only; does not establish completeness |
+| HOM-07 | PATH-01 has exactly two path components when nonempty | Open conjecture | Complete Gates A–E; test endpoint-dependent alternatives |
+| HOM-08 | Arbitrary positive-duration segment intervals can be removed by fixed-endpoint admissible homotopy | Open | Prove boundary-path genericization and continuous translation lifting |
+| HOM-09 | Exact translation correction works at arbitrary endpoint orientations | Open | Extend strict-chart rectangle holonomy construction |
 
 ## Proof standards
 
@@ -35,7 +40,6 @@ Every theorem statement must include:
 
 A finite numerical test can expose a false identity but cannot establish a universal theorem. A code implementation is not a substitute for proof. Any statement that depends on an earlier branch must cite its exact source file and commit in SOURCE_BRANCH_MATHEMATICS_REGISTER.md.
 
-
 ## Additional equation-level controls (2026-12-08)
 
 | ID | Claim | Status | Required boundary |
@@ -49,4 +53,4 @@ A finite numerical test can expose a false identity but cannot establish a unive
 | HOM-04 | Tie-stopping reparameterization repairs isolated tie-time instantaneous no-slip | Included in the restricted pairwise proof audit | No positive-duration segment interval is introduced |
 | HOM-05 | Exact point-mode rectangle corrections span the translation plane | Proved with subdivided local rectangles | Per-unit-width vectors are coefficients, not width-one loops in the local chart |
 
-See [equation-by-equation proof ledger](../mathematics/EQUATION_BY_EQUATION_PROOF_LEDGER.md) and [theorem series](../mathematics/THEOREM_SERIES.md).
+See the [equation-by-equation proof ledger](../mathematics/EQUATION_BY_EQUATION_PROOF_LEDGER.md), [theorem series](../mathematics/THEOREM_SERIES.md), and [Theorem IV path-space proof gate](theorem/FULL_HYBRID_PATH_SPACE_AND_CLASSIFICATION_GATE_2026-12-08.md).

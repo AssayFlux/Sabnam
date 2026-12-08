@@ -1,27 +1,29 @@
 # SABNAM Hybrid Path Classification Theorem
 
 **Research branch:** \`Theorem\`  
-**Research identity:** SABNAM  
+**Research identity:** SABNAM — **Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics**  
 **Author:** Md Safarujjaman  
+**Dedication:** Sabnam Sultana  
 **Status:** Pure-mathematics research programme; the global classification theorem is an open problem.
 
 ## Purpose
 
 This branch consolidates the mathematically relevant work from the repository's earlier branches into one controlled research record. Its subject is the topology and endpoint-preserving homotopy of admissible no-slip hybrid contact paths for a precisely defined oloid support model.
 
-The theorem series is titled **SABNAM Hybrid Path Classification Theorem**, with installments I, II, III, and so on. Research author: **Md Safarujjaman**. The work is dedicated to **Sabnam Sultana**, under the name SABNAM. The dedication does not confer authorship.
+The theorem series is titled **SABNAM Hybrid Path Classification Theorem**, with installments I, II, III, IV, and later results. Research author: **Md Safarujjaman**. The work is dedicated to **Sabnam Sultana**, under the name SABNAM. The dedication does not confer authorship. The programme expansion is its broad research identity, not a claim that every part of the expanded subject has already been established.
 
 ## Central problem
 
 For fixed complete poses \(g_0,g_1\in SE(3)\), determine the path components of the space of admissible hybrid contact paths joining them. The classification must account for point-contact modes, positive-duration segment-contact modes, switching regularity, no-slip constraints, and both rotational and translational endpoint data.
 
-The \(SU(2)\) lift endpoint is a candidate invariant. Whether it is complete is an open question; a \(\mathbb Z_2\) classification is not assumed.
+The \(SU(2)\) lift endpoint is a candidate invariant. Relative orientation parity in \(\pi_1(SO(3))\cong\mathbb Z_2\) is proved to be necessary for the specifically defined path space. Whether it is complete is still open; a two-component classification is not assumed.
 
 ## Identity, dedication and theorem series
 
 - [Dedication](DEDICATION.md)
 - [Theorem series and installment plan](mathematics/THEOREM_SERIES.md)
 - [Equation-by-equation derivation and proof ledger](mathematics/EQUATION_BY_EQUATION_PROOF_LEDGER.md)
+- [Full hybrid path-space definition and Theorem IV proof gates](research/theorem/FULL_HYBRID_PATH_SPACE_AND_CLASSIFICATION_GATE_2026-12-08.md)
 
 ## Reading order
 
@@ -43,6 +45,7 @@ Detailed derivations and audits remain in research/theorem/. The equation ledger
 - Point-mode and segment-mode no-slip kinematics.
 - The segment-stratum vector field, first integral, elliptic period and holonomy.
 - The restricted winding-1/winding-3 endpoint-preserving homotopy result.
+- A formally specified finite-schedule hybrid path space and a proved necessary orientation-parity invariant.
 - The standard \(SO(3)\), \(SE(3)\), \(SU(2)\), covering-space and transversality dependencies.
 - Literature comparisons, open questions and explicit proof boundaries.
 
@@ -52,9 +55,9 @@ Software, test suites, numerical attack code, cryptographic constructions, physi
 
 ## Current theorem status
 
-The repository currently records a restricted pairwise homotopy between two specific strict point-mode loops with fibre winding numbers 1 and 3, under prescribed-control, continuous-pose and piecewise-\(C^1\) hypotheses, with isolated tie instants handled by tie-stopping reparameterization and exact translation correction.
+The repository records Theorems I–III with their stated scopes. Theorem III is a restricted pairwise homotopy between two specific strict point-mode loops with fibre winding numbers 1 and 3, under prescribed-control, continuous-pose and piecewise-\(C^1\) hypotheses, with isolated tie instants handled by tie-stopping reparameterization and exact translation correction.
 
-This does **not** classify all admissible hybrid paths. In particular, the global classification with arbitrary positive-duration segment-flow intervals, all permitted junctions and a fully specified topology on the admissible path space remains open.
+Theorem IV now has a precise finite-schedule, globally \(C^1\) path-space definition and uniform \(C^0\) topology. Relative orientation parity is proved invariant in that space. The completeness of this invariant, removal of arbitrary positive-duration segment intervals, and exact classification of all components remain open.
 
 ## Research integrity
 

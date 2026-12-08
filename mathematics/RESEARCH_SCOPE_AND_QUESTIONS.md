@@ -1,8 +1,10 @@
 # Research scope and core questions
 
-**Working title:** Md Safarujjaman–SABNAM Hybrid Path Classification Theorem  
-**Subtitle:** Endpoint-preserving homotopy of hybrid contact paths in an oloid support model  
-**Status:** Research problem; global theorem not proved.
+**Working title:** SABNAM Hybrid Path Classification Theorem  
+**Programme expansion:** Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
+**Author:** Md Safarujjaman  
+**Dedication:** Sabnam Sultana  
+**Status:** Research problem; Theorem IV is not proved.
 
 ## 1. Objective
 
@@ -58,63 +60,62 @@ On a segment mode, let \(d=b_2-b_1\) be the unit-radius segment vector. Simultan
 \]
 The scalar \(\kappa\) is a prescribed kinematic control, not a force law or friction-selection rule.
 
-## 4. Required path-space definition
+## 4. Chosen Theorem IV path space
 
-The notation \(\mathcal P_{\mathrm{hyb}}(g_0,g_1)\) is provisional until the topology and admissibility conventions are fixed completely. A final definition must specify:
-
-1. The pose regularity and whether paths are absolutely continuous, piecewise \(C^1\), or globally \(C^1\).
-2. Whether the number of switches is finite, locally finite, or may be infinite (including possible Zeno accumulation).
-3. Whether tie points may be isolated, traversed for positive time, or both.
-4. The exact matching conditions for pose and one-sided twists at each junction.
-5. The allowed sign and regularity of \(\kappa\) on segment intervals.
-6. The topology on paths and controls (for example a suitable \(W^{1,p}\), uniform, or hybrid Skorohod topology), and why homotopies are continuous in that topology.
-7. Whether homotopies preserve the mode schedule, may create/cancel switches, and may pass through degenerate contact configurations.
-8. Whether the complete pose endpoints are fixed pointwise for every homotopy parameter.
-
-The final theorem must choose one class and state it in the theorem hypotheses. Results for different classes must be separate.
-
-## 5. Central classification problem
-
-For a fully specified admissible path space, determine
+The active Theorem IV target is no longer left as an undefined symbol. It is the finite-schedule, globally \(C^1\) path space
 \[
-\pi_0\big(\mathcal P_{\mathrm{hyb}}(g_0,g_1)\big).
+\mathcal P^{\mathrm{fin},C^1}_{\mathrm{hyb}}(g_0,g_1),
 \]
-Here \(\pi_0\) denotes path components of the chosen topological path space, not merely the fundamental group of the unrestricted contact-pose manifold.
+with:
+- strict point intervals and positive-duration segment intervals;
+- finitely many mode intervals for each path;
+- the segment instantaneous no-slip constraint at every tie time;
+- exact contact with the fixed support plane;
+- complete \(SE(3)\) endpoints fixed throughout a homotopy; and
+- the uniform \(C^0\) topology on pose paths.
 
-The continuous lift of the orientation path through \(SU(2)\to SO(3)\), with its initial lift fixed, gives a terminal sheet sign. This sign is invariant under a homotopy that fixes the orientation endpoints. It is a necessary invariant for ordinary orientation-path homotopy. It is not yet proved to be a complete invariant for the constrained hybrid path space.
+The complete formal definition and the proof gates are in research/theorem/FULL_HYBRID_PATH_SPACE_AND_CLASSIFICATION_GATE_2026-12-08.md. This is one carefully selected class. It does not include velocity-corner paths, infinitely accumulating switches, or every possible hybrid Skorohod convention.
+
+## 5. Necessary invariant and candidate classification
+
+For any fixed reference orientation path between \(R_0\) and \(R_1\), concatenate an admissible orientation path with the reverse reference path. Its class in
+\[
+\pi_1(SO(3))\cong\mathbb Z_2
+\]
+is invariant under every fixed-endpoint hybrid homotopy in the chosen path space. The proof is recorded in the path-space audit.
+
+This is only a necessary invariant. The candidate that it is complete, giving exactly two components when both parities are represented, remains a conjecture. Translation endpoint closure and positive-duration segment intervals are not yet resolved.
 
 ## 6. Final research questions
 
-**RQ1 — Path-space foundations.** What is the correct topology and precise admissibility definition for the fixed-\(SE(3)\)-endpoint hybrid no-slip path space?
+**RQ1 — Segment-interval removal.** Can arbitrary positive-duration segment-flow intervals be removed by a fixed-endpoint admissible homotopy?
 
-**RQ2 — Contact stratification.** What are all exposed support faces of the oloid model, including degenerate directions, and what are the exact kinematic distributions or admissible velocity sets on each stratum?
+**RQ2 — Translation lift.** Does the point-mode translation lift vary continuously as a path approaches a segment interval, and can this be proved uniformly over a homotopy?
 
-**RQ3 — Junction theory.** What are necessary and sufficient conditions for point-to-segment, segment-to-point, and same-stratum junctions under piecewise-\(C^1\), absolutely continuous, and globally-\(C^1\) conventions?
+**RQ3 — Endpoint correction.** Can exact local point-mode rectangle holonomies correct every translation discrepancy at arbitrary endpoint orientations?
 
-**RQ4 — Segment dynamics as kinematics.** What are all segment-stratum orbits and their complete \(SE(3)\) holonomies, including reversals, repeated circuits and radius scaling?
+**RQ4 — Completeness.** Is relative orientation parity sufficient for hybrid path homotopy, or do segment-flow phase, schedule, or translation effects give additional components?
 
-**RQ5 — Endpoint-preserving classification.** What is \(\pi_0(\mathcal P_{\mathrm{hyb}}(g_0,g_1))\)? Is the \(SU(2)\) terminal sheet sign complete, or do hybrid/translation invariants refine it?
+**RQ5 — Representation.** Are both relative orientation parities represented for every nonempty complete-endpoint path space?
 
-**RQ6 — Regularity sensitivity.** Does the classification change when isolated tie instants are allowed versus positive-duration segment intervals, or when velocity corners are forbidden?
+**RQ6 — Regularity sensitivity.** Does the classification change for velocity-corner paths, infinitely many switches, or other path-space topologies?
 
 **RQ7 — Generalization.** Which hypotheses on a stratified convex support body guarantee the same classification, and which conclusions are special to the oloid?
 
 ## 7. Primary theorem target
 
-The intended theorem, once the path space has been defined, is:
+> **SABNAM Hybrid Path Classification Theorem IV (proposed).** Give necessary and sufficient conditions for two admissible finite-schedule hybrid no-slip paths in the declared path space to be homotopic while their complete \(SE(3)\) endpoints remain fixed.
 
-> **Md Safarujjaman–SABNAM Hybrid Path Classification Theorem (proposed).** Give necessary and sufficient conditions for two admissible hybrid no-slip paths with the same complete \(SE(3)\) endpoints to be homotopic through admissible paths, under the explicitly stated topology, switching and regularity rules.
-
-A \(\mathbb Z_2\) classification is a conjectural possible answer, not part of the theorem's definition.
+A two-component \(\mathbb Z_2\) classification is a conjectural possible answer, not part of the theorem's definition.
 
 ## 8. Falsification programme
 
 Before attempting a completeness proof, search for pairs of paths with:
-- equal complete \(SE(3)\) endpoints and equal spinor parity but distinct hybrid path components;
-- equal complete endpoints but different spinor parity;
+- equal complete \(SE(3)\) endpoints and equal orientation parity but distinct hybrid path components;
+- equal complete endpoints but different orientation parity;
 - the same orientation lift but incompatible translation holonomy;
 - positive-duration segment circuits that cannot be removed by admissible homotopy;
 - junctions that exist piecewise \(C^1\) but not globally \(C^1\);
 - Zeno or grazing sequences that obstruct compactness or homotopy extension.
 
-A single rigorously verified counterexample disproves the proposed \(\mathbb Z_2\)-completeness conjecture for the stated class and may reveal the correct finer invariant.
+A single rigorously verified counterexample disproves the proposed two-component conjecture for the stated class and may reveal the correct finer invariant.
