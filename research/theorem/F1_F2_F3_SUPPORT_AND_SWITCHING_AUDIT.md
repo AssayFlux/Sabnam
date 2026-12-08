@@ -117,3 +117,20 @@ Still open:
 - global hybrid path-space topology and endpoint-preserving classification.
 
 No all-path theorem follows from these local identities alone.
+
+
+## 7. Implementation and regression correspondence
+
+The active theorem-branch root source files are:
+- `src/sabnam/geometry.py`, blob `b5fd757827f494c521c1ce2e2d096a85363df6ae`;
+- `src/sabnam/rolling.py`, blob `9e40b11b9bf893c06634a98e5a24abbc1f21c2bc`.
+
+Inspected regression files:
+- `tests/test_oloid_geometry.py`, blob `15e05b8e037023ae40353703364d4843204b72ee`;
+- `tests/test_rolling_constraints.py`, blob `85a10af6a3522969e06bb11fc8a7262093b8e975`.
+
+The geometry implementation matches the support minima, minimizer points, whole-circle degeneracy flags, signed support gap, world contact generators, finite-contact no-slip translation solve, segment endpoint sufficiency and spatial pose derivative derived above. The rolling module uses the same contact-face classifier and checks the supplied angular velocity against the point/segment compatibility conditions.
+
+Inspected tests cover positive support scaling, contact gap, support degeneracy, one-point and incompatible multi-point no-slip, invalid rotations, point/segment classification, segment length and rate parallelism, published contact separation and the analytic ground-contact trajectory relations.
+
+**Scope of regression evidence:** these tests are present in the frozen Alpha suite and passed in its historical CI run. They were inspected, not executed again on the theorem branch. The tests do not prove global path continuation or classify every hybrid path.

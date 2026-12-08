@@ -278,3 +278,10 @@ See [FROZEN_BRANCH_CI_EVIDENCE_2026-12-08.md](FROZEN_BRANCH_CI_EVIDENCE_2026-12-
 ### CRY-005 — no pathwise spinor lift in finite endpoint schemas
 
 The 288-byte finite endpoint stores only the final (SO(3)) matrix and therefore cannot distinguish the two (SU(2)) lifts (U) and (-U). The Alpha 168-byte quaternion is not a valid Euler rotation (CRY-004) and is constructed from the final Euler state rather than by pathwise multiplication of lifted increments. The independent rational-quaternion word experiment is not coupled to the rolling endpoint. **Status: no verified pathwise SU(2) lift or central-sign observable is implemented by either finite endpoint schema.**
+
+
+## 3.18 F1–F3 root implementation correspondence (2026-12-08)
+
+The support/no-slip derivation is now mapped to the active root implementation: `src/sabnam/geometry.py` blob `b5fd757827f494c521c1ce2e2d096a85363df6ae`, `src/sabnam/rolling.py` blob `9e40b11b9bf893c06634a98e5a24abbc1f21c2bc`; regression files `tests/test_oloid_geometry.py` blob `15e05b8e037023ae40353703364d4843204b72ee` and `tests/test_rolling_constraints.py` blob `85a10af6a3522969e06bb11fc8a7262093b8e975`.
+
+The implementation matches the derived support minima, contact minimizers, tie segment, segment no-slip compatibility, point no-slip velocity and spatial pose derivative. Frozen Alpha CI passed these tests, but the theorem branch has not been rerun and the tests do not prove global hybrid continuation.
