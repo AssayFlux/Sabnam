@@ -40,7 +40,7 @@ The family index below is provisional. A family entry does not imply that every 
 
 | ID | Expression/result | Frozen source occurrence | Scope/status |
 |---|---|---|---|
-| SEG-008 | \(d\cdot q=0,\ \|d\|=\sqrt3,\ \omega_s=\kappa Rd,\ \dot q=-\kappa(d\times q)\) | Archived v0.1.1 \`research/HYBRID_SEGMENT_STRATUM_ORBIT_AUDIT.md\`, blob \`15f0c0fb2a9cd0202c0e3e8ee5f50414d9bfe615\` | Unit-radius tie set; rederive all sign arcs |
+| SEG-008 | \(d\cdot q=0,\ \|d\|=\sqrt3,\ \omega_s=\kappa Rd,\ \dot q=-\kappa(d\times q)\) | Archived v0.1.1 \`research/HYBRID_SEGMENT_STRATUM_ORBIT_AUDIT.md\`, blob \`15f0c0fb2a9cd0202c0e3e8ee5f50414d9bfe615\` | Unit-radius tie set; four sign arcs and first integral independently re-derived in the segment-stratum note |
 | SEG-009 | \((dy/d\tau)^2=2-7y^2-4y^4\), \(P=2\sqrt2K(-1/8)\) | Orbit audit blob above; translation audit blob \`f9c6dc1c91c9ae980f13b9e0307c6f55efda906e\` | Verified for normalized orbit; complete source mapping remains |
 | SEG-010 | One-cycle \(SO(3)\) orientation return; spinor lift \(-I\) | Orbit audit blob above | Standard equal-area holonomy under simple-loop hypotheses; implementation convention audit remains |
 | SEG-011 | \(\Delta p_\parallel=(40\pi/27,-8\pi\sqrt2/27,0)\), norm \(8\pi\sqrt3/9\) | Translation audit blob above | Exact four-lobe phase assembly and full-cycle vector independently proved in segment derivation §10 |
