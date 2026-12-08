@@ -383,3 +383,50 @@ def test_two_contact_reaction_wrench_closure_over_reduced_domain(mass_model):
                     separation[i]*moment_rhs[i] for i in range(3)
                 ))/(separation_norm*rhs_norm)
                 assert relative_compatibility < 2e-8
+
+
+@pytest.mark.parametrize("mass_model", ["solid", "thin_lamina"])
+def test_two_contact_reaction_compatibility_near_both_chart_endpoints(mass_model):
+    """Stress the reaction reconstruction as the reduced theta chart degenerates."""
+    from sabnam.dynamics import oloid_two_contact_reactions
+
+    limit = 2.0 * math.pi / 3.0
+    # Geometrically spaced distances probe the singular chart without evaluating
+    # the excluded endpoints. Scale theta_rate by q so the contact angular
+    # velocity remains bounded as q=sqrt(1+2*cos(theta)) tends to zero.
+    for sign in (-1.0, 1.0):
+        for distance in (1e-2, 3e-3, 1e-3, 3e-4):
+            theta = sign * (limit - distance)
+            q = math.sqrt(1.0 + 2.0 * math.cos(theta))
+            for rate_factor in (-0.2, 0.0, 0.2):
+                rate = rate_factor * q
+                result = oloid_two_contact_reactions(
+                    theta, rate, 1.3, 0.27, mass_model=mass_model
+                )
+                d = (
+                    -0.27 * math.sin(theta),
+                    0.27 * (1.0 + math.cos(theta) + math.cos(theta)**2)
+                    / (1.0 + math.cos(theta)),
+                    -0.27 * q / (1.0 + math.cos(theta)),
+                )
+                b = tuple(
+                    x - y for x, y in zip(
+                        __import__("sabnam.geometry", fromlist=["cross"]).cross(
+                            (0.0, 0.27 * (0.5 - math.cos(theta)/(1.0+math.cos(theta))),
+                             -0.27*q/(1.0+math.cos(theta))),
+                            result.required_force_body,
+                        ),
+                        result.required_torque_body,
+                    )
+                )
+                d_norm = math.sqrt(sum(x*x for x in d))
+                b_norm = math.sqrt(sum(x*x for x in b))
+                scale = max(1.0, d_norm * b_norm)
+                assert abs(result.wrench_compatibility_residual) <= 2e-7 * scale
+                assert all(math.isfinite(x) for x in result.force_a_body)
+                assert all(math.isfinite(x) for x in result.force_b_body)
+                force = tuple(
+                    result.force_a_body[i] + result.force_b_body[i]
+                    for i in range(3)
+                )
+                assert force == pytest.approx(result.required_force_body, abs=2e-8)
