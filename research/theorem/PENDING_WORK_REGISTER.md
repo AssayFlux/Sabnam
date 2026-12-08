@@ -16,7 +16,7 @@
 
 | Priority | Workstream | Remaining work | Exit condition |
 |---|---|---|---|
-| D0 | Documentation | Freshly rewrite and reconcile active Markdown documentation outside provenance | **Complete for the 83 active Markdown files**; one authorial dedication intentionally retained unchanged (see documentation rebuild register) |
+| D0 | Documentation | Freshly rewrite and reconcile active Markdown documentation outside provenance | **Complete for the 84 active Markdown files**; one authorial dedication intentionally retained unchanged (see documentation rebuild register) |
 | A0 | Source audit | Extract all mathematical claims/formulas from 135 Alpha, 127 math-publication and 240 crypto-publication files | Complete path/line/blob-level occurrence inventory |
 | F0 | Conventions | Core frame/twist/quaternion/Pauli/SU(2) modules have been reconciled; scan remaining docs, examples, benchmarks, tests, metadata and call sites | Complete occurrence-level convention matrix, all exceptions and noncommuting composition checks |
 | F1 | Geometry | Re-derive support minima, exposed faces, tie set, all four arcs, segment endpoints and degeneracies | Complete proof and source/code mapping |
