@@ -241,3 +241,52 @@ def oloid_contact_axis_direction(theta: float, radius: float = 1.0) -> Vec3:
     if length <= 0.0:
         raise ArithmeticError("published contact segment unexpectedly has zero length")
     return (dx/length, dy/length, 0.0)
+
+
+def certified_contact_axis_winding_number(
+    axis_samples: Iterable[Iterable[float]],
+    sample_times: Iterable[float],
+    *,
+    max_angular_speed: float,
+    plane_normal: Iterable[float] = (0.0, 0.0, 1.0),
+    tol: float = 1e-7,
+    integer_tol: float = 1e-5,
+) -> int:
+    """Certify continuous-path winding, conditional on a genuine speed bound.
+
+    The caller must supply a proven global bound ||a_dot|| <= L for the
+    underlying continuous unit-vector path and the actual sample times.
+    The path is assumed continuous, closed, and contained in the plane
+    orthogonal to plane_normal. Every interval must satisfy L*dt < pi/2.
+    Then the true subarc and its shortest great-circle chord lie in the same
+    open hemisphere centred at the first sample; geodesic interpolation
+    supplies a homotopy between them. The polygonal winding therefore equals
+    the continuous path winding.
+
+    This function checks the numerical sampling inequality, not the truth of
+    the caller's derivative bound or that the samples came from the claimed
+    continuous path. Without an independently justified bound, use
+    contact_axis_winding_number only as a polygonal-sample descriptor.
+    """
+    from math import pi
+
+    speed = float(max_angular_speed)
+    if not isfinite(speed) or speed < 0.0:
+        raise ValueError("max_angular_speed must be finite and nonnegative")
+    samples = tuple(axis_samples)
+    times = tuple(float(t) for t in sample_times)
+    if len(times) != len(samples):
+        raise ValueError("sample_times and axis_samples must have equal length")
+    if len(times) < 4 or not all(isfinite(t) for t in times):
+        raise ValueError("at least four finite sample times are required")
+    intervals = tuple(times[i+1] - times[i] for i in range(len(times)-1))
+    if any(dt <= 0.0 for dt in intervals):
+        raise ValueError("sample_times must be strictly increasing")
+    if any(speed * dt >= pi/2.0 for dt in intervals):
+        raise ValueError(
+            "sampling bound is insufficient: max angular travel per interval "
+            "must be strictly less than pi/2"
+        )
+    return contact_axis_winding_number(
+        samples, plane_normal=plane_normal, tol=tol, integer_tol=integer_tol
+    )

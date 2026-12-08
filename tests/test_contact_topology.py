@@ -1,7 +1,8 @@
 import math
 import pytest
 
-from sabnam import contact_axis_winding_number, oloid_contact_axis_direction, oloid_contact_trajectories
+from sabnam import (certified_contact_axis_winding_number, contact_axis_winding_number,
+                    oloid_contact_axis_direction, oloid_contact_trajectories)
 
 
 def _circle_samples(turns=1, count=64, reverse=False):
@@ -98,3 +99,34 @@ def test_published_contact_axis_second_component_attains_proved_lower_bound():
     # u = sin^2(theta/2) = 1/2 at theta = pi/2; f(u) has its minimum 7.
     axis = oloid_contact_axis_direction(math.pi/2)
     assert axis[1] == pytest.approx(7.0/9.0, abs=1e-12)
+
+
+def test_certified_winding_matches_continuous_circle_with_proven_speed_bound():
+    count = 64
+    times = [k/count for k in range(count+1)]
+    samples = [(math.cos(2*math.pi*t), math.sin(2*math.pi*t), 0.0)
+               for t in times]
+    # The underlying unit circle has exact angular speed 2*pi per unit time.
+    assert certified_contact_axis_winding_number(
+        samples, times, max_angular_speed=2*math.pi
+    ) == 1
+
+
+def test_certified_winding_rejects_insufficient_sampling_certificate():
+    count = 4
+    times = [k/count for k in range(count+1)]
+    samples = [(math.cos(2*math.pi*t), math.sin(2*math.pi*t), 0.0)
+               for t in times]
+    with pytest.raises(ValueError, match="sampling bound is insufficient"):
+        certified_contact_axis_winding_number(
+            samples, times, max_angular_speed=2*math.pi
+        )
+
+
+def test_certified_winding_rejects_invalid_time_grid():
+    samples = _circle_samples(count=8)
+    with pytest.raises(ValueError, match="strictly increasing"):
+        certified_contact_axis_winding_number(
+            samples, [0, 1, 2, 3, 4, 5, 6, 7, 7],
+            max_angular_speed=1.0,
+        )

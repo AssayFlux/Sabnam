@@ -93,3 +93,12 @@ The tests were inspected, not executed in this audit pass. The algebraic derivat
 | Physical reachability or a new global topological invariant | Not established |
 
 The zero-winding result applies only to the published one-parameter two-contact trajectory family. It does not rule out other contact-axis paths in a larger prescribed-control hybrid path space, and it does not prove the global classification theorem.
+
+
+## 6. Conditional continuous-path sampling certificate
+
+A new helper, certified_contact_axis_winding_number, has been added to the active implementation. It accepts actual sample times and a caller-supplied global angular-speed bound ||a_dot|| <= L. It rejects any interval for which L*dt >= pi/2. Under the stated continuity, unit-vector, common-plane and genuine-bound hypotheses, the true subarc remains in the open hemisphere centred at its first sample; the shortest-geodesic polygon edge does too. Geodesic interpolation inside that hemisphere gives a homotopy, so the polygonal degree equals the continuous path degree.
+
+Tests cover a unit circle with its exact speed bound, rejection of an insufficient sampling rate, and rejection of a non-increasing time grid. The helper verifies the numerical inequality only. It cannot prove that a caller's supplied derivative bound is true or that the samples correspond to the asserted physical path. A global physical-path winding claim therefore still requires an independently derived bound for the trajectory family under study.
+
+**Disposition:** the generic sampled-winding limitation is now addressed conditionally by an explicit certificate API; the published Kuleshov path remains independently zero-winding by the exact 7/9 semicircle bound. No arbitrary hybrid-path winding claim is made.

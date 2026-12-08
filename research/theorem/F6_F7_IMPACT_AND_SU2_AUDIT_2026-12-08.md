@@ -189,3 +189,16 @@ They do not establish a pathwise spinor lift for the rolling mechanics endpoint:
 the finite endpoint remains an (SO(3)) matrix, and the independent word-lift
 experiment is not yet coupled to the continuous rolling path. This is a code
 regression addition, not a new theorem or cryptographic result.
+
+
+## 5. Theorem-branch adversarial and independent-oracle regression update
+
+A direct inspection of the active theorem-branch tests/test_rigid_impact.py shows that the earlier frozen-source test summary understated current coverage. The active suite includes:
+
+- 40 randomized one-contact cases checked against an independently computed effective-mass formula;
+- 40 randomized orthogonal multi-contact cases with a componentwise closed-form oracle;
+- 50 randomized nonorthogonal two-contact cases with an exact symmetric LCP oracle;
+- 60 randomized three-contact cases checked against a separately coded test-only Gauss-Jordan active-set oracle;
+- deterministic nearly redundant contacts, explicit near-rank-deficiency rejection, tiny-speed/tiny-mass scale checks, a large separating-speed/small approaching-speed case, and a relative energy guard.
+
+These are implementation-level regression checks in the active theorem branch, not a proof of uniform floating-point conditioning for all admissible inputs. The independent three-contact oracle uses a test tolerance and its own finite-precision pivot cutoff; the near-rank case is a rejection test rather than a backward-error certificate. Thus F6's basic randomized/adversarial oracle gate is substantially covered, while a formal condition-number/error-bound analysis and systematic tolerance sweep remain open.

@@ -127,8 +127,8 @@ The earlier pass-1 note that the four-lobe translation remained conditional is h
 - The 168-byte quaternion defect has been retired from active theorem-branch code. The active matrix payload is now domain/version separated in a 298-byte schema-v1 envelope, and exact-symbolic JSON is separately tagged. Broad serialization fuzzing and exhaustive malformed-input tests remain open.
 - The theorem-branch test suite and worked examples passed on Python 3.10–3.13 at commit `6e90e4fa64467121234bbe8e67b1ba1e3b459f3d`; the new F7 noncommuting/central-sign regression tests are awaiting their own CI result.
 - Quantify F4 endpoint conditioning and minimax floating-point error; the new reduced-domain force/moment closure grid passed CI on all four supported Python versions, but is not an endpoint-uniform proof.
-- Stress-test F6 floating-point active-set conditioning against an independent randomized/adversarial oracle.
-- Close the F8 continuous-path sampling certificate, F10 spinor/holonomy convention mapping, F11 tie-stopping regularity review, F4 full-domain numerical solver validation, F6 adversarial conditioning validation, and remaining frame/call-site/edge-case obligations.
+- F6 randomized independent-oracle and near-degeneracy tests are now present in the active theorem branch; quantify backward error/condition-number limits and perform systematic tolerance sweeps.
+- F8 now has a conditional continuous-path sampling certificate API requiring an externally justified angular-speed bound; a bound for the full physical hybrid path family remains open. F10 still needs explicit source/code convention mapping. F11 tie-stopping proof still needs a line-by-line regularity audit. F4 full-domain solver/error bounds and F6 backward-error/tolerance analysis remain open, as do source/call-site/edge-case obligations.
 
 Do not advance the theorem programme to Step 2 on the basis of these partial family audits.
 
@@ -212,3 +212,9 @@ A0 remains **open**: candidate detection is deliberately high-recall and include
 The active finite endpoint now uses the 298-byte schema-v1 envelope and the exact-symbolic JSON endpoint has a distinct schema domain. CI run `48031514850` passed all 248 tests and worked examples on Python 3.10–3.13; Python 3.12 additionally passed the numerical benchmark, endpoint collision census, package build and Twine validation. The earlier schema-tag attempt's failure (run `48031308001`) was caused by missing constant definitions and was corrected in commit `9123350e443376d8ee10abb1ae820b38273dd9ca`.
 
 C0 version/domain separation and current regression execution are closed for schema v1. Broad fuzzing and cryptographic security remain open/NO-GO.
+
+
+## F6/F8 validation refinement — 2026-12-08
+
+- F6: active test inspection confirms independent randomized one-, two- and three-contact LCP oracles, near-redundant contacts, rank-deficiency rejection and small-scale/tiny-speed checks. The basic adversarial-oracle gap is no longer accurately described as wholly open. Floating-point backward-error bounds and systematic tolerance sweeps remain open.
+- F8: active code now provides certified_contact_axis_winding_number, which proves equality of continuous and polygonal winding conditionally when a genuine angular-speed bound and actual sample times are supplied and every interval obeys L*dt < pi/2. Deriving such a bound for all admissible hybrid trajectories remains open.
