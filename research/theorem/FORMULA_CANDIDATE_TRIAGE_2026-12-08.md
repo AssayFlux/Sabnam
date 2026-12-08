@@ -143,3 +143,13 @@ The 12,832 AST candidates partition by source-path role as follows:
 The segment-orbit and spinor-holonomy benchmark scripts are numerical cross-checks, not production integrators. The authoritative analytic derivation remains the theorem-branch segment-stratum derivation; the authoritative production-code boundary remains documented in the F10 audit.
 
 **Disposition:** role classification reduces the risk of treating all AST expressions as scientific formulas, but the individual production expressions and formula-bearing Markdown documents still require canonical assignment and review.
+
+
+## 9. Additional source-theorem dispositions
+
+A full read of the frozen hybrid-contact/coupling note and preliminary manuscript identified three additional canonical records:
+- **CONTACT-001:** conditional non-positive contact power for maximum-dissipation Coulomb traction with persistent contact and zero normal velocity on the support of the normal measure;
+- **IMP-002:** the single frictionless normal-impact restitution energy identity, which is not a multi-contact frictional result;
+- **CONN-004:** geometry/contact data alone do not select a unique internal SU(2) connection on a fixed principal bundle.
+
+The proof audit is \`INTERNAL_CONNECTION_AND_CONTACT_POWER_AUDIT_2026-12-08.md\`. It explicitly distinguishes the F9 translational rolling connection from an internal SU(2) gauge connection. These are standard conditional results and model-identifiability boundaries, not claims of a new physical coupling.

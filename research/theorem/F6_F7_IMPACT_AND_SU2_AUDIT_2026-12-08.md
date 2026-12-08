@@ -149,7 +149,7 @@ Frozen modules: `src/sabnam/algebra.py`, blob `eabc9362d06403db071b5050b800e9cd8
 
 The code implements the stated Pauli matrices, decomposition, exponential, conjugation inverse and chronological product. Inspected tests check decomposition, the \([\sigma_x,\sigma_y]\) commutator, unitarity/determinant, inverse transport and trace/determinant/Frobenius invariance.
 
-**Disposition:** standard Pauli/SU(2) identities and inspected implementation formulas are verified algebraically. Full noncommuting path-composition and call-site coverage remains open. This representation theory does not create a new SABNAM algebra or cryptographic hardness result.
+**Disposition:** standard Pauli/SU(2) identities and inspected implementation formulas are verified algebraically. Direct noncommuting chronological-composition and central-sign regressions now pass; full pathwise spinor coupling to rolling mechanics and exhaustive call-site mapping remain open. This representation theory does not create a new SABNAM algebra or cryptographic hardness result.
 
 ## 3. Audit limits and next obligations
 
@@ -212,3 +212,12 @@ The active theorem-branch tests now add:
 
 The near-parallel cases are finite regression points, not a condition-number theorem. The solver's scaled pivot floor is (64\epsilon_{\rm mach}n); sufficiently near-dependent active blocks are intentionally rejected, while the global LCP search may still accept a smaller active set if its residual lies within the caller's velocity tolerance. This makes tolerance semantics part of the selected numerical solution. The implementation remains a tolerance-based solver, not an exact LCP solver for all condition numbers.
 
+
+
+## 6. ALG-004 chronological composition and central-sign closure
+
+The noncommuting chronological-product and \(2\pi/4\pi\) central-sign regressions are assigned the distinct ledger ID **ALG-004**. The active test blob is \`a45321d8959ad25649ff79f82143aab8ff328e3d\`; CI run \`48025647091\` passed on Python 3.10–3.13. ALG-001–003 remain the Pauli basis, SU(2) exponential and conjugation identities. The baseline complex-plane flow is separately indexed as FLOW-001; it is not ALG-004.
+
+## 7. Internal-connection selection boundary
+
+The F7 propagator is the standard SU(2) lift of the spatial orientation path. The F9 connection is a local translational rolling connection whose holonomy is a support-plane translation. Neither is a selected configuration-space internal SU(2) gauge connection. The affine-space non-selection theorem and its conditional consequences are audited in \`INTERNAL_CONNECTION_AND_CONTACT_POWER_AUDIT_2026-12-08.md\`. No new internal connection or physical coupling is implemented or claimed.

@@ -141,4 +141,4 @@ for a finite constant (C_1) on the stated model. Grönwall yields
 
 ### 1.1 Notation normalization
 
-The frozen preliminary manuscript reused \(v_s\) for both the spatial-twist linear component and the slip-regularization speed. These are unrelated quantities. This theorem-branch audit writes the latter as \(v_{\mathrm{reg}}>0\), matching the code field `slip_regularization_speed`). The spatial-twist component remains \(v_s\) in the F0 convention audit. No model or numerical value is changed by this notation correction.
+The frozen preliminary manuscript reused \(v_s\) for both the spatial-twist linear component and the slip-regularization speed. These are unrelated quantities. This theorem-branch audit writes the latter as \(v_{\mathrm{reg}}>0\), matching the code field `slip_regularization_speed`. The spatial-twist component remains \(v_s\) in the F0 convention audit. No model or numerical value is changed by this notation correction.

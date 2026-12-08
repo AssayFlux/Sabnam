@@ -24,12 +24,15 @@ The family index below is provisional. A family entry does not imply that every 
 | KIN-006 | (SE(3)) adjoint conversion and rigid-world-frame covariance | Standard Lie-group kinematics | Direct covariance regression tests and call-site scan |
 | HYB-001–004 | Tie gradient, discriminator derivative, segment tangency and junction obstruction | Model-specific kinematic results | Higher-order continuation and path-space topology |
 | CONV-003 | Quaternion ordering, angular-velocity trivialization and frame conversion | Standard rigid-body kinematics / implementation convention | Exhaustive occurrence scan and cross-module tests |
-| ALG-004 | Pauli basis, SU(2) exponential sign and chronological lift composition | Standard representation theory / implementation convention | Noncommuting composition test and full call-site scan |
-| CONN-001–003 | Point-contact translational one-form, curvature and rectangular holonomy | Chart-specific derivation | External review and global continuation across support-mode changes |
+| ALG-004 | Noncommuting chronological SU(2) composition and 2π/4π central-sign convention | Standard representation/implementation convention | Pathwise spinor coupling to rolling mechanics remains open |
+| CONN-001–003 | Point-contact translational rolling one-form, curvature and rectangular translation holonomy | Chart-specific derivation | External review and global continuation across support-mode changes |
+| CONN-004 | Geometry-only data do not select a unique internal SU(2) connection | Standard affine-space geometry applied to the model | Additional constitutive/variational/gauge-covariant selection principle required |
 | DYN-001–005 | Thin-lamina/solid inertia, reduced equations, reactions and friction demand | Model-specific mechanics | Dense/adversarial reaction-solver validation, compatibility tolerance policy and specimen-specific friction feasibility |
 | ODE-001–003 | Regularized finite-site contact law, dissipation and well-posedness | Model-specific ODE theorem | Independent solver and adversarial code checks |
-| IMP-001 | Finite frictionless impact complementarity | Finite algorithm/model | Floating-point active-set conditioning and independent numerical oracle |
-| ALG-001–003 | Pauli algebra, SU(2) propagation and conjugation inverse | Standard mathematics | Convention/code correspondence |
+| CONTACT-001 | Maximum-dissipation Coulomb traction has non-positive power under persistent contact | Conditional measure-valued contact result | Contact-measure existence/uniqueness and persistence are not proved |
+| IMP-001 | Finite frictionless multi-contact impact complementarity | Finite algorithm/model | Floating-point active-set conditioning and independent numerical oracle |
+| IMP-002 | Single frictionless normal-impact restitution energy loss | Standard impact mechanics | Restricted to one normal contact and Newton restitution |
+| ALG-001–003 | Pauli algebra, SU(2) exponential and conjugation inverse | Standard mathematics | Convention/code correspondence |
 | TOP-001–002 | Contact-axis degree/winding | Standard topology under hypotheses | Sampling certificate for an underlying continuous path; broader hybrid path family |
 | SEG-001–012 | Tie-orbit parameterization, flow, period, spinor lift and translation holonomy | Model-specific derivations / standard holonomy | Complete occurrence mapping, code correspondence and remaining spinor/connection conventions |
 | HOM-001–005 | Quaternion contraction, transversality, translation continuity, endpoint correction and restricted homotopy | Restricted theorem construction | Independent line-by-line re-proof |
@@ -107,7 +110,7 @@ Detailed source-to-code reconciliation is recorded in [CONVENTION_AUDIT_F0_2026-
 | ID | Source occurrences | Result | Status |
 |---|---|---|---|
 | CONV-003 | Consolidated reference blob \`96f8d5874504861e854c48162c36ae4d2847821a\`, lines 20–38 and 92–115; geometry blob \`b5fd757827f494c521c1ce2e2d096a85363df6ae\`, lines 108–169 and 208–242; rolling blob \`9e40b11b9bf893c06634a98e5a24abbc1f21c2bc\`, lines 44–94; compliant-contact blob \`052e9939981aacf2f710886eef2529500c890fce\`, lines 1–5 and 147–198 | Spatial/body angular velocity, spatial twist linear component, world COM velocity, quaternion ordering and rotation derivatives reconciled; no core sign/frame contradiction found | **Conditionally verified for inspected core modules**; exhaustive occurrence scan remains open |
-| ALG-004 | Consolidated reference blob above, lines 117–165; algebra blob \`eabc9362d06403db071b5050b800e9cd87db3e88\`, lines 23–26 and 54–74; transport blob \`76130c3e18db85c4e61ace2ce5f8efd6c775ec28\`, lines 13–30 and 32–48; test blob \`dd0414957f269e53eafd2be6b54c2b3ba35154f8\`, lines 14–46 | Pauli basis, \(-i/2\) exponential sign, adjoint action and left chronological multiplication are mutually consistent | **Conditionally verified**; noncommuting composition test and full call-site scan remain open |
+| ALG-001–003 | Consolidated reference blob above, lines 117–165; algebra blob `eabc9362d06403db071b5050b800e9cd87db3e88`, lines 23–26 and 54–74; transport blob `76130c3e18db85c4e61ace2ce5f8efd6c775ec28`, lines 13–30 and 32–48; test blob `dd0414957f269e53eafd2be6b54c2b3ba35154f8`, lines 14–46 | Pauli basis, `-i/2` exponential sign and adjoint action are mutually consistent | **Verified as standard representation identities** |
 
 **Source-quality warning:** the frozen consolidated reference blob contains control characters at lines 33, 58–59, 63, 67, 139, 147, 171, 175–176, 203 and 207. TeX command prefixes are corrupted there. The provenance snapshot remains unchanged; see the F0 audit note for exact character codes and affected commands.
 
@@ -186,7 +189,8 @@ Independent derivations and code mapping are recorded in [F6_F7_IMPACT_AND_SU2_A
 | ID | Source occurrence | Result | Status |
 |---|---|---|---|
 | IMP-001 | Frozen `src/sabnam/rigid_impact.py`, blob `d344ab399a7b6a1c3ed0f5ac5e03c3aed1741a51`; tests blob `9c91f642bacf67b0c7423887943b288f215e9803` | Re-derived contact Jacobian, Delassus matrix, Newton restitution LCP and kinetic-energy identity; checked active-set mathematical structure | **Verified for exact finite frictionless LCP**; floating-point solver robustness and adversarial conditioning remain open |
-| ALG-001–003 | Frozen `src/sabnam/algebra.py`, blob `eabc9362d06403db071b5050b800e9cd87db3e88`; `src/sabnam/transport.py`, blob `76130c3e18db85c4e61ace2ce5f8efd6c775ec28`; tests blob `dd0414957f269e53eafd2be6b54c2b3ba35154f8` | Re-derived Pauli multiplication/decomposition, SU(2) exponential, unitarity/determinant, inverse conjugation and chronological composition | **Verified as standard mathematics and inspected implementation identities**; full call-site and noncommuting-path coverage remains open |
+| ALG-001–003 | Frozen `src/sabnam/algebra.py`, blob `eabc9362d06403db071b5050b800e9cd87db3e88`; `src/sabnam/transport.py`, blob `76130c3e18db85c4e61ace2ce5f8efd6c775ec28`; tests blob `dd0414957f269e53eafd2be6b54c2b3ba35154f8` | Re-derived Pauli multiplication/decomposition, SU(2) exponential, unitarity/determinant, inverse conjugation | **Verified as standard mathematics and inspected implementation identities**; full call-site coverage remains open |
+| ALG-004 | Active `tests/test_algebra_transport.py`, blob `a45321d8959ad25649ff79f82143aab8ff328e3d`; `src/sabnam/transport.py`, blob `76130c3e18db85c4e61ace2ce5f8efd6c775ec28` | Noncommuting chronological product `U_2U_1`, rejection of `U_1U_2`, and `2π/4π` central signs | **Regression gap closed; CI run `48025647091` passed Python 3.10–3.13** |
 
 ### F0 correction carried forward
 
@@ -292,12 +296,12 @@ The support/no-slip derivation is now mapped to the active root implementation: 
 The implementation matches the derived support minima, contact minimizers, tie segment, segment no-slip compatibility, point no-slip velocity and spatial pose derivative. Frozen Alpha CI passed these tests, but the theorem branch has not been rerun and the tests do not prove global hybrid continuation.
 
 
-## 3.19 F5 adaptive integration and F7 complex-flow formula entries (2026-12-08)
+## 3.19 F5 adaptive integration and FLOW-001 baseline-flow entries (2026-12-08)
 
 | ID | Source | Independent check | Status |
 |---|---|---|---|
 | ODE-004 | `src/sabnam/integration.py`, blob `ed8d9df87866ee83228fca4c123b388a66c17774`; `src/sabnam/compliant_contact.py`, blob `052e9939981aacf2f710886eef2529500c890fce`; tests `tests/test_integration.py`, blob `b1093f7d0f9ac6eded5880637cbbdde04408cd44` | Scalar-first quaternion ODE, unit-norm invariant, sign-invariant (SO(3)) error angle, RK4 weights, step-doubling divisor 15 and (h\propto error^{-1/5}) controller checked | **Formula-consistent**; projected internal quaternion stages need a full coupled-contact convergence proof/experiment |
-| ALG-004 | `src/sabnam/complex_flow.py`, blob `364f2a467b966505d5e159923a14cb4ca5163f66`; tests `tests/test_complex_flow.py`, blob `f57483b2b53f51b3e9b8ae297095070dd4ec1ac7` | (z(t)=z_0e^{i\omega t}), inverse, composition and norm preservation re-derived | **Verified standard reversible complex rotation; not a novel SABNAM result** |
+| FLOW-001 | `src/sabnam/complex_flow.py`, blob `364f2a467b966505d5e159923a14cb4ca5163f66`; tests `tests/test_complex_flow.py`, blob `f57483b2b53f51b3e9b8ae297095070dd4ec1ac7` | (z(t)=z_0e^{i\omega t}), inverse, composition and norm preservation re-derived | **Verified standard reversible complex rotation; not a novel SABNAM result** |
 
 
 ## 4. Active endpoint schema correction and regression evidence — 2026-12-08
@@ -351,33 +355,9 @@ The candidate rows carry source branch, frozen commit, path, blob SHA, exact sta
 - SEG-011/012: the segment tie-orbit, first integral, elliptic period, horizontal lift and full-cycle translation are independently derived in INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2026-12-08.md. Active rolling.py and geometry.py implement instantaneous support/no-slip kinematics, not the segment-orbit ODE. Active transport.py implements generic SU(2) increments and chronological composition, not a pathwise lift of the segment trajectory. Accordingly the one-cycle spinor sign is analytic, not an implemented endpoint observable.
 
 
-## 3.9 FLOW-001 — constant-angular-velocity complex-plane reference flow
+## Appendix A — Additional formula-family records (2026-12-08)
 
-For \(z_0\in\mathbb C\), constant \(\omega\in\mathbb R\) and \(t\in\mathbb R\), the standard solution of
-\[
-\dot z=i\omega z,\qquad z(0)=z_0
-\]
-is
-\[
-\boxed{\Phi_t(z_0)=z_0e^{i\omega t}.}
-\]
-It satisfies the group law \(\Phi_{t+s}=\Phi_t\circ\Phi_s\), inverse
-\(\Phi_{-t}(\Phi_t(z_0))=z_0\), and modulus invariant
-\(|\Phi_t(z_0)|=|z_0|\). The dimensionless phase is \(\omega t\), with
-\([\omega]=\mathrm{time}^{-1}\). This is a standard linear ODE flow included
-as a baseline reversible model; it is not a SABNAM novelty claim.
-
-| Occurrence | Frozen source | Code/test mapping | Disposition |
-|---|---|---|---|
-| Differential equation and closed-form solution | \`src/sabnam/complex_flow.py\`, lines 18 and 36, blob \`364f2a467b966505d5e159923a14cb4ca5163f66\` | \`complex_rotation\` | Standard result; direct exponential solution |
-| Inverse flow | same file, lines 39–45 | \`inverse_complex_rotation\` | Standard group inverse |
-| Closed form, modulus, inverse, negative time and finite-parameter tests | \`tests/test_complex_flow.py\`, lines 9–41, blob \`f57483b2b53f51b3e9b8ae297095070dd4ec1ac7\` | Five regression tests | Implementation corroboration, not proof by testing |
-
-The same source and test blobs occur in the three frozen branch snapshots; each
-branch/path occurrence remains represented in the frozen-source inventory.
-
-
-## 3.10 DYN-005 — affine normal loads and unilateral speed interval
+### A.1 DYN-005 — affine normal loads and unilateral speed interval
 
 For the extended reduced two-contact branch, the endpoint normal loads are affine in
 gravitational acceleration \(G\) and squared arc speed \(u^2\):
@@ -386,7 +366,7 @@ N_i(\chi,u,G)=G A_i(\chi)+u^2B_i(\chi),\quad i\in\{A,B\}.
 \]
 The coefficient functions are evaluated from the unit-gravity/rest and zero-gravity/unit-speed reaction states. Intersecting \(GA_i+B_i s\ge0\) for \(s=u^2\ge0\) gives the exact real-arithmetic unilateral speed interval. See F4 audit §8 for the derivation, inequality cases, implementation map and floating-point tolerance boundary. This is a normal-load condition only, not a Coulomb or persistence theorem.
 
-## 3.11 TOP-002 — signed extended-chart contact-axis degree
+### A.2 TOP-002 — signed extended-chart contact-axis degree
 
 For the full \(2\pi\)-periodic signed two-contact chart, the ground-plane angular turning density of the world contact axis is
 \[
@@ -398,6 +378,18 @@ Using \(\int_0^{2\pi}(4-3\sin^2\chi)^{-1}d\chi=\pi\) gives
 \(\int_0^{2\pi}\rho\,d\chi=0\). Since the world axis is a unit horizontal vector, this is zero degree for that closed signed-chart path. The result is distinct from TOP-001's \(7/9\) semicircle bound for the published Kuleshov path, and neither result covers arbitrary hybrid paths. See F8 audit §7.
 
 
-### Notation crosswalk — spatial twist versus compliant slip scale
+### A.3 Notation crosswalk — spatial twist versus compliant slip scale
 
-In the frozen preliminary manuscript, \(v_s\) was overloaded: F0 uses \(v_s\) for the spatial-twist linear component, while the compliant-contact regularization formula used \(v_s\) for a positive slip speed. The theorem-branch F5 audit renames the latter \(v_{\mathrm{reg}}\), matching the code field `slip_regularization_speed`). These quantities have different dimensions and roles and must never be merged during semantic formula deduplication.
+In the frozen preliminary manuscript, \(v_s\) was overloaded: F0 uses \(v_s\) for the spatial-twist linear component, while the compliant-contact regularization formula used \(v_s\) for a positive slip speed. The theorem-branch F5 audit renames the latter \(v_{\mathrm{reg}}\), matching the code field `slip_regularization_speed`. These quantities have different dimensions and roles and must never be merged during semantic formula deduplication.
+
+
+### A.4 CONTACT-001, IMP-002 and CONN-004 — conditional contact power, impact loss and internal-connection non-selection
+
+The full derivation and scope boundaries are recorded in
+`INTERNAL_CONNECTION_AND_CONTACT_POWER_AUDIT_2026-12-08.md`.
+
+- **CONTACT-001:** under persistent contact, zero normal velocity on the support of the normal measure, and maximum-dissipation Coulomb traction, \(P_c=\int u_t\cdot d\Tau\le0\). This is conditional; it does not establish a contact-measure solution or uniqueness.
+- **IMP-002:** for one frictionless normal impact with \(m_{\rm eff}>0\), \(v_n^-<0\) and \(e\in[0,1]\), \(\Delta K_n=-\tfrac12m_{\rm eff}(1-e^2)(v_n^-)^2\le0\). This is not a multi-contact frictional impact theorem.
+- **CONN-004:** the set of connections on a fixed principal \(SU(2)\) bundle is affine over \(\Omega^1(Q;\operatorname{ad}P)\). For positive-dimensional \(Q\), nonzero adjoint-valued one-forms exist locally with compact support, so geometry/contact constraints alone cannot select a unique internal connection. The F9 translational rolling connection and F7 orientation lift are different objects.
+
+These are standard mathematical results/limitations applied to the declared model, not a new physical internal coupling.

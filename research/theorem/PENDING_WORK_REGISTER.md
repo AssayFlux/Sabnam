@@ -281,3 +281,13 @@ A full read of the frozen reduced-Lagrangian source uncovered two scoped formula
 - TOP-002: the signed extended-chart contact-axis turning density and its exact zero integral over one \(2\pi\) cycle.
 
 Both are now derived and mapped in the F4/F8 audits and ledger. The zero integral is analytically evaluated; the active trapezoidal test is only regression evidence. Neither result extends to arbitrary hybrid paths.
+
+
+## CONTACT-001 / IMP-002 / CONN-004 source-formula reconciliation — 2026-12-08
+
+A full review of the frozen hybrid-contact/coupling source and preliminary manuscript identified three scoped mathematical results/limitations now assigned canonical IDs:
+- CONTACT-001: conditional non-positive contact power under persistent contact and maximum-dissipation Coulomb traction;
+- IMP-002: single frictionless normal restitution energy loss, separate in scope from the simultaneous multi-contact IMP-001 LCP;
+- CONN-004: geometry/contact data alone do not select a unique internal SU(2) connection on a fixed principal bundle.
+
+The independent proofs and limitations are in \`INTERNAL_CONNECTION_AND_CONTACT_POWER_AUDIT_2026-12-08.md\`. The audit explicitly separates the F9 translational rolling connection from any internal SU(2) gauge connection. No physical internal connection has been selected or implemented.
