@@ -43,7 +43,7 @@ FAMILY_RULES = [
     ("F11", re.compile(r"homotopy|path space|path.class|classification", re.I)),
     ("F10", re.compile(r"segment orbit|elliptic|first integral|one.cycle translation|segment.contact twist|translation holonomy", re.I)),
     ("F8", re.compile(r"winding|contact.axis|turning density|zero turning", re.I)),
-    ("F9", re.compile(r"rolling connection|curvature|holonomy|gauge potential|point.contact connection", re.I)),
+    ("F9", re.compile(r"rolling connection|curvature|gauge potential|point.contact connection|rectangle holonomy", re.I)),
     ("F7", re.compile(r"su\(2\)|pauli|spinor|internal matrix|matrix transport|complex.valued state", re.I)),
     ("F6", re.compile(r"impact|restitution|delassus|complementarity|impulse", re.I)),
     ("F5", re.compile(r"compliant|regularized contact|dissipation|gr[oö]nwall|well.posedness", re.I)),
