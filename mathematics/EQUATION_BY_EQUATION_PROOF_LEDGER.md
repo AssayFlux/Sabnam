@@ -471,7 +471,7 @@ For k=1,3 these are strict point-mode loops with identical complete pose endpoin
 \]
 6. Append continuously varying sufficiently small rectangles with signed widths from -[v1 v2]⁻¹D(s). This closes the full translation endpoint for every homotopy parameter without changing orientation endpoints.
 
-**Status.** A specific pairwise theorem is recorded as proved under the exact piecewise-C¹ transversal-switch convention. It does not classify all admissible paths; it is not a globally C¹ theorem; it has no positive-duration segment-flow interval; it does not establish universal Z₂ classification.
+**Status.** A specific pairwise theorem is recorded as proved under the exact piecewise-C¹ convention with the later tie-stopping reparameterization, which sets the full twist to zero at each isolated tie instant. It does not classify all admissible paths; it is not a globally C¹ theorem; it has no positive-duration segment-flow interval; it does not establish universal Z₂ classification.
 
 **Source:** Cryptographic-Capabilities/v0.1.1 / research/FULL_HYBRID_CONSTRAINED_HOMOTOPY_CLASSIFICATION.md; Theorem branch independent proof audits.
 
