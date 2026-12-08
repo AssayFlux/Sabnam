@@ -29,7 +29,7 @@
 | F8 | Topology | Define degree domain and prove homotopy invariance; audit sampling limitations | Continuous-map proof separated from numerical estimator |
 | F9 | Rolling connection | Independently derive the local translational one-form, curvature and rectangular holonomy | Independent calculation agrees or correction recorded |
 | F10 | Segment orbit | Complete four-lobe translation symmetry/phase proof; audit spinor convention and implementation; map all occurrences and edge cases | Exact full-cycle derivation, independent implementation agreement and complete source mapping |
-| H1 | Baseline theorem | Re-prove the winding-1/winding-3 homotopy under its exact admissibility convention | Complete proof or counterexample |
+| H1 | Baseline theorem | Pairwise winding-1/winding-3 homotopy independently re-derived, including exact translation correction and tie-stopping regularity repair | **Complete for the specified pair and stated path model**; external review and end-to-end regression remain open |
 | H2 | Path-space definition | Define admissible paths, homotopies, junction regularity and endpoint maps | Precise mathematical object |
 | H3 | Classification | Prove invariance and completeness or find counterexamples | Global/narrower theorem or rigorous obstruction |
 | C0 | Cryptographic boundary | Reconcile corrected finite encodings and all attack records | No unsupported security claim; historical results properly scoped |
@@ -85,3 +85,10 @@ The spatial/body twist conversion, point and segment pose derivatives, affine in
 ## F3 switching regularity update — 2026-12-08
 
 The tie-gradient identity, discriminator derivative, necessary C1 junction condition and second-order local grazing departure have been independently re-derived. A transversal point-side limit cannot join a positive-duration segment interval with a common continuous twist. Local grazing can depart to either point side under a suitable transverse angular-control derivative. This does not prove global continuation or arbitrary multi-switch reachability.
+
+
+## H1 pairwise baseline theorem update — 2026-12-08
+
+The specified winding-1 and winding-3 loops have an independently re-derived homotopy with fixed complete pose endpoints. The proof uses a based orientation contraction, relative transversality/Morse tie crossings, a smooth reparameterization that sets the full twist to zero at every isolated tie time, point-mode translation integration, and two exact point-mode rectangle holonomies to cancel the full translation error.
+
+H1 is closed only for this pairwise theorem. H2 path-space formalization and H3 classification including positive-duration segment-flow intervals remain open. No universal Z2 classification is claimed.

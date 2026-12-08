@@ -1,49 +1,49 @@
 # Restricted hybrid homotopy theorem — baseline and extension boundary
 
 **Source:** frozen Cryptographic Capabilities v0.1.1 snapshot  
-**Status:** baseline theorem recorded; independent proof in this branch remains pending
+**Status:** pairwise winding-1/winding-3 theorem independently re-derived in theorem branch; external review and end-to-end regression remain open  
+**Audit:** [Independent proof audit, 2026-12-08](BASELINE_HOMOTOPY_INDEPENDENT_PROOF_AUDIT_2026-12-08.md)
 
 ## 1. Exact baseline statement
 
-For the prescribed-control oloid kinematic path model, the frozen source constructs a homotopy between one particular strict point-mode loop with fibre winding 1 and one particular strict point-mode loop with fibre winding 3. The complete \(SE(3)\) endpoint is fixed for every homotopy parameter.
+For the prescribed-control oloid kinematic path model, the specified strict point-mode loop with fibre winding 1 and the specified strict point-mode loop with fibre winding 3 are homotopic through admissible contact paths with the complete \(SE(3)\) endpoint fixed throughout.
 
-The admissibility convention is:
-- pose is continuous;
-- each path is piecewise \(C^1\);
-- no slip holds on every open mode interval;
-- isolated transversal switches between point branches are permitted;
-- one-sided translational-velocity corners are permitted at those switches;
-- no pose reset occurs.
+The construction uses:
+- continuous pose;
+- piecewise-\(C^1\) paths;
+- point no-slip on each open strict point-mode interval;
+- isolated tie contacts, with a reparameterization that makes the full twist zero at each tie instant;
+- no pose reset;
+- exact translation closure by strict point-mode rectangle holonomies.
 
-The construction does not insert positive-duration segment-flow intervals.
+No positive-duration segment-flow interval is inserted. The proof is pairwise for the two specified loops. It is not a classification of all admissible paths and does not prove that every full-hybrid class is \(\mathbb Z_2\).
 
-This is a pairwise result for the specified loops. It is not a classification of all admissible paths and does not prove a universal \(\mathbb Z_2\) classification.
+## 2. Independently audited proof dependencies
 
-## 2. Proof dependencies to re-establish
+1. **Based orientation loops:** \(S\in SO(3)\), \(S^2=I\), \(q_0=e_1\), strict point-mode membership, zero translation for integer fibre turns, and spinor endpoints \((-1)^kI\).
+2. **Spinor contraction:** explicit based \(S^3\) contraction, unit norm and exact boundary paths.
+3. **Tie-set regularity:** smooth embedded tie hypersurface from the regular discriminator.
+4. **Relative perturbation:** relative transversality and Morse projection, with the entire boundary collar fixed.
+5. **Tie regularity repair:** smooth tie-stopping reparameterization; angular and translational velocity both vanish at isolated tie times.
+6. **Point-mode translation lift:** active support point, no-slip integration and contact-gap preservation.
+7. **Continuity:** uniform velocity bound, almost-everywhere convergence, dominated convergence and uniform convergence of integrated translations.
+8. **Endpoint correction:** exact local rectangle holonomy, nonzero determinant of two correction vectors, bounded coefficients and one finite repetition count.
+9. **Complete endpoint:** exact cancellation of the full horizontal translation while orientation returns to \(R_0\) for every homotopy parameter.
 
-1. **Based orientation loops:** verify the stated \(S\in SO(3)\), \(S^2=I\), base direction \(q_0=e_1\), and strict point-mode membership.
-2. **Spinor contraction:** verify the explicit \(S^3\) family, unit norm, based boundary values and projection to \(SO(3)\).
-3. **Tie-set regularity:** derive the support discriminator and prove the required regular-value condition.
-4. **Relative perturbation:** justify transversality and the Morse projection argument while fixing boundary collars.
-5. **Point-mode translation lift:** derive the active support point and no-slip translation on each open interval.
-6. **Continuity:** establish uniform bounds, almost-everywhere convergence, dominated convergence and uniform convergence of integrated translations.
-7. **Endpoint correction:** re-derive the local rectangle holonomies, prove their vectors form a basis, and bound correction widths inside the strict point-mode chart.
-8. **Complete endpoint:** show orientation and translation endpoints are fixed for every homotopy parameter.
-
-No production-code output substitutes for these proofs.
+The detailed derivation is in the linked audit note. Tests and symbolic checks are supporting evidence, not substitutes for the proof.
 
 ## 3. Exclusions
 
 The baseline does not establish:
 - classification of every admissible hybrid path;
-- a homotopy theorem including positive-duration segment-flow intervals;
-- globally \(C^1\) twist continuity;
-- force-driven, frictional or impact-mediated reachability;
-- completeness of a \(\mathbb Z_2\) invariant on the full hybrid path space.
+- a homotopy theorem that uses positive-duration segment-flow intervals;
+- completeness of a \(\mathbb Z_2\) invariant on the full hybrid path space;
+- arbitrary global continuation at every tie state;
+- force-driven, frictional or impact-mediated reachability.
 
 ## 4. Extension target
 
-A segment interval must remain on the tie stratum and satisfy segment no-slip throughout. Its endpoints must be reachable by the constrained segment flow. A generic tie point cannot be assigned an arbitrary segment continuation.
+A positive-duration segment interval must remain on the tie stratum and satisfy segment no-slip throughout. Its endpoints must be reachable by the constrained segment flow. A generic tie point cannot be assigned an arbitrary segment continuation.
 
 The extended analysis must distinguish:
 - piecewise-\(C^1\) junctions with velocity corners;

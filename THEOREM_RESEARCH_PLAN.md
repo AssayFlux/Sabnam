@@ -2,7 +2,7 @@
 
 **Destination:** `Publication/Novel-Theorem/v0.1.2`  
 **Source inputs:** the three frozen commits listed in [BRANCH_PROVENANCE.md](BRANCH_PROVENANCE.md)  
-**Status:** theorem question open
+**Status:** the restricted winding-1/winding-3 pairwise theorem has been independently re-derived; classification with positive-duration segment intervals remains open
 
 ## 1. Objective
 
@@ -57,3 +57,10 @@ A complete classification must:
 ## 7. Research controls
 
 Tests and symbolic computation are supporting checks only. A proof must be independently readable from definitions and hypotheses. Standard (SE(3)), (SU(2)), convex geometry, and degree theory must be credited as established mathematics. No cryptographic claim follows from a path invariant or holonomy calculation.
+
+
+## 8. Pairwise baseline proof audit — 2026-12-08
+
+The specified winding-1 and winding-3 loops have an independently re-derived endpoint-preserving homotopy under the declared prescribed-control, piecewise-\(C^1\) path model. The theorem-branch proof audit adds an explicit smooth tie-stopping reparameterization so the angular and translational velocities vanish at every isolated tie instant, including fold/grazing contacts. Exact point-mode rectangle holonomies cancel the complete translation endpoint.
+
+This closes the pairwise baseline question only. It does not classify all admissible paths or settle positive-duration segment-flow excursions. The extension target remains open.

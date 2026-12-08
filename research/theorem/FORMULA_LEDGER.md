@@ -146,6 +146,19 @@ Detailed derivation is recorded in [SWITCHING_REGULARITY_AUDIT_F3_2026-12-08.md]
 
 The pairwise winding-1/winding-3 homotopy uses its own piecewise-C1 path convention with isolated point-to-point switches and one-sided velocity corners. It must not be conflated with the C1 point/segment junction condition or with positive-duration segment-flow arcs.
 
+
+## 3.10 Pairwise hybrid homotopy proof audit (2026-12-08)
+
+Detailed independent derivation is recorded in [BASELINE_HOMOTOPY_INDEPENDENT_PROOF_AUDIT_2026-12-08.md](BASELINE_HOMOTOPY_INDEPENDENT_PROOF_AUDIT_2026-12-08.md).
+
+| ID | Source occurrences | Result | Status |
+|---|---|---|---|
+| HOM-001 | Constructive proof blob \`1b247154741c39e7772c08d6b02a410f44e6cde4\`, lines 7–49 | Based \(S^3\) contraction and exact \(SO(3)\) boundary loops; tie preimage is a compact 1-manifold after relative transversality | **Verified for the specified loop pair**, with boundary-fixed genericity |
+| HOM-002 | Same blob, lines 92–189; rolling-connection verification blob \`4a9222b9fab36bed36003673a4bd4478be690092\`, lines 108–181 and 183–202 | Point-mode translation lift is continuous in homotopy parameter; two exact rectangle holonomies span the contact plane and cancel the complete translation endpoint | **Verified for the specified loop pair** |
+| HOM-003 | Theorem-branch proof audit, section 4 | Smooth nonnegative defining function for the tie hypersurface yields an endpoint-fixing reparameterization with zero speed at every isolated tie time | **Explicit regularity strengthening**; avoids ambiguity at grazing ties |
+
+The result is pairwise only. It does not prove a complete classification of all admissible hybrid paths or paths with positive-duration segment-flow intervals. External review and end-to-end regression remain open.
+
 ## 4. Important chronology and correction rules
 
 1. Early segment-orbit records stated that full-pose closure and translation remained open. Later v0.1.1 follow-up audits supplied a one-cycle orientation and translation calculation. Preserve this chronology; independently rederive the later result.
