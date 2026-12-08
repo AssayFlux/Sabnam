@@ -95,3 +95,6 @@ H1 is closed only for this pairwise theorem. H2 path-space formalization and H3 
 
 
 The endpoint-correction family has a boundary-path detail: at zero rectangle width, the remaining c-edge is retraced rather than pointwise constant. It has zero holonomy on the exact a=0 subchart and is contracted there, preserving contact and strict point mode. This contraction is included in the independent proof audit.
+
+
+F0 correction log: the formula ledger previously wrote the body-twist linear component as R^T v_s. This is incorrect under the declared spatial-twist convention. It is corrected to v_b=R^T dot(p)=R^T(v_s+omega_s cross p), derived directly from T^{-1} dot(T). The correction and reason are recorded in CONVENTION_AUDIT_F0_2026-12-08.md.

@@ -144,3 +144,19 @@ These positions coincide with TeX command prefixes such as begin, boxed, frac an
 | All formula occurrences across all files | Not yet scanned |
 
 No source branch was changed. No test suite was executed in this pass; test files were inspected as regression evidence only.
+
+
+## 8. Correction to the formula ledger's body-twist linear component
+
+The earlier ledger transcription \(v_b=R^Tv_s\) is incorrect for the declared spatial twist \(v_s=\dot p-\omega_s\times p\). From
+\[
+T^{-1}\dot T=
+\begin{pmatrix}R^T\dot R&R^T\dot p\\0&0\end{pmatrix},
+\]
+the correct body twist is
+\[
+\omega_b=R^T\omega_s,\qquad
+v_b=R^T\dot p
+=R^T(v_s+\omega_s\times p).
+\]
+Equivalently, \(v_s=Rv_b+p\times\omega_s\). The shortcut \(v_b=R^Tv_s\) omits the translational adjoint term and is valid only in special cases. The frozen source reference states the spatial convention; this correction is derived from \(T^{-1}\dot T\), not attributed to an explicit erroneous equation in that source.

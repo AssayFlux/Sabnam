@@ -13,7 +13,8 @@ The family index below is provisional. A family entry does not imply that every 
 
 | ID | Family | Current evidence class | Main open obligation |
 |---|---|---|---|
-| CONV-001 | Generating circles and convex-hull definition | Definition | Reconcile centre, plane and radius conventions |
+| CONV-001 | Pose and spatial twist convention | Definition | Reconcile all occurrences and notation |
+| CONV-002 | Body/spatial twist adjoint conversion, including the translational term | Standard SE(3) kinematics | Exhaustive call-site scan and frame covariance tests |
 | GEO-001–007 | Projected radii, support minima, support function, discriminator, exposed face, tie identities and segment length | Model-specific geometry | Full occurrence extraction and all degenerate/sign cases |
 | KIN-001–004 | Spatial/body twist, point no-slip, segment compatibility, gap derivative and frame covariance | Standard kinematics/model-specific identities | Repository-wide convention and code mapping |
 | GEO-008 | Circle support minima, convex-hull minimum and exposed-face classification | Exact convex geometry | Degenerate directions and numerical tolerance-band audit |
@@ -21,7 +22,7 @@ The family index below is provisional. A family entry does not imply that every 
 | KIN-005 | Point/segment no-slip compatibility and spatial twist translation | Standard rigid-body kinematics / model-specific contact face | Code tolerance and call-site scan |
 | KIN-006 | (SE(3)) adjoint conversion and rigid-world-frame covariance | Standard Lie-group kinematics | Direct covariance regression tests and call-site scan |
 | HYB-001–004 | Tie gradient, discriminator derivative, segment tangency and junction obstruction | Model-specific kinematic results | Higher-order continuation and path-space topology |
-| CONV-003 | Spatial/body twists, quaternion ordering and frame conversion | Standard rigid-body kinematics / implementation convention | Exhaustive occurrence scan and cross-module tests |
+| CONV-003 | Quaternion ordering, angular-velocity trivialization and frame conversion | Standard rigid-body kinematics / implementation convention | Exhaustive occurrence scan and cross-module tests |
 | ALG-004 | Pauli basis, SU(2) exponential sign and chronological lift composition | Standard representation theory / implementation convention | Noncommuting composition test and full call-site scan |
 | CONN-001–003 | Point-contact translational one-form, curvature and rectangular holonomy | Chart-specific derivation | Independent full re-derivation and chart boundary audit |
 | DYN-001–004 | Thin-lamina/solid inertia, reduced equations, reactions and friction demand | Model-specific mechanics | Separate mass-model and force-feasibility proofs |
@@ -51,7 +52,7 @@ The family index below is provisional. A family entry does not imply that every 
 | ID | Expression/result | Source | Current status |
 |---|---|---|---|
 | CONV-001 | \(T=(R,p)\), \(\dot T T^{-1}=(\widehat{\omega_s},v_s)\) | Archived consolidated reference blob \`96f8d5874504861e854c48162c36ae4d2847821a\` | Algebraically checked; all source occurrences not scanned |
-| CONV-002 | \(\omega_b=R^T\omega_s,\ v_b=R^Tv_s\); quaternion left/right convention | Same source and compliant ODE blob \`2897e5eeb9846f2e0659f6ede7de3137961a0f02\` | Convention frozen; all call sites pending |
+| CONV-002 | \(\omega_b=R^T\omega_s,\ v_b=R^T\dot p=R^T(v_s+\omega_s\times p)\); spatial/body adjoint conversion | Derived from \(T^{-1}\dot T\) and the declared spatial twist | **Corrected:** the earlier \(v_b=R^Tv_s\) transcription omitted the adjoint translation term; exhaustive call-site scan remains open |
 | MECH-001 | \(I_b=MR^2\operatorname{diag}(5/8,1/4,5/8)\) | Reduced Lagrangian blob \`4b213bfffa486fb190b2936ce95b9ab9c6440dd4\` | Verified for two uniform thin laminae only |
 | MECH-002 | \(A(\theta)=MR^2(2+2c-c^2)(5c^2+12c+12)/[32(1+c)^2(1+2c)]\) | Same source | Symbolically checked under stated kinematics and mass model |
 | MECH-003 | Analytic \(A'(\theta)\) | Same source | Symbolically checked |
