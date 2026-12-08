@@ -75,3 +75,18 @@ The following records expand the initial SEG/HYB family seeds. Source paths belo
 4. The one-cycle translation is part of the complete (SE(3)) endpoint. It is not an extra independent invariant when that endpoint is retained.
 5. These segment records do not close the hybrid theorem: concatenation with arbitrary point-mode intervals, endpoint-preserving homotopy completeness, and the chosen global path-space topology remain open.
 
+
+
+## F0 / F4 audit records — 2026-12-08
+
+| ID | Exact expression / result | Source | Independent check | Status |
+|---|---|---|---|---|
+| CONV-001 | `T=(R,p)`, `dot(T)T^{-1}=[hat(ω_s),v_s;0,0]`; `dot R=hat(ω_s)R`, `dot p=ω_s×p+v_s` | Archived `SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md`, blob `96f8d5874504861e854c48162c36ae4d2847821a`; archived `SABNAM_OLOID_REDUCED_LAGRANGIAN.md`, blob `4b213bfffa486fb190b2936ce95b9ab9c6440dd4` | Direct block multiplication and differentiation of `x=Rb+p`; body twist gives `ω_b=Rᵀω_s`, `v_b=Rᵀv_s` | Algebraically verified; repository-wide convention occurrence audit open |
+| CONV-002 | Scalar-first quaternion: `q̇=½q⊗(0,ω_b)=½(0,ω_s)⊗q` | Archived consolidated reference, blob `96f8d5874504861e854c48162c36ae4d2847821a`; compliant ODE source blob `2897e5eeb9846f2e0659f6ede7de3137961a0f02` | Standard quaternion kinematics; multiplication side follows body/spatial angular-velocity choice | Convention frozen; all call sites still require audit |
+| MECH-001 | Thin-lamina `I_b=MR² diag(5/8,1/4,5/8)` | Archived `SABNAM_OLOID_REDUCED_LAGRANGIAN.md`, blob `4b213bfffa486fb190b2936ce95b9ab9c6440dd4` | Independent centroidal disk tensors plus parallel-axis theorem | Verified for declared two-lamina assembly only |
+| MECH-002 | Thin-lamina generalized inertia `A(θ)=MR²(2+2c−c²)(5c²+12c+12)/[32(1+c)²(1+2c)]`, `c=cosθ` | Same source, sections 3–4, blob `4b213bfffa486fb190b2936ce95b9ab9c6440dd4` | Independent symbolic differentiation; `A(0)=29MR²/128`; positivity proved on `−2π/3<θ<2π/3` | Algebraically verified against stated inputs; derivation of contact kinematics still needs independent geometric reconstruction |
+| MECH-003 | Source `A'(θ)` polynomial formula | Same source, section 4, blob `4b213bfffa486fb190b2936ce95b9ab9c6440dd4` | Differentiate rational `a(c)`, apply `dc/dθ=−sinθ`; exact polynomial match | Symbolically verified |
+| MECH-004 | `V=MgR(2+cosθ)/(4cos(θ/2))`; `V'=−MgR cosθ sin(θ/2)/[4(1+cosθ)]` | Same source, section 5, blob `4b213bfffa486fb190b2936ce95b9ab9c6440dd4` | Independent trigonometric differentiation | Symbolically verified; earlier unnormalized potential remains withdrawn |
+| MECH-005 | `A θ̈ + ½A' θ̇² + V'=0`; `E=½A θ̇²+V` | Same source, section 5 | Direct Euler–Lagrange calculation and time-independent Lagrangian energy identity | Verified within the smooth one-coordinate ideal model; endpoint and contact-transition dynamics remain open |
+
+These statuses are deliberately narrow. Algebraic confirmation of a formula does not independently validate the geometric kinematics from which its inputs were obtained, the mass model as a specimen model, or any claim of novelty.
