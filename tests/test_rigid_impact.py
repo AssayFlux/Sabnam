@@ -386,3 +386,56 @@ def test_active_set_linear_solver_classifies_near_rank_deficiency():
 
     with pytest.raises(ArithmeticError, match="rank-deficient"):
         _solve_linear(((1.0, 1.0), (1.0, 1.0+1e-15)), (1.0, 1.0))
+
+
+def test_single_contact_impact_relative_scale_and_tolerance_sweep():
+    for mass in (1e-6, 1.0, 1e6):
+        for speed in (1e-9, 1.0, 1e6):
+            for tolerance in (1e-6, 1e-9, 1e-12):
+                restitution = 0.37
+                initial = RigidBodyState((0, 0, 0), Q, (0, 0, -speed), (0, 0, 0))
+                result = resolve_frictionless_simultaneous_impact(
+                    initial, mass=mass, inertia_body=I3,
+                    contacts=[ImpactContact((0, 0, 0), (0, 0, 1))],
+                    restitution=restitution, tolerance=tolerance,
+                )
+                expected = mass * (1.0 + restitution) * speed
+                assert result.normal_impulses[0] == pytest.approx(expected, rel=2e-12)
+                assert result.postimpact_normal_speeds[0] == pytest.approx(
+                    restitution * speed, rel=2e-12, abs=1e-30,
+                )
+
+
+def test_nearly_parallel_symmetric_contacts_exercise_active_set_conditioning():
+    import math
+
+    initial_speed = 1.0
+    mass = 1.0
+    restitution = 0.0
+    for angle in (1e-3, 1e-4):
+        half = angle / 2.0
+        normals = (
+            (math.sin(half), 0.0, math.cos(half)),
+            (-math.sin(half), 0.0, math.cos(half)),
+        )
+        initial = RigidBodyState(
+            (0, 0, 0), Q, (0, 0, -initial_speed), (0, 0, 0)
+        )
+        result = resolve_frictionless_simultaneous_impact(
+            initial, mass=mass, inertia_body=I3,
+            contacts=[
+                ImpactContact((0, 0, 0), normals[0]),
+                ImpactContact((0, 0, 0), normals[1]),
+            ],
+            restitution=restitution, tolerance=1e-12,
+        )
+        expected_each = (
+            (1.0 + restitution) * math.cos(half)
+            / (1.0 + math.cos(angle))
+        )
+        assert result.active_contacts == (0, 1)
+        assert result.normal_impulses == pytest.approx(
+            (expected_each, expected_each), rel=2e-7, abs=2e-9,
+        )
+        assert min(result.postimpact_normal_speeds) >= -1e-10
+        assert result.kinetic_energy_after <= result.kinetic_energy_before + 1e-10

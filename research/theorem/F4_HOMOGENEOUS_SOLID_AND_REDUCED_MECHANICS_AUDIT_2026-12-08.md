@@ -342,3 +342,34 @@ The original §7.4 statement about a single interior-state test describes the fr
 - near-endpoint compatibility and force-closure stress cases for both mass models, both endpoint signs, four chart distances and three bounded-angular-rate scalings (commit d182868501b1f16ad75b5f9323bc13ea2cca95e6; CI run 48029622515).
 
 Both runs passed Python 3.10–3.13. The solver's compatibility policy still requires consumers to gate reaction interpretation on the reported residual. The minimax ternary search has an ideal interval contraction bound, but a floating-point objective/argmin error certificate, endpoint-uniform analysis and complete parameter-domain validation remain open.
+
+
+### 7.4.1 Explicit ideal-arithmetic ternary-search objective bound
+
+The objective has a per-instance Lipschitz constant
+[
+L=max(N_a^{-1},N_b^{-1}),
+]
+because (lambdamapsto|t_a+lambdawidehat d|) and
+(lambdamapsto|t_b-lambdawidehat d|) are 1-Lipschitz when
+(|widehat d|=1), and the maximum of two (L)-Lipschitz functions is
+(L)-Lipschitz. If (lambda_*) is a minimizer in the retained interval,
+96 exact-real ternary iterations leave width at most
+[
+W_{96}=|p|(2/3)^{96}.
+]
+The returned midpoint is at most (W_{96}/2) from (lambda_*), so the
+ideal-arithmetic objective gap is bounded by
+[
+0le f(\widehat\lambda)-f(\lambda_*)
+le \frac12\max(N_a^{-1},N_b^{-1})|p|(2/3)^{96}.
+]
+Since ((2/3)^{96}\approx1.245200053456032\times10^{-17}), this is a
+useful per-instance mathematical contraction bound. It is not a binary64
+forward-error certificate: rounded interval updates and rounded objective
+comparisons can perturb the retained interval. There is no uniform bound as
+either normal force approaches zero, because (L) then diverges. A rigorous
+floating-point certificate would require interval arithmetic or a separate
+backward-error analysis and an explicit positive lower bound on both normal
+forces.
+

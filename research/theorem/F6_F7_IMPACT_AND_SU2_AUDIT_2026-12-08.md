@@ -202,3 +202,13 @@ A direct inspection of the active theorem-branch tests/test_rigid_impact.py show
 - deterministic nearly redundant contacts, explicit near-rank-deficiency rejection, tiny-speed/tiny-mass scale checks, a large separating-speed/small approaching-speed case, and a relative energy guard.
 
 These are implementation-level regression checks in the active theorem branch, not a proof of uniform floating-point conditioning for all admissible inputs. The independent three-contact oracle uses a test tolerance and its own finite-precision pivot cutoff; the near-rank case is a rejection test rather than a backward-error certificate. Thus F6's basic randomized/adversarial oracle gate is substantially covered, while a formal condition-number/error-bound analysis and systematic tolerance sweep remain open.
+
+
+## 1.6 Tolerance and near-parallel conditioning regression expansion
+
+The active theorem-branch tests now add:
+- a 3-by-3 sweep over masses (10^{-6},1,10^6), approach speeds (10^{-9},1,10^6), and tolerances (10^{-6},10^{-9},10^{-12}) for the independently solvable single-contact case;
+- symmetric two-contact cases with normals separated by (10^{-3}) and (10^{-4}) radians, where the exact active solution uses both contacts and the Delassus block becomes increasingly ill-conditioned.
+
+The near-parallel cases are finite regression points, not a condition-number theorem. The solver's scaled pivot floor is (64\epsilon_{\rm mach}n); sufficiently near-dependent active blocks are intentionally rejected, while the global LCP search may still accept a smaller active set if its residual lies within the caller's velocity tolerance. This makes tolerance semantics part of the selected numerical solution. The implementation remains a tolerance-based solver, not an exact LCP solver for all condition numbers.
+

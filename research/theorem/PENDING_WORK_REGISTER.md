@@ -238,3 +238,9 @@ C0 version/domain separation and current regression execution are closed for sch
 The finite endpoint schema-v1 decoder test suite was expanded with exhaustive byte-length truncation checks, trailing-byte rejection, signed-192-bit boundary round trips/overflow rejection, per-byte magic mutation, unsupported-version cases, 100 seeded randomized valid round trips, and strict constructor type rejection. This is implementation validation only; it does not close F12 cryptographic questions or prove a mechanical endpoint theorem.
 
 A separate candidate-triage report records the distinction between source coverage, exact-line deduplication, formula extraction and semantic verification. The 15,753 line candidates must not be called 15,753 distinct formulas. Step 1 remains open until every mathematical candidate/claim has a defensible disposition and traceability record.
+
+
+## F4/F6 numerical-bound and tolerance work — 2026-12-08
+
+- F4: derived the per-instance ideal-real-arithmetic minimax objective gap after 96 ternary iterations using the Lipschitz constant \(L=\max(N_a^{-1},N_b^{-1})\): \(L|p|(2/3)^{96}/2\). This does not certify binary64 rounding and is not uniform as either normal force tends to zero.
+- F6: added relative mass/speed/tolerance sweeps for the exact single-contact oracle and two increasingly near-parallel symmetric contact cases. These exercise finite conditioning regimes; they do not prove a uniform backward-error bound or validate every tolerance/condition-number combination.
