@@ -44,7 +44,7 @@ The family index below is provisional. A family entry does not imply that every 
 | SEG-009 | \((dy/d\tau)^2=2-7y^2-4y^4\), \(P=2\sqrt2K(-1/8)\) | Orbit audit blob above; translation audit blob \`f9c6dc1c91c9ae980f13b9e0307c6f55efda906e\` | Elliptic parameter convention and endpoint multiplicity require independent check |
 | SEG-010 | One-cycle \(SO(3)\) orientation return; spinor lift \(-I\) | Orbit audit blob above | Verify curve simplicity, area and orientation convention |
 | SEG-011 | \(\Delta p_\parallel=(40\pi/27,-8\pi\sqrt2/27,0)\), norm \(8\pi\sqrt3/9\) | Translation audit blob above | Re-derive angular-rate identity, quarter-cycle integral and four-lobe sum |
-| SEG-012 | Radius scaling, reversal and repeated-circuit translation law | Translation audit blob above | Verify frame, phase and concatenation conventions |
+| SEG-012 | Radius scaling, reversal and repeated-circuit translation law | Translation audit blob above and independent segment derivation §10 | Verified for the one-dimensional segment-orbit family; not a global hybrid invariant |
 | HYB-003 | A globally \(C^1\) point/segment junction requires \(\dot\delta=0\) | Archived v0.1.1 Stage 2 global model, blob \`9da33cec152889c2219c0d036ae7c07c64f21108\` | Necessary first-order condition only |
 
 ### 3.2 Conventions and thin-lamina mechanics
@@ -89,13 +89,13 @@ The detailed derivation is recorded in [INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2
 | SEG-008 | Archived orbit audit, blob \`15f0c0fb2a9cd0202c0e3e8ee5f50414d9bfe615\`, lines 22–83 | Re-derived \(A,B\) parameterization, four-arc closure, \(d\cdot q=0\), \(\|d\|=\sqrt3\), scalar-flow reduction and quartic first integral | **Verified for stated ideal kinematic model**; excludes force-driven timing |
 | SEG-009 | Archived orbit audit, same blob, lines 80–96; translation audit blob \`f9c6dc1c91c9ae980f13b9e0307c6f55efda906e\`, lines 31–51 | Re-derived four-arc period and \(P=2\sqrt2K(-1/8)\), with parameter \(m\) convention | **Verified for stated normalized flow** |
 | SEG-010 | Archived orbit audit, same blob, lines 128–151; translation audit, lines 54–80 | Equal-area argument and standard spherical holonomy imply identity in \(SO(3)\), continuous lift \(-I\in SU(2)\) | **Standard result under stated simple-loop/connection hypotheses**; convention and implementation audit still open |
-| SEG-011 | Archived orbit audit, same blob, lines 174–228; translation audit, lines 83–185 | Re-derived projected translation one-form, angular-rate identity and one paired positive-lobe integral. Did not independently prove equal phase/contribution for all four lobes | **Conditionally verified**; full-cycle vector and norm remain open |
+| SEG-011 | Archived orbit audit, same blob, lines 174–228; translation audit, lines 83–185 | Re-derived projected translation one-form, angular-rate identity, paired positive-lobe integral and explicit negative-lobe phase relation; all four lobe contributions have the same world-frame phase and value | **Verified for the stated unit-radius prescribed-control segment orbit** |
 | SEG-012 | Archived translation audit, blob \`f9c6dc1c91c9ae980f13b9e0307c6f55efda906e\`, lines 83–124 and 187–205 | Dimensional radius scaling follows from \(d(r)=rd(1)\), \(b_i(r)=rb_i(1)\), \(ds/dt=\kappa r\); reversal follows from line-integral orientation | **Conditionally verified**; repeated-cycle composition requires the full-cycle orientation/translation result and phase convention |
 | HYB-003 | Archived switching audit blob \`4bbbde0ee1381c2295ce7dda8b7d2cbcd92c19eb\` and Stage 2 model blob \`9da33cec152889c2219c0d036ae7c07c64f21108\` | Not re-audited in this pass | **Unreviewed in pass 1** |
 
 ### Evidence boundary
 
-The archived regression tests use finite differences and numerical tolerances; they are useful implementation checks but do not independently prove the identities. The full-cycle translation vector is not upgraded to verified until the four-lobe symmetry/phase assembly is proved. This pass does not close the formula census, code correspondence, literature, external-review, junction, or global-classification gates.
+The archived regression tests use finite differences and numerical tolerances; they are useful implementation checks but do not independently prove the identities. The full-cycle translation vector was promoted to verified only after the explicit phase assembly was added in §10 of the independent segment derivation. This pass does not close the formula census, code correspondence, literature, external-review, junction, or global-classification gates.
 
 
 
@@ -207,3 +207,17 @@ Independent source, scaling, axis-mapping and derivative checks are recorded in 
 | MECH-008 | Same dynamics blob; tests blob `a3c825d9c50cacef1dd87398cac48de579a01ea4` | Two-contact reaction kinematics, wrench compatibility and self-stress minimax inspected | **Partial; exact compatibility and minimax numerical error remain open** |
 
 The existing thin-lamina formulas MECH-001–005 remain restricted to the two-disk mass model. The homogeneous-solid tensor is not interchangeable with them.
+
+
+## 3.13 SEG-011/012 full-cycle closure update (2026-12-08)
+
+The earlier pass-1 limitation has been resolved. [INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2026-12-08.md](INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2026-12-08.md) §10 explicitly tracks the phase on the positive and negative lobes. It proves that each of the four lobe contributions is exactly
+[
+\frac{2\pi\sqrt3}{9}e^{i(\alpha_0-\beta_0)}
+]
+for the chosen reference lift, and therefore
+[
+\Delta p_\parallel=\left(\frac{40\pi}{27},-\frac{8\pi\sqrt2}{27},0\right),
+\qquad \|\Delta p_\parallel\|=\frac{8\pi\sqrt3}{9}.
+]
+SEG-011 is now **verified for the stated one-dimensional prescribed-control segment orbit**. SEG-012 is verified for radius scaling, reversal and repeated circuits in that same orbit family. Neither result classifies arbitrary hybrid paths or adds an invariant beyond the complete (SE(3)) endpoint.
