@@ -34,6 +34,26 @@ INLINE_DOLLAR_RE = re.compile(r"(?<!\\)(?<!\$)\$(?!\$)(.+?)(?<!\\)\$(?!\$)")
 HEADING_RE = re.compile(r"^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$")
 FENCE_RE = re.compile(r"^\s*(\x60{3,}|~{3,})")
 
+FAMILY_RULES = [
+    ("CONN-004", re.compile(r"connection underdetermination|internal.{0,24}connection|gauge connection", re.I)),
+    ("CONTACT-001", re.compile(r"distributed contact traction|maximum.dissipation|contact power|coulomb.{0,24}traction", re.I)),
+    ("IMP-002", re.compile(r"single.contact impact|single.{0,20}normal impact|impact energy identity", re.I)),
+    ("FLOW-001", re.compile(r"complex.plane|complex flow|constant.angular.velocity", re.I)),
+    ("F12", re.compile(r"finite endpoint|endpoint encoding|cryptograph|security|attack|hard problem|gauge reduction", re.I)),
+    ("F11", re.compile(r"homotopy|path space|path.class|classification", re.I)),
+    ("F10", re.compile(r"segment orbit|elliptic|first integral|one.cycle translation|segment.contact twist|translation holonomy", re.I)),
+    ("F8", re.compile(r"winding|contact.axis|turning density|zero turning", re.I)),
+    ("F9", re.compile(r"rolling connection|curvature|holonomy|gauge potential|point.contact connection", re.I)),
+    ("F7", re.compile(r"su\(2\)|pauli|spinor|internal matrix|matrix transport|complex.valued state", re.I)),
+    ("F6", re.compile(r"impact|restitution|delassus|complementarity|impulse", re.I)),
+    ("F5", re.compile(r"compliant|regularized contact|dissipation|gr[oö]nwall|well.posedness", re.I)),
+    ("F4", re.compile(r"lagrangian|inertia|reaction|normal load|speed interval|coulomb friction|kinetic energy", re.I)),
+    ("F3", re.compile(r"switch|junction|grazing|transversal", re.I)),
+    ("F2", re.compile(r"kinematic|no.slip|pose derivative|spatial twist|frame covariance", re.I)),
+    ("F1", re.compile(r"support|exposed face|contact.face|tie segment|oloid geometry", re.I)),
+    ("F0", re.compile(r"convention|frame|quaternion|se\(3\)|spatial pose", re.I)),
+]
+
 
 def _mask_inline_code(line: str) -> str:
     return re.sub(r"(\x60+).*?\1", lambda m: " " * len(m.group(0)), line)
@@ -49,6 +69,15 @@ def _close_token(kind: str) -> str:
 
 def _normalized(expression: str) -> str:
     return re.sub(r"\s+", " ", expression.strip())
+
+
+
+
+def route_family_hints(source_path: str, heading: str, expression: str) -> str:
+    """Return heuristic family routes; never assigns a canonical formula ID."""
+    context = " ".join((source_path, heading, expression))
+    matches = [family for family, pattern in FAMILY_RULES if pattern.search(context)]
+    return ";".join(matches) if matches else "UNROUTED"
 
 
 def extract_markdown_math(
@@ -76,6 +105,8 @@ def extract_markdown_math(
             "start_line": start,
             "end_line": end,
             "heading_context": heading,
+            "family_hints": route_family_hints(source_path, heading, expression),
+            "canonical_formula_id": "",
             "delimiter": delimiter,
             "expression": expression.strip(),
             "normalized_expression": normalized,
@@ -202,7 +233,7 @@ def main() -> int:
 
     occurrence_fields = [
         "source_branch", "frozen_commit", "source_path", "source_blob_sha",
-        "start_line", "end_line", "heading_context", "delimiter", "expression",
+        "start_line", "end_line", "heading_context", "family_hints", "canonical_formula_id", "delimiter", "expression",
         "normalized_expression", "expression_fingerprint_sha256",
         "contains_control_characters", "review_status",
     ]
@@ -211,6 +242,7 @@ def main() -> int:
         "start_line", "end_line", "delimiter", "anomaly", "partial_expression",
     ]
     counts: Counter[str] = Counter()
+    family_counts: Counter[str] = Counter()
     fingerprints: set[str] = set()
     blobs: set[str] = set()
     occurrences_csv = out_dir / "MARKDOWN_MATH_OCCURRENCES.csv"
@@ -236,6 +268,8 @@ def main() -> int:
             for item in found:
                 writer.writerow(item)
                 counts["formula_delimited_occurrences"] += 1
+                for family in str(item["family_hints"]).split(";"):
+                    family_counts[family] += 1
                 counts["contains_control_characters"] += int(item["contains_control_characters"])
                 counts["delimiter:" + str(item["delimiter"])] += 1
                 fingerprints.add(str(item["expression_fingerprint_sha256"]))
@@ -250,6 +284,8 @@ def main() -> int:
         "distinct_whitespace_normalized_expression_fingerprints": len(fingerprints),
         "delimiter_anomalies": counts["delimiter_anomalies"],
         "expressions_containing_control_characters": counts["contains_control_characters"],
+        "candidate_family_hint_counts": dict(sorted(family_counts.items())),
+        "unrouted_occurrences": family_counts.get("UNROUTED", 0),
         "counts_by_delimiter": {
             key.split(":", 1)[1]: value for key, value in sorted(counts.items())
             if key.startswith("delimiter:")

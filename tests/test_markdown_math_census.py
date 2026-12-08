@@ -32,6 +32,8 @@ E=mc^2
     assert not anomalies
     assert {row["delimiter"] for row in rows} == {r"\(\)", "$", r"\[", "$$", "align", "equation"}
     assert all(row["heading_context"] == "Kinematics" for row in rows)
+    assert all(row["family_hints"] == "F2" for row in rows)
+    assert all(row["canonical_formula_id"] == "" for row in rows)
 
 
 def test_markdown_census_ignores_fenced_code_and_escaped_dollars():
@@ -64,3 +66,31 @@ def test_markdown_census_flags_control_characters_inside_math():
     assert len(rows) == 1
     assert rows[0]["contains_control_characters"] is True
     assert not anomalies
+
+
+def test_family_router_is_explicitly_heuristic_and_keeps_distinct_families():
+    from scripts.markdown_math_census import route_family_hints
+
+    assert route_family_hints(
+        "paper/draft.md", "10.4 Connection underdetermination", "A+alpha"
+    ) == "CONN-004"
+    assert route_family_hints(
+        "research/rolling.md", "5. Exact one-cycle translation", "Delta p"
+    ) == "F10"
+    assert route_family_hints(
+        "research/impact.md", "2. Rigid frictionless simultaneous impact", "W lambda"
+    ) == "F6"
+    assert route_family_hints(
+        "paper/unknown.md", "General notation", "x"
+    ) == "UNROUTED"
+
+
+def test_family_router_distinguishes_internal_su2_and_pose_conventions():
+    from scripts.markdown_math_census import route_family_hints
+
+    assert route_family_hints(
+        "research/algebra.md", "Pauli coordinates and SU(2) lift", "U(t)"
+    ) == "F7"
+    assert route_family_hints(
+        "research/frames.md", "SE(3) frames and spatial twist", "T(t)"
+    ) == "F0;F2"
