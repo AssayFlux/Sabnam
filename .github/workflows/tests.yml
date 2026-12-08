@@ -72,6 +72,9 @@ jobs:
       - name: Build unified formula occurrence index
         if: matrix.python-version == '3.12'
         run: python scripts/unified_formula_occurrence_index.py --input-dir benchmark-results/formula-census
+      - name: Reconcile overlapping frozen-source occurrence locations
+        if: matrix.python-version == '3.12'
+        run: python scripts/frozen_source_occurrence_reconciliation.py --input-dir benchmark-results/formula-census
       - name: Upload frozen formula occurrence candidate index
         if: matrix.python-version == '3.12'
         uses: actions/upload-artifact@v4
