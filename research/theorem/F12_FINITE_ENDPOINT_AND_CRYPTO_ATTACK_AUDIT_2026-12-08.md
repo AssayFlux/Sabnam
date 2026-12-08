@@ -201,3 +201,12 @@ The repository's tests inspect exact rational norms, orientation orthogonality/d
 ## 8. Scope
 
 These are finite symbolic and finite-bit experiments over a local point-contact chart. They do not cover positive-duration segment contact, hybrid mode switches, a global rolling connection, force-driven path generation, a physically coupled or pathwise-lifted SU(2) state, or arbitrary real-valued controls. No cryptographic or post-quantum claim follows.
+
+
+## 9. Active theorem-branch schema correction — 2026-12-08
+
+The active theorem-branch `src/sabnam/rolling_path_words.py` is now based on the matrix implementation preserved in the frozen Cryptographic-Capabilities snapshot. It stores the exact rational `Rz(c) Ry(b) Rx(a)` matrix for the declared Euler pose. The invalid Alpha-derived quaternion section and its 168-byte finite quaternion encoding are retired from the active theorem branch; their historical source remains recoverable from the frozen Alpha commit and is not modified.
+
+The active finite endpoint is the 12-scalar, 288-byte matrix format. It remains a finite local-chart research encoding, not a pathwise SU(2) lift, global rolling endpoint, or cryptographic primitive. The binary format still has no explicit version/domain-separation field and must not be treated as a long-lived protocol identifier.
+
+The active test now checks exact equality with the closed-form Euler rotation matrix, row orthonormality, determinant +1, and 288-byte serialization. The theorem-branch push workflow has been enabled. This correction is accepted only after the branch CI run succeeds.

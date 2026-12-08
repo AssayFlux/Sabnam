@@ -146,3 +146,10 @@ The exact frozen commits have successful GitHub Actions runs: Alpha `26d10410c1a
 ## F12 spinor-lift limitation
 
 Neither endpoint schema encodes a pathwise (SU(2)) lift: the corrected 288-byte endpoint stores only (SO(3)), while the Alpha quaternion is a factor-of-two-invalid final-Euler representation. The separate rational-quaternion word experiment is not coupled to rolling mechanics. Any future spinor-parity claim requires a continuous lift accumulated along the path and a regression that distinguishes (U) from (-U).
+
+
+## Step-1 implementation correction — 2026-12-08
+
+The active theorem-branch finite endpoint implementation now uses the frozen 288-byte rational SO(3) matrix schema. The Alpha-derived 168-byte quaternion schema is retired from active theorem-branch code because its orientation represented twice the declared Euler angles. The frozen Alpha source remains unchanged and is retained as historical provenance. A direct matrix regression and 288-byte serialization tests have been added, and push-triggered CI now includes this branch.
+
+**Still open:** execute and pass theorem-branch CI; run the full worked-example and benchmark campaign; complete the formula-occurrence census and source-to-test mapping; close the remaining F4/F6 numerical solver validation, F8 sampling certificate, F10 spinor convention mapping, F11 review, and all remaining boundary/call-site checks. Step 1 remains incomplete until these gates are evidenced.

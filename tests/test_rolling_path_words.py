@@ -15,7 +15,7 @@ from sabnam.rolling_path_words import (
     coordinate_edge_displacement,
     coordinate_path_preimages,
     enumerate_coordinate_path_endpoints,
-    orientation_quaternion,
+    orientation_matrix,
     path_endpoint,
 )
 
@@ -64,7 +64,7 @@ def test_closed_ac_rectangle_matches_curvature_holonomy_exactly():
     expected_y = ExactScalar(Fraction(0), ((ta, -(1 - cos_c)),))
     assert endpoint.horizontal_translation.x == expected_x
     assert endpoint.horizontal_translation.y == expected_y
-    assert endpoint.orientation == (Fraction(1), Fraction(0), Fraction(0), Fraction(0))
+    assert endpoint.orientation == (Fraction(1), Fraction(0), Fraction(0), Fraction(0), Fraction(1), Fraction(0), Fraction(0), Fraction(0), Fraction(1))
     assert endpoint.contact_height == 1
 
 
@@ -74,7 +74,7 @@ def test_reversing_a_coordinate_edge_cancels_its_exact_displacement():
     endpoint = path_endpoint(start, ((0, target), (0, start[0])))
     assert endpoint.horizontal_translation.x == ExactScalar()
     assert endpoint.horizontal_translation.y == ExactScalar()
-    assert endpoint.orientation == orientation_quaternion(start)
+    assert endpoint.orientation == orientation_matrix(start)
 
 
 def test_finite_path_endpoint_has_deterministic_bit_encoding_and_preimages():
@@ -93,10 +93,30 @@ def test_finite_path_endpoint_has_deterministic_bit_encoding_and_preimages():
     assert target.formal_key() in enumerated
 
 
-def test_orientation_quaternion_is_exact_unit_quaternion():
+def test_orientation_matrix_is_exact_rational_rotation():
     state = (Fraction(1, 1000), Fraction(-1, 2000), Fraction(1, 3000))
-    q = orientation_quaternion(state)
-    assert sum(value * value for value in q) == 1
+    matrix = orientation_matrix(state)
+    assert len(matrix) == 9
+    rows = (matrix[0:3], matrix[3:6], matrix[6:9])
+    for i in range(3):
+        for j in range(3):
+            dot = sum(rows[i][k] * rows[j][k] for k in range(3))
+            assert dot == Fraction(int(i == j))
+    determinant = (
+        matrix[0] * (matrix[4]*matrix[8] - matrix[5]*matrix[7])
+        - matrix[1] * (matrix[3]*matrix[8] - matrix[5]*matrix[6])
+        + matrix[2] * (matrix[3]*matrix[7] - matrix[4]*matrix[6])
+    )
+    assert determinant == 1
+    a, b, c = state
+    sa, ca = 2*a/(1+a*a), (1-a*a)/(1+a*a)
+    sb, cb = 2*b/(1+b*b), (1-b*b)/(1+b*b)
+    sc, cc = 2*c/(1+c*c), (1-c*c)/(1+c*c)
+    assert matrix == (
+        cc*cb, cc*sb*sa-sc*ca, cc*sb*ca+sc*sa,
+        sc*cb, sc*sb*sa+cc*ca, sc*sb*ca-cc*sa,
+        -sb, cb*sa, cb*ca,
+    )
 
 def test_fixed_point_endpoint_is_canonical_finite_integer_record():
     zero = Fraction(0)
@@ -104,13 +124,13 @@ def test_fixed_point_endpoint_is_canonical_finite_integer_record():
             (0, zero), (2, zero))
     endpoint = finite_path_endpoint((zero, zero, zero), word)
     assert isinstance(endpoint, FiniteRollingPathEndpoint)
-    assert len(endpoint.orientation_q) == 4
+    assert len(endpoint.orientation_matrix_q) == 9
     assert len(endpoint.horizontal_translation_q) == 2
-    assert all(isinstance(value, int) for value in endpoint.orientation_q)
+    assert all(isinstance(value, int) for value in endpoint.orientation_matrix_q)
     assert all(isinstance(value, int) for value in endpoint.horizontal_translation_q)
     assert isinstance(endpoint.contact_height_q, int)
     assert endpoint.canonical_data()["fraction_bits"] == FINITE_ENDPOINT_FRACTION_BITS
-    assert len(endpoint.canonical_bytes()) == 7 * 24
+    assert len(endpoint.canonical_bytes()) == 12 * 24
     assert endpoint.canonical_bytes() == finite_path_endpoint(
         (zero, zero, zero), word
     ).canonical_bytes()
@@ -153,7 +173,7 @@ def test_finite_endpoint_fixed_point_values_are_bounded_and_stable():
     assert all(abs(value) < 2 * FINITE_ENDPOINT_SCALE
                for value in endpoint.horizontal_translation_q)
     assert abs(endpoint.contact_height_q) < 2 * FINITE_ENDPOINT_SCALE
-    assert abs(endpoint.orientation_q[0]) <= FINITE_ENDPOINT_SCALE
+    assert abs(endpoint.orientation_matrix_q[0]) <= FINITE_ENDPOINT_SCALE
 
 def test_fixed_point_attack_exposes_same_coordinate_endpoint_equivalence():
     zero = Fraction(0)
@@ -174,7 +194,7 @@ def test_fixed_point_attack_exposes_same_coordinate_endpoint_equivalence():
 def test_finite_endpoint_binary_encoder_rejects_signed_192_bit_overflow():
     oversized = 1 << 191
     endpoint = FiniteRollingPathEndpoint(
-        (oversized, 0, 0, 0), (0, 0), 0
+        (oversized, 0, 0, 0, 0, 1, 0, 0, 0), (0, 0), 0
     )
     with pytest.raises(ValueError, match="192-bit"):
         endpoint.canonical_bytes()
@@ -188,7 +208,7 @@ def test_finite_endpoint_binary_encoding_round_trips_and_rejects_bad_lengths():
     encoded = endpoint.canonical_bytes()
     decoded = FiniteRollingPathEndpoint.from_canonical_bytes(encoded)
     assert decoded == endpoint
-    with pytest.raises(ValueError, match="exactly 168 bytes"):
+    with pytest.raises(ValueError, match="exactly 288 bytes"):
         FiniteRollingPathEndpoint.from_canonical_bytes(encoded[:-1])
     with pytest.raises(TypeError, match="must be bytes"):
         FiniteRollingPathEndpoint.from_canonical_bytes(bytearray(encoded))
