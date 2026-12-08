@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = ROOT / "research/theorem/FROZEN_SOURCE_BLOB_INVENTORY_2026-12-08.csv"
 TEXT_EXTENSIONS = {
     "md", "py", "svg", "json", "yml", "yaml", "toml", "csv", "cff",
-    "bib", "txt", "rst", "tex", "xml", "ini", "cfg",
+    "bib", "txt", "rst", "tex", "xml", "ini", "cfg", "gitignore", "[none]",
 }
 MATH_TOKEN = re.compile(
     r"(?:\\(?:frac|sqrt|sum|prod|int|oint|cdot|times|leq|geq|neq|"
