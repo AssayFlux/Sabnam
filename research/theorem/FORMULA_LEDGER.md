@@ -244,3 +244,17 @@ The full independent derivation is preserved in frozen provenance at `provenance
 | CONN-003 | (b=0), positively ordered ((a,c)) rectangle | Exact boundary integral (( -\epsilon\sin\delta,-\epsilon(1-\cos\delta))) and rational half-angle form re-derived | **Verified for (0<\epsilon,\delta<0.1)** |
 
 This closes the local chart/gauge audit. It does not extend the connection across segment-contact strata or establish a global hybrid connection, force-driven law, or cryptographic hardness result.
+
+
+## 3.16 F12 finite endpoint encoding and bounded attacks (2026-12-08)
+
+Detailed derivation: [F12_FINITE_ENDPOINT_AND_CRYPTO_ATTACK_AUDIT_2026-12-08.md](F12_FINITE_ENDPOINT_AND_CRYPTO_ATTACK_AUDIT_2026-12-08.md).
+
+| ID | Exact source occurrence | Independent audit result | Current status |
+|---|---|---|---|
+| CRY-001 | Frozen `src/sabnam/rolling_path_words.py`, blob `d93375efb76d8d688c81ec7a44b372ec653fe9e0`; `src/sabnam/rolling_path_reconstruction.py`, blob `e868c5d23048bd3333016797f55da0f88c0fb28a` | Rational half-angle matrix, gauge-reduced endpoint, formal symbolic representation, 12-term Taylor remainder, 128-bit rounding bound and 288-byte signed-integer serialization re-derived | **Verified as a deterministic finite map on the declared bounded domain**; not an exact-real equality oracle |
+| CRY-002 | Frozen `src/sabnam/rolling_path_attacks.py`, blob `93439e1a9b2ba11d39ec805eaa96e4a55833ac2a`; `src/sabnam/crypto_research.py`, blob `201fec22838aaa5832c836132d1b5a834a94a102`; `src/sabnam/crypto_attacks.py`, blob `6df3ff21a5a8f983f9ce2fd571e02922c142e441` | Rational quaternion group law, chronological composition, meet-in-the-middle equation, bounded two-translation attack and three-c-level reconstruction equations checked | **Verified only for the finite restricted attack models**; generic semantic equivalence and cryptographic hardness remain unproved / NO-GO |
+
+The F12 audit corrects an earlier conservative-bound wording: each of at most 64 a-edges contributes at most two arctangent terms, so the sum of absolute coefficients is bounded by 128. The resulting Taylor remainder remains strictly below half a (2^{-128}) output unit on the declared (|t|<10^{-2}) domain.
+
+No cryptographic capability is established. The present bounded attack code and restricted endpoint model are research baselines only.
