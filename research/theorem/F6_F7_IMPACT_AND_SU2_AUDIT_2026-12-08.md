@@ -1,0 +1,162 @@
+# F6 impact complementarity and F7 Pauli/SU(2) audit
+
+**Controlled branch:** Publication/Novel-Theorem/v0.1.2  
+**Audit date:** 2026-12-08  
+**Frozen source:** Cryptographic Capabilities v0.1.1, commit 482483f56dfe1ac756e8b1e6987c8b63e32e7830  
+**Review class:** internal independent derivation; not external specialist review  
+**Status:** continuous algebraic identities re-derived; numerical active-set robustness and exhaustive source occurrence mapping remain open
+
+## 1. F6 — finite frictionless impact model
+
+### 1.1 Generalized coordinates and contact Jacobian
+
+Use the generalized velocity
+\[
+\nu=\begin{pmatrix}v_C\\\omega_W\end{pmatrix},
+\qquad
+M=\begin{pmatrix}mI_3&0\\0&I_W\end{pmatrix},
+\]
+where \(v_C\) is centre-of-mass world velocity, \(\omega_W\) is world angular velocity, and \(I_W=RI_bR^T\) is the world inertia tensor. For a body-fixed contact point \(b_i\), put \(r_i=Rb_i\). With a unit outward world normal \(n_i\), its normal velocity is
+\[
+u_i=n_i\cdot(v_C+\omega_W\times r_i)
+=\begin{pmatrix}n_i^T&(r_i\times n_i)^T\end{pmatrix}\nu
+=:J_i\nu.
+\]
+Stacking the rows gives \(J\), and the pre-impact normal velocity vector is \(u^-=J\nu^-\).
+
+A vector of nonnegative normal impulses \(\lambda\) changes generalized velocity by
+\[
+\nu^+=\nu^-+M^{-1}J^T\lambda.
+\]
+Consequently
+\[
+u^+=u^-+W\lambda,\qquad W=JM^{-1}J^T.
+\]
+Since \(M\) is symmetric positive definite, \(W\) is symmetric positive semidefinite. It is the finite-contact Delassus/effective-mass matrix.
+
+### 1.2 Newton restitution complementarity
+
+For a common Newton coefficient \(e\in[0,1]\), the unilateral post-impact condition and impulse complementarity are
+\[
+\lambda\ge0,\qquad
+z:=u^++eu^-=W\lambda+(1+e)u^-\ge0,
+\qquad
+\lambda_i z_i=0.
+\]
+This is the LCP implemented by the archived solver. It is a frictionless, instantaneous, finite-contact law. It is not a frictional impact law, persistent-contact law, or event detector.
+
+### 1.3 Kinetic-energy identity
+
+The kinetic energy is \(K(\nu)=\tfrac12\nu^TM\nu\). With \(\Delta\nu=M^{-1}J^T\lambda\),
+\[
+\begin{aligned}
+K^+-K^-
+&=(\nu^-)^TJ^T\lambda
+ +\tfrac12\lambda^TJM^{-1}J^T\lambda\\
+&=\lambda^Tu^-+\tfrac12\lambda^TW\lambda.
+\end{aligned}
+\]
+Complementarity gives
+\[
+0=\lambda^Tz
+=\lambda^TW\lambda+(1+e)\lambda^Tu^-.
+\]
+Therefore
+\[
+\boxed{K^+-K^-=
+\tfrac12(1-e)\lambda^Tu^-\le0,}
+\]
+because \(\lambda^TW\lambda\ge0\) implies \(\lambda^Tu^-\le0\) for \(e\ge0\). The impact does not increase kinetic energy for any exact solution of this LCP. For \(e=1\), energy is conserved; for \(e<1\), it is non-increasing and may decrease.
+
+### 1.4 Exact active-set enumeration boundary
+
+For a chosen active index set \(A\), exact complementarity requires
+\[
+W_{AA}\lambda_A=-(1+e)u^-_A,
+\quad \lambda_A\ge0,
+\]
+with all inactive residuals nonnegative. If an LCP solution exists, a solution with minimal positive support has a nonsingular active principal block: otherwise a nonzero null vector of \(W_{AA}\), extended by zero, lies in the nullspace of \(W\); since \(W=JM^{-1}J^T\) and \(M^{-1}\) is positive definite, it is a dependence of the active contact rows and is orthogonal to \(u^-_A=J_A\nu^-\). One can move the active impulse along that null direction until a positive component reaches zero without changing the LCP residual, contradicting minimal support. Thus exact enumeration of independent active subsets can represent a solution whenever the LCP is feasible.
+
+The implementation enumerates subsets in increasing size and lexicographic order, skips numerically rank-deficient blocks, and selects the first tolerance-feasible solution. It caps the contact count at 16. This is a deterministic algorithmic selection rule, not a universal physical selection principle for redundant contacts. Floating-point pivot rejection and tolerance tests mean the code is not an exact-arithmetic proof of feasibility for every ill-conditioned input.
+
+### 1.5 Implementation correspondence and remaining checks
+
+Frozen implementation: `src/sabnam/rigid_impact.py`, blob `d344ab399a7b6a1c3ed0f5ac5e03c3aed1741a51`; Jacobian, Delassus matrix, LCP and active-set search are in the central solver body (source lines 111–205 in the frozen file). Regression tests: `tests/test_rigid_impact.py`, blob `9c91f642bacf67b0c7423887943b288f215e9803`.
+
+The code uses centre-of-mass world velocity, rotates body angular velocity and inertia to world coordinates, uses \(r_i\times n_i\) as the angular Jacobian block, then rotates the post-impact angular velocity back to body coordinates. Inspected tests include central/off-centre impacts, restitution, orthogonal and nonorthogonal multiple contacts, redundant and nearly redundant contacts, scale changes, tiny speeds and a relative energy guard.
+
+**Disposition:** the mathematical LCP and energy identity are verified for the stated finite frictionless model. The numerical active-set solver remains conditionally verified; adversarial conditioning, tolerance sensitivity, and a separately implemented oracle are still required. No frictional or continuum-impact conclusion follows.
+
+## 2. F7 — Pauli algebra and SU(2) transport
+
+### 2.1 Pauli basis identities
+
+For the standard Pauli matrices,
+\[
+\sigma_i\sigma_j=\delta_{ij}I+i\sum_k\varepsilon_{ijk}\sigma_k,
+\qquad
+[\sigma_i,\sigma_j]=2i\sum_k\varepsilon_{ijk}\sigma_k.
+\]
+Every complex \(2\times2\) matrix has the unique decomposition
+\[
+X=aI+w_x\sigma_x+w_y\sigma_y+w_z\sigma_z,
+\]
+with
+\[
+a=\tfrac12\operatorname{tr}X,\quad
+w_x=\tfrac12(X_{12}+X_{21}),\quad
+w_y=\frac{X_{21}-X_{12}}{2i},\quad
+w_z=\tfrac12(X_{11}-X_{22}).
+\]
+These are standard basis-coordinate identities, not a new algebra.
+
+### 2.2 Exponential and lift
+
+For a real rotation vector \(r=\theta n\), \(\|n\|=1\), the Pauli identity gives \((n\cdot\sigma)^2=I\), hence
+\[
+\boxed{
+U(r)=\exp\!\left(-\frac{i}{2}r\cdot\sigma\right)
+=\cos\frac\theta2\,I
+-i\sin\frac\theta2\,(n\cdot\sigma).
+}
+\]
+It follows directly that \(U^\dagger U=I\) and \(\det U=1\), so \(U\in SU(2)\). The zero-vector case is \(U(0)=I\). The central sign at a full turn is \(U(2\pi n)=-I\).
+
+### 2.3 Conjugation transport and chronological composition
+
+The transport map is
+\[
+\mathcal T_U(X)=UXU^\dagger,
+\qquad
+\mathcal T_U^{-1}(X)=U^\dagger XU.
+\]
+It preserves trace, determinant and Frobenius norm. If increments \(U_1,U_2\) act in that chronological order, then
+\[
+\mathcal T_{U_2}(\mathcal T_{U_1}(X))
+=(U_2U_1)X(U_2U_1)^\dagger.
+\]
+Thus the accumulated lift is left-multiplied by each new chronological increment. The implementation `compose_lifts` follows this order.
+
+The central sign is invisible to conjugation:
+\[
+(-U)X(-U)^\dagger=UXU^\dagger.
+\]
+Accordingly, the repository's matrix-conjugation observable does not itself expose the fundamental spinor sign.
+
+### 2.4 Implementation correspondence and limitations
+
+Frozen modules: `src/sabnam/algebra.py`, blob `eabc9362d06403db071b5050b800e9cd87db3e88`; `src/sabnam/transport.py`, blob `76130c3e18db85c4e61ace2ce5f8efd6c775ec28`. Tests: `tests/test_algebra_transport.py`, blob `dd0414957f269e53eafd2be6b54c2b3ba35154f8`.
+
+The code implements the stated Pauli matrices, decomposition, exponential, conjugation inverse and chronological product. Inspected tests check decomposition, the \([\sigma_x,\sigma_y]\) commutator, unitarity/determinant, inverse transport and trace/determinant/Frobenius invariance.
+
+**Disposition:** standard Pauli/SU(2) identities and inspected implementation formulas are verified algebraically. Full noncommuting path-composition and call-site coverage remains open. This representation theory does not create a new SABNAM algebra or cryptographic hardness result.
+
+## 3. Audit limits and next obligations
+
+- The source/test files above were inspected; this audit does not claim the complete frozen repository formula census.
+- The tests were inspected, not executed in this audit pass.
+- The numerical active-set solver needs independent randomized and adversarial conditioning tests.
+- F0 still requires exhaustive occurrence scanning after the body-twist correction; F4 homogeneous-solid and reaction/friction branches remain open.
+- F8 sampled winding needs a precise sampling/error theorem; F9 needs full chart-boundary and gauge audit; F10 full-cycle translation phase assembly remains conditional.
+- F11 is limited to the specified pairwise homotopy; global hybrid classification is not part of this formula audit.
+- F12 endpoint encoding and cryptographic experiments require separate corrected-serialization verification. No security claim is made.
