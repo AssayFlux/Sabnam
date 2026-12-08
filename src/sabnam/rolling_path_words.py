@@ -139,6 +139,8 @@ class RollingPathEndpoint:
 
     def canonical_data(self) -> dict[str, object]:
         return {
+            "domain": EXACT_ENDPOINT_SCHEMA_DOMAIN,
+            "schema_version": EXACT_ENDPOINT_SCHEMA_VERSION,
             "orientation_matrix": [_fraction_pair(v) for v in self.orientation],
             "horizontal_translation": self.horizontal_translation.canonical_data(),
             "contact_height": _fraction_pair(self.contact_height),

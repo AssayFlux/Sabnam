@@ -274,3 +274,14 @@ def test_finite_endpoint_record_rejects_malformed_scalar_counts_and_types():
         FiniteRollingPathEndpoint((0,) * 9, (0,), 0)
     with pytest.raises(TypeError, match="must be integers"):
         FiniteRollingPathEndpoint((0,) * 8 + (1.0,), (0, 0), 0)
+
+
+def test_exact_symbolic_endpoint_json_has_separate_domain_and_version():
+    zero = Fraction(0)
+    endpoint = path_endpoint(
+        (zero, zero, zero), ((0, Fraction(1, 4000)),)
+    )
+    data = endpoint.canonical_data()
+    assert data["domain"] == "org.assayflux.sabnam.exact-symbolic-endpoint"
+    assert data["schema_version"] == 1
+    assert b"exact-symbolic-endpoint" in endpoint.canonical_bytes()
