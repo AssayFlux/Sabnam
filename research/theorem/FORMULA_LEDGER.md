@@ -176,3 +176,21 @@ The ledger is not exhaustive. Extract every occurrence from Markdown/text, Pytho
 
 No family is closed until all occurrences are indexed and all applicable proof gates pass.
 
+
+
+## 3.11 F6 impact complementarity and F7 Pauli/SU(2) audit (2026-12-08)
+
+Independent derivations and code mapping are recorded in [F6_F7_IMPACT_AND_SU2_AUDIT_2026-12-08.md](F6_F7_IMPACT_AND_SU2_AUDIT_2026-12-08.md).
+
+| ID | Source occurrence | Result | Status |
+|---|---|---|---|
+| IMP-001 | Frozen `src/sabnam/rigid_impact.py`, blob `d344ab399a7b6a1c3ed0f5ac5e03c3aed1741a51`; tests blob `9c91f642bacf67b0c7423887943b288f215e9803` | Re-derived contact Jacobian, Delassus matrix, Newton restitution LCP and kinetic-energy identity; checked active-set mathematical structure | **Verified for exact finite frictionless LCP**; floating-point solver robustness and adversarial conditioning remain open |
+| ALG-001–003 | Frozen `src/sabnam/algebra.py`, blob `eabc9362d06403db071b5050b800e9cd87db3e88`; `src/sabnam/transport.py`, blob `76130c3e18db85c4e61ace2ce5f8efd6c775ec28`; tests blob `dd0414957f269e53eafd2be6b54c2b3ba35154f8` | Re-derived Pauli multiplication/decomposition, SU(2) exponential, unitarity/determinant, inverse conjugation and chronological composition | **Verified as standard mathematics and inspected implementation identities**; full call-site and noncommuting-path coverage remains open |
+
+### F0 correction carried forward
+
+The earlier F0 note `F0_CONVENTION_AND_F4_THIN_LAMINA_AUDIT.md` contained the incorrect line (v_b=R^Tv_s). It has been corrected in the theorem branch by deriving (T^{-1}\dot T) directly:
+[
+v_b=R^T\dot p=R^T(v_s+\omega_s\times p).
+]
+The frozen provenance snapshots remain unchanged. The corrected file is the active convention statement; exhaustive occurrence scanning is still required to find any other stale copies.
