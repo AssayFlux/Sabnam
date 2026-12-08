@@ -90,3 +90,19 @@ The following records expand the initial SEG/HYB family seeds. Source paths belo
 | MECH-005 | `A θ̈ + ½A' θ̇² + V'=0`; `E=½A θ̇²+V` | Same source, section 5 | Direct Euler–Lagrange calculation and time-independent Lagrangian energy identity | Verified within the smooth one-coordinate ideal model; endpoint and contact-transition dynamics remain open |
 
 These statuses are deliberately narrow. Algebraic confirmation of a formula does not independently validate the geometric kinematics from which its inputs were obtained, the mass model as a specimen model, or any claim of novelty.
+
+
+## F1–F3 support and switching records — 2026-12-08
+
+| ID | Exact statement | Source | Independent derivation | Status |
+|---|---|---|---|---|
+| GEO-001 | (m_1=-rq_y/2-r\rho_1), (m_2=rq_y/2-r\rho_2), (h_B^- =\min(m_1,m_2)) | Archived consolidated reference blob `96f8d5874504861e854c48162c36ae4d2847821a`, geometry section | Direct minimization of a linear functional over each radius-r circle and the convex-hull minimum property | Verified under declared generating-circle construction |
+| GEO-002 | Active exposed face is a point or segment for every nonzero q | Same reference, Proposition 1 | Unique minimizer on each nondegenerate circle; both zero-projection cases separately excluded from being active | Verified under declared construction |
+| GEO-003 | On unit tie set, (B-A=y), (AB=1/2), (A+B=\sqrt{2+y^2}) | Archived switching audit blob `4bbbde0ee1381c2295ce7dda8b7d2cbcd92c19eb` | Combine (A^2+B^2=1+y^2) with (B-A=y) | Verified |
+| GEO-004 | (d=(x/A,1+y/A-y/B,-z/B)), (d\cdot q=0), (|d|=\sqrt3) | Same switching audit; consolidated reference | Direct algebra using (AB=1/2), (A^2+B^2=1+y^2) | Verified on tie set |
+| HYB-001 | For normalized (delta=B-A-y), (
+abla_{S^2}delta=-d) on tie set | Switching audit blob `4bbbde0ee1381c2295ce7dda8b7d2cbcd92c19eb` | Differentiate (delta); use (d\cdot q=0) | Verified for unit-radius normalized discriminator; unnormalized gradient is (-rd) |
+| HYB-002 | (dotdelta=w\cdot(q\times d)); segment-compatible (w=\kappa d) implies (dotdelta=0) | Same switching audit | Combine (dot q=-w\times q) with scalar triple-product identity | Verified as first-order kinematic identity |
+| HYB-004 | Transversal point-side approach with nonzero (dotdelta) cannot enter a positive-duration segment interval with a common continuous twist | Same switching audit | Segment constraint forces limiting (wparallel d), hence (dotdelta=0) | Necessary C¹ junction obstruction; not a full continuation theorem |
+
+The detailed derivations are in `research/theorem/F1_F2_F3_SUPPORT_AND_SWITCHING_AUDIT.md`. Global tie-curve connectedness, full four-arc reconstruction, and higher-order junction continuation remain open.
