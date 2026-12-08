@@ -194,3 +194,16 @@ The earlier F0 note `F0_CONVENTION_AND_F4_THIN_LAMINA_AUDIT.md` contained the in
 v_b=R^T\dot p=R^T(v_s+\omega_s\times p).
 ]
 The frozen provenance snapshots remain unchanged. The corrected file is the active convention statement; exhaustive occurrence scanning is still required to find any other stale copies.
+
+
+## 3.12 F4 homogeneous-solid and reduced-mechanics audit (2026-12-08)
+
+Independent source, scaling, axis-mapping and derivative checks are recorded in [F4_HOMOGENEOUS_SOLID_AND_REDUCED_MECHANICS_AUDIT_2026-12-08.md](F4_HOMOGENEOUS_SOLID_AND_REDUCED_MECHANICS_AUDIT_2026-12-08.md).
+
+| ID | Source occurrence | Result | Status |
+|---|---|---|---|
+| MECH-006 | Frozen `src/sabnam/dynamics.py`, blob `e82fcbfe1606303b7f924581acc741cadec6dc05`; Huisman, arXiv:2603.15145v1, Eqs. 22–24 | Elliptic moments, volume normalization, fixed-mass scaling and source-to-code axis permutation reconciled; AGM values cross-checked | **Verified against primary published formula and independent numerical evaluation** |
+| MECH-007 | Same dynamics blob | Homogeneous-solid reduced-inertia derivative symbolically differentiated; thin-lamina principal moments substituted into general expression reproduce thin-lamina coefficient exactly | **Verified as algebraic identities** |
+| MECH-008 | Same dynamics blob; tests blob `a3c825d9c50cacef1dd87398cac48de579a01ea4` | Two-contact reaction kinematics, wrench compatibility and self-stress minimax inspected | **Partial; exact compatibility and minimax numerical error remain open** |
+
+The existing thin-lamina formulas MECH-001–005 remain restricted to the two-disk mass model. The homogeneous-solid tensor is not interchangeable with them.
