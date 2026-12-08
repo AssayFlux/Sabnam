@@ -19,7 +19,7 @@
 | D0 | Documentation | Freshly rewrite and reconcile active Markdown documentation outside provenance | **Complete for the 84 active Markdown files**; one authorial dedication intentionally retained unchanged (see documentation rebuild register) |
 | A0 | Source audit | Extract all mathematical claims/formulas from 135 Alpha, 127 math-publication and 240 crypto-publication files | Complete path/line/blob-level occurrence inventory |
 | F0 | Conventions | Core frame/twist/quaternion/Pauli/SU(2) modules have been reconciled; scan remaining docs, examples, benchmarks, tests, metadata and call sites | Complete occurrence-level convention matrix, all exceptions and noncommuting composition checks |
-| F1 | Geometry | Re-derive support minima, exposed faces, tie set, all four arcs, segment endpoints and degeneracies | Complete proof and source/code mapping |
+| F1 | Geometry | Core support minima, point/segment exposed-face classification, tie-segment length and instantaneous no-slip compatibility are re-derived; scan remaining geometry occurrences and quantify tolerance behavior | Complete source/line/blob inventory, degenerate and boundary cases, and numerical tolerance error analysis |
 | F2 | Kinematics | Re-derive pose derivative, point/segment no-slip, interpolation and frame covariance | Exact proof and adversarial checks |
 | F3 | Switching | Analyze transversal, grazing, piecewise-(C^1) and globally (C^1) junctions | Complete transition statements with continuation conditions |
 | F4 | Mechanics | Independently derive both mass models, reduced Lagrangians, endpoint asymptotics, reactions and friction minimax | Separate complete audits for each physical idealization |
@@ -70,3 +70,8 @@ No global hybrid theorem is proved by this pass. The formula census remains inco
 Core source modules were compared across all three frozen branches; seven implementation files have identical blob SHAs in Alpha, Mathematics Foundation and Cryptographic Capabilities. The spatial/body twist, scalar-first body-to-world quaternion, Pauli basis and SU(2) exponential conventions are consistent in the inspected core code. Remaining work includes exhaustive occurrence scanning, a noncommuting chronological-composition test, and call-site verification.
 
 A frozen consolidated reference Markdown file contains control characters that corrupt several TeX commands. The source snapshot is intentionally unchanged; the exact affected lines are recorded in the F0 audit note.
+
+
+## F1 support-face and no-slip audit update — 2026-12-08
+
+The exact support minima, exposed-face classification for every nonzero direction, \(r\sqrt3\) tie-segment length, signed support gap, and point/segment instantaneous no-slip conditions have been re-derived. The numerical classifier's tolerance band is distinguished from the exact mathematical tie stratum. Full occurrence extraction and a uniform tolerance-error analysis remain open.

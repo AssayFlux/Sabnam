@@ -16,6 +16,9 @@ The family index below is provisional. A family entry does not imply that every 
 | CONV-001 | Generating circles and convex-hull definition | Definition | Reconcile centre, plane and radius conventions |
 | GEO-001–007 | Projected radii, support minima, support function, discriminator, exposed face, tie identities and segment length | Model-specific geometry | Full occurrence extraction and all degenerate/sign cases |
 | KIN-001–004 | Spatial/body twist, point no-slip, segment compatibility, gap derivative and frame covariance | Standard kinematics/model-specific identities | Repository-wide convention and code mapping |
+| GEO-008 | Circle support minima, convex-hull minimum and exposed-face classification | Exact convex geometry | Degenerate directions and numerical tolerance-band audit |
+| GEO-009 | Tie-segment length (r\sqrt3) | Reproduced oloid geometry | Literature comparison and full occurrence scan |
+| KIN-005 | Point/segment no-slip compatibility and spatial twist translation | Standard rigid-body kinematics / model-specific contact face | Code tolerance and call-site scan |
 | HYB-001–004 | Tie gradient, discriminator derivative, segment tangency and junction obstruction | Model-specific kinematic results | Higher-order continuation and path-space topology |
 | CONV-003 | Spatial/body twists, quaternion ordering and frame conversion | Standard rigid-body kinematics / implementation convention | Exhaustive occurrence scan and cross-module tests |
 | ALG-004 | Pauli basis, SU(2) exponential sign and chronological lift composition | Standard representation theory / implementation convention | Noncommuting composition test and full call-site scan |
@@ -104,6 +107,19 @@ Detailed source-to-code reconciliation is recorded in [CONVENTION_AUDIT_F0_2026-
 | ALG-004 | Consolidated reference blob above, lines 117–165; algebra blob \`eabc9362d06403db071b5050b800e9cd87db3e88\`, lines 23–26 and 54–74; transport blob \`76130c3e18db85c4e61ace2ce5f8efd6c775ec28\`, lines 13–30 and 32–48; test blob \`dd0414957f269e53eafd2be6b54c2b3ba35154f8\`, lines 14–46 | Pauli basis, \(-i/2\) exponential sign, adjoint action and left chronological multiplication are mutually consistent | **Conditionally verified**; noncommuting composition test and full call-site scan remain open |
 
 **Source-quality warning:** the frozen consolidated reference blob contains control characters at lines 33, 58–59, 63, 67, 139, 147, 171, 175–176, 203 and 207. TeX command prefixes are corrupted there. The provenance snapshot remains unchanged; see the F0 audit note for exact character codes and affected commands.
+
+
+## 3.7 F1 support-face and no-slip audit (2026-12-08)
+
+Detailed derivations and implementation caveats are recorded in [SUPPORT_FACE_AND_NO_SLIP_AUDIT_F1_2026-12-08.md](SUPPORT_FACE_AND_NO_SLIP_AUDIT_F1_2026-12-08.md).
+
+| ID | Source occurrences | Result | Status |
+|---|---|---|---|
+| GEO-008 | Contact-closure blob \`ab505b10ac6317eb052921d1bf64ee3462dd0b70\`, lines 14–49; geometry blob \`b5fd757827f494c521c1ce2e2d096a85363df6ae\`, lines 67–106 | Both circle minima, minimizers, convex-hull minimum and point/segment classification re-derived including zero projected directions | **Verified for stated convex-hull model** |
+| GEO-009 | Contact-closure blob above, lines 51–68; rolling test blob \`85a10af6a3522969e06bb11fc8a7262093b8e975\`, lines 23–40 | Tie condition gives \(\rho_1\rho_2=1/2\), then exact segment length \(r\sqrt3\) | **Verified for stated unit-normal support model**; reproduced known oloid property |
+| KIN-005 | Contact-closure blob above, lines 70–108; geometry blob \`b5fd757827f494c521c1ce2e2d096a85363df6ae\`, lines 138–169 and 185–242 | Point contact fixes spatial \(v_s\) for any supplied \(\omega_s\); segment no-slip is equivalent to \(\omega_s\times d=0\) | **Verified for instantaneous ideal no-slip kinematics** |
+
+**Implementation qualification:** support-face activation and contact-gap detection use numerical tolerances. Exact theorem statements concern exact minima equality and exact contact. The finite-precision tolerance band is not itself a mathematical segment-contact stratum.
 
 ## 4. Important chronology and correction rules
 
