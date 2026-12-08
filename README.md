@@ -39,6 +39,8 @@ The \(SU(2)\) lift endpoint is a candidate invariant. Relative orientation parit
 10. [Full hybrid path-space definition and Theorem IV proof gates](research/theorem/FULL_HYBRID_PATH_SPACE_AND_CLASSIFICATION_GATE_2026-12-08.md)
 11. [Theorem III independent proof audit](research/theorem/BASELINE_HOMOTOPY_INDEPENDENT_PROOF_AUDIT_2026-12-08.md)
 12. [Corrected tie-stopping reparameterization audit](research/theorem/TIE_STOPPING_REPARAMETERIZATION_CORRECTION_2026-12-08.md)
+13. [Independent cycle-holonomy proof audit](research/theorem/INDEPENDENT_CYCLE_HOLONOMY_PROOF_AUDIT_2026-12-08.md)
+14. [Integrated holonomy and hybrid-homotopy article draft](paper/SABNAM_holonomy_homotopy_article_draft.md)
 
 Detailed derivations and audits remain in research/theorem/. The equation ledger indexes 30 principal formulas and identifies their historical source documents.
 

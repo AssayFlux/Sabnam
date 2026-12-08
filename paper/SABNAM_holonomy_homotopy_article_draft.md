@@ -1,0 +1,318 @@
+# The rolling cycle of the oloid: holonomy and a hybrid path homotopy
+
+**Md Safarujjaman**  
+*Dedicated to Sabnam Sultana (SABNAM)*  
+**Working mathematical draft — 8 December 2026**
+
+## Abstract
+
+We study the convex hull of two perpendicular unit circles in contact with a plane. We classify its support faces and derive the constrained motion on the segment-contact stratum. The tie curve is a single closed orbit with an elliptic period. One prescribed segment-contact cycle returns the orientation to its initial value, has continuous lift \(-I\) in \(SU(2)\), and translates the body horizontally by \(8\sqrt3\pi/9\) per unit radius. We also prove that two specified strict point-contact loops with fibre winding numbers \(1\) and \(3\) are homotopic through globally \(C^1\), finite-schedule no-slip contact paths with the complete \(SE(3)\) endpoints fixed. This is a restricted pairwise result; the classification of all admissible hybrid paths remains open.
+
+**Prior-work boundary.** The oloid, its developable surface, the constant ruling length \(\sqrt3\) for unit radius, and explicit rolling descriptions are established in earlier work, notably Dirnböck–Stachel and Kuleshov et al. No priority is claimed here for those facts. The exact formulas below are derived for the stated kinematic conventions; their relationship to earlier rolling calculations must be compared equation by equation before a novelty claim is made.
+
+## 1. Setting and conventions
+
+Let
+\[
+C_1=\{(x,y,0):x^2+(y+\tfrac12)^2=1\},\qquad
+C_2=\{(0,y,z):(y-\tfrac12)^2+z^2=1\},
+\]
+and let \(\mathcal B=\operatorname{conv}(C_1\cup C_2)\). A pose is \((R,p)\in SE(3)\), acting by \(b\mapsto Rb+p\). The support plane has fixed unit normal \(n\), and
+\[
+q=R^Tn=(x,y,z)\in S^2,\qquad
+A=\sqrt{x^2+y^2},\quad B=\sqrt{y^2+z^2}.
+\]
+Use the spatial angular-velocity convention
+\[
+\dot R=\widehat{\omega_s}R,\qquad \widehat{\omega_s}a=\omega_s\times a,
+\]
+and write \(w=R^T\omega_s\). Then
+\[
+\dot q=-w\times q.
+\]
+The lower support value is \(h^-_{\mathcal B}(q)=\min_{b\in\mathcal B}q\cdot b\); exact contact is
+\[
+g=n\cdot p+h^-_{\mathcal B}(q)=0.
+\]
+At a point contact \(b_i(q)\), no-slip is
+\[
+\dot p=-\omega_s\times Rb_i(q).
+\]
+At a segment contact with endpoints \(Rb_1+p,Rb_2+p\), no-slip at every point of the segment is equivalent to
+\[
+\dot p=-\omega_s\times Rb_1,\qquad
+\omega_s\times R(b_2-b_1)=0.
+\]
+These are prescribed-control kinematic constraints; no forces or friction-selection law are modelled.
+
+## 2. Support faces and tie geometry
+
+### Theorem 1 — Point-or-segment support-face classification
+
+For \(A,B>0\), minimizing \(q\cdot b\) over the two generating circles gives
+\[
+m_1=-\frac y2-A,\qquad m_2=\frac y2-B,
+\]
+with unique minimizers
+\[
+b_1=\left(-\frac xA,-\frac12-\frac yA,0\right),\qquad
+b_2=\left(0,\frac12-\frac yB,-\frac zB\right).
+\]
+Put
+\[
+\Delta=m_1-m_2=B-A-y.
+\]
+The exposed face is \(b_1\) if \(\Delta<0\), \(b_2\) if \(\Delta>0\), and the segment \([b_1,b_2]\) if \(\Delta=0\). If \(A=0\), then \(m_1=0\) and \(m_2=-1\), so only the unique \(C_2\) minimizer is active; the \(B=0\) case is symmetric. Thus the exposed face is always a point or the segment joining the two unique generating-circle minimizers. \(\square\)
+
+### Lemma 2 — Tie identities
+
+On \(\Sigma=\{q\in S^2:\Delta(q)=0\}\), let \(d=b_2-b_1\). Then
+\[
+B-A=y,\qquad AB=\frac12,\qquad A+B=\sqrt{2+y^2},\qquad |y|\le\frac12,
+\]
+and
+\[
+d\cdot q=0,\qquad \|d\|=\sqrt3.
+\]
+
+**Proof.** The tie equation gives \(B-A=y\). Since \(A^2+B^2=1+y^2\),
+\[
+2AB=A^2+B^2-(B-A)^2=1,
+\]
+and hence \((A+B)^2=2+y^2\). The inequalities \(A\ge|y|\), \(B\ge|y|\), together with \(AB=1/2\), imply \(|y|\le1/2\). Direct substitution of
+\[
+d=\left(\frac xA,1+2y^2,-\frac zB\right)
+\]
+gives \(d\cdot q=A+y-B=0\). Finally,
+\[
+\|d\|^2=
+\left(1-\frac{y^2}{A^2}\right)+(1+2y^2)^2+
+\left(1-\frac{y^2}{B^2}\right)=3,
+\]
+using \(A^2B^2=1/4\) and \(A^2+B^2=1+y^2\). \(\square\)
+
+The correct coordinate gradient is
+\[
+\boxed{\nabla\Delta=
+\left(-\frac xA,\frac yB-\frac yA-1,\frac zB\right)=-d.}
+\]
+This is written in \((x,y,z)\) order. The earlier proof ledger had the last two components transposed; that ledger error is corrected in this branch.
+
+## 3. Segment-contact flow and its period
+
+### Proposition 3 — Segment no-slip condition
+
+For a rigid-body velocity field \(v+\omega_s\times x\), no-slip at every point of a segment \([x_0,x_1]\) is equivalent to
+\[
+v+\omega_s\times x_0=0,\qquad
+\omega_s\times(x_1-x_0)=0.
+\]
+This follows by evaluating at both endpoints and using affine dependence along the segment. In body coordinates, the angular velocity is therefore parallel to \(d\).
+
+Choose normalized orbit time \(d\tau=\kappa\,dt\) for unit radius. Then
+\[
+\frac{dq}{d\tau}=-d(q)\times q=q\times d(q).
+\]
+The segment direction is tangent to \(S^2\), has constant norm \(\sqrt3\), and the induced vector field is nonzero on the tie curve.
+
+### Lemma 4 — Global tie-curve parametrization
+
+Define
+\[
+y=\frac12\sin\theta,\qquad xz=\frac12\cos\theta.
+\]
+Then
+\[
+\frac{d\theta}{d\tau}=\sqrt{8+\sin^2\theta}>0,
+\]
+and \(\Sigma\) is a simple closed curve traversed once as \(\theta\) runs from \(0\) to \(4\pi\).
+
+**Proof.** From the tie identities,
+\[
+x^2z^2=(A^2-y^2)(B^2-y^2)=\frac14-y^2.
+\]
+The \(y\)-component of \(q'=q\times d\) is
+\[
+y'=xz\left(\frac1A+\frac1B\right)=2xz(A+B).
+\]
+Substituting the parametrization and \(A+B=\sqrt{2+y^2}\) yields
+\[
+y'=\cos\theta\sqrt{2+y^2},
+\quad
+\theta'=2\sqrt{2+y^2}=\sqrt{8+\sin^2\theta}.
+\]
+The coordinate \(x\) changes sign at \(y=1/2\), and \(z\) changes sign at \(y=-1/2\). Thus the four sign arcs of \((x,z)\) join in the order \((+,+),(-,+),(-,-),(+,-)\) and close first at \(4\pi\). \(\square\)
+
+### Corollary 5 — Segment-orbit period
+
+With the elliptic parameter convention
+\[
+K(m)=\int_0^{\pi/2}(1-m\sin^2\phi)^{-1/2}\,d\phi,
+\]
+the normalized period is
+\[
+P=\int_0^{4\pi}\frac{d\theta}{\sqrt{8+\sin^2\theta}}
+=2\sqrt2\,K(-1/8).
+\]
+
+## 4. One-cycle orientation and translation holonomy
+
+Let \(e=Rd\), which lies in the support plane and has length \(\sqrt3\). Write \(e=\sqrt3e^{i\alpha}\) in oriented complex coordinates on \(n^\perp\).
+
+### Lemma 6 — Ruling-direction angular rate
+
+Along normalized segment time,
+\[
+\boxed{\frac{d\alpha}{d\tau}=4y.}
+\]
+Indeed, \(e'=Rd'\), and
+\[
+\alpha'=\frac{q\cdot(d\times d')}{3}.
+\]
+With \(v=q\times d\), differentiation of \(d=\nabla A-\nabla B+(0,1,0)\) gives
+\[
+d'\cdot v=\operatorname{Hess}A(v,v)-\operatorname{Hess}B(v,v).
+\]
+The identities
+\[
+v=\left(-\frac{zB}{A},2xz(A+B),\frac{xA}{B}\right),\quad
+xv_y-yv_x=2Az,\quad yv_z-zv_y=-2Bx
+\]
+reduce this to \(d'\cdot v=12y\), proving the claim. In the parameter \(\theta\),
+\[
+\alpha(\theta)=\alpha_*-2\arcsin\!\left(\frac{\cos\theta}{3}\right).
+\]
+
+### Theorem 7 — Exact one-cycle holonomy
+
+After one normalized segment orbit:
+1. \(q\) and \(R\) return to their initial values;
+2. the continuous \(SU(2)\) lift changes sign, \(U(P)=-U(0)\);
+3. the translation is horizontal and
+\[
+\boxed{\Delta p_\parallel=-i\frac{8\sqrt3\pi}{9}e^{i\alpha_*}},
+\qquad
+\boxed{\|\Delta p_\parallel\|=\frac{8\sqrt3\pi}{9}}.
+\]
+
+**Proof.** The angle \(\alpha\) is periodic in \(\theta\), and the support direction closes after \(4\pi\), so the adapted frame
+\[
+F=(q,d/\sqrt3,q\times d/\sqrt3)
+\]
+returns. The condition \(d\cdot q=0\) is the horizontal-lift condition for \(SO(3)\to S^2\). The symmetry \(S(x,y,z)=(z,-y,x)\) exchanges the two sides of the tie curve, so each side has spherical area \(2\pi\). The spherical holonomy theorem therefore gives an identity return in \(SO(3)\) with a \(2\pi\) rotation in the continuous lift, hence the central sign \(-I\) in \(SU(2)\).
+
+For translation, write \(b_1=hq+t\), \(t\perp q\), where
+\[
+h=-\frac12\sqrt{2+y^2}.
+\]
+Since \(d\times t\) is parallel to \(q\), the horizontal part of the no-slip law is
+\[
+\dot p_\parallel=h(n\times e)=i\sqrt3h e^{i\alpha}.
+\]
+Also \(h=-\theta'/4\), so \(h\,d\tau=-d\theta/4\). Thus
+\[
+\Delta p_\parallel=-\frac{i\sqrt3}{4}
+\int_0^{4\pi}e^{i\alpha(\theta)}\,d\theta.
+\]
+Using the formula for \(\alpha\), the odd imaginary term integrates to zero and
+\[
+\int_0^{4\pi}\left(1-\frac{2\cos^2\theta}{9}\right)d\theta
+=\frac{32\pi}{9}.
+\]
+This gives the displayed translation. The contact height is periodic, so there is no vertical displacement. \(\square\)
+
+For radius \(r\), the translation is multiplied by \(r\). For
+\[
+q_0=(1,0,1)/\sqrt2,\qquad R_0=R_y(-\pi/4),
+\]
+the initial ruling direction is \(e_0=(\sqrt2,1,0)\), and the formula reduces to
+\[
+\Delta p=\left(\frac{40\pi}{27},-\frac{8\sqrt2\pi}{27},0\right).
+\]
+The exact four-lobe phase assembly in the independent segment-stratum audit gives the same vector in the equivalent angle convention.
+
+## 5. A restricted hybrid path homotopy
+
+Let \(S(x,y,z)=(z,-y,x)\), \(n=e_3\), \(p_0=n\), and
+\[
+R_k(t)=Z(2\pi kt)S,\qquad 0\le t\le1.
+\]
+These are strict point-contact loops with complete pose endpoints \((S,n)\). Their fibre winding numbers are \(k\).
+
+### Theorem 8 — Winding-1 and winding-3 endpoint-preserving homotopy
+
+The specified loops \(k=1\) and \(k=3\) are homotopic through admissible no-slip contact paths with the complete \(SE(3)\) endpoints fixed, in the globally \(C^1\), finite-schedule path space defined in the Theorem IV path-space document.
+
+**Proof outline with the controlling corrections.**
+
+1. **Based orientation homotopy.** Put
+   \[
+   Q(t)=(\cos2\pi t,0,0,\sin2\pi t)\in S^3,\quad
+   e_0=(1,0,0,0),\quad m=(0,1,0,0),
+   \]
+   \[
+   x_s=(1-s)Q+se_0,\qquad
+   Q_s=\frac{2x_s+(\|x_s\|^2-1)m}{\|x_s\|^2+1}.
+   \]
+   Then \(Q_s\in S^3\). For the quaternion covering \(\rho:S^3\to SO(3)\),
+   \[
+   H(s,t)=Z(2\pi t)\rho(Q_s(t))S
+   \]
+   joins \(R_3\) to \(R_1\), with both endpoint edges fixed at \(S\).
+
+2. **Generic isolated ties.** Perturb the interior of \(H\), fixing a strict boundary collar, to be transverse to the tie hypersurface; make the projection of its tie preimage to \(s\) Morse. Every slice has finitely many simple or fold tie zeros and no positive-duration tie interval.
+
+3. **Correct zero-twist tie stopping.** The direct cumulative reparameterization previously suggested for this purpose is invalid and is withdrawn. For
+   \[
+   f(s,u)=\Delta(H(s,u)^Tn),
+   \]
+   use the integrable density \(w_s(u)=|f(s,u)|^{-1/4}\), its normalized cumulative \(T_s\), and its inverse \(\eta_s=T_s^{-1}\). Under the simple/fold-zero and relative-Morse hypotheses, \(\eta_s\) is \(C^1\), varies continuously through folds, and satisfies
+   \[
+   \eta_s'(t)=C(s)|f(s,\eta_s(t))|^{1/4}=0
+   \]
+   at the actual tie preimages. A cutoff in the tie-free boundary collar leaves the original endpoint loops unchanged. The composed pose has zero twist at every isolated tie and is globally \(C^1\).
+
+4. **Point-mode translation lift.** Integrate the active-point no-slip law on strict intervals. The contact gap remains zero; bounded velocities and dominated convergence give a continuous translation family. The intermediate endpoint error \(D(s)\) lies in \(n^\perp\).
+
+5. **Exact translation correction.** In a strict point-mode chart, a rectangle in \((a,c)\) has exact displacement
+   \[
+   H(\alpha,\delta)=\alpha(-\sin\delta,\cos\delta-1).
+   \]
+   The two per-unit-width vectors for \(\delta=\epsilon\) and \(2\epsilon\), with \(\epsilon=0.04\), have determinant
+   \[
+   2\sin\epsilon(1-\cos\epsilon)>0.
+   \]
+   They span \(n^\perp\). Solve for the signed widths that produce \(-D(s)\), subdivide every width to remain inside the strict chart, and append the resulting rectangles. Reparameterize every edge and the base/correction concatenation to have zero endpoint twist. The complete translation endpoint is then exact for every \(s\).
+
+6. **Boundary loops.** At \(s=0,1\), zero-width rectangles are retraced chart paths; contract them by shrinking their heights. The endpoint-flat connector retrace is contracted within the strict chart. Thus the original boundary loops, not merely their endpoints, are fixed.
+
+The detailed \(L^1\)-continuity at folds, point-mode lift, exact rectangle one-form, subdivision, and boundary contractions are given in the independent proof audits. The theorem is pairwise; it does not classify all hybrid paths. \(\square\)
+
+### Proposition 9 — Relative orientation parity
+
+For fixed endpoints \(R_0,R_1\), choose a reference path \(\bar R\). The class of \(R*\bar R^{-1}\) in
+\[
+\pi_1(SO(3))\cong\mathbb Z_2
+\]
+is invariant under every fixed-endpoint homotopy in the declared path space. This is a necessary invariant, not yet a complete classification invariant.
+
+## 6. Open classification problem
+
+Let \(\mathcal P^{\mathrm{fin},C^1}_{\mathrm{hyb}}(g_0,g_1)\) be the finite-schedule, globally \(C^1\) path space with point intervals, positive-duration segment intervals, instantaneous segment compatibility at every tie, complete \(SE(3)\) endpoints fixed, and uniform \(C^0\) topology.
+
+Theorem IV asks whether relative orientation parity is a complete invariant of
+\[
+\pi_0\!\left(\mathcal P^{\mathrm{fin},C^1}_{\mathrm{hyb}}(g_0,g_1)\right).
+\]
+Parity invariance, removal of positive-duration segment intervals, translation correction, and representation of both parities when the space is nonempty have been established in the current proof programme. Equal-parity injectivity remains open. The conjectured two-component result must not be stated as a theorem.
+
+## 7. Prior work and mathematical boundary
+
+1. H. Dirnböck and H. Stachel, “The development of the oloid,” *Journal of Geometry and Graphics* 1 (1997), 105–118.
+2. A. S. Kuleshov, M. Hubbard, D. L. Peterson and G. Gede, “Motion of the oloid on the horizontal plane,” *Russian Journal of Nonlinear Dynamics* 7 (2011), 825–835.
+3. F. Boarotto and A. Lerario, “Homotopy properties of horizontal path spaces and a theorem of Serre in subriemannian geometry,” *Communications in Analysis and Geometry* 25 (2017), 269–301.
+4. U. Bäsel and H. Dirnböck, “The extended oloid and its inscribed quadrics,” arXiv:1503.07399.
+
+The oloid geometry, its known ruling length, ordinary \(SO(3)/SU(2)\) covering theory, and standard spherical holonomy are not claimed as new. The candidate contribution is the specific endpoint-preserving homotopy result for the stated hybrid no-slip path space, subject to comparison with the horizontal path-space literature. No force-driven reachability, cryptographic hardness, or security property follows from these geometric results.
+
+**Disclosure note.** An AI assistant contributed to drafting and checking this working text. Before submission, the author should follow the target journal's authorship, assistance and disclosure policies and independently verify every proof.
