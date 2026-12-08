@@ -195,11 +195,11 @@ After one normalized segment orbit:
 \boxed{\|\Delta p_\parallel\|=\frac{8\sqrt3\pi}{9}}.
 \]
 
-**Proof.** The angle \(\alpha\) is periodic in \(\theta\), and the support direction closes after \(4\pi\), so the adapted frame
+**Proof.** In normalized time the body angular velocity is \(w=d\), and \(d\cdot q=0\). Since \(\dot q=-w\times q\), the pose path \(R\) is the horizontal lift of the support-direction curve under \(SO(3)\to S^2\). The symmetry \(S(x,y,z)=(z,-y,x)\) exchanges the two sides of the tie curve, so each side has spherical area \(2\pi\). The spherical holonomy theorem therefore gives \(R(P)=R(0)\) in \(SO(3)\), while the continuous \(SU(2)\) lift accumulates a signed \(2\pi\) rotation and ends at \(-U(0)\). Independently, \(\alpha\) is periodic and \(q,d\) return, so the adapted frame
 \[
 F=(q,d/\sqrt3,q\times d/\sqrt3)
 \]
-returns. The condition \(d\cdot q=0\) is the horizontal-lift condition for \(SO(3)\to S^2\). The symmetry \(S(x,y,z)=(z,-y,x)\) exchanges the two sides of the tie curve, so each side has spherical area \(2\pi\). The spherical holonomy theorem therefore gives an identity return in \(SO(3)\) with a \(2\pi\) rotation in the continuous lift, hence the central sign \(-I\) in \(SU(2)\).
+also returns, consistently with the pose closure.
 
 For translation, write \(b_1=hq+t\), \(t\perp q\), where
 \[
@@ -347,7 +347,8 @@ Parity invariance, removal of positive-duration segment intervals, translation c
 2. A. S. Kuleshov, M. Hubbard, D. L. Peterson and G. Gede, “Motion of the oloid on the horizontal plane,” *Russian Journal of Nonlinear Dynamics* 7 (2011), 825–835.
 3. F. Boarotto and A. Lerario, “Homotopy properties of horizontal path spaces and a theorem of Serre in subriemannian geometry,” *Communications in Analysis and Geometry* 25 (2017), 269–301.
 4. U. Bäsel and H. Dirnböck, “The extended oloid and its inscribed quadrics,” arXiv:1503.07399.
+5. M. Levi, “Geometric phases in the motion of rigid bodies,” *Archive for Rational Mechanics and Analysis* 122 (1993), 213–229, doi:10.1007/BF00380255.
 
-The oloid geometry, its known ruling length, ordinary \(SO(3)/SU(2)\) covering theory, and standard spherical holonomy are not claimed as new. The candidate contribution is the specific endpoint-preserving homotopy result for the stated hybrid no-slip path space, subject to comparison with the horizontal path-space literature. No force-driven reachability, cryptographic hardness, or security property follows from these geometric results.
+The oloid geometry, its known ruling length, ordinary \\(SO(3)/SU(2)\\) covering theory, and standard spherical holonomy are not claimed as new. General geometric-phase theory for convex surfaces rolling on a fixed plane, including its relation to parallel transport and Gauss–Bonnet, predates this work (Levi, 1993). The candidate contribution in Theorem II is therefore limited to the exact closed-orbit calculation for this specified support curve; its priority remains unestablished. The candidate contribution in Theorem III is the specific endpoint-preserving homotopy result for the stated hybrid no-slip path space, subject to its own prior-art comparison. No force-driven reachability, cryptographic hardness, or security property follows from these geometric results.
 
 **Disclosure note.** An AI assistant contributed to drafting and checking this working text. Before submission, the author should follow the target journal's authorship, assistance and disclosure policies and independently verify every proof.
