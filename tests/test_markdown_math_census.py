@@ -93,4 +93,4 @@ def test_family_router_distinguishes_internal_su2_and_pose_conventions():
     ) == "F7"
     assert route_family_hints(
         "research/frames.md", "SE(3) frames and spatial twist", "T(t)"
-    ) == "F0;F2"
+    ).split(";") == ["F2", "F0"]
