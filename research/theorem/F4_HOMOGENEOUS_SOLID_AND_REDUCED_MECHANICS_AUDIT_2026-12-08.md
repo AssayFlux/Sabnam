@@ -270,7 +270,7 @@ f(\lambda)=\max\left(
 \]
 is convex. Outside the interval with endpoints 0 and \(p\), both component magnitudes are no smaller than at the nearest interval endpoint. A global minimizer therefore lies in \([\min(0,p),\max(0,p)]\), the interval used by the implementation. Ternary search is valid for this one-dimensional convex/unimodal objective; after 96 iterations its ideal interval width is at most \((2/3)^{96}|p|\). Floating-point rounding and ill-conditioning are not covered by that exact contraction factor.
 
-**Disposition:** the contact kinematics, required wrench, compatibility identity, force-split family and convex minimax interval are algebraically justified for the ideal two-contact reduced branch. The implementation is a floating-point minimizer and diagnostic; it does not enforce a compatibility tolerance before returning projected forces. Existing tests check wrench closure at one interior state for each mass model, not a dense parameter sweep or near-endpoint conditioning.
+**Disposition:** the contact kinematics, required wrench, compatibility identity, force-split family and convex minimax interval are algebraically justified for the ideal two-contact reduced branch. The implementation is a floating-point minimizer and diagnostic; it does not enforce a compatibility tolerance before returning projected forces. Earlier frozen-source tests checked wrench closure at one interior state for each mass model. The theorem branch subsequently added a 42-state reduced-domain force/moment closure grid for both mass models and a separate near-endpoint compatibility/force-closure stress test (both signs, four endpoint distances and three bounded-angular-rate scalings); CI runs 48026123987 and 48029622515 passed Python 3.10–3.13. These tests improve coverage but do not constitute a dense full-domain proof or a binary64 minimax error certificate.
 
 ### 7.5 Endpoint-regularized metric
 
@@ -332,3 +332,13 @@ The theorem branch added a deterministic near-endpoint stress test for both mass
 The test checks finite reaction vectors, force closure, and the scale-normalized virtual-power compatibility residual. It passed the configured Python 3.10–3.13 CI matrix in run `48029622515` at commit `d182868501b1f16ad75b5f9323bc13ea2cca95e6`.
 
 This closes one endpoint-focused numerical regression gap; it does not certify the full binary64 minimax optimizer error, every admissible rate scaling, or the reaction solver at the exact excluded endpoints. The exact endpoint remains outside the (	heta)-chart and must be treated in the signed (chi)-chart.
+
+
+## 10. Regression evidence reconciliation
+
+The original §7.4 statement about a single interior-state test describes the frozen-source baseline only and is superseded for the theorem branch by:
+
+- a 42-state reduced-domain force/moment closure grid for both thin-lamina and homogeneous-solid mass models (commit a8e046d2320e5d728eb02b06e9492e965d8f3213; CI run 48026123987);
+- near-endpoint compatibility and force-closure stress cases for both mass models, both endpoint signs, four chart distances and three bounded-angular-rate scalings (commit d182868501b1f16ad75b5f9323bc13ea2cca95e6; CI run 48029622515).
+
+Both runs passed Python 3.10–3.13. The solver's compatibility policy still requires consumers to gate reaction interpretation on the reported residual. The minimax ternary search has an ideal interval contraction bound, but a floating-point objective/argmin error certificate, endpoint-uniform analysis and complete parameter-domain validation remain open.
