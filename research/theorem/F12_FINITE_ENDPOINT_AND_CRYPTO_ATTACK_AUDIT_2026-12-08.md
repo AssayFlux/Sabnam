@@ -196,7 +196,7 @@ Cryptographic-Capabilities v0.1.1 source and tests:
 - \`tests/test_crypto_research.py\`, blob \`081d0a8862ff2225fa2cfab1b12d4d785d232eb4\`;
 - \`benchmarks/crypto_word_experiment.py\`, blob \`4c085f484a6fb8727a16dbdfda1c24a81662921f\`.
 
-The repository's tests inspect exact rational norms, orientation orthogonality/determinant, path ordering, finite serialization round trips, endpoint equivalence, bounded preimage recovery, DP census and state caps. They were inspected but not executed in this audit pass. The source SHA list is a provenance locator; verify it against the frozen tree before any later replacement.
+The repository's tests inspect exact rational norms, orientation orthogonality/determinant, path ordering, finite serialization round trips, endpoint equivalence, bounded preimage recovery, DP census and state caps. They were inspected but not executed in this audit pass. The source SHA list was checked against the corresponding frozen trees during this audit.
 
 ## 8. Scope
 

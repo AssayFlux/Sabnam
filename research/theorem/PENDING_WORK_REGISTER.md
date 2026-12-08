@@ -116,7 +116,16 @@ The following scoped results are now recorded in the formula ledger and dedicate
 
 The earlier pass-1 note that the four-lobe translation remained conditional is historical and is superseded by the exact §10 proof in `INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2026-12-08.md`.
 
-**Step 1 remains INCOMPLETE.** The repository-wide occurrence census is not complete, the theorem branch has not been run as a full suite; historical frozen-branch CI passed on Python 3.10–3.13, but those runs do not include theorem-branch additions, F4 analytical reaction formulas are derived, but numerical implementation validation and specimen-specific friction feasibility remain partial, F6 numerical solver robustness remains open, and several call-site/frame/edge-case obligations remain. Do not advance the theorem programme to Step 2 on the basis of these partial family audits.
+**Step 1 remains INCOMPLETE.** The outstanding acceptance gates are:
+
+- Repository-wide formula occurrence census and exact path/line/blob mapping across all 256 distinct text-eligible source blobs.
+- Resolve or retire the Alpha-root 168-byte quaternion endpoint, whose orientation is wrong by a factor of two; decide the canonical endpoint schema.
+- Run the complete test suite and worked examples on the theorem branch after the source/schema decision. Historical frozen-branch CI passed on Python 3.10–3.13, but it does not cover theorem-branch additions.
+- Validate the F4 reaction implementation over the full parameter domain, quantify endpoint conditioning and separate theoretical friction demand from measured specimen friction.
+- Stress-test F6 floating-point active-set conditioning against an independent randomized/adversarial oracle.
+- Close the F8 sampling certificate, F10 spinor/holonomy convention mapping, F11 tie-stopping regularity review and remaining frame/call-site/edge-case obligations.
+
+Do not advance the theorem programme to Step 2 on the basis of these partial family audits.
 
 
 ## F12 source-version discrepancy — 2026-12-08
