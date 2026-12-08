@@ -178,15 +178,40 @@ Given an admissible path containing one or more positive-duration segment interv
 
 ### Gate B — continuous translation lift through segment intervals
 
-For the genericizing homotopy, prove that the point-mode translation lift converges to the original segment-mode translation as a perturbed support direction approaches the tie set. The key local identity is
+The local continuity lemma is proved for homotopy families whose orientation and spatial angular velocity depend jointly continuously on \((s,t)\), and whose every tie-time velocity satisfies the segment constraint.
+
+On a strict mode define
 \[
-\omega_s\times R(b_{2,r}-b_{1,r})=0
+\nu(R,\omega_s)=-\omega_s\times Rb_{i,r}(R^Tn),
 \]
-on a segment interval, which makes the two endpoint formulas for \(\dot p\) agree there. This pointwise agreement is necessary, but a uniform/dominated-convergence argument for the full family is still required.
+using the active support point. At a tie, define the same quantity using \(b_{1,r}\). The segment condition gives
+\[
+\omega_s\times R(b_{2,r}-b_{1,r})=0,
+\]
+so the two limiting branch values agree exactly:
+\[
+-\omega_s\times Rb_{1,r}
+=-\omega_s\times Rb_{2,r}.
+\]
+The active support point is continuous up to the tie from its own strict side; at the zero-projection degeneracies the inactive circle is not selected. Therefore \(\nu\) extends continuously to the admissible tie-compatible tangent set.
+
+For a jointly continuous admissible family \((R_s(t),\omega_s(t))\), the image of the compact parameter square is compact, so \(\nu(R_s(t),\omega_s(t))\) is uniformly continuous and bounded. Hence
+\[
+p_s(t)=p_0+\int_0^t\nu(R_s(u),\omega_s(u))\,du
+\]
+depends continuously on \((s,t)\). This proves the translation-lift continuity needed once such a regular orientation family has been constructed.
+
+**Remaining part of Gate B:** the path-space topology is only uniform \(C^0\), and that topology alone does not control angular velocities. A genericizing homotopy with the required joint velocity continuity must still be constructed for arbitrary boundary paths containing positive-duration segment intervals. The lemma above does not assert continuity for every abstract \(C^0\)-continuous family.
 
 ### Gate C — endpoint-translation correction at an arbitrary base pose
 
-Extend the two independent local point-mode rectangle holonomies from the audited strict chart to a construction that can be inserted into a path with arbitrary fixed endpoint orientations, including paths whose initial or terminal support direction lies on the tie set. The correction must remain inside strict support charts, preserve the orientation path endpoints, and close the complete translation exactly.
+**Lemma (arbitrary-base translation correction).** Under the audited strict-chart rectangle-holonomy calculation, every vector \(v\in n^\perp\) is the exact translation displacement of a no-slip contact loop based at any prescribed orientation \(R_b\), while the loop returns to \(R_b\).
+
+**Proof.** Choose a fixed rotation \(Q\in SO(3)\) with \(Qe_3=n\), and put \(R_*=QS\), where \(S(x,y,z)=(z,-y,x)\). Then \(R_*^Tn=e_1\), a strict support direction with the audited local point-mode rectangle chart. The two independent rectangle holonomy vectors in that chart span \(n^\perp\); signed widths and finite subdivision realize any prescribed vector exactly while keeping every rectangle inside the strict chart.
+
+Choose a smooth orientation connector from \(R_b\) to \(R_*\) whose interior meets the tie hypersurface transversely at finitely many times. Reparameterize it to stop at each tie time and at both endpoints. Its point-mode no-slip lift is an admissible contact path. Follow it by the local rectangle loop realizing \(v\), then follow the exact reverse of the connector. The no-slip translation differential depends on orientation and angular velocity, not on the current value of \(p\); reversing the connector therefore cancels its translation displacement exactly. The rectangle loop returns the orientation to \(R_*\) and contributes exactly \(v\). The concatenated loop is based at \(R_b\), has zero net orientation change, and has net translation \(v\). The endpoint pauses make the concatenation globally \(C^1\), and \(v\in n^\perp\) preserves the contact equation. \(\square\)
+
+Thus Gate C is closed for the declared model. This lemma does not by itself close Gate D: the orientation genericization and translation lift still have to be assembled into a homotopy for arbitrary admissible paths.
 
 ### Gate D — injectivity
 
@@ -210,16 +235,18 @@ Compare the result in the chosen \(C^0\) topology with \(C^1\), \(W^{1,p}\), and
 | Junction regularity | Global \(C^1\), with instantaneous segment constraint at every tie time |
 | Path-space topology | Uniform \(C^0\) topology, explicitly chosen |
 | Relative \(SO(3)\) parity invariant | Proved |
+| Conditional translation-lift continuity for jointly continuous velocity families | Proved |
+| Arbitrary-base exact translation correction | Proved by connector-conjugation |
 | Theorem III inclusion in this stricter class | Requires explicit verification |
+| Genericization of arbitrary positive-duration segment intervals | Open |
+| Continuity for arbitrary \(C^0\)-continuous homotopies | Not claimed; velocity control is absent |
 | Completeness of parity | Open |
-| Removal of arbitrary segment intervals | Open |
-| Arbitrary-base translation correction | Open |
 | Exact number of path components | Open |
 
-**Conclusion.** The main ambiguity that previously blocked Theorem IV—the meaning of “full admissible hybrid path space”—has been replaced by a precise finite-schedule \(C^1\) definition and a specified topology. A necessary \(\mathbb Z_2\) orientation invariant is proved. The proposed two-component classification remains a conjecture until Gates A–E are completed. This is a substantive narrowing of the problem, not a claim that the global theorem is finished.
+**Conclusion.** The main ambiguity that previously blocked Theorem IV—the meaning of “full admissible hybrid path space”—has been replaced by a precise finite-schedule \(C^1\) definition and a specified topology. A necessary \(\mathbb Z_2\) orientation invariant is proved. The proposed two-component classification remains a conjecture. Gate C is now proved by conjugating the known strict-chart translation loops with an admissible connector; the conditional continuity lemma in Gate B is also proved. Gates A, D, and E remain essential, and the construction must still be reconciled with the chosen path-space topology. This is a substantive narrowing of the problem, not a claim that the global theorem is finished.
 
 ## 10. Literature boundary
 
 The ordinary oloid and its conventional rolling motion are established. In particular, Dirnböck–Stachel (1997) analyze oloid development and rolling, while Kuleshov–Hubbard–Peterson–Gede (2011) analyze horizontal-plane oloid motion and describe its conventional no-slip constraints as integrable/essentially holonomic. General horizontal path-space homotopy, admissible path families, and hybrid trajectory topologies also have prior literature.
 
-The present theorem target is therefore limited to the exact finite-schedule support-stratified path space defined here. Before any novelty claim, compare its hypotheses and conclusions against Boarotto–Lerario (2017), Lawson–Kizil (2017), Collins (2005), Davoren–Epstein (2008), and the geometric hybrid-control literature. See the existing literature and novelty audit for the bibliography and prior-art boundary.
+The present theorem target is therefore limited to the exact finite-schedule support-stratified path space defined here. Boarotto–Lerario (2017) prove strong homotopy results for horizontal paths tangent to smooth distributions (and related affine control systems) in \(W^{1,p}\) topologies. The SABNAM admissible velocity set has rank three on strict point strata but rank one on the segment stratum, whose support directions form a lower-dimensional tie set. Their theorem is therefore not automatically applicable as a constant-rank horizontal-distribution result; a precise comparison with their affine-system hypotheses is still required. Lawson–Kizil (2017) provide a broad axiomatic framework for admissible path families and remain a direct conceptual comparison. These observations identify comparison obligations; they do not establish a novelty gap. Also compare Collins (2005), Davoren–Epstein (2008), and geometric hybrid-control literature. See the existing literature and novelty audit for the bibliography and prior-art boundary.
