@@ -109,3 +109,31 @@ The adaptive solver:
 The normalization of internal RK stages is a projected-stage variant, not literally the unprojected textbook RK4 tableau on \(\mathbb R^4\). The archived regression test recovers observed order greater than 3 for a free constant-spin case, and separate tests cover free fall, unit-quaternion preservation, a stiff scalar spring reference and minimum-step failure. They do not constitute a formal fourth-order proof for the full nonlinear state-dependent contact ODE.
 
 **Disposition:** quaternion kinematics, sign-invariant orientation metric, step-doubling factor and controller exponent are formula-consistent. Full coupled-contact convergence order, event/impact coupling and near-singular stiffness remain numerical validation obligations. The method is explicitly a compliant regularized ODE integrator, not an event-driven rigid-impact solver.
+
+
+## 7.1 Explicit finite-time growth estimate
+
+For unit quaternion (q), every rotated finite body sample is bounded by its fixed body-coordinate norm. For each normalized plane/sample pair,
+[
+0\le\delta\le C(1+\|p\|),\qquad
+|u_n|+\|u_t\|\le C(\|v\|+\|\omega\|).
+]
+Because (0\le a(\delta)\le1) and the regularized tangential factor has norm at most one,
+[
+\|F\|\le C(1+\|p\|+\|v\|+\|\omega\|),
+\qquad
+\|\tau\|\le C(1+\|p\|+\|v\|+\|\omega\|),
+]
+where constants depend on the finite contact set, fixed planes, body arms and model parameters, not on the state. The gyroscopic term does not contribute to rotational kinetic-energy growth:
+[
+\omega\cdot(\omega\times I\omega)=0.
+]
+With
+(Y=1+\|p\|^2+\|v\|^2+\|\omega\|^2),
+the position equation and translational/rotational kinetic-energy equations therefore give an inequality
+[
+\dot Y\le C_1Y
+]
+for a finite constant (C_1) on the stated model. Grönwall yields
+(Y(t)\le Y(0)e^{C_1t}) on every finite time interval. The quaternion remains on the compact unit sphere, so no state component can blow up in finite time. This makes the continuation step explicit; it remains conditional on a finite set of fixed planes/contact samples and the declared positive regularization scales.
+

@@ -244,3 +244,8 @@ A separate candidate-triage report records the distinction between source covera
 
 - F4: derived the per-instance ideal-real-arithmetic minimax objective gap after 96 ternary iterations using the Lipschitz constant \(L=\max(N_a^{-1},N_b^{-1})\): \(L|p|(2/3)^{96}/2\). This does not certify binary64 rounding and is not uniform as either normal force tends to zero.
 - F6: added relative mass/speed/tolerance sweeps for the exact single-contact oracle and two increasingly near-parallel symmetric contact cases. These exercise finite conditioning regimes; they do not prove a uniform backward-error bound or validate every tolerance/condition-number combination.
+
+
+## F5 edge-case and continuation-bound refinement — 2026-12-08
+
+The continuous ODE audit now states an explicit finite-time growth estimate: finite contact arms and fixed planes give force/torque growth bounded by \(C(1+\|p\|+\|v\|+\|\omega\|)\); the gyroscopic term cancels in rotational kinetic-energy growth; and \(Y=1+\|p\|^2+\|v\|^2+\|\omega\|^2\) obeys \(\dot Y\le C_1Y\). New deterministic regressions cover exact touching with approaching normal speed, zero tangential speed, zero damping/friction, duplicate sample-plane pairs and large finite penetration/spin. These do not establish uniform solver accuracy or extend the theorem beyond the finite-site regularized ODE.
