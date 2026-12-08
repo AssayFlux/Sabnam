@@ -52,3 +52,25 @@
 - **Rejected:** a claim or derivation has been shown false or unsupported.
 
 A formula appearing in a paper, passing a test, or matching a numerical trajectory does not by itself close a proof gate.
+
+
+## Progress update — 2026-12-08, after independent audit tranche
+
+The following refinements supersede the coarse initial statuses in the table above; the exit conditions remain unchanged.
+
+| Gate | Updated status | What is now done | What remains |
+|---|---|---|---|
+| F0 | In progress | Spatial/body twist conversion and quaternion multiplication-side conventions derived and frozen | Repository-wide scan for inconsistent historical formulas and code mappings |
+| F1 | In progress | Support minima, exposed-face classification, zero-projection cases, tie identities, segment orthogonality and length independently derived | Full occurrence extraction, global four-sign-arc connectedness proof and code/test mapping |
+| F2 | In progress | Pose derivative and body/spatial conversion algebra frozen; segment endpoint compatibility argument retained | Full point/segment no-slip occurrence audit, frame covariance and code mapping |
+| F3 | In progress | Tie discriminator gradient, first derivative, segment tangency and C¹ transversal-junction obstruction independently derived | Full higher-order continuation conditions and complete transition classification |
+| F4 | In progress | Thin-lamina inertia, generalized-inertia expression/derivative, corrected potential derivative and Euler–Lagrange equation checked independently | Homogeneous-solid inertia, general tensor reduction, endpoint asymptotics, reactions, self-stress and friction minimax |
+| F5 | Conditionally verified | Continuous dissipation, local Lipschitz, quaternion invariant, linear-growth continuation and implementation force-law correspondence audited | Adversarial tests, numerical refinement, helper validation, independent solver comparison and external review |
+| F6–F12 | Pending | Source records and proof order retained | All listed obligations remain open |
+
+New audit documents:
+- `F0_CONVENTION_AND_F4_THIN_LAMINA_AUDIT.md`
+- `F1_F2_F3_SUPPORT_AND_SWITCHING_AUDIT.md`
+- `F5_REGULARIZED_CONTACT_ODE_AUDIT.md`
+
+The formula ledger now contains the corresponding CONV, GEO, HYB, MECH and CONT records. These are bounded verification claims, not a declaration that the complete source repository has been formula-audited.
