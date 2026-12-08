@@ -265,3 +265,12 @@ def test_finite_endpoint_binary_schema_is_domain_separated_and_versioned():
     unsupported_version = FINITE_ENDPOINT_MAGIC + (FINITE_ENDPOINT_SCHEMA_VERSION + 1).to_bytes(2, "big") + encoded[10:]
     with pytest.raises(ValueError, match="unsupported.*schema version"):
         FiniteRollingPathEndpoint.from_canonical_bytes(unsupported_version)
+
+
+def test_finite_endpoint_record_rejects_malformed_scalar_counts_and_types():
+    with pytest.raises(ValueError, match="exactly 9"):
+        FiniteRollingPathEndpoint((0,) * 8, (0, 0), 0)
+    with pytest.raises(ValueError, match="exactly 2"):
+        FiniteRollingPathEndpoint((0,) * 9, (0,), 0)
+    with pytest.raises(TypeError, match="must be integers"):
+        FiniteRollingPathEndpoint((0,) * 8 + (1.0,), (0, 0), 0)

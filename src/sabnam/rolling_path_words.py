@@ -545,6 +545,19 @@ class FiniteRollingPathEndpoint:
     horizontal_translation_q: tuple[int, int]
     contact_height_q: int
 
+    def __post_init__(self) -> None:
+        orientation = tuple(self.orientation_matrix_q)
+        translation = tuple(self.horizontal_translation_q)
+        if len(orientation) != 9:
+            raise ValueError("finite endpoint orientation must contain exactly 9 integers")
+        if len(translation) != 2:
+            raise ValueError("finite endpoint translation must contain exactly 2 integers")
+        values = (*orientation, *translation, self.contact_height_q)
+        if any(type(value) is not int for value in values):
+            raise TypeError("finite endpoint fields must be integers")
+        object.__setattr__(self, "orientation_matrix_q", orientation)
+        object.__setattr__(self, "horizontal_translation_q", translation)
+
     def canonical_data(self) -> dict[str, object]:
         return {
             "domain": FINITE_ENDPOINT_SCHEMA_DOMAIN,
