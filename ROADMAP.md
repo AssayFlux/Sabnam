@@ -1,98 +1,82 @@
-# SABNAM — Computational Research Roadmap
+# SABNAM theorem branch — execution roadmap
 
-**Project:** AssayFlux/Sabnam  
-**Official expansion:** Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
-**Researcher:** Md Safarujjaman  
-**Controlled branch:** `Alpha`  
-**Effective scope decision:** 2026-12-06  
-**Status:** v0.1.0 candidate; test/benchmark execution and internal assessment performed; external review and immutable release tag remain open
+**Branch:** `Publication/Novel-Theorem/v0.1.2`  
+**Status:** active research; not publication-ready
 
-The binding scope is [COMPUTATIONAL_ONLY_SCOPE.md](research/COMPUTATIONAL_ONLY_SCOPE.md). The consolidated equations are in [SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md](research/SABNAM_COMPLETE_MATHEMATICAL_REFERENCE.md). The architecture diagrams are in [SABNAM_RESEARCH_ARCHITECTURE.md](docs/SABNAM_RESEARCH_ARCHITECTURE.md).
+## Phase 0 — Documentation and source control
 
-## Governance
+- Rebuild all active documentation and README files on this branch.
+- Preserve all provenance snapshots unchanged.
+- Inventory every tracked source file and every mathematical-document occurrence.
+- Audit all three source branches by exact commit, tree, path, blob and claim status.
+- Record every discrepancy and its disposition.
 
-1. Repository changes only on `Alpha`.
-2. Inspect live head and current file SHA before writes.
-3. State assumptions and conventions before equations or implementation.
-4. Keep the reduced, supplied-wrench, compliant and impact models separate.
-5. Separate proofs, implementation, tests, benchmarks and external review.
-6. Preserve counterexamples and negative results.
-7. No unsupported novelty, completeness, physical-validation or cryptographic-security claims.
+**Exit gate:** complete active-document inventory, source comparison, and internally consistent navigation.
 
-## Step 1 — Mathematical and computational foundation
+## Phase 1 — Conventions and geometry
 
-**Implementation and baseline verification:** complete for the tested candidate snapshot; broad parameter studies remain open.
+- Freeze spatial/body frames, twist signs, cross-product convention, pose derivative, quaternion ordering and SU(2) lift convention.
+- Derive support minima directly from the generating circles.
+- Prove convex-hull exposed-face classification, including vanishing projected radii and all tie arcs.
+- Derive segment endpoints, direction, length and tie-set regularity.
 
-- Oloid convex-hull geometry, support minimum, signed gap and point/segment support-face classification.
-- Spatial-twist convention and point/segment no-slip compatibility, with explicit proof.
-- Standard matrix algebra, Pauli coordinates, SU(2)/SO(3) lift and conjugation action.
-- Prescribed-path transport, inverse map, invariants and endpoint-history limitation.
-- Contact-axis degree/winding definition and branch-specific zero-winding proof.
-- Separate thin-lamina and homogeneous-solid reduced mechanics.
-- Newton–Euler supplied-wrench baseline.
-- Regularized compliant finite-site ODE and scoped well-posedness/dissipation result.
-- Frictionless finite-contact instantaneous impact LCP.
-- Numerical methods, conditioning and failure boundaries documented.
-- Source/equation/test traceability and independent small-system LCP oracle added.
+**Exit gate:** exact derivations cover all domains and degenerate cases; source and code mappings are complete.
 
-## Step 2 — Research consolidation and release preparation
+## Phase 2 — Kinematics and switching
 
-**Research manuscript and release preparation:** consolidated; external review and final tag resolution remain open.
+- Derive point and segment no-slip equations from rigid-body velocity.
+- Prove frame covariance.
+- Derive the discriminator derivative and segment-stratum tangency.
+- Distinguish transversal piecewise-(C^1) switches, grazing switches, and globally (C^1) junctions.
+- Prove local and global continuation conditions separately.
 
-- One controlling mathematical reference.
-- One research architecture diagram set.
-- Reproducibility protocol and canonical run commands.
-- Research manuscript and bibliography workspace.
-- Literature/equivalence and novelty boundaries.
-- Citation/archive metadata aligned to candidate `0.1.0`.
-- Publication and archive checklist.
-- Explicit release limitations and no physical validation requirement.
+**Exit gate:** all junction conventions are explicit; no mode label is carried through a tie independently of geometry.
 
-## Verification and assessment — executed with remaining research gates
+## Phase 3 — Model-specific mechanics and solvers
 
-The exact-head test matrix, worked examples, package build, metadata validation, analytic stiffness sweep and deterministic benchmark campaign have now been executed. Reports record exact commits and limitations. Broader benchmark families and external proof/novelty review remain open; do not confuse internal audit with external peer review.
+- Audit thin-lamina and homogeneous-solid mass models independently.
+- Re-derive reduced inertia, potential, Euler–Lagrange equations and endpoint charts.
+- Audit supplied-wrench Newton–Euler calculations.
+- Prove only the stated regularized finite-site ODE properties.
+- Audit the finite frictionless impact LCP and its degeneracies.
 
-## Exit and release integrity
+**Exit gate:** derivations, assumptions, independent numerical oracles and adversarial tests are traceable.
 
-A step is not verified complete merely because its documentation exists. Verification requires execution evidence. Independent mathematical review and independent novelty assessment require external reviewers and remain separate. The package metadata is set to candidate 0.1.0. A historical `v0.1.0` tag points to an earlier snapshot; do not move it without an explicit decision. No current-snapshot GitHub Release, Zenodo DOI or journal submission is asserted.
+## Phase 4 — Algebra, topology and holonomy
 
+- Verify Pauli multiplication and SU(2)/SO(3) conventions.
+- Re-derive transport, inverse, determinant/unitarity and adjoint action.
+- Define the winding map before using degree.
+- Re-derive the point-contact translational one-form and curvature.
+- Re-derive segment-orbit period, orientation lift and translation holonomy.
 
-## Cryptography research — exploratory Alpha subprogramme
+**Exit gate:** exact statements, domains, branch choices and numerical cross-checks agree.
 
-The cryptography direction is now an active falsification programme, not an implemented security feature.
+## Phase 5 — Existing theorem re-proof
 
-Completed local research steps:
-- Derived the point-contact translational one-form from the no-slip equation and proved nonzero local curvature.
-- Implemented the exact closed-rectangle holonomy and identified easy flat/abelian restrictions.
-- Added a rational-quaternion word experiment and exact classical attack baselines.
-- Added finite coordinate-edge path blocks on the local point-contact chart. Edge integrals are exact rational expressions plus named arctangent terms; endpoint records include orientation, horizontal translation and contact height.
-- Added independent midpoint-quadrature checks, reverse-edge cancellation, rectangle consistency, quaternion norm and bounded formal-preimage tests.
+Independently re-prove the specific winding-1/winding-3 pairwise homotopy, including relative transversality, piecewise path regularity, translation continuity and endpoint correction.
 
-Open gates:
-1. Extend the initial six-control collision census to larger alphabets and word lengths; extend beyond the implemented adjacent-same-axis reduction to search for broader path normal forms and measure reconstruction complexity.
-2. Expand beyond the local smooth point-contact chart without silently crossing segment-contact modes.
-3. Determine whether any justified coupling to the internal matrix state exists; do not invent one to obtain noncommutativity.
-4. Measure exhaustive, meet-in-the-middle, algebraic and optimization attacks on the finite path family.
-5. Define a security game and quantum threat model only if a meaningful hard average-case problem survives.
+**Exit gate:** complete proof under the exact original admissibility convention, or a documented correction/counterexample.
 
-The detailed current status is [CRYPTOGRAPHY_RESEARCH_PROGRAM_ALPHA.md](research/CRYPTOGRAPHY_RESEARCH_PROGRAM_ALPHA.md). No cryptographic primitive or post-quantum result is established.
+## Phase 6 — Hybrid classification
 
-## Explicitly out of scope
+Define the path space and equivalence relation for:
+- point-only paths;
+- isolated point-mode switches;
+- grazing transitions;
+- positive-duration segment-flow arcs;
+- repeated and reversed segment circuits;
+- each permitted junction regularity class.
 
-Physical specimen acquisition/characterization, measured material or friction properties, specimen-specific traction calibration, measured trajectories, held-out physical runs and experimental validation are not pending tasks. The oloid is a mathematical reference geometry; simulations are not measurements.
+Prove invariance and completeness or construct counterexamples.
 
-## Security boundary
+**Exit gate:** a precise theorem with proof and adversarial review, or a rigorously stated obstruction.
 
-No cryptographic primitive, hardness reduction or post-quantum security result is established. Any later cryptographic programme needs a finite bit-level problem, threat model, formal security definition, concrete parameters, a defensible hardness basis and independent cryptanalysis.
+## Phase 7 — Novelty and publication
 
+- Search primary literature for the exact mathematical statement and hypotheses.
+- Separate known results, reformulations, special cases and genuinely stronger claims.
+- Obtain independent specialist review.
+- Prepare a manuscript and reproducibility package only for results that pass all prior gates.
 
-## Current candidate evidence
-
-- Tested implementation snapshot: 2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23.
-- GitHub Actions run: 47605894403; Python 3.10–3.13 matrix passed.
-- Python 3.12: 196 tests passed; 14 worked examples passed.
-- Source distribution and wheel for package 0.1.0 built and passed Twine checks.
-- Numerical benchmark JSON and three SVG figures generated and archived.
-- Current manuscript, audit and release documentation updates require one final exact-head CI run before a release snapshot is frozen.
-
-The historical v0.1.0 Git tag points to an earlier snapshot. Do not move it without explicit resolution. The package metadata currently identifies the candidate as 0.1.0, but it is not yet tagged or published.
+No phase is marked complete merely because a document or test exists.

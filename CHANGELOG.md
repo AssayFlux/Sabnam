@@ -1,36 +1,19 @@
-# Changelog
+# Changelog — theorem research branch
 
-All notable SABNAM software and research-documentation changes are recorded here. Version labels identify repository snapshots; they do not imply peer review, mathematical novelty, physical validation, or cryptographic security.
+This log records changes made on `Publication/Novel-Theorem/v0.1.2`. Branch identifiers are not software releases. No entry implies peer review, novelty, physical validation, or cryptographic security.
 
-## Unreleased — Alpha rolling-path research
-- Added a bounded finite endpoint map with 16-bit rational half-angle inputs, a 64-control word limit, a 12-term exact-rational arctangent polynomial, a 128-bit fixed-point output grid and nearest/ties-to-even rounding.
-- Added a rigorous alternating-series remainder guard and finite integer-tuple equality/preimage tests. This closes the symbolic-equality specification gap for the bounded approximate map; quantization-collision analysis and cryptographic hardness remain open.
-- Added a reproducible one-coordinate equivalent-path attack: four length-two words collapse to two endpoint tuples. This rejects the single-axis restriction as a hard-problem candidate.
-- Defined canonical endpoint bytes as exactly 168 bytes (seven signed 192-bit big-endian integers), added strict decoding, round-trip and overflow rejection tests, and verified 233 tests across Python 3.10–3.13.
-- Added a deterministic mixed-axis collision-census benchmark for a six-control alphabet and word lengths 1–3, wired into the Python 3.12 CI job.
-- Added an exact normal-form rewrite that removes redundant intermediate waypoints on consecutive same-axis edges, with a symbolic endpoint-equivalence regression test. The mixed-axis census now reports 6, 30 and 126 adjacent-axis-reduced words at lengths 1, 2 and 3; residual endpoint counts are 6, 22 and 46. The 234-test Python 3.10–3.13 matrix passed. The measured distinct endpoint counts were 6, 22 and 46 for 6, 36 and 216 words respectively; no additional fixed-point merges over formal symbolic keys were observed.
+## 2026-12-08 — Documentation rebuild and source audit
 
+- Re-established this branch as the sole destination for theorem research.
+- Rewrote the branch overview, masterplan, north star, roadmap, provenance guide, and research architecture.
+- Began a fresh documentation pass; archived provenance files remain immutable.
+- Re-enumerated the frozen source branches and compared tracked paths and blob identities.
+- Recorded the limits of the existing point-mode homotopy theorem and the open segment-mode extension.
 
-- Derived exact coordinate-edge integrals for the local point-contact translational one-form and added a finite symbolic path endpoint model.
-- Added rational half-angle controls, exact rational orientation quaternions, symbolic arctangent displacement terms, deterministic endpoint serialization and bounded formal-preimage enumeration.
-- Added independent midpoint-quadrature, closed-rectangle, reverse-edge, quaternion-norm and endpoint-reconstruction tests; the code snapshot passed the Python 3.10–3.13 CI matrix.
-- Recorded the incomplete semantic equality of distinct arctangent expressions as an explicit limitation. No cryptographic primitive, hardness claim or post-quantum security result is established.
+## Earlier research records
 
-## 0.1.0 — Mathematics Foundation (publication candidate)
+Earlier derivations, audits, formula ledgers, and diagrams remain available in the branch history and in the active theorem research directory. Their claims are subject to the current verification standard; historical wording is not automatic acceptance.
 
-- Consolidated oloid convex-hull support geometry, exposed-face classification, point/segment no-slip kinematics, and distinct reduced mass models.
-- Documented supplied-wrench Newton–Euler evaluation, the finite-site regularized compliant-contact ODE, and finite-contact frictionless impact LCP with explicit model boundaries.
-- Documented Pauli-basis matrix algebra, standard SU(2)/SO(3) conjugation transport, and restricted contact-axis winding diagnostics.
-- Added the expanded Vancouver-style mathematical/computational preprint, numbered reference list, BibTeX bibliography, figures and provenance.
-- Normalized Python package/runtime metadata, proprietary rights declaration, Citation File Format metadata and Zenodo software/preprint metadata.
-- Added reproducibility, evidence, upload and release checklists.
+## Version and release policy
 
-## Research and release boundaries
-
-- No generally novel theorem has passed independent novelty review.
-- Standard SU(2) conjugation is reversible when its propagator is known; no cryptographic primitive, hardness reduction or post-quantum security result is claimed.
-- The compliant-contact theorem is scoped to the declared finite-site regularized vector field.
-- The impact LCP is finite-contact, frictionless and instantaneous; it is not a general rigid Coulomb hybrid solver.
-- Physical specimen testing, laboratory measurement, material characterization, traction calibration and experimental validation are explicitly outside scope.
-- The manuscript is a preprint and has not been peer reviewed.
-- Zenodo deposit, DOI minting and rights-preview inspection remain owner actions.
+This branch is a research workspace. Do not infer a release from its branch name. No tag, GitHub Release, Zenodo deposit, or DOI update is created by this changelog.
