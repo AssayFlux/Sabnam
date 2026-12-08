@@ -116,7 +116,7 @@ The following scoped results are now recorded in the formula ledger and dedicate
 
 The earlier pass-1 note that the four-lobe translation remained conditional is historical and is superseded by the exact §10 proof in `INDEPENDENT_SEGMENT_STRATUM_DERIVATION_2026-12-08.md`.
 
-**Step 1 remains INCOMPLETE.** The repository-wide occurrence census is not complete, tests have not been executed as a full suite in this pass, F4 analytical reaction formulas are derived, but numerical implementation validation and specimen-specific friction feasibility remain partial, F6 numerical solver robustness remains open, and several call-site/frame/edge-case obligations remain. Do not advance the theorem programme to Step 2 on the basis of these partial family audits.
+**Step 1 remains INCOMPLETE.** The repository-wide occurrence census is not complete, the theorem branch has not been run as a full suite; historical frozen-branch CI passed on Python 3.10–3.13, but those runs do not include theorem-branch additions, F4 analytical reaction formulas are derived, but numerical implementation validation and specimen-specific friction feasibility remain partial, F6 numerical solver robustness remains open, and several call-site/frame/edge-case obligations remain. Do not advance the theorem programme to Step 2 on the basis of these partial family audits.
 
 
 ## F12 source-version discrepancy — 2026-12-08
@@ -127,3 +127,8 @@ A direct comparison found the Alpha-root `src/sabnam/rolling_path_words.py` stil
 ## F12 critical orientation finding — 2026-12-08
 
 The Alpha-root 168-byte endpoint's quaternion is a unit quaternion but represents twice the documented Euler angle. Its test checks unit norm only. The 288-byte Crypto snapshot's exact rotation matrix is the correct representation and has orthogonality/determinant/Euler-matrix tests. The Alpha root must not be treated as physically correct until its quaternion field is corrected or the 168-byte schema is retired. This is a source-level mathematical issue, not merely a version mismatch.
+
+
+## Historical CI evidence update
+
+The exact frozen commits have successful GitHub Actions runs: Alpha `26d10410c1a5a51f8ca1a58b8d2a1ba42921ed1f` (run `47795706013`), Math Foundation `f723ed17b3bcf7cd723f46123cf642fbcc4b31e7` (run `47653133962`), and Cryptographic Capabilities `482483f56dfe1ac756e8b1e6987c8b63e32e7830` (run `47812388073`). Tests and worked examples passed on Python 3.10–3.13. Extra benchmarks and endpoint experiments ran only on Python 3.12. The Alpha tests did not detect the quaternion factor-of-two defect. The theorem branch still needs its own full regression run after the source/schema decision.

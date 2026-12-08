@@ -268,3 +268,8 @@ The Alpha-root `src/sabnam/rolling_path_words.py` blob `2b889921b6ac4fea868264af
 ### CRY-004 — Alpha quaternion orientation factor-of-two error
 
 In the frozen Alpha-root source `src/sabnam/rolling_path_words.py`, blob `2b889921b6ac4fea868264af4001112c55c2dc57`, `_sin_cos_half_parameter(t)` returns ((\sin\theta,\cos\theta)) for \(\theta=2\arctan t\), but `_axis_quaternion` uses these as quaternion ((\cos\theta,\sin\theta\,\hat e_i)). Under the standard double cover this represents a rotation by (2\theta). The documented (R_z(c)R_y(b)R_x(a)) orientation is therefore wrong by a factor of two on each Euler factor. The Alpha test blob `363c013289cdfa281eba2bff8fa5c6d56e40cde7` checks unit norm only, not the represented rotation. **Status: needs correction; not accepted as a valid physical orientation endpoint.** The later Cryptographic-Capabilities matrix implementation blob `d93375efb76d8d688c81ec7a44b372ec653fe9e0` is the correct rational representation and is tested against the explicit Euler matrix.
+
+
+## 3.17 Frozen-branch regression evidence (2026-12-08)
+
+See [FROZEN_BRANCH_CI_EVIDENCE_2026-12-08.md](FROZEN_BRANCH_CI_EVIDENCE_2026-12-08.md). Existing Actions runs passed tests and worked examples on Python 3.10–3.13 for the exact frozen Alpha, Math Foundation and Cryptographic-Capabilities commits. Additional benchmark/endpoint experiments ran only on Python 3.12. These are historical source-branch runs; the theorem branch has not been tested as a complete suite. The Alpha CI success did not detect the factor-of-two quaternion orientation error because its test checked only unit norm.
