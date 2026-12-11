@@ -759,7 +759,7 @@ The source code, tests, worked examples, equations-to-code traceability and vali
 
 [8] K. M. Lynch and F. C. Park, *Modern Robotics: Mechanics, Planning, and Control*, Cambridge University Press (2017).
 
-[9] E. Hairer, S. P. Nørsett and G. Wanner, *Solving Ordinary Differential Equations I: Nonstiff Problems*, 2nd revised ed., Springer (1993).
+[9] E. Hairer, G. Wanner and S. P. Nørsett, *Solving Ordinary Differential Equations I: Nonstiff Problems*, 2nd revised ed., Springer (1993).
 
 [10] R. W. Cottle, J.-S. Pang and R. E. Stone, *The Linear Complementarity Problem*, Academic Press (1992).
 
