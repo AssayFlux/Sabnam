@@ -26,7 +26,7 @@ Each source must support a specific mathematical claim, prior-art boundary or co
 | Lynch & Park (2017), *Modern Robotics*, Cambridge University Press | SE(3), twists, rigid-body kinematics | Standard spatial twist and point velocity |
 | Lee (2012), *Introduction to Smooth Manifolds*, 2nd ed., Springer | Smooth manifolds and differential geometry | General background |
 | Rockafellar (1970), *Convex Analysis*, Princeton University Press | Convex sets and support functions | General convex analysis |
-| Hairer, Nørsett & Wanner (1993), *Solving Ordinary Differential Equations I*, 2nd revised ed., Springer | Runge–Kutta and convergence theory | Numerical method background |
+| Hairer, Wanner & Nørsett (1993), *Solving Ordinary Differential Equations I*, 2nd revised ed., Springer | Runge–Kutta and convergence theory | Numerical method background |
 | Cottle, Pang & Stone (1992), *The Linear Complementarity Problem*, Academic Press | LCP theory and algorithms | Does not prove a general frictional contact solver |
 | Kelly & Murray (1995), “Geometric phases and robotic locomotion,” *Journal of Robotic Systems*, 12(6), 417–431. DOI: 10.1002/rob.4620120607 | Connections, geometric phase, constrained locomotion | Prior art for holonomy/reconstruction |
 | Montgomery (1991), “How much does the rigid body rotate? A Berry's phase from the 18th century,” *American Journal of Physics*, 59(5), 394–398. DOI: 10.1119/1.16514 | Geometric phase in rigid-body rotation | Prior art for phase/holonomy |
@@ -41,7 +41,7 @@ Each source must support a specific mathematical claim, prior-art boundary or co
 - SU(2), Lie algebra and representations: Hall (2015).
 - Convex support arguments: Rockafellar (1970).
 - Geometric phase and reconstruction: Kelly–Murray (1995), Montgomery (1991).
-- ODE integration: Hairer–Nørsett–Wanner (1993).
+- ODE integration: Hairer–Wanner–Nørsett (1993).
 - Finite LCP framework: Cottle–Pang–Stone (1992).
 
 ## 5. Remaining bibliography work
