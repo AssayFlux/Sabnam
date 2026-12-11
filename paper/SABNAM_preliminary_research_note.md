@@ -1,13 +1,27 @@
 # SABNAM: Toward an Oloid-Inspired Framework for Continuous Reversible Geometric–Algebraic Systems
 
 **Author:** Md Safarujjaman  
-**Affiliation:** Independent research; AssayFlux  
+**Affiliation:** Independent researcher; no institutional affiliation  
+**Project/trademark namespace:** AssayFlux (not an institution)  
+**Corresponding author:** assayflux@gmail.com
 **Version:** Preliminary concept note, 0.4  
 **Status:** Research proposal, not a peer-reviewed paper
 
 ## Abstract
 
 This note proposes SABNAM (official expansion: *Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics*) as a research programme motivated by spatial geometry and the rolling motion of the oloid. The programme investigates whether a spatial configuration can be paired with an internal algebraic state and whether meaningful transformations can later be defined on the combined state. Step 1 specifies a candidate product state space \(SE(3)\times\mathbb C^m\). This construction uses established rigid-body geometry and complex vector spaces; it is not claimed as a novel mathematical structure. No new algebra, evolution law, theorem, invariant, or cryptographic primitive is claimed. The purpose of this note is to state the research questions and the criteria by which future contributions will be assessed.
+
+## Programme name and rationale
+
+**SABNAM** is the programme name formed from **Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics**. The words describe the programme's intended scope; they do not assert the creation of a new branch of mathematics.
+
+- **Spatial** refers to rigid-body pose and motion in three-dimensional space, represented through the standard groups and coordinates of spatial mechanics, including \\(SE(3)\\).
+- **Algebra** refers to the internal algebraic representation used in the computational framework, including complex matrices, Pauli coordinates and standard \\(SU(2)\\)/\\(SO(3)\\) actions.
+- **Bidirectional** refers narrowly to the invertibility of the prescribed unitary-conjugation transport when its propagator is known. It does **not** imply that dissipative compliant contact, impacts or every mechanical evolution in the repository is reversible.
+- **Nonlinear** describes the nonlinear geometric constraints and reduced mechanical equations studied in the programme.
+- **Analytical Mechanics** identifies the use of kinematics, Newton–Euler balance and Lagrangian formulations to derive and analyse the mechanical models.
+
+The name is therefore a concise description of the research programme's connected themes. It is not a claim that these standard mathematical ingredients are new, that every component is analytically solvable, or that a novel unified theory has already been established.
 
 ## 1. Motivation
 
@@ -140,6 +154,21 @@ The open research question is whether the oloid's exact contact geometry can jus
 The current Python package implements only the scalar complex-rotation reference flow. The matrix transport and oloid rolling equations remain documented mathematical models, not implemented package features.
 
 This document remains a preliminary research note, not a results paper. See the repository's literature audit, worked examples and repository audit for the current comparison and implementation boundaries.
+
+## Dedication
+
+This work is dedicated to **Sabnam Sultana**, whose kindness, care, artistic talent, simplicity and intelligence have been a personal source of inspiration. The dedication expresses the author's gratitude and affection; it does not imply authorship, research contribution, endorsement, affiliation or responsibility for the research.
+
+## Author declarations
+
+**Authorship:** Md Safarujjaman is the sole author and takes responsibility for the work.  
+**Affiliation:** Independent researcher; no institutional affiliation.  
+**Project/trademark namespace:** AssayFlux. This is a project identity and trademark namespace, not an academic institution, employer or institutional affiliation.  
+**Corresponding author:** assayflux@gmail.com.  
+**Funding:** No external funding was received. The research was funded entirely by the author from personal funds.  
+**Conflicts of interest:** The author declares no conflicts of interest.  
+**Ethics:** Not applicable. This mathematical and computational study did not involve human participants, identifiable personal data or live vertebrate animals.  
+**Data and code availability:** Source code, tests, examples and computational records are maintained at https://github.com/AssayFlux/Sabnam. The exact commit corresponding to any submitted version must be stated in the submission package.
 
 ## References and starting literature
 
