@@ -1,53 +1,41 @@
-# SABNAM: A Mathematical and Computational Foundation for Oloid Geometry, Contact Mechanics, and Matrix Transport
+# SABNAM: Oloid Contact Geometry and Reduced No-Slip Kinematics — Vancouver-Style Thesis Manuscript
 
 **Author:** Md Safarujjaman  
 **ORCID:** https://orcid.org/0009-0003-0132-332X  
+**Preparation branch:** `Publication/Readiness-Candidate-2026-12-11`  
 **Affiliation:** Independent researcher; no institutional affiliation  
-**Project/trademark namespace:** AssayFlux (not an institution)  
-**Corresponding author:** assayflux@gmail.com  
-**Sole author:** Md Safarujjaman
+**Project/trademark namespace:** AssayFlux (not an institutional affiliation)  
+**Corresponding author:** assayflux@gmail.com
 **Project:** SABNAM — Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
-**Version:** v0.1.0 remediation candidate (unreleased; based on frozen v0.1.0 software baseline)  
-**Document type:** Research preprint / mathematical and computational thesis-style paper  
-**Review status:** Not peer reviewed; independent mathematical novelty review not completed  
-**Archive DOI:** Omitted from this candidate pending independent confirmation of the exact Zenodo record, its publication status, and the deposited file snapshot. Do not cite a DOI until verified.
+**Manuscript status:** Thesis-style preprint candidate; not peer reviewed; novelty not established  
+**Software and source repository:** https://github.com/AssayFlux/Sabnam
+
+> **Publication-integrity note.** This manuscript records a precise model, derivations, software implementation and reproducibility evidence. It does not claim that the propositions below are new to mathematics or that the physical dynamics are experimentally validated. The oloid contact geometry and two-point rolling constraints have substantial prior literature, especially Kuleshov et al. (2011). Before submission as an original research article, the author must complete a theorem-level novelty comparison and obtain independent mathematical review. If no distinct new result is established, this work should be submitted only as an expository, computational or software note whose contribution is accurately described.
 
 ## Abstract
 
-**Background:** The oloid, defined as the convex hull of two congruent circles in perpendicular planes, provides a useful geometric setting for studying support faces and rolling constraints. This paper consolidates the SABNAM mathematical and computational framework: convex support geometry, spatial-twist kinematics, reduced rolling models, finite-site compliant contact, frictionless impact, complex matrix transport, and a topological contact-axis descriptor.
+We formulate an auditable geometric and kinematic model for an oloid represented as the convex hull of two congruent circles in perpendicular planes. We derive its minimum support function, classify its exposed support face for every nonzero support direction, and state the exact instantaneous no-slip compatibility condition for point and segment contact. In segment contact, the admissible spatial angular velocity is parallel to the contact segment and the spatial translational twist is fixed by either endpoint. We then describe a standard \(SU(2)\)-based matrix transport driven by an admissible orientation path and prove that this endpoint-dependent conjugation does not retain the detailed contact history. A contact-axis winding number is defined for closed, nondegenerate planar segment-contact loops; its integer and homotopy properties are standard degree theory. Finally, we summarize a one-coordinate Lagrangian reduction implemented for two declared mass distributions and document the numerical validation boundary. The work is intended as a transparent mathematical and computational reference. It does not establish a new algebra, a new general rolling law, a cryptographic hardness assumption, or post-quantum security.
 
-**Methods:** The minimum support function is derived by minimizing a linear functional on each generating circle. The exposed-face classification and straight-segment no-slip compatibility are proved under explicit hypotheses. Two distinct one-coordinate Lagrangian models are formulated for a thin-lamina assembly and a homogeneous solid convex hull. A separate supplied-wrench Newton–Euler evaluator, a regularized finite-site compliant-contact ODE, and a finite-contact frictionless Newton-restitution LCP are documented without conflating their scopes. The internal state is represented in the Pauli basis and transported by the standard SU(2) adjoint action. A winding number is defined only for closed, continuous, nondegenerate planar contact-axis loops. The software is tested with unit/property tests, fourteen worked programs, and deterministic numerical diagnostics.
-
-**Results:** For every nonzero support direction, the exposed minimizing face of the declared oloid convex hull is a point or a segment. On a nondegenerate segment, ideal no-slip is equivalent to the spatial angular velocity being parallel to the segment and the linear twist satisfying the endpoint condition. The segment length is √3R, a known oloid property reproduced from prior literature. The thin-lamina reduced inertia and the homogeneous-solid reduced inertia are distinct; the latter uses the published homogeneous-oloid inertia tensor. The finite-site compliant-contact ODE has a global existence-and-uniqueness result for its stated regularized vector field. Selected numerical checks report a worst observed SU(2) round-trip Frobenius error of about 1.51 × 10⁻¹⁵, an RK4 refinement diagnostic near order four in one smooth always-active case, and a relative error of about 4.63% for a rotated SPD inertia case at condition number 10⁸.
-
-**Conclusions:** SABNAM provides a traceable mathematical/computational reference and executable examples. It does not claim a generally novel theorem, a general rigid Coulomb hybrid solver, a uniquely geometry-derived physical SU(2) connection, a cryptographic primitive, a hardness reduction, or post-quantum security. Physical-object testing, laboratory measurement, specimen characterization, traction calibration, and experimental validation are explicitly outside the declared scope. All results are mathematical derivations, model-scoped proofs, software tests, and numerical simulations.
-
-**Keywords:** oloid; convex geometry; support function; spatial twist; rigid-body kinematics; rolling contact; Lagrangian mechanics; compliant contact; impact complementarity; Pauli matrices; SU(2); SO(3); winding number; reproducible research.
-
----
+**Keywords:** oloid; convex support geometry; rigid-body kinematics; no-slip rolling; spatial twist; \(SE(3)\); \(SU(2)\); matrix conjugation; reduced Lagrangian mechanics; reproducible scientific software.
 
 ## 1. Introduction
 
-The oloid is the convex hull of two congruent circles in perpendicular planes, each passing through the centre of the other. Its development and rolling geometry have been studied in the mathematical literature [1]. Explicit horizontal-plane rolling kinematics and contact trajectories have also been published [2]. Later work on solid-body trajectoids provides broader context for designed rolling paths [3]. The present work therefore does not claim to discover the oloid, its classical rolling motion, or its constant contact-segment length.
+The oloid is a convex body generated by two congruent circular disks in perpendicular planes. Its geometry has motivated work on development, rolling contact and trajectories on a supporting plane. In particular, Kuleshov, Hubbard, Peterson and Gede derived contact-point relations and studied the motion of the oloid on a horizontal plane [1]. Dirnböck and Stachel studied its development and geometric properties [2].
 
-SABNAM is an author-developed research-software and mathematical-reference project. Its objective is to place a declared oloid construction, its support geometry, instantaneous contact constraints, selected mechanics idealizations, standard matrix transport, and numerical evidence in one reproducible repository. The acronym means **Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics**. The name is descriptive rather than a novelty claim: “Spatial” refers to three-dimensional rigid-body geometry and pose; “Algebra” to the complex-matrix and Pauli-basis representation; “Bidirectional” to invertible prescribed unitary-conjugation transport when its propagator is known (not to dissipative contact or impact); “Nonlinear” to the nonlinear geometry and reduced equations; and “Analytical Mechanics” to the Lagrangian and Newton–Euler formulations. These are established mathematical tools assembled for a defined research programme, not a claim to have founded a new discipline.
+SABNAM began with a broader question: can the exact contact geometry of an oloid justify a coupling between rigid-body motion and an internal algebraic state? A mathematically meaningful answer requires separating (i) geometry and kinematics that follow from the body definition, (ii) dynamics that require mass and force assumptions, and (iii) any proposed internal-state law. A standard matrix representation cannot become a new physical or computational principle merely by being attached to an oloid trajectory.
 
-The research questions are:
+This paper therefore has four limited objectives:
 
-1. What minimum support function follows from the declared two-circle convex-hull construction, and what exposed faces can occur?
-2. What exact spatial-twist condition is necessary and sufficient for ideal no-slip over a straight contact segment?
-3. How do two explicitly different mass distributions affect a one-coordinate rolling model?
-4. What mathematical guarantees apply to a finite-site regularized compliant-contact model, and what does a finite-contact frictionless impact LCP actually solve?
-5. What does standard SU(2) conjugation preserve, invert, and fail to remember?
-6. Under what hypotheses can the contact-axis winding number be defined?
+1. specify the convex body and its support geometry without ambiguity;
+2. give necessary-and-sufficient instantaneous no-slip conditions for the active support face;
+3. make explicit what standard matrix conjugation records and what it cannot record;
+4. document the reduced mechanics and numerical checks available in the accompanying software.
 
-The project deliberately separates definitions, derivations, proofs, implementations, numerical observations, and open claims. A passing test is not a proof; an internal proof audit is not independent review; and a simulation is not a physical measurement.
+The principal results are useful as a self-contained reference and implementation audit. Their novelty is not asserted. In particular, the point/segment contact mode and the collinearity of angular velocity with the two-point contact segment are part of the established oloid rolling literature [1]. The present derivations should be read as explicit reformulations for the stated coordinates, not as a priority claim.
 
-### 1.1 Scope and exclusions
+## Dedication
 
-This is a mathematical and computational study. Physical-object testing, prototype fabrication, laboratory measurements, material characterization, traction calibration, and experimental validation are **explicitly outside the declared scope** and are not prerequisites for this paper. No claim is made that the selected numerical parameters describe a manufactured specimen.
-
-The work also does not claim a general rigid-body Coulomb impact-and-persistent-contact solver, a uniquely selected physical internal connection, or a cryptographic system. The present SU(2) transport is efficiently reversible when its propagator is known. Geometric complexity, nonlinearity, numerical sensitivity, and computational cost do not establish cryptographic hardness.
+This work is dedicated to **Sabnam Sultana**, whose kindness, care, artistic talent, simplicity and intelligence have been a personal source of inspiration. The dedication expresses the author's gratitude and affection; it does not imply authorship, research contribution, endorsement, affiliation or responsibility for the research.
 
 ## Programme name and rationale
 
@@ -61,473 +49,505 @@ The work also does not claim a general rigid-body Coulomb impact-and-persistent-
 
 The name is therefore a concise description of the research programme's connected themes. It is not a claim that these standard mathematical ingredients are new, that every component is analytically solvable, or that a novel unified theory has already been established.
 
-## 2. Mathematical conventions and state
-
-Let R > 0 be the generating-circle radius. The rigid-body pose is T = (Q,p) ∈ SE(3), where Q ∈ SO(3) maps body coordinates to world coordinates and p ∈ R³ is the world translation. A fixed support plane is described by a unit normal n and scalar offset d:
-
-P = {x ∈ R³ : n · x = d},  ||n|| = 1.
-
-The body-frame support direction is q = Qᵀn. The spatial-twist convention used throughout is
-
-    Ṫ T⁻¹ = [ ω̂_s  v_s ]
-             [  0     0  ],
-
-so that
-
-    Q̇ = ω̂_s Q,       ṗ = ω_s × p + v_s.
-
-A fixed body point b has world position x = Qb + p and velocity
-
-    ẋ = ω_s × x + v_s.
-
-This is a spatial twist, not a body twist. Conversion to body coordinates requires the SE(3) adjoint [4]. All frame and sign conventions are part of the model.
-
-## 3. Oloid convex geometry
-
-### 3.1 Construction
-
-In body coordinates define
-
-    C₁ = {(x,y,0) : x² + (y + R/2)² = R²},
-    C₂ = {(0,y,z) : (y - R/2)² + z² = R²},
-    B  = conv(C₁ ∪ C₂).
-
-For q = (qₓ,qᵧ,q_z), define
-
-    ρ₁ = √(qₓ² + qᵧ²),       ρ₂ = √(qᵧ² + q_z²).
-
-The minimum of q · b on C₁ and C₂ is respectively
-
-    m₁(q) = -(R/2)qᵧ - Rρ₁,
-    m₂(q) = +(R/2)qᵧ - Rρ₂.
-
-A linear functional has the same minimum on a set and its convex hull [5]. Therefore the minimum support function is
-
-    h⁻_B(q) = min{m₁(q), m₂(q)}.                         (1)
-
-For a support plane through the world origin, the signed gap is
-
-    g(Q,p;n) = n · p + h⁻_B(Qᵀn).                       (2)
-
-For a plane n · x = d, subtract d from the right-hand side. The convention is nonpenetration g ≥ 0 and contact g = 0.
-
-### 3.2 Support generators
-
-When ρ₁ and ρ₂ are nonzero, the unique minimizers on the generating circles are
-
-    b₁ = (-Rqₓ/ρ₁, -R/2 - Rqᵧ/ρ₁, 0),
-    b₂ = (0, R/2 - Rqᵧ/ρ₂, -Rq_z/ρ₂).                   (3)
-
-If m₁ < m₂, the exposed minimizing face is b₁; if m₂ < m₁, it is b₂; and if m₁ = m₂, it is the segment conv{b₁,b₂}.
-
-### 3.3 Proposition 1 — point-or-segment exposed-face classification
-
-For every nonzero q ∈ R³, the exposed minimizing face of B is either a point or a segment.
-
-**Proof.** A linear functional minimized over a convex hull has a minimizing face equal to the convex hull of the minimizers on its generating sets. If both projected directions are nonzero, each circle has a unique minimizer. A strict inequality selects one point; equality selects the segment joining the two minimizers. It remains to exclude an active full circle when a projection vanishes. If ρ₁ = 0, then qₓ = qᵧ = 0 and q_z ≠ 0, so m₁ = 0 and m₂ = -R|q_z| < 0; C₁ is not active. If ρ₂ = 0, then qᵧ = q_z = 0 and qₓ ≠ 0, so m₂ = 0 and m₁ = -R|qₓ| < 0; C₂ is not active. Thus every nonzero support direction exposes only a point or a segment. ∎
-
-The zero-projection branch in a low-level circle routine is therefore not an active full-circle support face of the convex hull for a nonzero plane normal.
-
-### 3.4 Proposition 2 — constant contact-segment length
-
-Whenever the two nondegenerate circle minima tie, the distance between their support generators is
-
-    ||b₂ - b₁|| = √3 R.                                  (4)
-
-This is a known oloid property; Kuleshov et al. report the same separation [2]. It is reproduced here as a consistency property, not claimed as new.
-
-For unit radius the segment length is √3. Scaling the body by R scales the segment length by R.
-
-## 4. Instantaneous rolling kinematics
-
-### 4.1 Point contact
-
-At a world contact point x₀, ideal no-slip requires
-
-    v_s + ω_s × x₀ = 0,
-    v_s = -ω_s × x₀.                                     (5)
-
-At point contact, this fixes the translational component for any supplied angular velocity. It does not determine the angular velocity as a function of time.
-
-### 4.2 Proposition 3 — straight-segment no-slip compatibility
-
-Let a nondegenerate straight segment have endpoints x₀ and x₁, with d = x₁ - x₀ ≠ 0. A single spatial twist enforces ideal no-slip at every point of the segment if and only if
-
-    ω_s × d = 0,       v_s = -ω_s × x₀.                   (6)
-
-Equivalently, ω_s = ν d̂ for a scalar ν and unit axis d̂ = d/||d||.
-
-**Proof.** No-slip at both endpoints gives v_s + ω_s × x₀ = 0 and v_s + ω_s × x₁ = 0. Subtracting yields ω_s × (x₁-x₀) = 0. Conversely, for x(s)=x₀+sd, 0≤s≤1,
-
-    v_s + ω_s × x(s)
-      = (v_s + ω_s × x₀) + s(ω_s × d) = 0.
-
-The conditions are therefore necessary and sufficient. ∎
-
-If x₀ and d lie in the support plane, ω_s is tangent to that plane and v_s is normal to it. In segment mode the instantaneous admissible twist is one-dimensional: the scalar rate remains free, while the axis and translation are fixed by the current segment.
-
-### 4.3 Pose derivative
-
-For a body contact generator b₀ and x₀ = Qb₀ + p, substituting (5) into ṗ = ω_s × p + v_s gives
-
-    ṗ = -ω_s × Qb₀.                                     (7)
-
-The kinematic constraint closes the instantaneous no-slip relation. It does not supply a force law or a time evolution for ν.
-
-### 4.4 Published oloid branch and contact trajectories
-
-The one-parameter horizontal-plane branch is reproduced from Kuleshov et al. [2]. On -2π/3 < θ < 2π/3, their contact parameterization can be written
-
-    cos ψ = -cos θ/(1+cos θ),
-    sin ψ = √(1+2cos θ)/(1+cos θ).
-
-In the body frame centred at the midpoint of the generating-circle centres, the two contact points are
-
-    r_A = R(sin θ, -(1/2+cos θ), 0),
-    r_B = R(0, 1/2 - cos θ/(1+cos θ),
-               -√(1+2cos θ)/(1+cos θ)).
-
-They satisfy ||r_B-r_A|| = √3R, and the angular velocity is collinear with the contact segment [2]. The repository also implements the published ground-plane contact trajectories. These are reproduced formulae, not a new rolling law.
-
-## 5. Reduced one-coordinate mechanics
-
-The code contains two distinct mass models on the declared two-contact branch. Their inertia tensors and trajectories must not be conflated.
-
-### 5.1 Thin-lamina assembly
-
-The first idealization is two equal-mass, uniform, zero-thickness circular disks of radius R in perpendicular planes, with total mass M and centres separated by R. The midpoint of their centres is the centre of mass. The parallel-axis theorem gives
-
-    I_b = MR² diag(5/8, 1/4, 5/8).                         (8)
-
-This is the inertia of the two-lamina assembly, not a homogeneous solid oloid.
-
-The published no-slip kinematics give
-
-    κ(θ) = √3/[2√(1+2cos θ)],
-    ||ω|| = κ(θ)|θ̇|.
-
-With d̂=(r_B-r_A)/(√3R), the centre-of-mass velocity is v_G = -ω × r_A. The kinetic energy is
-
-    T = 1/2 M||v_G||² + 1/2 ωᵀI_bω
-      = 1/2 A_L(θ) θ̇²,
-
-where c = cos θ and
-
-    A_L(θ) = MR² (2+2c-c²)(5c²+12c+12)
-             / [32(1+c)²(1+2c)].                         (9)
-
-At θ=0, A_L(0)=29MR²/128. The analytic derivative implemented in the code is
-
-    A'_L(θ) = MR² sin θ
-      (5c⁵+20c⁴+37c³+77c²+74c+24)
-      / [16(1+c)³(1+2c)²].                               (10)
-
-The normalized support-plane height of the centre of mass is
-
-    h_G(θ) = R(2+cos θ)/[4cos(θ/2)],
-
-so the gravitational potential is
-
-    V(θ) = MgR(2+cos θ)/[4cos(θ/2)],
-    V'(θ) = -MgR cos θ sin(θ/2)/[4(1+cos θ)].             (11)
-
-For L=T-V, the Euler–Lagrange equation is
-
-    A_L θ̈ + (1/2)A'_L θ̇² + V' = 0.                      (12)
-
-The conserved ideal-branch energy is E = 1/2 A_L θ̇² + V. These formulae apply only to the declared two-lamina mass model and persistent ideal two-point contact assumptions.
-
-### 5.2 Homogeneous solid convex-hull model
-
-A separate model treats the body as a uniform-density solid convex hull. Its inertia tensor is attributed to Huisman [6], not claimed as a SABNAM discovery. For unit radius and unit density, the volume and principal moments are expressed using complete elliptic integrals K and E with parameter 3/4:
-
-    V₁ = (2/3)K(3/4) + (4/3)E(3/4),
-    I_parallel,1 = (32/45)E(3/4) - (2/45)K(3/4),
-    I_perp,1 = (71/45)E(3/4) - (19/90)K(3/4).             (13)
-
-After normalization to total mass M,
-
-    I_b = MR² diag(j_perp, j_parallel, j_perp),
-    j_parallel = 0.2507356921766397...,
-    j_perp     = 0.4768392304415990....                   (14)
-
-The implementation evaluates the elliptic integrals by the arithmetic-geometric mean. For a diagonal principal tensor with j_p=I₁₁/(MR²)=I₃₃/(MR²) and j_parallel=I₂₂/(MR²), the reduced inertia is
-
-    A(θ) = MR²[-P(c)]/[16(1+c)²(1+2c)],                  (15)
-
-where
-
-    P(c) = (4j_p-4j_parallel+1)c⁴
-         + (8j_p-8j_parallel-2)c³
-         - (12j_parallel+8)c²
-         - (16j_p+8j_parallel+12)c
-         - 8j_p-4j_parallel-6.
-
-Substitution of the thin-lamina coefficients recovers (9); substitution of the homogeneous-solid coefficients yields the distinct solid model. Both use the same declared kinematic branch and gravitational potential, but their kinetic energies differ.
-
-### 5.3 Endpoint chart and signed continuation
-
-In the θ coordinate, 1+2cos θ approaches zero at θ=±2π/3, and κ and A diverge. This coordinate singularity does not by itself imply infinite physical angular speed. A finite chart is introduced by
-
-    a = √3/2,      sin(θ/2) = a sin χ,
-    D(χ) = 1-a²sin²χ,
-    θ_χ = √3 cos χ/√D(χ).                                (16)
-
-Define s by ds/dθ=√A(θ) and g(χ)=ds/dχ=√A(θ(χ))|θ_χ|. Its endpoint value is finite:
-
-    g((2k+1)π/2) = (√M R/4)√[3(4j_p+12j_parallel+9)].    (17)
-
-With u=ṡ, the regular reduced equations are
-
-    χ̇ = u/g(χ),
-    u̇ = -V_θ(θ(χ)) θ_χ/g(χ).                            (18)
-
-A signed continuation uses q₃(χ)=√3cosχ rather than the nonnegative square root √(1+2cos θ). The signed support normal and contact generator coordinates remain continuous across chart boundaries, and the segment length remains √3R. This is a continuation of the declared two-contact kinematic sheet; it is not a general contact-mode or impact solver.
-
-### 5.4 Two-contact reaction and friction-demand diagnostic
-
-For a state on the reduced branch, the implementation reconstructs the body angular velocity and acceleration, then evaluates the required centre-of-mass force and body torque:
-
-    F_c = M(a_G - g_b),
-    τ_c = I_b α_b + ω_b × (I_bω_b).                       (19)
-
-The two endpoint forces satisfy
-
-    f_A + f_B = F_c,
-    r_A × f_A + r_B × f_B = τ_c.                         (20)
-
-The split has a one-dimensional self-stress: adding λd̂ to f_A and subtracting λd̂ from f_B leaves the resultant wrench unchanged. The code minimizes the maximum endpoint Coulomb ratio over this scalar λ:
-
-    μ_min = min_λ max(
-      ||f_A,t||/(f_A·n_b), ||f_B,t||/(f_B·n_b)
-    ).                                                     (21)
-
-This is a theoretical instantaneous sticking-demand diagnostic for the declared branch and mass model. It is not a measured material coefficient and does not solve arbitrary segment traction, unilateral transitions, or general 3-D contact.
-
-## 6. Newton–Euler supplied-wrench baseline
-
-For centre-of-mass state (c,v,Q,ω), mass m, body inertia I_b, and world inertia I_w=QI_bQᵀ, the world-frame balances are
-
-    m v̇ = F_a + mg,
-    H_w = I_wω,       Ḣ_w = τ_a,
-    ω̇ = I_w⁻¹[τ_a - ω × (I_wω)],
-    Q̇ = ω̂Q.                                              (22)
-
-The routine computes acceleration for a supplied external wrench. It does not infer contact reactions or solve friction/complementarity. For point forces f_j at x_j, the resultant wrench about c is
-
-    F_c = Σ f_j,       τ_c = Σ (x_j-c) × f_j.             (23)
-
-A continuum segment traction would require an integral model; a finite endpoint-force approximation is a modelling choice.
-
-## 7. Regularized finite-site compliant contact
-
-### 7.1 State and constitutive law
-
-The compliant model uses centre position p, centre velocity v, scalar-first unit quaternion q, and body angular velocity ω. For a finite set of body sample points b_j and fixed planes (n_l,d_l), with ||n_l||=1, define
-
-    g_jl = n_l · (p + Q(q)b_j) - d_l,
-    δ_jl = (-g_jl)_+,
-    u_jl = v + Q(q)(ω × b_j),
-    u_n = n_l·u_jl,       u_t = u_jl-u_n n_l.             (24)
-
-Choose k>0, c≥0, μ≥0, ℓ>0, v_s>0 and set
-
-    a(δ)=δ/(δ+ℓ),
-    N = kδ + c a(δ)(-u_n)_+,
-    T = -μN u_t/√(||u_t||²+v_s²),
-    F = Nn + T.                                           (25)
-
-The finite set of sample-plane forces is summed to obtain the total force and body torque. The equations are
-
-    ṗ=v,                  m v̇=mg+ΣF,
-    Iω̇ + ω×(Iω)=τ_body,
-    q̇=(1/2)q⊗(0,ω).                                      (26)
-
-This is a regularized penalty/damping model. It has no exact set-valued static-friction branch and cannot enforce exact sticking under arbitrary tangential demand. It is not an exact rigid unilateral Coulomb model.
-
-### 7.2 Dissipation identity
-
-For each pair let V_jl=(1/2)kδ². The spring work cancels the derivative of V_jl. The damping power is c a(δ)(-u_n)_+u_n ≤ 0, and the tangential power is
-
-    T·u_t = -μN ||u_t||²/√(||u_t||²+v_s²) ≤ 0.            (27)
-
-With constant gravity and no other applied loads, total translational, rotational, gravitational, and penalty energy is nonincreasing for the continuous ODE. A finite-step numerical integrator can still exhibit discretization error.
-
-### 7.3 Theorem 4 — global existence and uniqueness for the declared ODE
-
-Fix finite sample and plane sets, m>0, symmetric positive-definite I, constant gravity, and finite parameters k>0, c≥0, μ≥0, ℓ>0, v_s>0. For every initial state with q(0)∈S³, the regularized equations (24)–(26) have a unique solution for all t≥0, and q(t) remains on S³.
-
-**Proof outline.** The quaternion rotation map is smooth on S³. The gap is smooth; the positive-part penetration is locally Lipschitz; δ/(δ+ℓ) is globally Lipschitz for ℓ>0; the positive-part damping term is Lipschitz; and the regularized tangential map u_t/√(||u_t||²+v_s²) is smooth with bounded derivative. Finite sums preserve local Lipschitz continuity, giving a unique local solution. The quaternion norm is preserved because q̇ is tangent to S³. For finite sample and plane sets, the contact force and torque have at most linear growth in the state variables. Positive definiteness of I and the rotational energy identity bound angular velocity on finite intervals. Combining translational and rotational estimates gives D⁺Y≤C(1+Y) for Y=1+||p||+||v||+||ω||. Gronwall's inequality rules out finite-time blow-up, so the local solution extends globally. ∎
-
-**Scope:** This theorem is for the stated finite-site regularized vector field. It does not establish uniqueness of rigid Coulomb contact forces, simultaneous impact impulses, stick/slip mode sequences, or continuum segment traction. Its ingredients are standard locally Lipschitz ODE and continuation arguments; no novelty claim is made.
-
-## 8. Finite-contact frictionless impact
-
-The instantaneous Newton-restitution model uses a finite candidate contact set. With pre-impact normal velocity u⁻, restitution coefficient e, and Delassus matrix W, the impulse vector λ solves
-
-    0 ≤ λ ⟂ Wλ + (1+e)u⁻ ≥ 0.                            (28)
-
-This is a finite-dimensional linear complementarity problem [7]. The implementation uses a declared finite contact limit and deterministic active-set selection. It is frictionless and instantaneous. Related time-stepping formulations treat broader rigid-body dynamics with friction under their own assumptions [8]; the present LCP does not implement those formulations.
-
-## 9. Pauli algebra and SU(2) matrix transport
-
-Every X∈M₂(C) has a unique decomposition
-
-    X = aI₂ + w₁σ₁ + w₂σ₂ + w₃σ₃,
-    a∈C, w∈C³.                                           (29)
-
-The Pauli matrices satisfy the standard multiplication rules. The double cover SU(2)→SO(3) induces the adjoint action X↦UXU† [9]. For a prescribed spatial angular velocity define
-
-    Ω_s = -(i/2)ω_s·σ,       U̇=Ω_sU,
-    Ẋ=[Ω_s,X].                                            (30)
-
-The solution is
-
-    X(t₁)=QX(t₀)Q†,       Q=U(t₁)U(t₀)†.                   (31)
-
-It preserves trace, determinant, characteristic polynomial, eigenvalues, singular values, and Frobenius norm. Since Q†Q=I, the inverse is
-
-    X(t₀)=Q†X(t₁)Q.                                       (32)
-
-### Proposition 5 — endpoint factorization
-
-The present matrix state depends on the endpoint relative orientation, not on the detailed intermediate contact history. If the body returns to its initial orientation, the conjugation action returns X to its initial value.
-
-**Proof.** The solution is unitary conjugation by the endpoint relative propagator Q. The two SU(2) lifts of the same SO(3) rotation differ by sign, which cancels under conjugation. If the endpoint relative rotation is identity, Q=±I and QXQ†=X. ∎
-
-This is standard representation theory, not a new algebra. The map is efficiently invertible when Q is known and is not a one-way cryptographic function under that condition.
-
-A possible path-sensitive extension is U̇=-A_q(q̇)U with curvature F_A=dA+A∧A. These are standard connection formulas. The current geometry and no-slip constraints do not uniquely select a physically meaningful su(2)-valued connection A. A physical selection principle remains open.
-
-## 10. Contact-axis winding
-
-On a closed interval of persistent, nondegenerate segment contact, the unit contact axis d̂(t) lies in the fixed support plane and defines a loop S¹→S¹. In an oriented plane basis,
-
-    d̂(t) = cos φ(t)e₁ + sin φ(t)e₂.
-
-Its degree is
-
-    W = (1/2π)∫₀ᵀ (x ẏ-y ẋ)/(x²+y²) dt
-      = [φ(T)-φ(0)]/(2π) ∈ Z.                              (33)
-
-This is the standard degree of a circle map [10]. Geometric phases in locomotion provide related context but do not establish novelty for this descriptor [11]. It is homotopy invariant while closure, planarity, and nondegeneracy are maintained. It is undefined for an open curve, a zero axis, or an unqualified discontinuous mode transition. The published one-cycle branch in the repository has a branch-specific zero-winding proof; this must not be generalized to arbitrary initial conditions or other rolling bodies.
-
-The winding number is stored as a separate path descriptor. It does not modify the matrix state X and is not a key, cryptographic invariant, or hardness measure.
-
-## 11. Worked computational examples
-
-The repository contains fourteen standalone examples. They are intended as executable demonstrations of declared models, not as fourteen independent physical validations.
-
-| Example program | Purpose and interpretation |
-|---|---|
-| examples/oloid_3d_pose.py | Reconstructs a 3-D pose on the declared ideal reduced branch; contact constraints are checked for that branch. |
-| examples/segment_contact_twist.py | Constructs an admissible segment-contact spatial twist and verifies zero material velocity along the segment. |
-| examples/contact_axis_winding.py | Synthetic counterclockwise/clockwise/contractible planar loops demonstrate W=+1, -1, 0. |
-| examples/published_contact_axis.py | Evaluates the published oloid one-cycle contact-axis descriptor; branch-specific zero winding. |
-| examples/extended_contact_axis_winding.py | Exercises the extended contact-axis estimator and its sampling/closure restrictions. |
-| examples/extended_contact_branch.py | Demonstrates the signed two-contact continuation in the regularized χ chart. |
-| examples/oloid_reduced_dynamics.py | Integrates the thin-lamina one-coordinate Lagrangian and reports energy drift. |
-| examples/oloid_solid_dynamics.py | Integrates the distinct homogeneous-solid reduced model using the attributed inertia tensor. |
-| examples/oloid_contact_reactions.py | Reconstructs two-contact reaction splits and theoretical minimum friction demand for the two mass models. |
-| examples/rigid_body_dynamics.py | Evaluates generic Newton–Euler acceleration from a supplied wrench; not an oloid contact solver. |
-| examples/compliant_contact_3d.py | Runs the finite-site regularized compliant-contact ODE. |
-| examples/adaptive_compliant_contact.py | Demonstrates adaptive RK4 step-doubling and numerical diagnostics for compliant contact. |
-| examples/rigid_simultaneous_impact.py | Solves a finite-contact frictionless Newton-restitution impact LCP. |
-| examples/published_kinematics_validation.py | Checks selected published oloid kinematic identities and scaling relations. |
-
-### 11.1 Worked scalar complex rotation
-
-For ż=iωz, the solution is z(t)=z(0)e^{iωt}. With z(0)=3+4i, ω=2 rad/s and t=0.25 s, the angle is 0.5 rad and
-
-    z(t) = (3+4i)(cos 0.5+i sin 0.5)
-         ≈ 0.7150 + 4.9486i.
-
-The magnitude remains 5. Applying the inverse angle returns the initial value. This is ordinary complex rotation.
-
-### 11.2 Worked SU(2) z-axis rotation
-
-For a rotation by θ about z,
-
-    U = diag(e^(-iθ/2), e^(iθ/2)),
-    X₀ = σₓ,
-    X₁ = UX₀U† = cos θ σₓ + sin θ σᵧ.
-
-At θ=0.5, the off-diagonal entries are e^(∓i0.5), and the eigenvalues remain +1 and -1. The inverse conjugation exactly recovers X₀ up to floating-point error.
-
-### 11.3 Worked segment twist
-
-Given a horizontal support plane and segment endpoints x₀,x₁, set d̂=(x₁-x₀)/||x₁-x₀||, choose ω_s=d̂, and set v_s=-ω_s×x₀. Equation (6) then guarantees zero velocity at every point of the segment. This is instantaneous kinematics, not a force-driven trajectory.
-
-### 11.4 Worked winding loops
-
-A counterclockwise unit circle has W=+1; reversing its orientation gives W=-1; a contractible loop has W=0. These synthetic examples validate the estimator's sign convention only. They are not simulated oloid trajectories.
-
-### 11.5 Worked compliant-contact diagnostics
-
-The continuous compliant model has a nonincreasing energy under its stated assumptions. The numerical integrator uses finite steps, so observed energy error depends on step size and stiffness. The refinement study with N=32,64,128 reports a diagnostic order near 4.005 only for one smooth always-active case; it is not a global convergence theorem.
-
-### 11.6 Worked impact example
-
-A selected three-candidate frictionless impact case with e=0.2 reports complementarity residual about 6.66×10⁻¹⁷ and kinetic energy 0.5→0.02. Only one candidate impulse is active in that example. This does not establish simultaneous activation of every candidate contact or a general contact solver.
-
-## 12. Numerical evidence and reproducibility
-
-The recorded release campaign reports 196 passing tests, fourteen standalone examples, Python 3.10–3.13 CI, deterministic benchmark execution, three generated SVG figures, source/wheel builds, and Twine metadata checks. These counts apply to the exact tested source snapshot and must not be transferred to later commits without exact-head CI.
-
-Selected numerical observations:
-
-| Diagnostic | Observation | Correct interpretation |
-|---|---:|---|
-| SU(2) round-trip | Worst Frobenius error ≈1.5101×10⁻¹⁵ | Numerical inverse consistency in tested cases; not security. |
-| Smooth compliant RK4 refinement | Observed order ≈4.005 for N=32,64,128 | One smooth always-active case only. |
-| Rotated SPD inertia, condition number 10⁸ | Relative error ≈4.6313×10⁻² | Adverse conditioning result retained as a limitation. |
-| Three-candidate frictionless impact | Complementarity residual ≈6.66×10⁻¹⁷; energy 0.5→0.02 | One active impulse in the selected case. |
-| Corrected ideal 3-D pose example | Maximum absolute energy drift ≈3.96×10⁻¹³ in the recorded configuration | One idealized numerical trajectory, not an experiment. |
-
-Reproduce from a clean checkout:
-
-    python -m pip install -e ".[dev]"
-    python -m pytest
-    python scripts/reproduce_examples.py
-    python benchmarks/run_benchmarks.py --output benchmark-results/results.json
-    python paper/figures/generate_figures.py \
-      --benchmark-json benchmark-results/results.json \
-      --output-dir benchmark-results/figures
-    python -m build
-    python -m twine check dist/*
-
-For every numerical result, record the source commit, Python/platform versions, model identifier, parameters and units, initial conditions, integration interval, solver/tolerances, contact samples/planes, random seed if any, output path, and workflow artifact identifiers. Do not compare results from different mass models or contact laws as if they were the same model.
-
-## 13. Prior-art and novelty boundary
-
-The oloid construction and its rolling development are established [1]. Horizontal-plane rolling, contact parameterization, and related trajectories have been studied [2]. The homogeneous-solid inertia tensor used by one model is attributed to Huisman [6]. Spatial twists and rigid-body kinematics are standard [4]; Pauli matrices and SU(2) representation theory are standard [9]; the degree of a circle map is standard topology [10]; Euler–Lagrange and Newton–Euler mechanics are standard; complementarity theory is established [7]; and numerical integration is standard [12].
-
-The project-specific contribution is the consolidated, explicit reference implementation and its declared model boundaries, proofs, tests, examples, and reproducibility artefacts. No generally new theorem has passed independent novelty review. The segment compatibility proposition and the finite-site ODE well-posedness theorem are proved for their stated assumptions, but no priority claim is made.
-
-## 14. Computational-security limitations
-
-The current SU(2) conjugation has the explicit inverse X₀=Q†X₁Q when Q is known. Therefore it is not a one-way map in that setting. The repository does not define a finite bit-string primitive, key generation, ciphertext format, adversarial security game, hardness assumption, reduction, parameter set, classical attack analysis, or quantum attack analysis. No cryptographic or post-quantum security claim is made. A possible future research direction would first need a precise finite computational problem and independent cryptographic review; the current work is not suitable for protecting real data.
-
-## 15. Limitations and open mathematical questions
-
-The current foundation does not supply:
-- a general rigid Coulomb impact-and-persistent-contact hybrid solver;
-- a uniquely derived physically meaningful internal SU(2) connection;
-- a continuum segment traction law;
-- general contact-mode transitions for arbitrary initial conditions;
-- exhaustive numerical stability or convergence evidence;
-- independent mathematical novelty review;
-- a cryptographic primitive or hardness proof.
-
-These are explicit research boundaries, not hidden claims of completion. Physical specimen testing and laboratory validation are outside the declared scope rather than pending milestones.
-
-## 16. Conclusion
-
-This SABNAM Mathematics Foundation candidate is a mathematical and computational reference for a declared oloid convex body, support geometry, ideal point/segment contact kinematics, two distinct reduced mass models, a supplied-wrench Newton–Euler evaluator, a finite-site regularized compliant-contact ODE, a finite-contact frictionless impact LCP, standard SU(2) matrix transport, and a restricted contact-axis winding descriptor. Its value lies in explicit assumptions, derivations, model-scoped proofs, executable examples, tests, numerical limitations, and reproducibility. It does not claim a new mathematical discipline, a generally novel theorem, a complete rigid contact solver, or a cryptographic construction.
-
-## Dedication
-
-This work is dedicated to **Sabnam Sultana**, whose kindness, care, artistic talent, simplicity and intelligence have been a personal source of inspiration. The dedication expresses the author's gratitude and affection; it does not imply authorship, research contribution, endorsement, affiliation or responsibility for the research.
+## 2. Geometry and conventions
+
+Let \(r>0\) be the generating-circle radius. In body coordinates define
+\[
+C_1=\{(x,y,0):x^2+(y+r/2)^2=r^2\},
+\]
+\[
+C_2=\{(0,y,z):(y-r/2)^2+z^2=r^2\},
+\qquad
+B=\operatorname{conv}(C_1\cup C_2).
+\]
+The common symmetry axis of the two circle centers is the \(y\)-axis. The support-function calculation is an instance of standard convex analysis [11]. The body pose is
+\[
+T=(R,p)\in SE(3),\qquad R\in SO(3),\quad p\in\mathbb R^3,
+\]
+and a body point \(b\) has world position \(x=Rb+p\).
+
+The fixed support plane is
+\[
+P=\{x\in\mathbb R^3:n\cdot x=0\},\qquad \|n\|=1.
+\]
+We use a **spatial** twist throughout:
+\[
+\widehat\xi_s=\dot T T^{-1}
+=\begin{pmatrix}\widehat\omega_s&v_s\0&0\end{pmatrix}.
+\]
+Consequently,
+\[
+\dot R=\widehat\omega_sR,\qquad
+\dot p=\omega_s\times p+v_s,
+\]
+and every fixed body point has world velocity
+\[
+\dot x=\omega_s\times x+v_s.
+\]
+A body-twist convention would require the corresponding \(SE(3)\) adjoint transformation; the two conventions must not be mixed.
+
+## 3. Support function and active contact face
+
+For \(q=(q_x,q_y,q_z)\), define
+\[
+\rho_1=\sqrt{q_x^2+q_y^2},\qquad
+\rho_2=\sqrt{q_y^2+q_z^2}.
+\]
+The minimum of \(q\cdot b\) over the first generating circle is
+\[
+m_1(q)=-\frac r2q_y-r\rho_1,
+\]
+and over the second it is
+\[
+m_2(q)=\frac r2q_y-r\rho_2.
+\]
+Since a linear functional on a convex hull has the same minimum as on its generating set,
+\[
+\boxed{h_B^-(q)=\min\{m_1(q),m_2(q)\}.}
+\]
+For a pose \((R,p)\), the support direction in body coordinates is \(q=R^Tn\), and the signed gap is
+\[
+\boxed{g(R,p;n)=n\cdot p+h_B^-(R^Tn).}
+\]
+Contact with the plane occurs when \(g=0\), with nonpenetration requiring \(g\geq0\) under this sign convention.
+
+When \(\rho_1>0\), the unique minimizer on \(C_1\) is
+\[
+b_1=\left(-r\frac{q_x}{\rho_1},
+-\frac r2-r\frac{q_y}{\rho_1},0\right).
+\]
+When \(\rho_2>0\), the unique minimizer on \(C_2\) is
+\[
+b_2=\left(0,\frac r2-r\frac{q_y}{\rho_2},
+-r\frac{q_z}{\rho_2}\right).
+\]
+
+### Theorem 1. Point-or-segment support-face classification
+
+For every nonzero support direction \(q\), the exposed minimum face of \(B\) is either a single point or the segment joining the two unique circle minimizers. A full generating circle is never an active minimum face for nonzero \(q\).
+
+**Proof.** If both \(\rho_1\) and \(\rho_2\) are nonzero, each generating circle has a unique minimizer. If \(m_1<m_2\), the first minimizer alone is active; if \(m_2<m_1\), the second alone is active; if \(m_1=m_2\), the exposed face is the convex hull of the two minimizers, which is their joining segment.
+
+It remains to consider a zero projected direction. If \(\rho_1=0\), then \(q_x=q_y=0\). Since \(q\ne0\), \(q_z\ne0\), and
+\[
+m_1(q)=0,\qquad m_2(q)=-r|q_z|<0.
+\]
+Thus the first circle, whose support functional is constant in this direction, cannot be active. Similarly, if \(\rho_2=0\), then \(q_y=q_z=0\), \(q_x\ne0\), and
+\[
+m_2(q)=0,\qquad m_1(q)=-r|q_x|<0.
+\]
+The second circle cannot be active. Hence every nonzero support direction exposes either one point or the segment between two unique minimizers. \(\square\)
+
+### Corollary 1. Contact-segment length
+
+Whenever the active face is a segment, its length is
+\[
+\boxed{\|b_2-b_1\|=\sqrt3\,r.}
+\]
+
+This is a known oloid property reported in the rolling literature [1]. SABNAM reproduces it as a regression identity; it is not claimed as a new discovery. The derivation is recorded in \`research/MATHEMATICAL_FOUNDATION_CONTACT_CLOSURE.md\`, and the implementation tests the relation over the published parameter domain.
+
+## 4. Exact instantaneous no-slip compatibility
+
+For a material point at world position \(x\), ideal instantaneous no-slip against the stationary plane means
+\[
+v_s+\omega_s\times x=0.
+\]
+
+### Theorem 2. Segment-contact twist condition
+
+Let the active contact set be a nondegenerate segment
+\[
+S=\{x(s)=x_0+s d:0\leq s\leq1\},\qquad d=x_1-x_0\ne0.
+\]
+There exists one spatial twist satisfying no-slip at every point of \(S\) if and only if
+\[
+\boxed{\omega_s\times d=0,\qquad v_s=-\omega_s\times x_0.}
+\]
+Equivalently, for \(\hat d=d/\|d\|\), there is a scalar \(\nu\in\mathbb R\) such that
+\[
+\boxed{\omega_s=\nu\hat d,\qquad v_s=-\nu\hat d\times x_0.}
+\]
+
+**Proof.** No-slip at the two endpoints gives
+\[
+v_s+\omega_s\times x_0=0,\qquad
+v_s+\omega_s\times x_1=0.
+\]
+Subtracting the equations yields \(\omega_s\times(x_1-x_0)=0\), proving necessity. Conversely, if this cross product vanishes and \(v_s=-\omega_s\times x_0\), then for every \(s\in[0,1]\),
+\[
+v_s+\omega_s\times(x_0+s d)
+=(v_s+\omega_s\times x_0)+s(\omega_s\times d)=0.
+\]
+The endpoint equation also makes \(v_s\) unique. Since \(d\) is nonzero, \(\omega_s\) is a scalar multiple of \(\hat d\). \(\square\)
+
+For a point contact at \(x_0\), any instantaneous angular velocity is compatible, with translation fixed by \(v_s=-\omega_s\times x_0\). This is only a kinematic statement: it does not determine the angular velocity as a function of time.
+
+Because \(x_0\) and \(d\) lie in the support plane, the segment-contact condition implies
+\[
+\omega_s\cdot n=0,\qquad v_s\in\operatorname{span}(n).
+\]
+The first relation says that the angular-velocity axis is tangent to the plane; the second says that the spatial linear twist component is normal to it.
+
+## 5. Standard internal matrix transport and its information boundary
+
+Let \(X\in M_2(\mathbb C)\), and let \(\sigma_1,\sigma_2,\sigma_3\) be the Pauli matrices. Every \(X\) has a unique decomposition
+\[
+X=aI_2+w\cdot\sigma,\qquad a\in\mathbb C,\quad w\in\mathbb C^3.
+\]
+For a prescribed spatial angular velocity, define
+\[
+\Omega_s(t)=-\frac i2\,\omega_s(t)\cdot\sigma,\qquad
+\dot X=[\Omega_s(t),X].
+\]
+If \(U\) solves \(\dot U=\Omega_sU\), then \(U(t)\in SU(2)\) and
+\[
+X(t)=U(t)X(0)U(t)^\dagger.
+\]
+The Pauli commutation identities give
+\[
+\dot a=0,\qquad \dot w=\omega_s\times w.
+\]
+In segment contact, Theorem 2 restricts this standard equation to
+\[
+\dot w=\nu\,\hat d\times w.
+\]
+
+### Proposition 1. Endpoint factorization of conjugation transport
+
+For the matrix law above, the final matrix depends on the initial matrix and the endpoint rotation, not on the detailed path used to reach that endpoint. In particular, if the orientation returns to its initial value, then \(X(T)=X(0)\).
+
+**Proof.** The solution is unitary conjugation by the endpoint lift \(U(T)\) relative to \(U(0)\). The two lifts of a given element of \(SO(3)\) differ by sign, and conjugation by \(U\) and \(-U\) is identical. If the relative endpoint rotation is the identity, the relative lift is \(I_2\) or \(-I_2\); either gives the identity conjugation. \(\square\)
+
+Thus the current matrix state cannot distinguish two contact histories with the same endpoint orientation. It does not store the contact translation history or the intermediate shape of the path. Trace, determinant, characteristic polynomial, eigenvalues, singular values and Frobenius norm are preserved by unitary similarity. These are standard properties, not new SABNAM invariants.
+
+## 6. Contact-axis winding on a closed segment-contact interval
+
+During a persistent, nondegenerate segment-contact interval, the unit contact axis lies in the fixed plane \(n^\perp\). If it closes after a cycle, it defines a continuous loop
+\[
+\hat d:S^1\to S^1\subset n^\perp.
+\]
+Choose an oriented orthonormal basis \((e_1,e_2)\) of the plane and write
+\[
+\hat d(t)=\cos\varphi(t)e_1+\sin\varphi(t)e_2.
+\]
+The winding number is
+\[
+\boxed{
+W[\hat d]=\frac1{2\pi}\int_0^T
+n\cdot(\hat d\times\dot{\hat d})\,dt
+=\frac{\varphi(T)-\varphi(0)}{2\pi}\in\mathbb Z.
+}
+\]
+
+### Proposition 2. Integer and homotopy invariance
+
+For every continuous closed unit-axis loop in the plane, \(W\) is an integer and is invariant under any homotopy through closed loops that remain in the plane and never pass through a zero axis.
+
+**Proof.** A continuous angular lift \(\varphi\) exists on the parameter interval. Closure of \(\hat d\) implies \(\varphi(T)-\varphi(0)=2\pi k\) for some \(k\in\mathbb Z\), giving \(W=k\). Under a homotopy through loops, the degree is integer-valued and continuous in the homotopy parameter, so it is constant. \(\square\)
+
+This is the standard degree of a map \(S^1\to S^1\), applied to the contact axis. It is not a new topological invariant. The implementation estimates the winding from ordered samples and rejects ambiguous adjacent antipodal samples. The published Kuleshov horizontal-plane branch has a zero-winding result under its stated parameterization; the repository proves this by showing that the contact-axis image remains in an open semicircle. This conclusion applies to that branch and does not classify arbitrary initial conditions, transitions, support surfaces or non-ideal rolling.
+
+## 7. Reduced one-coordinate mechanics
+
+The repository implements two distinct mass idealizations on the published open two-contact branch:
+
+1. an assembly of two uniform thin laminae;
+2. a uniform-density solid convex hull.
+
+These models must not be conflated. The second uses the homogeneous-solid inertia tensor derived by Huisman [3]; SABNAM reproduces that published tensor rather than claiming it.
+
+Let \(\theta\) be the reduced contact parameter and suppose the declared model gives a kinetic energy
+\[
+T(\theta,\dot\theta)=\frac12 A(\theta)\dot\theta^2
+\]
+and gravitational potential \(V(\theta)\). The Euler–Lagrange equation is
+\[
+\boxed{A(\theta)\ddot\theta+
+\frac12A'(\theta)\dot\theta^2+V'(\theta)=0.}
+\]
+The corresponding energy
+\[
+E=\frac12A(\theta)\dot\theta^2+V(\theta)
+\]
+is conserved by the exact autonomous Lagrangian flow. The package evaluates the model-specific \(A\), \(A'\) and \(V'\), then integrates the first-order system with fixed-step classical RK4.
+
+This is a reduced model on a specified two-segment support branch, not a general three-dimensional unilateral contact solver. The endpoint chart is extended with the signed support component \(q_3=\sqrt3\cos\chi\), so the same exposed segment continues across the former square-root boundary. The physical parameter \(\theta\) reverses direction there while both contact points, the support normal, and the contact axis remain continuous. This is not a point-contact transition and does not determine impact, complementarity, or stick-slip laws.
+
+The reaction routine reconstructs instantaneous two-contact forces and minimizes a scalar Coulomb-friction demand over the internal self-stress split. An independent dense-grid comparison checks that scalar minimizer for the tested states. This is an instantaneous feasibility diagnostic; it is not a time-dependent complementarity, impact, stick-slip or distributed-contact solver.
+
+### 7.1 Signed continuation through the two-contact chart edge
+
+Set
+\[
+\sin\frac{\theta}{2}=\frac{\sqrt3}{2}\sin\chi,\qquad
+D(\chi)=1-\frac34\sin^2\chi.
+\]
+The signed body support normal is
+\[
+n_b(\chi)=\frac{1}{2\sqrt{D(\chi)}}
+(-\sin\theta,\cos\theta,\sqrt3\cos\chi).
+\]
+The two support points are
+\[
+r_A=R(\sin\theta,-(1/2+\cos\theta),0),
+\]
+\[
+r_B=R\left(0,\frac12-\frac{\cos\theta}{1+\cos\theta},
+-\frac{\sqrt3\cos\chi}{1+\cos\theta}\right).
+\]
+Direct substitution gives equal support values and \(\|r_B-r_A\|=\sqrt3R\) for all real \(\chi\). Thus this is a signed continuation of the same two-segment support face, not a point-contact mode switch.
+
+Writing \(\hat d=(r_B-r_A)/(\sqrt3R)\), the finite body angular velocity is
+\[
+\omega_b=\frac{\sqrt3}{2\sqrt{D(\chi)}}\dot\chi\,\hat d,
+\qquad v_b=-\omega_b\times r_A.
+\]
+The positive reduced metric and its equations are
+\[
+g(\chi)=\sqrt{A(\theta(\chi))}\,|\theta_\chi|,
+\qquad
+\dot\chi=\frac{u}{g(\chi)},\qquad
+\dot u=-\frac{V_\theta\theta_\chi}{g(\chi)}.
+\]
+The absolute value is required in the positive metric, while the signed \(\theta_\chi\) is required in the potential force. The implemented \`integrate_oloid_extended_pose\` reconstructs quaternion orientation and centre-of-mass translation and records both contact gaps and both material no-slip residuals. Tests cover both mass idealizations, both chart edges, energy and step refinement.
+
+A regular pointwise reaction diagnostic is also implemented on the signed branch. It uses the analytic metric derivative, differentiates the finite body twist, reconstructs the required contact wrench, and solves the one-dimensional endpoint-force self-stress split. The implementation checks wrench compatibility and reports the two normal reactions and minimum local Coulomb coefficient. Tests compare the metric derivative with finite differences, check wrench closure, and compare the scalar friction minimizer with an independent 1001-point grid.
+
+This closes the reduced-coordinate and kinematic continuation through the square-root endpoint under the declared ideal two-contact model and adds pointwise reaction diagnostics at selected signed-chart states. A sampled low-speed gravity-driven trajectory has positive normal reactions for both declared mass models, but a zero-gravity, nonzero-speed test trajectory produces a negative normal reaction at one contact. Thus kinematic continuation alone does not guarantee unilateral physical feasibility. No impact, point-contact transition, complementarity or stick-slip solver is claimed.
+
+### 7.2 Zero winding of the full signed contact-axis cycle
+
+Let \(R(\chi)\) be a body-to-world pose lift that keeps the support normal fixed and satisfies the signed two-contact no-slip twist. Write \(\hat d_w=R\hat d_b\). Since the body angular velocity per unit \(\chi\) is parallel to \(\hat d_b\), the rotational term in the derivative of \(R\hat d_b\) vanishes:
+\[
+\frac{d\hat d_w}{d\chi}=R\frac{d\hat d_b}{d\chi}.
+\]
+With \(e_z=Rn_b\), the ground-plane angular turning density is therefore
+\[
+e_z\cdot\left(\hat d_w\times\frac{d\hat d_w}{d\chi}\right)
+=n_b\cdot\left(\hat d_b\times\frac{d\hat d_b}{d\chi}\right)
+=\frac{2(3\sin^2\chi-2)}{3\sin^2\chi-4}
+=2-\frac{4}{4-3\sin^2\chi}.
+\]
+
+**Proposition 3.** The world contact-axis direction over one full signed chart cycle \(\chi\in[0,2\pi]\) is closed and has winding number zero.
+
+**Proof.** Its net angular increment is
+\[
+\Delta\varphi
+=4\pi-4\int_0^{2\pi}\frac{d\chi}{4-3\sin^2\chi}.
+\]
+Using \(\int_0^{2\pi}(a-b\sin^2\chi)^{-1}d\chi=2\pi/\sqrt{a(a-b)}\) for \(a>b>0\), the remaining integral is \(\pi\). Thus \(\Delta\varphi=0\), and \(W=\Delta\varphi/(2\pi)=0\). Since the body support normal and body contact axis both return to their initial values, while their world images are fixed/closed, the initial and final rotations agree on two independent vectors. Hence the body orientation returns exactly in \(SO(3)\). The associated \(SU(2)\) lift can differ by sign, which is invisible to unitary conjugation. \(\square\)
+
+This is a branch-specific kinematic result, not a new general topological invariant. Geometric phase and nonholonomic reconstruction are established subjects, so the identity must be compared with the connection/holonomy framework of Kelly and Murray [5] and the rigid-body phase analysis of Montgomery [6]. It does not imply that every full signed cycle is physically realizable: the unilateral reaction diagnostic exhibits states with negative normal reaction. The numerical implementation evaluates the turning density and tests it against finite differences and a full-cycle quadrature.
+
+### 7.3 Pointwise unilateral normal-load speed interval
+
+At fixed signed coordinate \(\chi\), the reduced equations imply that each endpoint normal reaction is affine in gravitational acceleration \(G\) and quadratic in arc speed \(u=\dot s\):
+\[
+N_i(\chi,u,G)=G A_i(\chi)+u^2B_i(\chi),\qquad i\in\{A,B\}.
+\]
+The coefficients are obtained directly from the reaction equations:
+\[
+A_i(\chi)=N_i(\chi,0,1),\qquad B_i(\chi)=N_i(\chi,1,0).
+\]
+Thus the unilateral conditions \(N_A,N_B\ge0\) define an interval in \(|u|\), which may be empty or unbounded. The implementation exposes this interval through \`oloid_extended_unilateral_speed_interval\`. Tests verify the coefficient decomposition for both mass models and check that states below and above a computed speed threshold have the expected signs of the normal reactions.
+
+This is a pointwise normal-load feasibility result for the reduced model. It is not a Coulomb friction guarantee, a continuous-time complementarity solver, or a hybrid impact law. A trajectory must remain inside the pointwise interval at every coordinate value to retain both contacts.
+
+## 8. Computational implementation and validation
+
+The Python package in the accompanying repository separates:
+- complex scalar and \(2\times2\) matrix algebra;
+- Pauli decomposition and standard \(SU(2)\) conjugation;
+- oloid support geometry and point/segment contact classification;
+- instantaneous no-slip twist evaluation;
+- published contact parameterization and ground-plane traces;
+- reduced Lagrangian models, RK4 integration and pose reconstruction;
+- instantaneous reaction/friction diagnostics.
+
+The test suite checks algebraic identities, inverse transport, support values, contact-face constraints, published contact geometry, reduced inertia derivatives, energy drift under step refinement, quaternion normalization, support-plane gaps and both-contact no-slip residuals. A 1001-point independent grid is used to check the scalar self-stress friction minimizer for both mass models.
+
+At the current Alpha head, GitHub Actions run on Python 3.10–3.13, execute the worked examples, build source and wheel distributions, and validate the distributions with Twine. The exact workflow status is linked from the repository commit history. Passing software tests establish implementation consistency under the tested assumptions; they do not establish physical validity, independent benchmark agreement, theorem novelty or experimental agreement.
+
+### Evidence levels
+
+We distinguish three evidence levels for this computational project:
+
+- **E1 — analytic derivation/reproduction:** a formula follows from explicit hypotheses or agrees with a cited published result;
+- **E2 — implementation consistency:** internal identities, constraints, regression tests and convergence checks agree;
+- **E3 — independent computational benchmark:** results agree quantitatively with a separately derived or implemented numerical reference under matched assumptions.
+
+The current repository has E1 evidence for selected published contact geometry and E2 evidence for implemented identities and regression cases. The independent multi-contact benchmark and broader stiff-system reference studies remain incomplete. Physical experiment is not an evidence level in the active project because physical specimen validation is explicitly out of scope.
+
+## 9. Limitations and open problems
+
+The present work does not provide:
+
+1. a hybrid unilateral-contact model with contact activation/deactivation, complementarity, impacts and validated transition/reset maps;
+2. a general distributed traction law for segment contact;
+3. a full three-dimensional force-driven rolling initial-value problem validated over a complete cycle;
+4. a quantitative reproduction of the ENOC generalized-speed waveforms;
+5. independent numerical benchmarks for multi-contact and stiff-dynamics cases;
+6. a new algebra, a theorem shown to be independent of established mathematics, or an independently reviewed novelty claim;
+7. a cryptographic primitive, computational hardness assumption, security reduction, constant-time implementation or post-quantum security proof.
+
+A complete computational contact-dynamics model requires declared mass distribution, inertia, gravity, applied forces and torques, contact reactions, friction law, initial conditions and a mathematically consistent transition model. The present project evaluates mathematical and numerical consistency against analytical and computational references; it makes no physical-validation claim.
+
+
+
+## 10. Hybrid contact formulation and connection selection
+
+### 10.1 Unilateral contact and distributed traction
+
+Let \(B\subset\mathbb R^3\) be the body-frame convex body and let
+\(T=(R,p)\in SE(3)\). For a fixed support plane with unit normal \(n\), define
+\[
+g(T)=\min_{b\in B}n\cdot(Rb+p),\qquad
+C(T)=\operatorname*{argmin}_{b\in B}n\cdot(Rb+p).
+\]
+Non-penetration is \(g(T)\geq0\). A force-driven model requires a nonnegative
+normal-force measure \(\Lambda\) and a tangential traction measure \(\Tau\)
+on \(C(T)\), with \(n\cdot d\Tau=0\) and the Coulomb bound
+\[
+\left|\frac{d\Tau}{d\Lambda}\right|\leq\mu
+\quad \Lambda\text{-almost everywhere}
+\]
+when the density exists. The contact resultant is the integral of the traction
+measure; for segment contact, a traction distribution is needed and cannot be
+replaced by two unconstrained endpoint forces without a constitutive
+justification.
+
+For persistent contact, impose zero normal velocity on the support of the
+normal reaction. Under maximum-dissipation Coulomb friction, tangential
+traction minimizes \(t\cdot u_t\) over \(\|t\|\leq\mu\). Therefore it is
+opposite nonzero slip and is set-valued at zero slip.
+
+### 10.2 Conditional energy proposition
+
+**Proposition 4.** Suppose persistent contact holds, normal contact velocity
+vanishes wherever contact force acts, and tangential traction follows the
+maximum-dissipation Coulomb law. Then contact power satisfies
+\[
+P_c=\int_{C(T)}u_t\cdot d\Tau\leq0.
+\]
+
+**Proof.** At nonzero slip the minimizing traction is
+\(t=-\mu u_t/\|u_t\|\), giving \(u_t\cdot t=-\mu\|u_t\|\leq0\).
+At zero slip the power is zero for every admissible traction. Integration
+against the nonnegative normal-force measure proves the inequality.
+\(\square\)
+
+This does not prove existence or uniqueness of the contact measure.
+
+### 10.3 Single-contact impact identity
+
+For a single frictionless normal impact with effective mass \(m_{\rm eff}>0\),
+closing speed \(v_n^-<0\), and Newton restitution \(e\in[0,1]\),
+\(v_n^+=-ev_n^-\). Hence
+\[
+\Delta K_n
+=\frac12m_{\rm eff}\left((v_n^+)^2-(v_n^-)^2\right)
+=-\frac12m_{\rm eff}(1-e^2)(v_n^-)^2\leq0.
+\]
+This identity is restricted to the stated single-contact normal-impact model;
+it is not a general multi-contact frictional impact theorem.
+
+### 10.4 Connection underdetermination
+
+**Theorem 4.** On a positive-dimensional configuration manifold, the oloid geometry and contact constraints alone
+do not select a unique SU(2) connection on a fixed principal SU(2) bundle.
+
+**Proof.** The set of connections on a fixed principal bundle is an affine
+space modelled on adjoint-bundle-valued one-forms. If \(A\) is a connection
+and \(\alpha\in\Omega^1(Q;\operatorname{ad}P)\), then \(A+\alpha\) is also
+a connection. The base geometry and contact constraints do not select one
+element of this affine space. An additional constitutive, variational,
+symmetry, or calibration principle is required. \(\square\)
+
+This is an underdetermination result, not a no-go theorem against a coupling
+derived from additional structure. Curvature and holonomy are not physical
+predictions until a particular connection is selected by such a principle.
+
+### 10.5 Revised scope
+
+The current theory now has a formal hybrid-contact specification and the two
+conditional energy results above. It does not yet have a general
+complementarity/impact solver, a global existence-and-uniqueness theorem for
+the multi-contact Coulomb system, a non-Zeno result, or a uniquely derived
+internal connection. These remain explicit research gates. No cryptographic
+hardness or post-quantum security follows from the present mechanics.
+
+
+## 11. Regularized 3-D multi-contact dynamics and well-posedness
+
+A separate compliant finite-site contact model is now implemented. Let the finite body contact samples be b_j and the fixed support planes be (n_l,d_l). For a scalar-first unit quaternion q and centre position p, define
+
+\[
+g_{j\ell}=n_\ell\cdot(p+R(q)b_j)-d_\ell,\quad
+\delta_{j\ell}=(-g_{j\ell})_+.
+\]
+With contact-point velocity u = v+R(q)(omega×b_j), normal speed u_n=n_l·u and tangential velocity u_t=u-u_n n_l, the constitutive law is
+\[
+a(\delta)=\frac{\delta}{\delta+\ell},\quad
+N=k\delta+c\,a(\delta)(-u_n)_+,
+\]
+\[
+T=-\mu N\frac{u_t}{\sqrt{\|u_t\|^2+v_s^2}},\qquad
+F=Nn_l+T.
+\]
+The rigid-body equations use Newton–Euler dynamics with body-frame inertia and quaternion kinematics. Forces and moments from every supplied sample-plane pair are summed.
+
+### 11.1 Dissipation proposition
+
+For the continuous model, define the penalty potential V = Σ(k/2)δ². The spring power cancels V-dot, the penetration-activated normal damping has nonpositive power, and the regularized tangential law satisfies
+\[
+T\cdot u_t=-\mu N\frac{\|u_t\|^2}{\sqrt{\|u_t\|^2+v_s^2}}\le0.
+\]
+Therefore the total kinetic, gravitational and penalty energy is non-increasing in the absence of other applied loads.
+
+### 11.2 Global well-posedness theorem for the selected compliant law
+
+**Theorem 5.** For finite contact and plane sets, positive mass, symmetric positive-definite body inertia, constant gravity, k > 0, c >= 0, mu >= 0, ell > 0 and v_s > 0, every initial condition with unit quaternion has a unique solution for all nonnegative time.
+
+**Proof.** The positive-part and penetration-activation maps are locally Lipschitz; the regularized tangential map has bounded derivative. Thus the vector field on the unit-quaternion state manifold is locally Lipschitz. Quaternion norm is preserved by q-dot = q⊗(0,omega)/2. Because the finite body contact sites and the rotation group are bounded, the penetration grows at most linearly in centre position, while contact-point speed grows at most linearly in translational and angular speed. The constitutive law therefore bounds total contact force and torque by C(1+||p||+||v||+||omega||). Taking the scalar product of the Euler equation with omega cancels the gyroscopic term, yielding a linear upper bound for the growth of angular speed in terms of the same state norm. The translational equations give the corresponding bound for p and v. Gronwall's inequality then prevents finite-time blow-up. The local solution extends globally, and local uniqueness extends with it. ∎
+
+The full estimate and all hypotheses are recorded in research/REGULARIZED_CONTACT_MODEL_AND_WELLPOSEDNESS.md.
+
+**Scope.** This theorem is for the implemented compliant finite-site ODE only. The regularized friction law has no exact static-friction branch. The model has no rigid complementarity solve or impulsive impact reset. It is not a theorem for set-valued rigid Coulomb contact, simultaneous impacts or a continuum traction measure. The implementation uses fixed-step RK4, so stiff penalty cases require time-step convergence checks.
+
+## 12. Numerical integration and rigid frictionless impact extension
+
+The compliant finite-site model is now accompanied by an adaptive RK4 step-doubling integrator. Each trial interval is evaluated once at full step and twice at half step; the scaled difference is divided by 15 and compared with componentwise absolute and relative tolerances. Accepted nodes include contact diagnostics and energy values. This error controller applies to the regularized ODE and does not localize discontinuous impact events.
+
+A separate fixed-step refinement diagnostic compares N, 2N and 4N steps and reports final-state differences and an observed order estimate. Its role is numerical verification on declared smooth cases, not a proof of convergence for all contact trajectories.
+
+For instantaneous rigid frictionless simultaneous impacts, let the generalized spatial velocity be \(\nu=(v,\omega)\), the generalized mass matrix be \(M=\operatorname{diag}(mI_3,I_W)\), and let J collect the contact-normal velocity rows. The Delassus matrix is \(W=JM^{-1}J^T\). For Newton restitution \(e\in[0,1]\), the normal impulse vector satisfies
+\[
+0\le\lambda\perp W\lambda+(1+e)J\nu^-\ge0,
+\qquad
+\nu^+=\nu^-+M^{-1}J^T\lambda.
+\]
+The reference implementation solves this finite LCP by exhaustive active-set enumeration for at most 16 contacts. If the contact Jacobian has full row rank, W is positive definite and the impulse solution is unique. Redundant rows can produce non-unique individual impulses; the code applies a deterministic lexicographic active-set tie-break and does not interpret that tie-break as a physical selection law.
+
+The kinetic-energy change follows directly:
+\[
+K^+-K^-=(J\nu^-)^T\lambda+\frac12\lambda^TW\lambda
+=-\frac{1-e}{2(1+e)}\lambda^TW\lambda\le0.
+\]
+The last inequality follows from positive semidefiniteness of W. This is a result for the finite-contact, frictionless Newton impact model, not for frictional simultaneous impacts.
+
+The compliant ODE and the instantaneous rigid impact map are separate mathematical models. The latter does not include frictional impulses, persistent rigid contact, event detection, exact static friction or stick/slip mode transitions. Those remain open mechanics work. The full equations, tests, implementation details and boundaries are recorded in the Step 1 completion note at research/STEP_1_MECHANICS_COMPLETION.md.
+
+## 13. Conclusion
+
+For the stated convex-hull oloid model, the minimum support face is a point or a segment, and ideal no-slip over a segment is equivalent to angular velocity being parallel to that segment with translation fixed by one endpoint. Standard \(SU(2)\) conjugation transports a matrix along a prescribed admissible orientation path but does not retain the detailed contact history. The contact-axis winding number is a standard degree-theoretic descriptor defined only for closed nondegenerate planar loops. Reduced one-coordinate Lagrangian models provide reproducible numerical baselines under two explicitly distinct mass assumptions.
+
+The value of this work is its explicit assumptions, derivations, software traceability and honest evidence boundary. A separate, genuinely new theorem or validated physical prediction remains necessary before SABNAM can be presented as an original mathematical theory.
+
+## Data and code availability
+
+The source code, tests, worked examples, equations-to-code traceability and validation protocols are available at https://github.com/AssayFlux/Sabnam. The manuscript should be versioned against the exact archived source commit. No external experimental data set was generated or analyzed for this study. The repository's tests and examples are computational artifacts, not physical measurement data.
 
 ## Author declarations
 
@@ -540,21 +560,107 @@ This work is dedicated to **Sabnam Sultana**, whose kindness, care, artistic tal
 **Ethics:** Not applicable. This mathematical and computational study did not involve human participants, identifiable personal data or live vertebrate animals.  
 **Data and code availability:** Source code, tests, examples and computational records are maintained at https://github.com/AssayFlux/Sabnam. The exact commit corresponding to any submitted version must be stated in the submission package.
 
-## References (Vancouver style)
+## References
 
-1. Dirnböck H, Stachel H. The development of the oloid. J Geom Graph. 1997;1(2):105-118.
-2. Kuleshov AS, Hubbard M, Peterson DL, Gede G. Motion of the oloid on the horizontal plane. Russ J Nonlinear Dyn. 2011;7(4):825-835. doi:10.20537/nd1104006.
-3. Sobolev YI, Dong R, Tlusty T, Eckmann JP, Granick S, Grzybowski BA. Solid-body trajectoids shaped to roll along desired pathways. Nature. 2023;620(7973):310-315. doi:10.1038/s41586-023-06306-y.
-4. Lynch KM, Park FC. Modern robotics: mechanics, planning, and control. Cambridge: Cambridge University Press; 2017. ISBN:9781107156302.
-5. Rockafellar RT. Convex analysis. Princeton: Princeton University Press; 1970.
-6. Huisman SG. The moment of inertia tensor of an oloid. arXiv [Preprint]. 2026 Mar 16. arXiv:2603.15145.
-7. Cottle RW, Pang JS, Stone RE. The linear complementarity problem. Boston: Academic Press; 1992. ISBN:9780121923501.
-8. Stewart DE, Trinkle JC. An implicit time-stepping scheme for rigid body dynamics with inelastic collisions and Coulomb friction. Int J Numer Methods Eng. 1996;39(15):2673-2691. doi:10.1002/(SICI)1097-0207(19960815)39:15<2673::AID-NME972>3.0.CO;2-I.
-9. Hall BC. Lie groups, Lie algebras, and representations: an elementary introduction. 2nd ed. Cham: Springer; 2015. doi:10.1007/978-3-319-13467-3.
-10. Lee JM. Introduction to smooth manifolds. 2nd ed. New York: Springer; 2012. doi:10.1007/978-1-4419-9982-5.
-11. Kelly SD, Murray RM. Geometric phases and robotic locomotion. J Robot Syst. 1995;12(6):417-431. doi:10.1002/rob.4620120607.
-12. Hairer E, Wanner G, Nørsett SP. Solving ordinary differential equations I: nonstiff problems. 2nd rev ed. Berlin: Springer; 1993. doi:10.1007/978-3-540-78862-1.
+[1] A. S. Kuleshov, M. Hubbard, D. L. Peterson and G. Gede, “Motion of the oloid on the horizontal plane,” *Russian Journal of Nonlinear Dynamics* **7**(4), 825–835 (2011). https://doi.org/10.20537/nd1104006.
+
+[2] H. Dirnböck and H. Stachel, “The Development of the Oloid,” *Journal for Geometry and Graphics* **1**(2), 105–118 (1997).
+
+[3] S. G. Huisman, “The moment of inertia tensor of an oloid,” arXiv:2603.15145 (2026). https://arxiv.org/abs/2603.15145.
+
+[4] A. S. Kuleshov, M. Hubbard, D. L. Peterson and G. Gede, “Motion of the Oloid-toy,” *ENOC 2011* (conference paper), Figure 3. The figure is used only as a qualitative comparison target in the present work.
+
+
+[5] S. D. Kelly and R. M. Murray, “Geometric phases and robotic locomotion,” *Journal of Robotic Systems* 12(6), 417–431 (1995). https://doi.org/10.1002/rob.4620120607.
+
+[6] R. Montgomery, “How much does the rigid body rotate? A Berry’s phase from the 18th century,” *American Journal of Physics* 59(5), 394–398 (1991). https://doi.org/10.1119/1.16514.
+
+[7] B. C. Hall, *Lie Groups, Lie Algebras, and Representations: An Elementary Introduction*, 2nd ed., Springer (2015).
+
+[8] K. M. Lynch and F. C. Park, *Modern Robotics: Mechanics, Planning, and Control*, Cambridge University Press (2017).
+
+[9] E. Hairer, S. P. Nørsett and G. Wanner, *Solving Ordinary Differential Equations I: Nonstiff Problems*, 2nd revised ed., Springer (1993).
+
+[10] R. W. Cottle, J.-S. Pang and R. E. Stone, *The Linear Complementarity Problem*, Academic Press (1992).
+
+[11] R. T. Rockafellar, *Convex Analysis*, Princeton University Press (1970).
+
+[12] J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2012).
+
 
 ---
 
-**Copyright:** Copyright © 2026 Md Safarujjaman. All rights reserved. Public availability is for reading and scholarly evaluation only; no general reproduction, adaptation, redistribution, or commercial-use license is granted. Statutory exceptions and third-party rights remain unaffected.
+## Appendix D — Connection identifiability and validation boundary
+
+The current internal state equation is standard unitary-conjugation transport,
+\[
+\dot X=[\Omega(t),X],\qquad X(t)=U(t)X(0)U(t)^\dagger.
+\]
+It depends on the endpoint lift through conjugation and is insensitive to the central sign of an SU(2) lift. It therefore does not independently encode the detailed contact path.
+
+A path-sensitive candidate can be written using an su(2)-valued connection A on a specified configuration bundle. However, the space of connections on a fixed principal bundle is affine: if A is a connection and a is an ad(P)-valued one-form, then A+a is also a connection. The oloid support geometry and ideal contact constraints do not specify the additional one-form. Consequently, they do not determine a unique connection, curvature or holonomy prediction. This is a standard differential-geometric fact applied as a model-identifiability limitation, not claimed as a new theorem.
+
+The targeted literature audit identifies prior work on oloid rolling, no-slip contact, SU(2)/SO(3), geometric phases and connection-based reconstruction. The current branch-specific zero-winding result is exact within its stated published branch, but its novelty is not established. No new theorem is claimed as independently reviewed or publication-cleared.
+
+Physical specimen validation, specimen-specific traction calibration and experimental coupling identification are explicitly out of scope under the project decision dated 2026-12-06. The oloid is a mathematical reference geometry. The present manuscript is a mathematical/computational research draft; it does not claim physical validation, an independently reviewed novel theorem or cryptographic security.
+
+
+## 12. Consolidated computational specification and reproducibility
+
+The canonical mathematical specification now consolidates the support geometry, frame convention, support-face classification, segment compatibility proof, matrix action, prescribed-path reversibility, contact-axis degree, reduced mass-model separation and the exact boundaries of the compliant and impact solvers [see the repository's complete mathematical reference]. A separate architecture document contains the model-dependency diagrams, while the computational reproducibility protocol fixes environment setup, canonical commands, run-configuration fields and required numerical reports.
+
+The v0.1.0 candidate now has a deterministic benchmark harness, equation-level internal proof audit, expanded literature/novelty audit, executable SVG figure generator and a complete Python CI matrix. The tested implementation snapshot is `2d5aa8e9aeff97b7029b3c1ad28696c41fa9db23`; run 47605894403 passed on Python 3.10–3.13, with 196 tests passing on Python 3.12, all 14 worked examples, benchmark execution, figure generation, package build and Twine validation. These results and their limits are recorded in the research reports.
+
+The package metadata is aligned to version `0.1.0`. The old annotated v0.1.0 tag is an obsolete snapshot and will be deleted by the owner. The new v0.1.0 tag must be created only on the final exact-head-verified commit of Publication/Mathmatics-Foundation/v0.1.0; Alpha is development only and must not be tagged. The tag-triggered workflow builds and validates distributions only; it does not publish to PyPI. Zenodo publication and DOI assignment remain separate owner actions.
+
+The research architecture diagrams make explicit that the reduced Lagrangian, supplied-wrench Newton–Euler evaluator, regularized compliant-contact ODE and frictionless instantaneous impact LCP are distinct mathematical models. In particular, the current software does not constitute a general rigid Coulomb hybrid solver. Physical specimen validation is explicitly out of scope. Independent mathematical review and novelty assessment remain external evidence tasks.
+
+
+## 10. Computational verification status (exact source snapshot)
+
+The software snapshot identified as `602493a990fefe96f3d88361da48e6f7a4410df3` passed the repository's GitHub Actions test workflow on Python 3.10, 3.11, 3.12 and 3.13. The Python 3.12 job collected 195 tests and reported 195 passed. All 14 standalone worked examples completed successfully in the matrix. On Python 3.12, the source distribution and wheel built successfully and both passed `twine check`. The execution record is maintained in `research/TEST_EXECUTION_REPORT.md`.
+
+Selected example diagnostics include energy-drift and contact-constraint residuals near floating-point roundoff for the specific displayed trajectories. The complete set of reported values and their restricted interpretation is in `research/NUMERICAL_ASSESSMENT_REPORT.md`. These are not a broad convergence or conditioning study. In particular, they do not establish global solver accuracy, robustness over all parameters, or independent external validation.
+
+## 11. Limitations and publication status
+
+The current evidence supports a tested research-software snapshot and selected mathematical/computational reference cases. It does not establish a novel mathematical discipline, a generally new theorem, a specimen-specific physical law, a general rigid Coulomb hybrid solver, or cryptographic/post-quantum security.
+
+The support-face and segment-twist propositions are presented as model-specific derivations or elementary consequences of their assumptions. Oloid rolling results have prior literature. SU(2), Pauli, adjoint action, unitary conjugation, circle-map degree and spatial rigid-body kinematics are established mathematics. The compliant-contact existence/uniqueness result is scoped to the declared regularized finite-site ODE. The frictionless impact LCP is an instantaneous finite-contact model.
+
+The internal proof and claim audit is recorded in `research/MATHEMATICAL_PROOF_AUDIT.md`. It is not an independent specialist review. A written external proof review and novelty assessment remain required before any original-theory publication claim. If no distinct original theorem survives that process, the manuscript should be positioned as an expository, computational or software study.
+
+Physical specimen validation is explicitly out of scope. No experimental validation is claimed.
+
+
+
+## Appendix A — Computational verification and reproducibility
+
+The v0.1.0 candidate implementation snapshot b44fa332cb845136e91bb081ca255430361e4256 passed GitHub Actions run 47604057636 on Python 3.10, 3.11, 3.12 and 3.13. The Python 3.12 job collected 196 tests and reported 196 passed. All 14 standalone examples passed. The same job ran the deterministic benchmark harness, generated three SVG figures and a figure manifest, built sabnam-0.1.0.tar.gz and sabnam-0.1.0-py3-none-any.whl, and passed Twine checks for both distributions.
+
+The machine-readable benchmark and generated figures are archived in the CI artifact sabnam-v0.1.0-research-artifacts (artifact ID 15969017279). Full logs and numerical interpretation are provided in research/TEST_EXECUTION_REPORT.md and research/NUMERICAL_ASSESSMENT_REPORT.md.
+
+## Appendix B — Selected numerical results
+
+The deterministic SU(2) round-trip campaign used 40 samples at each of three angular-velocity scales (10^-6, 1, 10^6), with worst Frobenius reconstruction error 1.5101e-15. This is an inverse-consistency check of standard unitary conjugation.
+
+For diagonal SPD inertia matrices, the aligned-axis test reproduced the expected acceleration for condition numbers 1 through 10^12. A rotated SPD family exposed conditioning sensitivity: at condition number 10^8, the observed relative error on the smallest-eigenvalue axis was approximately 4.63e-2. For diagonal inertia scales 10^-12, 1, 10^12 with proportionally scaled torque, the maximum absolute acceleration discrepancy was 5.56e-17.
+
+A smooth always-active compliant spring-contact trajectory refined at N=32,64,128 gave state differences 4.60e-13 and 2.87e-14, corresponding to a diagnostic order of approximately 4.005. This is a single smooth finite-site ODE case, not a global convergence theorem.
+
+A separate analytic stiffness sweep uses an always-active linear spring with stiffnesses 10^2, 10^3 and 10^4, with the integration interval scaled to keep the dimensionless phase equal to one. For each stiffness, RK4 with N=8,16,32 gives dimensionless final-state errors approximately 4.0684e-8, 2.5430e-9 and 1.5894e-10, with observed orders approximately 3.9998 and 4.0000. The near-identical errors follow from the dimensionless rescaling. This validates the implementation against this smooth linear reference only; it does not cover nonsmooth contact onset, damping activation or arbitrary stiff contact networks.
+
+The single-contact frictionless impact case reduced kinetic energy from 0.5 to zero. A three-candidate-contact case with restitution e=0.2 had maximum complementarity product approximately 6.66e-17 and energy reduction from 0.5 to 0.02. The deterministic active-set convention selected one impulse; the other candidate contacts were separating. These examples do not validate general rigid Coulomb contact.
+
+## Appendix C — Limitations and publication status
+
+The current evidence supports a tested mathematical/computational reference implementation. It does not establish a novel mathematical discipline, a generally new theorem, a specimen-specific physical law, a general rigid Coulomb hybrid solver, or cryptographic/post-quantum security.
+
+The support-face and segment-twist propositions are model-specific derivations or elementary consequences of their assumptions. Oloid rolling results have prior literature. SU(2), Pauli, adjoint action, unitary conjugation, circle-map degree, spatial rigid-body kinematics and standard ODE theory are established mathematics. The compliant-contact existence/uniqueness result is scoped to the declared regularized finite-site ODE. The frictionless impact LCP is an instantaneous finite-contact model.
+
+The internal proof audit is not an independent specialist review. A written external proof review and novelty assessment remain required before any original-theory publication claim. The manuscript should be positioned as a mathematical/computational software study unless an independent reviewer establishes a narrower original result.
+
+Physical specimen validation is explicitly out of scope. No experimental validation is claimed.
+
+
+
