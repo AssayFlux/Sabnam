@@ -2,12 +2,12 @@
 
 **Author:** Md Safarujjaman  
 **ORCID:** https://orcid.org/0009-0003-0132-332X  
-**Development branch:** `Alpha`  
+**Preparation branch:** `Publication/Readiness-Candidate-2026-12-11`  
 **Affiliation:** Independent researcher; no institutional affiliation  
 **Project/trademark namespace:** AssayFlux (not an institutional affiliation)  
 **Corresponding author:** assayflux@gmail.com
 **Project:** SABNAM — Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
-**Manuscript status:** Research draft; not peer reviewed; novelty not established  
+**Manuscript status:** Preprint candidate; not peer reviewed; novelty not established  
 **Software:** https://github.com/AssayFlux/Sabnam
 
 > **Publication-integrity note.** This manuscript records a precise model, derivations, software implementation and reproducibility evidence. It does not claim that the propositions below are new to mathematics or that the physical dynamics are experimentally validated. The oloid contact geometry and two-point rolling constraints have substantial prior literature, especially Kuleshov et al. (2011). Before submission as an original research article, the author must complete a theorem-level novelty comparison and obtain independent mathematical review. If no distinct new result is established, this work should be submitted only as an expository, computational or software note whose contribution is accurately described.
