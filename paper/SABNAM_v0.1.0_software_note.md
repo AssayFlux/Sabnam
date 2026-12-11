@@ -1,7 +1,9 @@
 # SABNAM 0.1.0: An Oloid-Inspired Geometric–Algebraic Reference Implementation
 
 **Author:** Md Safarujjaman  
-**Affiliation:** Independent researcher; AssayFlux  
+**Affiliation:** Independent researcher; no institutional affiliation  
+**Project/trademark namespace:** AssayFlux (not an institution)  
+**Corresponding author:** assayflux@gmail.com
 **Package version:** 0.1.0  
 **Date:** 2026-12-05  
 **Document type:** Software research note  
@@ -118,9 +120,36 @@ A force-driven rolling model requires mass distribution/inertia, gravity, extern
 
 Reversibility is not computational hardness. The current code contains no cryptographic primitive, finite hardness assumption, trapdoor, security reduction, constant-time secret-key operation or post-quantum security argument. It must not be used to protect real data or described as quantum resistant.
 
+## Programme name and rationale
+
+**SABNAM** is the programme name formed from **Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics**. The words describe the programme's intended scope; they do not assert the creation of a new branch of mathematics.
+
+- **Spatial** refers to rigid-body pose and motion in three-dimensional space, represented through the standard groups and coordinates of spatial mechanics, including \\(SE(3)\\).
+- **Algebra** refers to the internal algebraic representation used in the computational framework, including complex matrices, Pauli coordinates and standard \\(SU(2)\\)/\\(SO(3)\\) actions.
+- **Bidirectional** refers narrowly to the invertibility of the prescribed unitary-conjugation transport when its propagator is known. It does **not** imply that dissipative compliant contact, impacts or every mechanical evolution in the repository is reversible.
+- **Nonlinear** describes the nonlinear geometric constraints and reduced mechanical equations studied in the programme.
+- **Analytical Mechanics** identifies the use of kinematics, Newton–Euler balance and Lagrangian formulations to derive and analyse the mechanical models.
+
+The name is therefore a concise description of the research programme's connected themes. It is not a claim that these standard mathematical ingredients are new, that every component is analytically solvable, or that a novel unified theory has already been established.
+
 ## 11. Conclusion
 
 SABNAM is a reproducible pre-alpha reference-software baseline for an oloid-inspired geometric–algebraic research programme. The current Alpha branch closes the ideal instantaneous point/segment no-slip kinematics for the stated convex-hull model and couples an admissible prescribed path to standard matrix transport. A force-driven physical dynamics model and a genuinely novel geometry-dependent mathematical result remain future work.
+
+## Dedication
+
+This work is dedicated to **Sabnam Sultana**, whose kindness, care, artistic talent, simplicity and intelligence have been a personal source of inspiration. The dedication expresses the author's gratitude and affection; it does not imply authorship, research contribution, endorsement, affiliation or responsibility for the research.
+
+## Author declarations
+
+**Authorship:** Md Safarujjaman is the sole author and takes responsibility for the work.  
+**Affiliation:** Independent researcher; no institutional affiliation.  
+**Project/trademark namespace:** AssayFlux. This is a project identity and trademark namespace, not an academic institution, employer or institutional affiliation.  
+**Corresponding author:** assayflux@gmail.com.  
+**Funding:** No external funding was received. The research was funded entirely by the author from personal funds.  
+**Conflicts of interest:** The author declares no conflicts of interest.  
+**Ethics:** Not applicable. This mathematical and computational study did not involve human participants, identifiable personal data or live vertebrate animals.  
+**Data and code availability:** Source code, tests, examples and computational records are maintained at https://github.com/AssayFlux/Sabnam. The exact commit corresponding to any submitted version must be stated in the submission package.
 
 ## Citation
 
