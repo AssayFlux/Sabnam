@@ -158,7 +158,7 @@ Safarujjaman, M. (2026). *SABNAM: Spatial Algebra and Bidirectional Nonlinear An
 A version-specific Zenodo DOI should be added only after the correct source snapshot is archived and published.
 
 
-## 9. Contact-reduced theory addendum on Alpha
+## Appendix A — Contact-reduced theory addendum on Alpha
 
 The current Alpha branch now includes a consolidated contact-reduced theory in `research/SABNAM_CONTACT_REDUCED_THEORY.md`. It formalizes:
 - the segment-contact twist reduction (omega_s=
@@ -174,7 +174,7 @@ The synthetic winding estimator example does not establish physical reachability
 
 
 
-## 12. v0.1.0 candidate implementation and verification update
+## Appendix B — v0.1.0 candidate implementation and verification update
 
 The package metadata, runtime version, citation metadata and Zenodo metadata are now aligned to 0.1.0. The current Alpha candidate extends the initial matrix/geometry reference with separate reduced mechanics, a regularized finite-site compliant ODE, adaptive integration, a finite-contact frictionless impact LCP, a deterministic numerical benchmark harness and generated SVG figures.
 
@@ -189,10 +189,20 @@ The numerical campaign includes:
 
 These are selected deterministic software experiments. They do not establish global numerical accuracy or a general contact solver. The rotated high-condition-number result is a documented limitation.
 
-## 13. Current publication and tag status
+## Appendix C — Current publication and tag status
 
 This document describes the v0.1.0 package candidate, not a published release. The historical Git tag v0.1.0 points to an earlier source snapshot and does not contain the current Alpha implementation. It must not be silently moved or overwritten. The old tag is an obsolete snapshot and will be deleted by the owner. A fresh v0.1.0 tag will be created only on the final CI-verified publication-branch commit. The tag workflow builds and validates distributions but does not publish to PyPI. Zenodo DOI assignment occurs only after deposit.
 
 The internal mathematical audit is not independent peer review. No generally new theorem has been established, and no independent novelty clearance is claimed. The strongest defensible publication position is a mathematical/computational software note with transparent prior-art attribution and model limitations.
 
 Physical specimen validation remains explicitly out of scope. No cryptographic primitive, hardness proof or post-quantum security claim is made.
+
+
+## References
+
+1. Kuleshov AS, Hubbard M, Peterson DL, Gede G. Motion of the oloid on the horizontal plane. Russ J Nonlinear Dyn. 2011;7(4):825-835. doi:10.20537/nd1104006.
+2. Dirnböck H, Stachel H. The development of the oloid. J Geom Graph. 1997;1(2):105-118.
+3. Huisman SG. The moment of inertia tensor of an oloid. arXiv [Preprint]. 2026 Mar 16. arXiv:2603.15145. doi:10.48550/arXiv.2603.15145.
+4. Hall BC. Lie groups, Lie algebras, and representations: an elementary introduction. 2nd ed. Cham: Springer; 2015. doi:10.1007/978-3-319-13467-3.
+5. Lynch KM, Park FC. Modern robotics: mechanics, planning, and control. Cambridge: Cambridge University Press; 2017. ISBN:9781107156302.
+6. Lee JM. Introduction to smooth manifolds. 2nd ed. New York: Springer; 2012. doi:10.1007/978-1-4419-9982-5.
