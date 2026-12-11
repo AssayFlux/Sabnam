@@ -170,26 +170,14 @@ This work is dedicated to **Sabnam Sultana**, whose kindness, care, artistic tal
 **Ethics:** Not applicable. This mathematical and computational study did not involve human participants, identifiable personal data or live vertebrate animals.  
 **Data and code availability:** Source code, tests, examples and computational records are maintained at https://github.com/AssayFlux/Sabnam. The exact commit corresponding to any submitted version must be stated in the submission package.
 
-## References and starting literature
-
-1. H. Dirnböck and H. Stachel, “The Development of the Oloid,” *Journal for Geometry and Graphics* (1997). The work studies analytic properties and rolling of the oloid.
-2. A. S. Kuleshov, M. Hubbard, D. L. Peterson, and G. Gede, “Motion of the Oloid-toy,” ENOC 2011. Kinematic analysis and dynamic simulation of oloid motion. [Conference paper PDF](https://istina.fnkcrr.ru/download/9649068/1uYAqh%3AwJXo4KRDp1SghqmJAA6senpAi1HbTWGC91raWUhBqMo/).
-3. Y. I. Sobolev et al., “Solid-body trajectoids shaped to roll along desired pathways,” *Nature* 620, 310–315 (2023), DOI: [10.1038/s41586-023-06306-y](https://doi.org/10.1038/s41586-023-06306-y). Related work on rolling bodies and prescribed trajectories.
-4. Standard references on Lie groups and rigid-body kinematics for \(SO(3)\) and \(SE(3)\).
-5. Standard references on complex vector spaces and smooth product manifolds.
-
----
-This manuscript is an initial project proposal. It is not ready to be represented as a completed discovery or submitted as a results paper.
-
-
-## Step 2 — Internal algebra and spatial action
+## Appendix A — Step 2: Internal algebra and spatial action
 
 Choose the established complex matrix algebra \(\mathcal A=M_2(\mathbb C)\cong\mathbb C^4\). The working state space is \(SE(3)\times M_2(\mathbb C)\), of real dimension 14. Every internal matrix can be written uniquely as \(X=aI_2+\sigma(w)\) in the Pauli basis. For \(R\in SO(3)\), choose either lift \(U_R\in SU(2)\) under the standard double cover and define \(\alpha_R(X)=U_RXU_R^\dagger\). In Pauli coordinates this sends \((a,w)\) to \((a,Rw)\). This action is independent of lift sign and preserves the standard matrix-algebra structure.
 
 The algebra, Pauli representation and conjugation action are established mathematics. They are a reference construction, not a claimed original SABNAM result. The detailed definitions, action identities and limitations are recorded in [Step 2 specification](../research/MATHEMATICAL_STEP_2_ALGEBRA_AND_ACTION.md). Time-dependent dynamics, oloid rolling constraints and any new invariants remain open.
 
 
-## Step 3 — Time-dependent transport and reversibility
+## Appendix B — Step 3: Time-dependent transport and reversibility
 
 For a differentiable pose path \(T(t)\in SE(3)\), use the spatial twist convention \(\widehat{\xi}_s=\dot T T^{-1}\), so \(\dot T=\widehat{\xi}_sT\). Lift \(R(t)\) to \(U(t)\in SU(2)\), with \(\dot U U^\dagger=\Omega=-\frac{i}{2}\omega_s\cdot\sigma\). Define \(Y=U^\dagger XU\). Direct differentiation gives
 
@@ -217,7 +205,7 @@ For a fixed supporting plane with unit normal \(n\), define the contact set by \
 This completes the three-step **reference construction**, not a claim of a new mathematical theory. An original oloid-dependent coupling, theorem or invariant remains to be discovered and independently validated.
 
 
-## 11. Alpha follow-up: contact-reduced reference theory
+## Appendix C — Alpha follow-up: contact-reduced reference theory
 
 The current Alpha branch now contains a consolidated contact-reduced model in `research/SABNAM_CONTACT_REDUCED_THEORY.md`. In segment-contact mode, no-slip at both endpoints gives
 [
@@ -228,3 +216,15 @@ It follows that angular velocity is tangent to the support plane and the spatial
 The existing matrix state still follows standard SU(2) conjugation and therefore cannot retain detailed contact history. A separate winding number is defined for closed planar contact-axis loops. Applying the published Kuleshov contact trajectories, the one-cycle axis remains in an open semicircle: the second component is bounded below by (7R\sqrt3/9). Hence its winding number is zero. This is a derived corollary of published trajectory equations, not a new trajectory law or a new topological invariant.
 
 The package includes a numerical contact-axis direction function, a winding estimator, automated tests, worked examples and Mermaid diagrams. Physical reachability beyond the published one-cycle branch, force-driven dynamics, and a genuinely novel internal-state law remain open. No cryptographic or post-quantum claim is made.
+## References and starting literature
+
+1. H. Dirnböck and H. Stachel, “The Development of the Oloid,” *Journal for Geometry and Graphics* (1997). The work studies analytic properties and rolling of the oloid.
+2. A. S. Kuleshov, M. Hubbard, D. L. Peterson, and G. Gede, “Motion of the Oloid-toy,” ENOC 2011. Kinematic analysis and dynamic simulation of oloid motion. [Conference paper PDF](https://istina.fnkcrr.ru/download/9649068/1uYAqh%3AwJXo4KRDp1SghqmJAA6senpAi1HbTWGC91raWUhBqMo/).
+3. Y. I. Sobolev et al., “Solid-body trajectoids shaped to roll along desired pathways,” *Nature* 620, 310–315 (2023), DOI: [10.1038/s41586-023-06306-y](https://doi.org/10.1038/s41586-023-06306-y). Related work on rolling bodies and prescribed trajectories.
+4. Standard references on Lie groups and rigid-body kinematics for \(SO(3)\) and \(SE(3)\).
+5. Standard references on complex vector spaces and smooth product manifolds.
+
+---
+This manuscript is an initial project proposal. It is not ready to be represented as a completed discovery or submitted as a results paper.
+
+
