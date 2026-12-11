@@ -64,3 +64,8 @@ This development work is not part of the canonical v0.1.0 publication snapshot a
 - [Mathematical foundation dossier](../research/PUBLICATION_FOUNDATION_v0.1.0.md)
 
 These shared research records are now present on Alpha as well as the canonical publication branch. The Vancouver manuscript and release-specific materials remain maintained on the publication branch.
+
+
+## Current thesis candidate
+
+The current Vancouver-style thesis master is maintained separately at [thesis/mathematics-foundation/SABNAM_Vancouver_Thesis.md](../thesis/mathematics-foundation/SABNAM_Vancouver_Thesis.md). The canonical author declarations are in [AUTHOR_DECLARATIONS.md](AUTHOR_DECLARATIONS.md). The candidate has not passed independent proof review, exact-head CI, or final DOCX/PDF visual inspection; see [the publication-readiness audit](../research/PUBLICATION_READINESS_AUDIT_2026-12-11.md).
