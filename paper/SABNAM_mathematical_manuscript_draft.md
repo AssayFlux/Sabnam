@@ -3,7 +3,9 @@
 **Author:** Md Safarujjaman  
 **ORCID:** https://orcid.org/0009-0003-0132-332X  
 **Development branch:** `Alpha`  
-**Affiliation:** Independent researcher, AssayFlux  
+**Affiliation:** Independent researcher; no institutional affiliation  
+**Project/trademark namespace:** AssayFlux (not an institutional affiliation)  
+**Corresponding author:** assayflux@gmail.com
 **Project:** SABNAM — Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics  
 **Manuscript status:** Research draft; not peer reviewed; novelty not established  
 **Software:** https://github.com/AssayFlux/Sabnam
@@ -30,6 +32,22 @@ This paper therefore has four limited objectives:
 4. document the reduced mechanics and numerical checks available in the accompanying software.
 
 The principal results are useful as a self-contained reference and implementation audit. Their novelty is not asserted. In particular, the point/segment contact mode and the collinearity of angular velocity with the two-point contact segment are part of the established oloid rolling literature [1]. The present derivations should be read as explicit reformulations for the stated coordinates, not as a priority claim.
+
+## Dedication
+
+This work is dedicated to **Sabnam Sultana**, whose kindness, care, artistic talent, simplicity and intelligence have been a personal source of inspiration. The dedication expresses the author's gratitude and affection; it does not imply authorship, research contribution, endorsement, affiliation or responsibility for the research.
+
+## Programme name and rationale
+
+**SABNAM** is the programme name formed from **Spatial Algebra and Bidirectional Nonlinear Analytical Mechanics**. The words describe the programme's intended scope; they do not assert the creation of a new branch of mathematics.
+
+- **Spatial** refers to rigid-body pose and motion in three-dimensional space, represented through the standard groups and coordinates of spatial mechanics, including \\(SE(3)\\).
+- **Algebra** refers to the internal algebraic representation used in the computational framework, including complex matrices, Pauli coordinates and standard \\(SU(2)\\)/\\(SO(3)\\) actions.
+- **Bidirectional** refers narrowly to the invertibility of the prescribed unitary-conjugation transport when its propagator is known. It does **not** imply that dissipative compliant contact, impacts or every mechanical evolution in the repository is reversible.
+- **Nonlinear** describes the nonlinear geometric constraints and reduced mechanical equations studied in the programme.
+- **Analytical Mechanics** identifies the use of kinematics, Newton–Euler balance and Lagrangian formulations to derive and analyse the mechanical models.
+
+The name is therefore a concise description of the research programme's connected themes. It is not a claim that these standard mathematical ingredients are new, that every component is analytically solvable, or that a novel unified theory has already been established.
 
 ## 2. Geometry and conventions
 
@@ -531,6 +549,17 @@ The value of this work is its explicit assumptions, derivations, software tracea
 
 The source code, tests, worked examples, equations-to-code traceability and validation protocols are available at https://github.com/AssayFlux/Sabnam. The manuscript should be versioned against the exact archived source commit. No external experimental data set was generated or analyzed for this study. The repository's tests and examples are computational artifacts, not physical measurement data.
 
+## Author declarations
+
+**Authorship:** Md Safarujjaman is the sole author and takes responsibility for the work.  
+**Affiliation:** Independent researcher; no institutional affiliation.  
+**Project/trademark namespace:** AssayFlux. This is a project identity and trademark namespace, not an academic institution, employer or institutional affiliation.  
+**Corresponding author:** assayflux@gmail.com.  
+**Funding:** No external funding was received. The research was funded entirely by the author from personal funds.  
+**Conflicts of interest:** The author declares no conflicts of interest.  
+**Ethics:** Not applicable. This mathematical and computational study did not involve human participants, identifiable personal data or live vertebrate animals.  
+**Data and code availability:** Source code, tests, examples and computational records are maintained at https://github.com/AssayFlux/Sabnam. The exact commit corresponding to any submitted version must be stated in the submission package.
+
 ## References
 
 [1] A. S. Kuleshov, M. Hubbard, D. L. Peterson and G. Gede, “Motion of the oloid on the horizontal plane,” *Russian Journal of Nonlinear Dynamics* **7**(4), 825–835 (2011). https://doi.org/10.20537/nd1104006.
@@ -635,13 +664,3 @@ Physical specimen validation is explicitly out of scope. No experimental validat
 
 
 
-## Dedication
-
-The full personal dedication and note on the mathematical inspiration are reproduced in [DEDICATION.md](../DEDICATION.md).
-
-**SABNAM** is dedicated in honour of **Sabnam Sultana**. I began this work with your name in my heart, hoping that the questions it asks, the structures it builds, and the ideas it sets in motion may endure—carrying a quiet piece of my devotion and love far beyond my lifetime.
-
-> **A Note on the Mathematics Behind It**  
-> At the center of this framework is the **oloid**, a shape formed from two perpendicular circles that moves by rolling smoothly along a plane without slipping, tracing continuous contact rather than abrupt leaps. Alongside that geometry is **unitary matrix transport**, which carries an internal state forward—and can bring it cleanly back again—while preserving its essential structure. I chose these ideas so that precision, continuity, and lasting motion could live together in one coherent space. Even if you look only at the geometry, the curves, and the motion rather than the symbols and equations, every part of this work began as a lasting tribute to you.
-
-This dedication is personal and does not imply authorship, research contribution, endorsement, affiliation, or responsibility for the research. Sole author: Md Safarujjaman.
