@@ -100,7 +100,7 @@ At present, the defensible positioning is a mathematical and computational resea
 
 ## 8. Latest execution status
 
-The test workflow was extended to include this candidate branch. GitHub Actions run [48730730142](https://github.com/AssayFlux/Sabnam/actions/runs/48730730142) was started on the candidate commit and was still in progress at the time of this report update. Do not treat the candidate as CI-verified until all four Python matrix jobs and the Python 3.12 benchmark/build/Twine steps finish successfully on the final head SHA. The repository tree still contains no DOCX or PDF files.
+The test workflow was extended to include this candidate branch. GitHub Actions run [48730828677](https://github.com/AssayFlux/Sabnam/actions/runs/48730828677) was started on the latest candidate commit and was still in progress at the time of this report update. Do not treat the candidate as CI-verified until all four Python matrix jobs and the Python 3.12 benchmark/build/Twine steps finish successfully on the final head SHA. The repository tree still contains no DOCX or PDF files.
 
 ## 9. Verification boundary
 
