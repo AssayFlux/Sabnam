@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = "LicenseRef-All-Rights-Reserved"
 license-files = ["LICENSE", "RIGHTS_AND_REUSE.md"]
-authors = [{ name = "Md Safarujjaman" }]
+authors = [{ name = "Md Safarujjaman", email = "assayflux@gmail.com" }]
 keywords = [
   "oloid",
   "convex geometry",
