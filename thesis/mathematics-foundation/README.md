@@ -1,11 +1,12 @@
 # Mathematics Foundation — thesis directory
 
 **Master manuscript:** [SABNAM_Vancouver_Thesis.md](SABNAM_Vancouver_Thesis.md)  
+**Standalone result catalogue:** [SABNAM_Complete_Theorem_Catalogue.md](SABNAM_Complete_Theorem_Catalogue.md)  
 **Style:** Numeric citations with a Vancouver-style reference list.  
 **Preparation branch:** `Publication/Readiness-Candidate-2026-12-11`.  
 **Status:** Candidate for further scholarly review; not submission-ready.
 
-The master manuscript is synchronized to the current Alpha-derived research draft and includes the programme-name rationale, a single dedication section, sole-author information, no-institutional-affiliation statement, funding statement, conflict-of-interest statement and code-availability statement.
+The master manuscript is synchronized to the current Alpha-derived research draft and includes the programme-name rationale, a single dedication section, sole-author information, no-institutional-affiliation statement, funding statement, conflict-of-interest statement and code-availability statement. Appendix A contains all 17 theorem-like results currently identified in the project, with proof outlines and explicit novelty classifications.
 
 Before submission:
 1. Verify every citation against the primary source and confirm citation order.
