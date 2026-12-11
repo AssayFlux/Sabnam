@@ -433,7 +433,7 @@ This is an organized mathematical/computational synthesis and implementation con
 - B. C. Hall, *Lie Groups, Lie Algebras, and Representations: An Elementary Introduction*, 2nd ed., Springer, 2015 — SU(2), Lie groups and representations.
 - K. M. Lynch and F. C. Park, *Modern Robotics: Mechanics, Planning, and Control*, Cambridge University Press, 2017 — rigid-body motions and twists.
 - J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2012 — smooth maps and differential geometry.
-- E. Hairer, S. P. Nørsett and G. Wanner, *Solving Ordinary Differential Equations I: Nonstiff Problems*, 2nd revised ed., Springer, 1993 — RK methods and convergence theory.
+- E. Hairer, G. Wanner and S. P. Nørsett, *Solving Ordinary Differential Equations I: Nonstiff Problems*, 2nd revised ed., Springer, 1993 — RK methods and convergence theory.
 - R. W. Cottle, J.-S. Pang and R. E. Stone, *The Linear Complementarity Problem*, Academic Press, 1992 — LCP theory.
 - R. T. Rockafellar, *Convex Analysis*, Princeton University Press, 1970 — convex hulls and support functions.
 
