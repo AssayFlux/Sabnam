@@ -6,7 +6,7 @@
 6. Montgomery R. How much does the rigid body rotate? A Berry's phase from the 18th century. Am J Phys. 1991;59(5):394-398. doi:10.1119/1.16514.
 7. Hall BC. Lie groups, Lie algebras, and representations: an elementary introduction. 2nd ed. Cham: Springer; 2015. doi:10.1007/978-3-319-13467-3.
 8. Lynch KM, Park FC. Modern robotics: mechanics, planning, and control. Cambridge: Cambridge University Press; 2017. ISBN:9781107156302.
-9. Hairer E, Nørsett SP, Wanner G. Solving ordinary differential equations I: nonstiff problems. 2nd rev ed. Berlin: Springer; 1993. doi:10.1007/978-3-540-78862-1.
+9. Hairer E, Wanner G, Nørsett SP. Solving ordinary differential equations I: nonstiff problems. 2nd rev ed. Berlin: Springer; 1993. doi:10.1007/978-3-540-78862-1.
 10. Cottle RW, Pang JS, Stone RE. The linear complementarity problem. Boston: Academic Press; 1992. ISBN:9780121923501.
 11. Rockafellar RT. Convex analysis. Princeton: Princeton University Press; 1970.
 12. Lee JM. Introduction to smooth manifolds. 2nd ed. New York: Springer; 2012. doi:10.1007/978-1-4419-9982-5.
