@@ -146,3 +146,37 @@ Physical specimen testing, laboratory experiments, material/friction measurement
 ## Branch and tag release policy — 2026-12-06
 
 `Alpha` is development only. `Publication/Mathmatics-Foundation/v0.1.0` is the sole release source. Delete all old tags before release using the owner-run Termux commands; after final publication-branch CI, create one fresh `v0.1.0` tag on the publication SHA. Do not tag Alpha. Physical-object tests, specimen validation and laboratory work are explicitly out of scope and are not checklist items.
+
+
+## Publication-readiness candidate update — 2026-12-11
+
+**Candidate branch:** `Publication/Readiness-Candidate-2026-12-11`  
+**Master thesis:** `thesis/mathematics-foundation/SABNAM_Vancouver_Thesis.md`  
+**Audit:** `research/PUBLICATION_READINESS_AUDIT_2026-12-11.md`
+
+### Completed on the isolated candidate branch
+
+- [x] Correct all manuscript affiliation statements to “Independent researcher; no institutional affiliation.”
+- [x] Identify AssayFlux only as the project/trademark namespace, not an institution or employer.
+- [x] Synchronize sole-author, ORCID, corresponding email, funding and conflict-of-interest declarations.
+- [x] Explain the full programme name and the technical meaning and limits of each word in the manuscript.
+- [x] Include one dedication section in each current manuscript candidate.
+- [x] Consolidate the latest expanded master draft into the separate Mathematics Foundation thesis directory.
+- [x] Include all 17 theorem-like results identified by the current audit in the thesis appendix, with proof outlines and novelty classifications.
+- [x] Align the 12-item Vancouver list and thesis BibTeX entries to first-citation order.
+- [x] Remove the unverified Zenodo DOI from the thesis candidate.
+- [x] Add the candidate branch to the test workflow and run the full CI matrix on the candidate snapshot.
+
+### Still open — do not mark publication-ready
+
+- [ ] Confirm successful CI on the final candidate head SHA, including all four Python versions and Python 3.12 benchmark, figure, build and Twine steps.
+- [ ] Complete primary-source verification and exact proposition-to-reference mapping for every citation.
+- [ ] Obtain independent line-by-line mathematical proof review.
+- [ ] Complete systematic novelty review; no generally novel theorem is currently established.
+- [ ] Finish symbolic coefficient derivation and numerical tolerance remediation for the unilateral speed-interval routine.
+- [ ] Generate DOCX and PDF from the frozen thesis master and inspect every rendered page. No DOCX/PDF is currently tracked in this candidate.
+- [ ] Reconcile other publication/theorem/cryptographic branches separately; this candidate is Alpha-derived and does not silently synchronize those independent workstreams.
+- [ ] Confirm target-journal scope, formatting, word limits and declarations before submission.
+- [ ] Verify any Zenodo DOI and exact deposited artifact before adding it to a manuscript.
+
+**Decision:** This is an improved and testable preprint candidate, not a certified publication-ready manuscript. Independent review, final reference audit, exact-head CI and final typeset inspection remain mandatory.
