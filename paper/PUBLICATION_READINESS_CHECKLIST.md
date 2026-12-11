@@ -169,7 +169,7 @@ Physical specimen testing, laboratory experiments, material/friction measurement
 
 ### Still open — do not mark publication-ready
 
-- [ ] Confirm successful CI on the final candidate head SHA, including all four Python versions and Python 3.12 benchmark, figure, build and Twine steps.
+- [x] Candidate head `6aed1274501e2431c475d5ac0b8d3e23c9f6fad5` passed GitHub Actions run [48731150108](https://github.com/AssayFlux/Sabnam/actions/runs/48731150108): all four Python matrix jobs passed; Python 3.12 also passed tests, worked examples, benchmarks, cryptography/path-census experiments, SVG generation, distribution build and Twine validation.
 - [ ] Complete primary-source verification and exact proposition-to-reference mapping for every citation.
 - [ ] Obtain independent line-by-line mathematical proof review.
 - [ ] Complete systematic novelty review; no generally novel theorem is currently established.
