@@ -28,7 +28,11 @@ The following files were updated or added:
 4. `thesis/mathematics-foundation/SABNAM_Vancouver_Thesis.md` — created as the current thesis master by synchronizing it to the expanded Alpha-derived manuscript; contains 12 numbered references, the programme-name rationale, one dedication section and author declarations.
 5. `paper/AUTHOR_DECLARATIONS.md` — canonical author and disclosure statements.
 6. `thesis/README.md` and `thesis/mathematics-foundation/README.md` — directory and version-control policy.
-7. This audit report.
+7. `research/PUBLICATION_READINESS_AUDIT_2026-12-11.md` — this audit report.
+8. `thesis/mathematics-foundation/SABNAM_Complete_Theorem_Catalogue.md` — 17-result catalogue with proof outlines and explicit novelty classifications.
+9. `thesis/mathematics-foundation/Vancouver_References.txt` and `references.bib` — thesis-scoped reference files aligned to the 12 numbered references.
+
+The master thesis now contains an Appendix A with all 17 theorem-like results identified in the current Mathematics Foundation audit. The catalogue distinguishes known geometry, standard mathematics, model-specific results and the candidate speed-interval result; it does not claim that all are novel. The main journal-style manuscript remains scoped to the central oloid geometry/kinematics paper rather than being inflated with every result from separate research notes.
 
 The programme name is explained accurately and with scope limits:
 
@@ -67,7 +71,7 @@ No independent specialist review has been obtained. Targeted prior-art checks ar
 
 ## 5. Bibliography and citation status
 
-The thesis master uses numbered citations and a Vancouver-style reference list. A primary-source verification pass is still required for every reference, including exact author order, title, journal/book details, year, volume, issue, pages, DOI/ISBN and the specific proposition supported. Confirm every in-text citation maps to the correct reference and that reference order follows first appearance.
+The thesis master uses numbered citations and a Vancouver-style reference list. The thesis-scoped BibTeX file now contains 12 entries in first-citation order, matching the 12-item Vancouver list. Primary-source checks confirmed the Kuleshov et al. oloid paper's authors, journal, volume, pages and DOI; Dirnböck–Stachel's title, journal, volume, issue and pages; Huisman's 2026 arXiv paper title, author, submission date and arXiv-issued DOI; the ENOC 2011 Kuleshov conference paper; Kelly–Murray's journal details and DOI; and Lee's second-edition publisher, year and DOI. The remaining books and article metadata still require a final line-by-line source check and the exact proposition-to-source mapping must be reviewed.
 
 The arXiv record for Huisman's 2026 oloid inertia paper confirms its title, author, submission date (16 March 2026), and subject matter. It provides a primary source for the homogeneous-oloid inertia result. See https://arxiv.org/abs/2603.15145. The oloid literature also includes Dirnböck and Stachel (1997) and Kuleshov et al. (2011); the manuscript should cite the exact primary source for each geometric/dynamical claim rather than treating a bibliography entry as proof of every formula.
 
@@ -81,6 +85,7 @@ The previous Vancouver manuscript contained a Zenodo DOI in its header. The DOI 
 - [ ] Refactor the speed-interval tolerance handling and add degenerate/near-zero coefficient tests.
 - [ ] Complete primary-source bibliographic verification and citation-to-reference audit.
 - [ ] Reconcile the remaining older Vancouver manuscript and publication-branch documents with this candidate; do not assume branch synchronization.
+- [ ] Editorially restructure the archival software note and preliminary concept note before treating either as a separate submission manuscript; their appended follow-up sections currently interrupt the original section/reference order.
 - [ ] Review every figure, table, equation label, theorem number and cross-reference in the rendered manuscript.
 - [ ] Run exact-head CI, all tests, all examples, benchmark and figure-generation workflows on this candidate branch; archive the exact run IDs and commit SHA.
 - [ ] Build source/wheel if software release is intended; run package metadata and distribution checks.
@@ -93,6 +98,10 @@ The previous Vancouver manuscript contained a Zenodo DOI in its header. The DOI 
 
 At present, the defensible positioning is a mathematical and computational research/software study with transparent model boundaries and established-result attribution. Do not submit it as a paper announcing a new mathematical theory. If a journal requires an original theorem, the current evidence does not meet that bar. A software or computational-methods venue may be a better fit, subject to its scope and independent review.
 
-## 8. Verification boundary
+## 8. Latest execution status
 
-This audit has inspected repository trees across the listed branches, key manuscripts, metadata and author declarations, and the prior proof-audit records. It has not executed the repository test suite or CI on this candidate, typeset the thesis, checked every line of every research note, performed a full systematic literature review, or obtained external peer review. Therefore this is a substantive first-stage repository/document audit, not a certification of publication readiness.
+The test workflow was extended to include this candidate branch. GitHub Actions run [48730730142](https://github.com/AssayFlux/Sabnam/actions/runs/48730730142) was started on the candidate commit and was still in progress at the time of this report update. Do not treat the candidate as CI-verified until all four Python matrix jobs and the Python 3.12 benchmark/build/Twine steps finish successfully on the final head SHA. The repository tree still contains no DOCX or PDF files.
+
+## 9. Verification boundary
+
+This audit has inspected repository trees across the listed branches, key manuscripts, metadata and author declarations, the 17-result catalogue, bibliography structure and prior proof-audit records. Candidate CI is running but has not completed. The audit has not typeset the thesis, checked every line of every research note, performed a full systematic literature review, or obtained external peer review. Therefore this is a substantive first-stage repository/document audit, not a certification of publication readiness.
