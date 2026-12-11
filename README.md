@@ -370,7 +370,7 @@ The current equations do not establish a new mathematical discipline, a unique p
 2. Kuleshov AS, Hubbard M, Peterson DL, Gede G. Motion of the oloid on the horizontal plane. *Russian Journal of Nonlinear Dynamics*. 2011;7(4):825–835. [doi:10.20537/nd1104006](https://doi.org/10.20537/nd1104006).
 3. Hall BC. *Lie Groups, Lie Algebras, and Representations: An Elementary Introduction*. 2nd ed. Springer; 2015.
 4. Lynch KM, Park FC. *Modern Robotics: Mechanics, Planning, and Control*. Cambridge University Press; 2017.
-5. Hairer E, Nørsett SP, Wanner G. *Solving Ordinary Differential Equations I: Nonstiff Problems*. 2nd revised ed. Springer; 1993.
+5. Hairer E, Wanner G, Nørsett SP. *Solving Ordinary Differential Equations I: Nonstiff Problems*. 2nd revised ed. Springer; 1993.
 6. Cottle RW, Pang J-S, Stone RE. *The Linear Complementarity Problem*. Academic Press; 1992.
 7. Rockafellar RT. *Convex Analysis*. Princeton University Press; 1970.
 8. Lee JM. *Introduction to Smooth Manifolds*. 2nd ed. Springer; 2012.
