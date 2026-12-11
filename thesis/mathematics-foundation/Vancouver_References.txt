@@ -1,0 +1,12 @@
+1. Kuleshov AS, Hubbard M, Peterson DL, Gede G. Motion of the oloid on the horizontal plane. Russ J Nonlinear Dyn. 2011;7(4):825-835. doi:10.20537/nd1104006.
+2. Dirnböck H, Stachel H. The development of the oloid. J Geom Graph. 1997;1(2):105-118.
+3. Huisman SG. The moment of inertia tensor of an oloid. arXiv [Preprint]. 2026 Mar 16. arXiv:2603.15145. doi:10.48550/arXiv.2603.15145.
+4. Kuleshov AS, Hubbard M, Peterson DL, Gede G. Motion of the Oloid-toy. Proceedings of the 7th European Nonlinear Dynamics Conference (ENOC 2011). 2011. [Full proceedings metadata requires final primary-source check.]
+5. Kelly SD, Murray RM. Geometric phases and robotic locomotion. J Robot Syst. 1995;12(6):417-431. doi:10.1002/rob.4620120607.
+6. Montgomery R. How much does the rigid body rotate? A Berry's phase from the 18th century. Am J Phys. 1991;59(5):394-398. doi:10.1119/1.16514.
+7. Hall BC. Lie groups, Lie algebras, and representations: an elementary introduction. 2nd ed. Cham: Springer; 2015. doi:10.1007/978-3-319-13467-3.
+8. Lynch KM, Park FC. Modern robotics: mechanics, planning, and control. Cambridge: Cambridge University Press; 2017. ISBN:9781107156302.
+9. Hairer E, Nørsett SP, Wanner G. Solving ordinary differential equations I: nonstiff problems. 2nd rev ed. Berlin: Springer; 1993. doi:10.1007/978-3-540-78862-1.
+10. Cottle RW, Pang JS, Stone RE. The linear complementarity problem. Boston: Academic Press; 1992. ISBN:9780121923501.
+11. Rockafellar RT. Convex analysis. Princeton: Princeton University Press; 1970.
+12. Lee JM. Introduction to smooth manifolds. 2nd ed. New York: Springer; 2012. doi:10.1007/978-1-4419-9982-5.
