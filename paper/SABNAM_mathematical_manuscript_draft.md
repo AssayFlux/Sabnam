@@ -566,7 +566,7 @@ The source code, tests, worked examples, equations-to-code traceability and vali
 
 [2] H. Dirnböck and H. Stachel, “The Development of the Oloid,” *Journal for Geometry and Graphics* **1**(2), 105–118 (1997).
 
-[3] S. G. Huisman, “The moment of inertia tensor of an oloid,” arXiv:2603.15145 (2026). https://arxiv.org/abs/2603.15145.
+[3] S. G. Huisman, “The moment of inertia tensor of an oloid,” arXiv:2603.15145 (2026). doi:10.48550/arXiv.2603.15145. https://arxiv.org/abs/2603.15145.
 
 [4] A. S. Kuleshov, M. Hubbard, D. L. Peterson and G. Gede, “Motion of the Oloid-toy,” *ENOC 2011* (conference paper), Figure 3. The figure is used only as a qualitative comparison target in the present work.
 
