@@ -15,7 +15,7 @@ The catalogue includes established facts, model-specific consequences, and one c
 
 **Statement.** Let the oloid body be the convex hull of the two congruent generating circles in perpendicular planes, with the centre-offset convention fixed in the mathematical reference. For every nonzero support direction, the exposed minimizing face is either a single point or a straight segment joining active minimizers on the generating circles.
 
-**Proof outline.** A linear functional reaches its minimum on each generating circle at a point, except when its restriction is constant on a generating circle (the corresponding exceptional direction exposes the entire circle). The exposed face of a convex hull is the convex hull of the exposed faces of its generating sets. The exceptional directions and their active-set tie conditions give the segment stratum. The exceptional full-circle cases must be excluded or treated separately by the exact support-direction hypotheses in the geometry proof.
+**Proof outline.** A linear functional restricted to a generating circle has a unique minimizing point whenever its projection into that circle's plane is nonzero. If that projection vanishes, the functional is constant on that circle; however, for every nonzero support direction the other, perpendicular generating circle has a strictly smaller minimum, so the entire constant-value circle is not part of the global exposed face. The exposed face of the convex hull is the convex hull of the globally active minimizers. A unique active minimizer gives a point; a tie between the two circle minimizers gives the joining segment.
 
 **Status.** Model-specific convex-geometric classification; elementary consequence of support-function calculus. Not claimed novel.
 
@@ -33,9 +33,9 @@ The catalogue includes established facts, model-specific consequences, and one c
 \\[
 v_s+\omega_s\times x_A=0,\qquad \omega_s\times d=0.
 \\]
-Thus \\(\omega_s=\nu\hat d\\) and \\(v_s=-\nu\hat d\times x_A\\) for a scalar \\(\nu\\). If the segment lies in a fixed support plane with normal \\(n\\), then \\(\omega_s\cdot n=0\\); the endpoint velocity condition also constrains the translational twist to the normal direction of that plane.
+Thus \\(\omega_s=\nu\hat d\\) and \\(v_s=-\nu\hat d\times x_A\\) for a scalar \\(\nu\\). If the support plane is written as \\(n\cdot x=0\\) with the spatial origin on that plane, then \\(\omega_s\cdot n=0\\) and \\(v_s\in\operatorname{span}(n)\\). For an offset plane, translate the spatial origin to the plane before making this last statement.
 
-**Proof.** Subtract the two endpoint no-slip equations to obtain \\(\omega_s\times d=0\\). Since \\(d\ne0\\), the angular velocity is parallel to \\(d\\). Substitution into either endpoint equation gives the translation. The support-plane statements follow from \\(d\cdot n=0\\) and the vector triple-product identity.
+**Proof.** Subtract the two endpoint no-slip equations to obtain \\(\omega_s\times d=0\\). Since \\(d\ne0\\), the angular velocity is parallel to \\(d\\). Substitution into either endpoint equation gives the translation. The support-plane statements follow from \\(d\cdot n=0\\), \\(x_A\cdot n=0\\), and the vector triple-product identity.
 
 **Status.** Standard rigid-body kinematics applied to the oloid contact mode; not a new general rolling law.
 
